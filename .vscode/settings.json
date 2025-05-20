@@ -1,0 +1,15 @@
+{
+  "cSpell.words": [
+    "Embla",
+    "TooThree",
+    "FULLNODE",
+    "SGT",
+    "tailwindcss",
+    "Toomic",
+    "toomics",
+    "Webtoon"
+  ],
+  "editor.formatOnSave": true,
+  "prettier.tabWidth": 2,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}

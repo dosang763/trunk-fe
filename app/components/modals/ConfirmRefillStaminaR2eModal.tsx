@@ -1,0 +1,74 @@
+import React, { useCallback, useContext } from "react";
+import AppContext from "../../contexts/AppContext";
+import { modalSliceActions } from "../../features/modal/modal";
+import { useAppDispatch } from "../../hooks/common";
+import userApi from "../../services/query/endpoints/user";
+import { Button } from "../bases/Button";
+import Modal from "../bases/Modal";
+import Protector from "../layouts/Protector";
+import { IConfirmRefillStaminaModal } from "./ConfirmRefillStaminaModal";
+import { ROUTER } from "../../constants/route";
+import { useRouter } from "next/router";
+
+function ConfirmRefillStaminaR2eModal({ container, propsState }: IConfirmRefillStaminaModal) {
+  const dispatch = useAppDispatch();
+
+  const router = useRouter();
+  const { lang } = useContext(AppContext).state;
+  const { data, isFetching } = userApi.useGetUserRefillStaminaCostQuery({});
+
+  const handleOnClickCancelButton = useCallback(() => {
+    dispatch(modalSliceActions.shiftFromQueue());
+  }, [dispatch]);
+
+  return (
+    <Protector>
+      <Modal bCloseBtn={false} container={container} className="w-[435px] !p-[25px] lg:!p-[50px]">
+        {isFetching ? (
+          <div className="py-[2px] px-[10px] rounded-[5px] flex flex-col justify-center items-center h-full mt-10 lg:mt-0 w-full">
+            <div className="w-[35px] h-[37px] animate-spin rounded-full border-4 border-white border-t-4 border-t-red-500"></div>
+          </div>
+        ) : (
+          <div className="w-full">
+            <div className="text-center text-h4 font-semibold dark:text-white">
+              {lang["modal/refill-stamina"]}
+            </div>
+            <div className="mt-9 text-base w-full">
+              <div className="flex flex-row justify-between items-center">
+                <div className="text-black/70 dark:text-[#898989]">
+                  {lang["modal/current-stamina"]}
+                </div>
+                <div className="text-black font-semibold dark:text-white">
+                  {`${parseFloat(propsState.curStamina)} / 100`}
+                </div>
+              </div>
+              <div className="flex flex-row justify-between items-center mt-[20px]">
+                <div className="text-black/70 dark:text-[#898989]">{lang["modal/refill-cost"]}</div>
+                <div className="text-black font-semibold dark:text-white">
+                  {`${data?.data.totalRefillCost} EP`}
+                </div>
+              </div>
+              <div className="mt-9 flex flex-col gap-[10px] items-center w-full">
+                <Button
+                  className="outlined-gray w-full h-10 dark:border-[#4E5156]"
+                  onClick={handleOnClickCancelButton}
+                >
+                  {lang["button/cancel"]}
+                </Button>
+                <Button
+                  disabled={isFetching || parseFloat(propsState.curStamina) === 100}
+                  className="contained-primary w-full h-10"
+                  onClick={() => router.push(ROUTER.MY_CHARACTERS)}
+                >
+                  {lang["button/confirm"]}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </Modal>
+    </Protector>
+  );
+}
+
+export default ConfirmRefillStaminaR2eModal;

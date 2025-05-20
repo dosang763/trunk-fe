@@ -1,0 +1,78 @@
+.slick-track {
+  height: 340px;
+}
+
+@media screen and (min-width: 575px) {
+  .slick-track {
+    height: auto;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .slick-list {
+    margin: 0 -7.5px;
+  }
+  .slick-slide > div {
+    padding: 0 7.5px;
+  }
+}
+
+/* Dots */
+.slick-dotted.slick-slider {
+  margin-bottom: 30px;
+}
+
+.slick-dots {
+  position: absolute;
+  bottom: -25px;
+
+  display: block;
+
+  width: 100%;
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+
+  text-align: center;
+}
+.slick-dots li {
+  position: relative;
+
+  display: inline-block;
+
+  margin: 0 5px;
+  padding: 0;
+
+  cursor: pointer;
+}
+.slick-dots li button {
+  font-size: 0;
+  line-height: 0;
+
+  display: block;
+
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  padding: 5px;
+
+  cursor: pointer;
+
+  color: transparent;
+  border: 0;
+  outline: none;
+  background: #0000001a;
+}
+.dark .slick-dots li button {
+  background: #ffffff1a;
+}
+
+.slick-dots li button:hover,
+.slick-dots li button:focus {
+  outline: none;
+  opacity: 1;
+}
+.slick-dots li.slick-active button {
+  background: #e42d25;
+}

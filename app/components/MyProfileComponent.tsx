@@ -29,11 +29,11 @@ type TabOption = {
   label: string;
   value: string;
   iconName:
-    | "my-profile"
-    | "my-collection"
-    | "my-wallet"
-    | "my-customer-service"
-    | "creator-rewards";
+  | "my-profile"
+  | "my-collection"
+  | "my-wallet"
+  | "my-customer-service"
+  | "creator-rewards";
 };
 
 export interface IFiltersCollection extends TCollectionQuery {
@@ -64,7 +64,6 @@ const MyProfileComponent = () => {
 
   const { lang } = useContext(AppContext).state;
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const itemOptions = [
     {
       label: lang["nft/characters"] || "",

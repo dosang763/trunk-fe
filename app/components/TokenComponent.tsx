@@ -1,5 +1,5 @@
 import { EChartsOption } from "echarts";
-import ReactECharts from "echarts-for-react";
+// import ReactECharts from "echarts-for-react";
 import Image from "next/image";
 import { useCallback } from "react";
 import { useWindowResizeMobile } from "../hooks/useWindowResizeMobile";
@@ -317,9 +317,8 @@ const TokenComponent = () => {
           <div className="flex flex-col gap-[10px] lg:gap-[18px] items-center mt-[-150px]">
             <div
               style={{
-                backgroundImage: `url(${
-                  process.env.NEXT_PUBLIC_CLOUDFRONT_URL
-                }/images/token/arrow-swap${isMobile ? "-sm" : ""}.svg)`,
+                backgroundImage: `url(${process.env.NEXT_PUBLIC_CLOUDFRONT_URL
+                  }/images/token/arrow-swap${isMobile ? "-sm" : ""}.svg)`,
               }}
               className="bg-no-repeat w-[44px] lg:w-[63px] h-[15px]"
             ></div>
@@ -329,9 +328,8 @@ const TokenComponent = () => {
             <div
               style={{
                 transform: "rotate(180deg)",
-                backgroundImage: `url(${
-                  process.env.NEXT_PUBLIC_CLOUDFRONT_URL
-                }/images/token/arrow-swap${isMobile ? "-sm" : ""}.svg)`,
+                backgroundImage: `url(${process.env.NEXT_PUBLIC_CLOUDFRONT_URL
+                  }/images/token/arrow-swap${isMobile ? "-sm" : ""}.svg)`,
               }}
               className="bg-no-repeat w-[44px] lg:w-[63px] h-[15px]"
             ></div>
@@ -429,10 +427,10 @@ const TokenComponent = () => {
       >
         <div className="sm:px-[15%] lg:px-0">
           <div className="flex flex-col lg:flex-row justify-between lg:justify-center gap-[75px] lg:gap-[3%] 3xl:gap-[10%] lg:px-0 lg:mt-[80px]">
-            <ReactECharts
+            {/* <ReactECharts
               option={optionChart}
               style={{ width: "100%", height: isTwolineChart ? "100vh" : "50vh" }}
-            />
+            /> */}
           </div>
         </div>
       </DefaultLayoutTitleComponent>

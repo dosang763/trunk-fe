@@ -164,6 +164,8 @@ import ConfirmInsufficientTokens, {
 } from "../components/modals/ConfirmInsufficientTokens";
 import ConfirmRefillStaminaR2eModal from "../components/modals/ConfirmRefillStaminaR2eModal";
 import ConfirmRefillHPR2eModal from "../components/modals/ConfirmRefillHPR2eModal";
+import LoginModal, { ILoginModalProps } from "../components/modals/LoginModal";
+import SignUpModal, { ISignUpModalProps } from "../components/modals/SignUpModal";
 
 export const MODALS = [
   "popup/abort-selling",
@@ -230,6 +232,8 @@ export const MODALS = [
   "popup/notification-individual",
   "popup/referral-code",
   "popup/confirm-register-referral-code",
+  "popup/login",
+  "popup/sign-up",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -264,7 +268,7 @@ class Modal implements IModal {
 
   static *generateFromQueue(
     queue: Array<TModalData>,
-    container: HTMLElement,
+    container: HTMLElement
   ): Generator<JSX.Element | null> {
     while (queue.length > 0) {
       const modal = new Modal({ ...queue[0] });
@@ -289,7 +293,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TNftEquipment,
-          },
+          }
         );
       }
 
@@ -299,7 +303,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TNftCharacter,
-          },
+          }
         );
       }
 
@@ -506,7 +510,7 @@ class Modal implements IModal {
             propsState: this._propsState as {
               onCloseHandler?: () => void;
             },
-          },
+          }
         );
       }
       case "popup/confirm-refill-stamina": {
@@ -565,7 +569,7 @@ class Modal implements IModal {
           CharacterListReadToEarnModal,
           {
             container,
-          },
+          }
         );
       }
       case "popup/unregistered-email": {
@@ -573,7 +577,7 @@ class Modal implements IModal {
           CheckRegisteredEmailToomicModal,
           {
             container,
-          },
+          }
         );
       }
 
@@ -608,7 +612,7 @@ class Modal implements IModal {
       case "popup/select-account-sightnWallet": {
         return React.createElement<ISelectAccountSightnWalletModalProps>(
           SelectAccountSightnWalletModal,
-          { container },
+          { container }
         );
       }
 
@@ -826,6 +830,26 @@ class Modal implements IModal {
           container,
           propsState: this._propsState as {
             refCode: string;
+          },
+        });
+      }
+
+      case "popup/login": {
+        return React.createElement<ILoginModalProps>(LoginModal, {
+          container,
+          propsState: this._propsState as {
+            onConfirmHandler?: () => void;
+            onCloseHandler?: () => void;
+          },
+        });
+      }
+
+      case "popup/sign-up": {
+        return React.createElement<ISignUpModalProps>(SignUpModal, {
+          container,
+          propsState: this._propsState as {
+            onConfirmHandler?: () => void;
+            onCloseHandler?: () => void;
           },
         });
       }

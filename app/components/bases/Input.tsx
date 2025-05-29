@@ -29,12 +29,12 @@ export const Input = React.forwardRef<
         className={cn(
           "input-normal rounded-lg px-[14px]",
           "flex flex-row items-center justify-between",
-          "text-black border-black/10 placeholder:text-black/30 hover:focus-within:-black",
-          "disabled:border-black/10 disabled:bg-gray-f1",
+          "text-black border-Label-Secondary/30 placeholder:text-black/30 hover:focus-within:-black",
+          "disabled:border-Label-Secondary/30 disabled:bg-gray-f1",
           "dark:text-white dark:border-white/10 dark:focus-within:border-white/70 dark:placeholder:text-white/30",
           classNameContainer,
           {
-            "border-black dark:border-white/70": isFocus,
+            "border-Label-Secondary dark:border-white/70": isFocus,
           },
         )}
         onFocus={() => setIsFocus(true)}
@@ -69,10 +69,12 @@ export const Input = React.forwardRef<
           props.type === "date"
             ? "dark:invert"
             : [
-                "text-black border-black/10 placeholder:text-black/30 focus:border-black",
-                "disabled:border-black/10 disabled:bg-gray-f1",
-                "dark:text-white dark:border-white/10 dark:focus:border-white/70 dark:placeholder:text-white/30",
-              ],
+              "text-Label-Primary dark:text-Dark-Label-Primary",
+              "border-Label-Tertiary dark:border-Dark-Label-Tertiary focus:border-Label-Primary dark:focus:border-Dark-Label-Primary",
+              "placeholder:text-Label-Secondary dark:placeholder:text-Dark-Label-Secondary",
+              "disabled:border-Label-Secondary/30 disabled:bg-gray-f1",
+              "dark:text-white dark:border-white/10 dark:focus:border-white/70 dark:placeholder:text-white/30",
+            ],
         )}
         {...props}
       />

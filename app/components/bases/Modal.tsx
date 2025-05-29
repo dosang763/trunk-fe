@@ -41,11 +41,12 @@ export default function Modal({
         onClick={handleOnCloseBtnClicked}
         className={cn(
           "absolute top-5 right-5 z-10",
-          "w-[34px] h-[34px] rounded-[50%]",
-          "flex items-center justify-center border-[1.5px] border-[#A3A3A3] cursor-pointer",
+          "w-[30px] h-[30px] rounded-[8px]",
+          "flex items-center justify-center cursor-pointer",
+          "bg-Fills-Tertiary dark:bg-Dark-Fills-Tertiary",
         )}
       >
-        <CloseIcon className="fill-[#231815] dark:fill-[#B7B9BA] w-[10.5px] h-[10.5px]" />
+        <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary w-[10.5px] h-[10.5px]" />
       </div>
     );
   }, [bCloseBtn, handleOnCloseBtnClicked]);
@@ -66,7 +67,7 @@ export default function Modal({
       ></div>
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 p-6 bg-modal-light dark:bg-modal-dark rounded-2xl max-h-[80vh] overflow-auto lg:max-h-full ",
+          "flex flex-col items-start relative mx-6 p-6 bg-BG-Primary dark:bg-Dark-BG-Primary rounded-2xl max-h-[80vh] overflow-auto lg:max-h-full ",
           className,
         )}
       >

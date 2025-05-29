@@ -43,7 +43,7 @@ function CheckBox({ checked, disabled, children, onClick, groupClassName }: Prop
       <div
         className={classNames(
           "w-5 h-5 border-[2px] rounded-[6px] flex justify-center items-center",
-          "border-gray-d9 dark:border-white/50",
+          "border-Label-Tertiary dark:border-Dark-Label-Tertiary",
           groupClassName?.boxClassName,
           { "!border-slate-500": disabled },
         )}
@@ -68,7 +68,7 @@ function CheckBox({ checked, disabled, children, onClick, groupClassName }: Prop
       {children && (
         <div
           className={classNames(
-            "ml-2 first:ml-0 leading-none text-black dark:text-white text-base",
+            "ml-2 first:ml-0 text-Label-Primary dark:text-Dark-Label-Primary title-medium-m",
             // checked ? "dark:text-white" : "dark:text-white/30",
             { "!text-slate-500": disabled },
           )}

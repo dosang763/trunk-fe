@@ -1,6 +1,5 @@
 import { LangEN } from "./LangEN";
 
-
 export type TLanguage = "ja" | "en" | "ko";
 
 export interface ILanguage {
@@ -106,6 +105,7 @@ export interface ILanguage {
   "button/wallet-connect"?: string;
   "button/copy"?: string;
   "button/regiter"?: string;
+  "button/log-in-now"?: string;
 
   "sb/filter"?: string;
   "sb/price"?: string;
@@ -253,6 +253,7 @@ export interface ILanguage {
   "auth/current-password"?: string;
   "auth/new-password"?: string;
   "auth/re-enter-password"?: string;
+  "auth/title-login"?: string;
 
   "card/in-claim-request"?: string;
   "card/on-sale"?: string;

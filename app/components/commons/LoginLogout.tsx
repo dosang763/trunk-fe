@@ -18,6 +18,7 @@ import LogoutIcon from "../icons/LogoutIcon";
 import { SGTIcon } from "../icons/SGTIcon";
 import { SRTIcon } from "../icons/SRTIcon";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { modalSliceActions } from "@/app/features/modal/modal";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   bOnMainMenu?: boolean;
@@ -98,6 +99,14 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
     [router],
   );
 
+  const handleOpenUpgradeModal = useCallback(() => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/login",
+      }),
+    );
+  }, [dispatch, router]);
+
   const renderLoginButton = useCallback(
     () => (
       <div className="mt-[5px] border-t-[1px] pt-[15px] tablet-sm:pt-0 tablet-sm:mt-0 border-black/10">
@@ -106,7 +115,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
             className,
             "px-[14px] py-[9px] dark:border-white/10 w-full tablet-sm:w-fit tablet-sm:ml-[20px] contained-primary",
           )}
-          onClick={handleOnLoginBtnClicked}
+          onClick={handleOpenUpgradeModal}
         >
           <div className="text-base leading-[22px] font-semibold">{lang["button/log-in"]}</div>
         </Button>

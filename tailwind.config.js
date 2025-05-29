@@ -1,6 +1,5 @@
 /* eslint-disable quotes */
- 
- 
+
 const plugin = require("tailwindcss/plugin");
 
 module.exports = {
@@ -47,6 +46,7 @@ module.exports = {
       },
       fontFamily: {
         primary: [
+          '"Montserrat"',
           "Outfit",
           '"Open Sans"',
           "ui-sans-serif",
@@ -65,6 +65,7 @@ module.exports = {
           '"Noto Color Emoji"',
         ],
         input: [
+          '"Montserrat"',
           "Outfit",
           '"Open Sans"',
           "ui-sans-serif",
@@ -82,6 +83,7 @@ module.exports = {
           '"Segoe UI Symbol"',
           '"Noto Color Emoji"',
         ],
+        rocksalt: ['"Rock Salt"', "cursive"],
       },
       fontSize: {
         "8xl": "6rem",
@@ -123,6 +125,64 @@ module.exports = {
         "white-w10": "#EBECF5",
         "dark-01": "#403D38",
         "blue-1": "#46B4F2",
+
+        blue: "#007AFF",
+        State: {
+          Error: "#F44336",
+          Positive: "#2196F3",
+        },
+        Black: {
+          Solid: "#0C0C0D",
+        },
+        Label: {
+          Primary: "#1E1E1E",
+          Secondary: "#3C3C4399",
+          Quaternary: "#EBEBF5",
+          Tertiary: "#3C3C434D",
+        },
+        Fills: {
+          Primary: "#787880",
+          Tertiary: "#7878801F",
+        },
+        BG: {
+          Primary: "#FFFFFF",
+          Secondary: "#2C2C2C",
+        },
+        Background: {
+          Utilities: {
+            "Non-opaque": "#54545629",
+          },
+        },
+        Primary: {
+          Primary: "#F44336",
+        },
+        Inputs: {
+          "Placeholder-Text": "#3C3C4399",
+        },
+        Dark: {
+          Label: {
+            Primary: "#FFFFFF",
+            Secondary: "#EBEBF599",
+            Quaternary: "#EBEBF5",
+            Tertiary: "#EBEBF54D",
+          },
+          Fills: {
+            Primary: "#787880",
+            Tertiary: "#7878803D",
+          },
+          BG: {
+            Primary: "#1E1E1E",
+            Secondary: "#2C2C2C",
+          },
+          Background: {
+            Utilities: {
+              "Non-opaque": "#54545699",
+            },
+          },
+          Inputs: {
+            "Placeholder-Text": "#EBEBF599",
+          },
+        },
       },
       spacing: {
         "header-lg": "80px",
@@ -138,7 +198,7 @@ module.exports = {
         "icon-2xl": "50px",
         sidebar: "315px",
         modal: "480px",
-        "login-form": "368px",
+        "login-form": "500px",
         "contain-header": "calc(100vh - 60px)",
         "contain-header-padding": "calc(100vh - 195px)",
         "character-container-w": "275px",
@@ -235,8 +295,8 @@ module.exports = {
 
         ".input-error": {
           borderStyle: "solid",
-          borderWidth: "2px",
-          borderColor: "#d72e33 !important",
+          borderWidth: "1.5px",
+          borderColor: "#F44336 !important",
         },
         ".input-sm": {
           height: "40px",
@@ -286,7 +346,7 @@ module.exports = {
         },
 
         ".contained-primary": {
-          backgroundColor: "#D72E33",
+          backgroundColor: "#F44336",
           color: "white",
           border: "none",
           "&:hover": {
@@ -347,6 +407,22 @@ module.exports = {
           },
           "&:active": {
             backgroundColor: "#E6E6E6",
+          },
+          "&:disabled": {
+            color: "#F6F6F6",
+            backgroundColor: "rgba(23, 23, 23, 0.15)",
+            cursor: "not-allowed",
+          },
+        },
+
+        ".contained-black": {
+          backgroundColor: "#1E1E1E",
+          color: "#FFFFFFF2",
+          "&:hover": {
+            backgroundColor: "#1E1E1E",
+          },
+          "&:active": {
+            backgroundColor: "#1E1E1E",
           },
           "&:disabled": {
             color: "#F6F6F6",
@@ -521,6 +597,44 @@ module.exports = {
         },
 
         //text
+        ".typography": {
+          fontSize: "14px",
+          lineHeight: "20px",
+        },
+        ".title-huge": {
+          fontSize: "20px",
+          lineHeight: "26px",
+          fontWeight: 700,
+        },
+        ".title-large": {
+          fontSize: "18px",
+          lineHeight: "24px",
+          fontWeight: 700,
+          letterSpacing: 0,
+        },
+        ".title-medium-m": {
+          fontSize: "16px",
+          lineHeight: "21px",
+          fontWeight: 500,
+        },
+        ".title-tiny-m": {
+          fontSize: "12px",
+          lineHeight: "130%",
+          fontWeight: 500,
+          letterSpacing: 0,
+        },
+        ".title-small-m": {
+          fontSize: "14px",
+          lineHeight: "130%",
+          fontWeight: 500,
+          letterSpacing: "-0.5%",
+        },
+        ".title-small-b": {
+          fontSize: "14px",
+          lineHeight: "130%",
+          fontWeight: 700,
+          letterSpacing: "-0.5%",
+        },
         ".text-h1": {
           fontSize: "48px",
           lineHeight: "60px",

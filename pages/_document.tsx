@@ -11,6 +11,8 @@ export default function Document() {
           href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
+        <link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rock+Salt&display=swap" rel="stylesheet"></link>
         <link
           rel="icon"
           href={`${process.env.NEXT_PUBLIC_CLOUDFRONT_URL}/favicon.ico`}

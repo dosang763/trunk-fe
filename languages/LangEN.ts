@@ -1,4 +1,3 @@
- 
 import { ILanguage } from "./languages";
 
 export const LangEN: ILanguage = {
@@ -103,6 +102,7 @@ export const LangEN: ILanguage = {
   "button/wallet-connect": "Wallet Connect",
   "button/copy": "Copy",
   "button/regiter": "Register",
+  "button/log-in-now": "Log in now",
 
   "sb/filter": "Filter",
   "sb/price": "Price",
@@ -157,6 +157,7 @@ export const LangEN: ILanguage = {
   "auth/current-password": "Please enter current password",
   "auth/new-password": "Please enter new password",
   "auth/re-enter-password": "Please re-enter new password",
+  "auth/title-login": "Log in with your email",
   "cd/date": "Date",
   "profile/my-profile": "MY PROFILE",
   "profile/my-collection": "MY COLLECTION",

@@ -79,7 +79,7 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
     <Modal container={container} className="w-[960px] !p-0">
       <div className="flex w-full items-stretch">
         <div
-          className="w-[350px] bg-cover bg-no-repeat bg-center font-rock"
+          className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"
           style={{
             backgroundImage: `url(${process.env.NEXT_PUBLIC_CLOUDFRONT_URL}/images/bg-login-v2.png)`,
           }}

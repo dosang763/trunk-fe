@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect } from "react";
 import { LINK_TREE_CATEGORY } from "../../classes/LinkTree";
 import { useAppSelector } from "../../hooks/common";
-import linkTreeApi from "../../services/query/endpoints/linkTree";
+// import linkTreeApi from "../../services/query/endpoints/linkTree";
 import { FacebookIconV2 } from "../icons/FacebookIconV2";
 import InstagramAboutIcon from "../icons/InstagramAboutIcon";
 import { LinkedinIconV2 } from "../icons/LinkedinIconV2";
@@ -15,6 +15,8 @@ import { TelegramIconV2 } from "../icons/TelegramIconV2";
 import { TwitterIcon } from "../icons/TwitterIcon";
 import { useWindowResizeMobile } from "../../hooks/useWindowResizeMobile";
 import classNames from "classnames";
+import settingAPI from "@/app/services/query/endpoints/setting";
+import { SettingGroup } from "@/app/classes/API-enum";
 
 interface Props {
   customFill?: string;
@@ -23,7 +25,8 @@ interface Props {
 
 const SocialNew = ({ customFill, isFooter }: Props) => {
   const { listSocialMedia } = useAppSelector((state) => state.linkTree);
-  const [getLinkTree] = linkTreeApi.useLazyGetLinkTreeQuery();
+  // const [getLinkTree] = linkTreeApi.useLazyGetLinkTreeQuery();
+  const [getSettingLinkTree] = settingAPI.useLazyGetSettingUserQuery();
   const [isMobile] = useWindowResizeMobile(1024);
 
   const getIcon = useCallback(
@@ -72,16 +75,16 @@ const SocialNew = ({ customFill, isFooter }: Props) => {
   );
 
   useEffect(() => {
-    getLinkTree({});
-  }, [getLinkTree]);
+    // getLinkTree({});
+    getSettingLinkTree(SettingGroup.LINK_TREE);
+  }, [getSettingLinkTree]);
 
   return (
     <>
       {!isMobile ? (
         <div
-          className={`flex flex-row items-center relative max-w-[460px] ${
-            !isFooter ? "justify-center mx-auto gap-[15px] 3xl:gap-[30px]" : "mx-5 gap-[30px]"
-          }`}
+          className={`flex flex-row items-center relative max-w-[460px] ${!isFooter ? "justify-center mx-auto gap-[15px] 3xl:gap-[30px]" : "mx-5 gap-[30px]"
+            }`}
         >
           {listSocialMedia.map((item, index) => {
             if (item.categories2 === LINK_TREE_CATEGORY.YOUTUBE) return;
@@ -110,9 +113,8 @@ const SocialNew = ({ customFill, isFooter }: Props) => {
       ) : (
         <div className="flex flex-col gap-4 xs:gap-6">
           <div
-            className={`flex flex-row items-center relative  max-w-[460px] ${
-              !isFooter ? "justify-center gap-[21px] xs:gap-[35px] mx-auto" : "mx-5 gap-[30px]"
-            }`}
+            className={`flex flex-row items-center relative  max-w-[460px] ${!isFooter ? "justify-center gap-[21px] xs:gap-[35px] mx-auto" : "mx-5 gap-[30px]"
+              }`}
           >
             {listSocialMedia.map((item, index) => {
               if (item.categories2 === LINK_TREE_CATEGORY.YOUTUBE || index > 4) return;
@@ -137,9 +139,8 @@ const SocialNew = ({ customFill, isFooter }: Props) => {
             })}
           </div>
           <div
-            className={`flex flex-row items-center relative  max-w-[460px] ${
-              !isFooter ? "justify-center gap-[21px] xs:gap-[35px] mx-auto" : "mx-5 gap-[30px]"
-            }`}
+            className={`flex flex-row items-center relative  max-w-[460px] ${!isFooter ? "justify-center gap-[21px] xs:gap-[35px] mx-auto" : "mx-5 gap-[30px]"
+              }`}
           >
             {listSocialMedia.map((item, index) => {
               if (item.categories2 === LINK_TREE_CATEGORY.YOUTUBE || index <= 4) return;

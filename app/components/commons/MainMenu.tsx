@@ -28,7 +28,8 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
 
   const checkMenuStatus = (code: string) => {
     if (menuStatus.length > 0) {
-      const item = menuStatus.find((item: any) => item.code === code);
+      // const item = menuStatus.find((item: any) => item.code === code);
+      const item = menuStatus.find((item: any) => item.key === code);
       return item && (item as any).status;
     }
     return true;

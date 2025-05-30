@@ -13,7 +13,7 @@ const MyProfile: NextPage = () => {
 
   useEffect(() => {
     if (menuStatus.length > 0) {
-      const check = menuStatus.find((item: any) => item.code === MENU_CODE.PROFILE && item.status);
+      const check = menuStatus.find((item: any) => item.key === MENU_CODE.PROFILE && item.status);
       if (!check) {
         router.push("/");
         return;

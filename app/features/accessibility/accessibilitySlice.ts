@@ -25,28 +25,34 @@ const initialState: TAccessibilityState = {
 
 const _toggleMenu: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
   state,
-  action,
+  action
 ) => {
   state.bMenuOn = action.payload ?? !state.bMenuOn;
 };
 
+const _hiddenMenu: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
+  state
+) => {
+  state.bMenuOn = false;
+};
+
 const _toggleSidebar: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
   state,
-  action,
+  action
 ) => {
   state.bSidebarOn = action.payload ?? !state.bSidebarOn;
 };
 
 const _toggleMobileSidebar: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
   state,
-  action,
+  action
 ) => {
   state.bMobileSidebarOn = action.payload ?? !state.bMobileSidebarOn;
 };
 
 const _toggleLanguagePanel: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
   state,
-  action,
+  action
 ) => {
   state.bLanguagePanelOn = action.payload ?? !state.bLanguagePanelOn;
 };
@@ -65,7 +71,7 @@ const _toggleTheme: CaseReducer<TAccessibilityState> = (state) => {
 
 const _toggleSanction: CaseReducer<TAccessibilityState, PayloadAction<boolean | undefined>> = (
   state,
-  action,
+  action
 ) => {
   const sanction = action.payload ?? !state.sanction;
   state.sanction = sanction;
@@ -82,6 +88,7 @@ const accessibilitySlice = createSlice({
   initialState,
   reducers: {
     setTheme: _setTheme,
+    hiddenMenu: _hiddenMenu,
     toggleMenu: _toggleMenu,
     toggleSidebar: _toggleSidebar,
     toggleMobileSidebar: _toggleMobileSidebar,

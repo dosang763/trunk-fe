@@ -1,3 +1,5 @@
+import { accessibilityActions } from "@/app/features/accessibility/accessibilitySlice";
+import { modalSliceActions } from "@/app/features/modal/modal";
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import React, { useCallback, useContext, useEffect, useState } from "react";
@@ -18,7 +20,6 @@ import LogoutIcon from "../icons/LogoutIcon";
 import { SGTIcon } from "../icons/SGTIcon";
 import { SRTIcon } from "../icons/SRTIcon";
 import { ThemeSwitcher } from "./ThemeSwitcher";
-import { modalSliceActions } from "@/app/features/modal/modal";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   bOnMainMenu?: boolean;
@@ -100,6 +101,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
   );
 
   const handleOpenUpgradeModal = useCallback(() => {
+    dispatch(accessibilityActions.hiddenMenu());
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/login",

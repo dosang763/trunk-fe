@@ -26,7 +26,9 @@ import {
 } from "@/app/hooks/common";
 import { useConnectWallet } from "@/app/hooks/useWeb3Activity";
 import characterApi from "@/app/services/query/endpoints/character";
-import linkTreeApi from "@/app/services/query/endpoints/linkTree";
+// import linkTreeApi from "@/app/services/query/endpoints/linkTree";
+import { SettingGroup } from "@/app/classes/API-enum";
+import settingAPI from "@/app/services/query/endpoints/setting";
 import userApi from "@/app/services/query/endpoints/user";
 import walletApi from "@/app/services/query/endpoints/wallet";
 import store from "@/app/store";
@@ -103,7 +105,8 @@ function App({ children }: { children: React.ReactElement }) {
   const [getUserProfile] = userApi.useLazyGetProfileQuery();
   const [handleUpdateUserRegistration] = userApi.useLazyUpdateUserRegistrationQuery();
   const [getMintable] = characterApi.useLazyGetCharacterMintableQuery();
-  const [getLinkTreeWhitepaper] = linkTreeApi.useLazyGetLinkTreeWhitePaperQuery();
+  // const [getLinkTreeWhitepaper] = linkTreeApi.useLazyGetLinkTreeWhitePaperQuery();
+  const [getSettingLinkTreeWhitepaper] = settingAPI.useLazyGetSettingUserQuery();
 
   const {
     myProfile: { userProfile },
@@ -218,7 +221,8 @@ function App({ children }: { children: React.ReactElement }) {
 
   useEffect(() => {
     handleListenToLocalStorage();
-    getLinkTreeWhitepaper({});
+    // getLinkTreeWhitepaper({});
+    getSettingLinkTreeWhitepaper(SettingGroup.LINK_TREE_WHITEPAPER);
   }, []);
 
   useEffect(() => {

@@ -5,7 +5,9 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import { accessLogin } from "@/app/constants/key";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import systemApi from "@/app/services/query/endpoints/system";
+// import systemApi from "@/app/services/query/endpoints/system";
+import { SettingGroup } from "@/app/classes/API-enum";
+import settingAPI from "@/app/services/query/endpoints/setting";
 import Image from "next/image";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
 import { RegisterForm } from "../RegisterForm";
@@ -24,7 +26,8 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
   const authState = useAppSelector((state) => state.auth);
   const [isLoading, setLoading] = useState(true);
   const dispatch = useAppDispatch();
-  const [getSystemSettingData] = systemApi.useLazyGetSystemSettingDataQuery();
+  // const [getSystemSettingData] = systemApi.useLazyGetSystemSettingDataQuery();
+  const [getImageAccessPageSetting] = settingAPI.useLazyGetSettingUserQuery();
   const [accessPage, setAccessPage] = useState<TSystemSettingData>({
     accessPage: 1,
     imageAccessPageOff: null,
@@ -48,17 +51,29 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
     setAuthenticated(false);
   }, [authState, dispatch]);
 
+
   useEffect(() => {
     (async () => {
       const keyAllowAccessLogin = localStorage.getItem(LOCAL_STORAGE_KEYS.keyAllowAccessLogin);
       if (!keyAllowAccessLogin || JSON.parse(keyAllowAccessLogin) !== accessLogin) {
-        const res = await getSystemSettingData(undefined);
+        const res = await getImageAccessPageSetting(SettingGroup.IMAGE_ACCESS_PAGE);
         if (!res.data) return;
-        setAccessPage(res?.data?.data);
+        setAccessPage({
+          accessPage: res.isSuccess ? 1 : 0,
+          imageAccessPageOff: res.originalArgs ? res.originalArgs : null,
+        });
+        // const res = await getSystemSettingData(undefined);
+        // if (!res.data) return;
+        // setAccessPage(res?.data?.data);
+      } else {
+        setAccessPage({
+          accessPage: 1,
+          imageAccessPageOff: null,
+        });
       }
       setLoading(false);
     })();
-  }, [getSystemSettingData]);
+  }, [getImageAccessPageSetting]);
 
   return !authenticated ? (
     <Modal container={container} className="w-[960px] !p-0">

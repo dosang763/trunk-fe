@@ -14,7 +14,7 @@ import { useWindowResizeMobile } from "../../hooks/useWindowResizeMobile";
 
 const Footer = () => {
   const { lang } = useContext(AppContext).state;
-  const { linkTreeWhitePaper } = useAppSelector((state) => state.linkTree);
+  // const { linkTreeWhitePaper } = useAppSelector((state) => state.linkTree);
   const [isMobile] = useWindowResizeMobile(1024);
   const { menuStatus } = useAppSelector((state) => state.menuStatus);
 
@@ -23,7 +23,7 @@ const Footer = () => {
 
   const checkMenuStatus = (code: string) => {
     if (menuStatus.length > 0) {
-      const item = menuStatus.find((item: any) => item.code === code);
+      const item = menuStatus.find((item: any) => item.key === code);
       return item && (item as any).status;
     }
     return true;
@@ -107,11 +107,10 @@ const Footer = () => {
         )}
         <div className="mx-auto">
           <div
-            className={`${
-              isMobile
-                ? "grid grid-cols-2 gap-4"
-                : "flex flex-col lg:flex-row justify-center items-center gap-[30px] lg:gap-0"
-            } w-[320px] lg:w-full mb-[35px]`}
+            className={`${isMobile
+              ? "grid grid-cols-2 gap-4"
+              : "flex flex-col lg:flex-row justify-center items-center gap-[30px] lg:gap-0"
+              } w-[320px] lg:w-full mb-[35px]`}
           >
             {options.map((item: any, index) => {
               return (

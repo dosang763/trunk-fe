@@ -31,14 +31,15 @@ import characterApi from "../../services/query/endpoints/character";
 import marketplaceApi from "../../services/query/endpoints/marketplace";
 import resourceApi from "../../services/query/endpoints/resource";
 import userApi from "../../services/query/endpoints/user";
-import userMenuApi from "../../services/query/endpoints/userMenu";
 import MenuIcon from "../icons/MenuIcon";
 import { LoginLogout } from "./LoginLogout";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
-import { menuStatusSliceActions } from "../../features/userMenu/menuStatus";
-import { comicSliceActions } from "../../features/comic/comicSlice";
+import { SettingGroup } from "@/app/classes/API-enum";
+import settingAPI from "@/app/services/query/endpoints/setting";
 import { TWebtoonComicsTabOptions } from "../../classes/Comic";
+import { comicSliceActions } from "../../features/comic/comicSlice";
+import { menuStatusSliceActions } from "../../features/userMenu/menuStatus";
 import LogoHeader from "../icons/LogoHeader";
 interface Props extends BaseHTMLAttributes<HTMLDivElement> {
   bAlwaysOnTop?: boolean;
@@ -71,12 +72,18 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
     resourceApi.useLazyGetNotificationsIndividualCountQuery();
   const router = useRouter();
   const [setIsReadIndividual] = resourceApi.useLazySetIsReadIndividualQuery();
-  const [getUserMenu] = userMenuApi.useLazyGetUserMenuQuery();
+  // const [getUserMenu] = userMenuApi.useLazyGetUserMenuQuery();
+  const [getSettingUser] = settingAPI.useLazyGetSettingUserQuery();
 
   const { menuStatus } = useAppSelector((state) => state.menuStatus);
 
   useEffect(() => {
-    getUserMenu({}).then((res) => {
+    // getUserMenu({}).then((res) => {
+    //   if (res.data) {
+    //     dispatch(menuStatusSliceActions.changeMenuStatus((res.data as any).data));
+    //   }
+    // });
+    getSettingUser(SettingGroup.UI_MENU).then((res) => {
       if (res.data) {
         dispatch(menuStatusSliceActions.changeMenuStatus((res.data as any).data));
       }
@@ -121,15 +128,33 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
   }, [lang]);
 
   const mapOptions = useMemo(() => {
+    // const ops = menuStatus
+    //   .filter((item: any) => item.status)
+    //   .map((item: any) => {
+    //     return {
+    //       label: item.title,
+    //       value: options.find((e: any | undefined) => e.code === item.code)?.value,
+    //       code: item.code,
+    //     };
+    //   });
+    // return ops;
+
     const ops = menuStatus
-      .filter((item: any) => item.status)
+      .filter((item: any) => item.status === "active")
       .map((item: any) => {
+        const code = item.key;
+        const matchedOption = options.find((e: any) => e.code === code);
+
+        if (!matchedOption) return null;
+
         return {
-          label: item.title,
-          value: options.find((e: any | undefined) => e.code === item.code)?.value,
-          code: item.code,
+          label: item.value,
+          value: matchedOption.value,
+          code,
         };
-      });
+      })
+      .filter(Boolean);
+
     return ops;
   }, [options, menuStatus]);
 
@@ -333,6 +358,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
     }
   }, [dispatch, router.query.tab]);
 
+
   return (
     <header
       className={classNames(
@@ -346,7 +372,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         (router.pathname === ROUTER.MY_CHARACTERS ||
           router.pathname === "/[page]/[nftType]/[id]" ||
           router.pathname === "/marketplace/[nftType]/[id]") &&
-          "lg:min-w-[1240px] lg:w-full",
+        "lg:min-w-[1240px] lg:w-full",
         className,
       )}
     >
@@ -374,9 +400,9 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                     "cursor-pointer h-full flex items-center relative",
                     "transition-transform duration-300 ease-in",
                     index <= mapOptions.length - 1 &&
-                      index > 4 &&
-                      conditionForHeaderMenu &&
-                      "!hidden",
+                    index > 4 &&
+                    conditionForHeaderMenu &&
+                    "!hidden",
                   )}
                   onClick={() => handleClickTab(item.value, item.value, item)}
                 >
@@ -386,14 +412,14 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                       (item as any).value === ROUTER.READ_TO_EARN) ||
                     (routeState.here === ROUTER.MY_CHARACTERS &&
                       (item as any).value === ROUTER.READ_TO_EARN)) && (
-                    <div
-                      className={classNames(
-                        "absolute bottom-[-26px] 3xl:bottom-[-18px]",
-                        "h-[3px] rounded-[50px] w-full",
-                        "bg-white dark:bg-main",
-                      )}
-                    ></div>
-                  )}
+                      <div
+                        className={classNames(
+                          "absolute bottom-[-26px] 3xl:bottom-[-18px]",
+                          "h-[3px] rounded-[50px] w-full",
+                          "bg-white dark:bg-main",
+                        )}
+                      ></div>
+                    )}
                   <div
                     className={classNames(
                       "text-base",

@@ -46,7 +46,7 @@ const ReadToEarn: NextPage = () => {
   useEffect(() => {
     if (menuStatus.length > 0) {
       const check = menuStatus.find(
-        (item: any) => item.code === MENU_CODE.MY_CHARACTERS && item.status
+        (item: any) => item.key === MENU_CODE.MY_CHARACTERS && item.status
       );
       if (!check) {
         router.push("/");
@@ -111,9 +111,9 @@ const ReadToEarn: NextPage = () => {
             ) : (
               <>
                 {!characterList.length &&
-                !activeCharacterDetail &&
-                !isFetchingCharacterList &&
-                !isGettingActive ? (
+                  !activeCharacterDetail &&
+                  !isFetchingCharacterList &&
+                  !isGettingActive ? (
                   <NotFoundData
                     title="There is no Character in Your collection."
                     description={
@@ -152,9 +152,9 @@ const ReadToEarn: NextPage = () => {
             ) : (
               <>
                 {!characterList.length &&
-                !activeCharacterDetail &&
-                !isFetchingCharacterList &&
-                !isGettingActive ? (
+                  !activeCharacterDetail &&
+                  !isFetchingCharacterList &&
+                  !isGettingActive ? (
                   <NotFoundData
                     title="You have no available characters."
                     description={

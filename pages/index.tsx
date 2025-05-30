@@ -1,10 +1,12 @@
-import { LOCAL_STORAGE_KEYS } from "@/app/classes/Storage";
+import { SettingGroup } from "@/app/classes/API-enum";
+// import { LOCAL_STORAGE_KEYS } from "@/app/classes/Storage";
 import About from "@/app/components/About";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import { authActions } from "@/app/features/auth/authSlice";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import systemApi from "@/app/services/query/endpoints/system";
+import settingAPI from "@/app/services/query/endpoints/setting";
+// import systemApi from "@/app/services/query/endpoints/system";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
@@ -15,7 +17,8 @@ const Home: NextPage = () => {
   const dispatch = useAppDispatch();
   const authState = useAppSelector((state) => state.auth);
 
-  const [getPageAccess] = systemApi.useLazyGetMainPageAccessQuery();
+  // const [getPageAccess] = systemApi.useLazyGetMainPageAccessQuery();
+  const [getSettingPageAccess] = settingAPI.useLazyGetSettingUserQuery();
 
   useEffect(() => {
     if (authState.bLoggingOut) {
@@ -37,10 +40,11 @@ const Home: NextPage = () => {
 
   useEffect(() => {
     if (!authState.isAuth) {
-      const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
-      getPageAccess(refStorage ? refStorage : ref ? ref : undefined);
+      // const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
+      // getPageAccess(refStorage ? refStorage : ref ? ref : undefined);
+      getSettingPageAccess(SettingGroup.ACCESS_PAGE);
     }
-  }, [authState.isAuth, getPageAccess, ref]);
+  }, [authState.isAuth, getSettingPageAccess, ref]);
 
   return (
     <DefaultLayout title="Home" description="Toomic Home Page" bHeaderAlwaysOnTop>

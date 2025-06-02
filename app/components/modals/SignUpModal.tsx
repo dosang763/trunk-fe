@@ -20,7 +20,6 @@ export interface ISignUpModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   };
 }
 
-
 const SignUpModal = ({ container }: ISignUpModalProps) => {
   const [authenticated, setAuthenticated] = useState<boolean>(false);
   const authState = useAppSelector((state) => state.auth);
@@ -51,7 +50,6 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
     setAuthenticated(false);
   }, [authState, dispatch]);
 
-
   useEffect(() => {
     (async () => {
       const keyAllowAccessLogin = localStorage.getItem(LOCAL_STORAGE_KEYS.keyAllowAccessLogin);
@@ -81,9 +79,13 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
         <div
           className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"
           style={{
-            backgroundImage: `url(${process.env.NEXT_PUBLIC_CLOUDFRONT_URL}/images/bg-login-v2.png)`,
+            backgroundImage: "url(/images/register-img.png)",
           }}
-        />
+        >
+          <div className="font-rocksalt top-[24px] left-[38px] absolute text-[30px] text-Label-Primary">
+            Welcome!
+          </div>
+        </div>
         {isLoading ? (
           <div className="flex flex-1 items-center justify-center min-h-[716px] max-h-[calc(100vh-200px)]">
             <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
@@ -96,8 +98,8 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
               <RegisterForm />
             ) : (
               <Image
-                width="540px"
-                height="600px"
+                width="450px"
+                height="716px"
                 src={String(accessPage.imageAccessPageOff)}
                 alt=""
               />
@@ -105,7 +107,6 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
           </div>
         )}
       </div>
-
     </Modal>
   ) : null;
 };

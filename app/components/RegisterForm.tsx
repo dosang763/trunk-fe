@@ -78,7 +78,6 @@ export const RegisterForm = (): React.ReactElement => {
   const validator = useValidator(rules);
 
   const [register, registerResult] = authApi.useRegisterMutation();
-  // const [checkRegisteredToomic] = authToomicApi.useLazyCheckToomicEmailRegisteredQuery();
 
   const dispatch = useAppDispatch();
   const authState = useAppSelector((state) => state.auth);
@@ -87,15 +86,10 @@ export const RegisterForm = (): React.ReactElement => {
 
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
-  const [checked, setChecked] = useState<{ value: boolean; error: boolean }>({
-    value: false,
-    error: false,
-  });
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const [hidePasswordRule, setHidePasswordRule] = useState(true);
   const [errors, setErrors] = useState<TObject>({
     email: "",
     password: "",
@@ -137,7 +131,7 @@ export const RegisterForm = (): React.ReactElement => {
       registerResult.error = undefined;
       dispatch(authActions.setEmail(value));
     },
-    [dispatch, handleOnEmailErrorBtnClicked, registerResult],
+    [dispatch, handleOnEmailErrorBtnClicked, registerResult]
   );
 
   const handleOnChangePassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
@@ -145,14 +139,14 @@ export const RegisterForm = (): React.ReactElement => {
       handleOnPasswordErrorBtnClicked();
       setPassword(event.target.value);
     },
-    [handleOnPasswordErrorBtnClicked],
+    [handleOnPasswordErrorBtnClicked]
   );
   const handleOnChangeConfirmPassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       handleOnConfirmPasswordErrorBtnClicked();
       setConfirmPassword(event.target.value);
     },
-    [handleOnConfirmPasswordErrorBtnClicked],
+    [handleOnConfirmPasswordErrorBtnClicked]
   );
 
   const handleOnSignUpBtnClicked = useCallback(async () => {
@@ -172,14 +166,7 @@ export const RegisterForm = (): React.ReactElement => {
       ref: refStorage ? refStorage : "",
       passwordConfirmation: confirmPassword,
     });
-  }, [
-    authState.email,
-    confirmPassword,
-    password,
-    register,
-    validator,
-    refStorage,
-  ]);
+  }, [authState.email, confirmPassword, password, register, validator, refStorage]);
 
   const handleOnPasswordTypeBtnClicked = useCallback(() => {
     setShowPassword(!showPassword);
@@ -189,17 +176,13 @@ export const RegisterForm = (): React.ReactElement => {
     setShowConfirmPassword(!showConfirmPassword);
   }, [showConfirmPassword]);
 
-  const handleTogglePasswordRule = useCallback(() => {
-    setHidePasswordRule(!hidePasswordRule);
-  }, [hidePasswordRule]);
-
   const getMsgFromError = useCallback(
     (error: FetchBaseQueryError | SerializedError | undefined): string | undefined => {
       if (!error) return undefined;
       const errorMsg = error as Record<string, { message: string }>;
-      return errorMsg.data.message[0];
+      return errorMsg.data.message;
     },
-    [],
+    []
   );
 
   useEffect(() => {
@@ -224,16 +207,17 @@ export const RegisterForm = (): React.ReactElement => {
             className={classNames(
               "input-md placeholder:text-black/30 w-full",
               "w-full pr-10",
-              errors.requireEmail || errors.validEmail ? "input-error" : "input-border",
+              errors.requireEmail || errors.validEmail ? "input-error" : "input-border"
             )}
             maxLength={100}
             autoComplete="off"
             value={authState.email || ""}
             onChange={handleOnChangeEmail}
           />
-          {registerResult.error && (<label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
-            {getMsgFromError(registerResult.error)}
-          </label>
+          {registerResult.error && (
+            <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+              {getMsgFromError(registerResult.error)}
+            </label>
           )}
 
           {errors.emailNotMatch && (
@@ -287,7 +271,7 @@ export const RegisterForm = (): React.ReactElement => {
               showPassword ? "font-primary" : "font-primary",
               errors.requirePassword || errors.securityPassword
                 ? "input-error pr-20"
-                : "input-border",
+                : "input-border"
             )}
             maxLength={30}
             autoComplete="off"
@@ -354,7 +338,7 @@ export const RegisterForm = (): React.ReactElement => {
               showConfirmPassword ? "font-primary" : "font-primary",
               errors.requireConfirmPassword || errors.confirmPasswordNotMatch
                 ? "input-error pr-20"
-                : "input-border",
+                : "input-border"
             )}
             maxLength={30}
             autoComplete="off"
@@ -407,15 +391,17 @@ export const RegisterForm = (): React.ReactElement => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/login",
-      }),
+      })
     );
   }, [dispatch, router]);
 
   return (
     <>
       <div className={classNames("login-form max-w-full pt-[50px] pb-[20px] m-auto")}>
-        <div className="max-w-[400px] w-full m-auto flex flex-col gap-[50px]">
-          <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary text-center">Register with your SNS</div>
+        <div className="max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
+          <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary text-center">
+            Register with your SNS
+          </div>
           <SocialLogin />
 
           <div className="flex flex-col justify-start items-stretch">
@@ -424,22 +410,22 @@ export const RegisterForm = (): React.ReactElement => {
             {renderEmailInput()}
             {renderPasswordInput()}
             {renderConfirmPasswordInput()}
-            <label className="text-State-Error">
-              {checked.error && "Please check this box to continue"}
-            </label>
             <Button
               type="button"
-              className="contained-primary btn-lg w-full font-medium mt-[30px]"
+              className="contained-primary btn-lg w-full font-medium mt-[5px]"
               onClick={handleOnSignUpBtnClicked}
               disabled={registerResult.isLoading}
             >
               Create Account
             </Button>
 
-            <div className="flex justify-between mt-5 mb-[15px]">
+            <div className="flex justify-center mt-5 mb-[15px]">
               <div className="text-Label-Secondary dark:text-Dark-Label-Secondary title-small-b leading-5">
                 Are you a Member?
-                <div className="ml-1 inline-block cursor-pointer select-none title-small-b text-State-Positive underline" onClick={handleOpenLoginModal}>
+                <div
+                  className="ml-1 inline-block cursor-pointer select-none title-small-b text-State-Positive underline"
+                  onClick={handleOpenLoginModal}
+                >
                   Log In Now
                 </div>
               </div>

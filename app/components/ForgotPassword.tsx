@@ -1,20 +1,18 @@
-import Head from "next/head";
-import methods from "validator";
 import React, { useCallback, useContext, useEffect, useState } from "react";
+import methods from "validator";
 
+import classNames from "classnames";
+import { useRouter } from "next/router";
+import { TObject, TRule } from "../../app/classes/Validator";
 import { Button } from "../../app/components/bases/Button";
 import { Input } from "../../app/components/bases/Input";
-import { TObject, TRule } from "../../app/classes/Validator";
 import { useValidator } from "../../app/hooks/useValidator";
-import classNames from "classnames";
-import Link from "next/link";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { useRouter } from "next/router";
-import authApi from "../services/query/endpoints/auth";
-import { authActions } from "../features/auth/authSlice";
-import LoadingIcon from "./icons/LoadingIcon";
-import { ArrowBackIcon } from "./icons/ArrowBackIcon";
 import AppContext from "../contexts/AppContext";
+import { authActions } from "../features/auth/authSlice";
+import { modalSliceActions } from "../features/modal/modal";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import authApi from "../services/query/endpoints/auth";
+import LoadingIcon from "./icons/LoadingIcon";
 
 const validEmail = (value: string) => {
   if (value !== "") return methods.isEmail(value, { ignore_max_length: true });
@@ -49,7 +47,6 @@ const ForgotPassword = () => {
 
   const { lang } = useContext(AppContext).state;
 
-  // const [email, setEmail] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});
   const [, setSentRequest] = useState(false);
 
@@ -74,19 +71,17 @@ const ForgotPassword = () => {
     delete e["validEmail"];
     delete e["notRegisteredEmail"];
     setErrors(e);
-    // setEmail("");
     dispatch(authActions.setEmail(undefined));
   }, [dispatch, errors]);
 
   const handleOnChangeEmail: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       handleOnEmailErrorBtnClicked();
-      // setEmail(event.target.value);
       dispatch(authActions.setEmail(event.target.value));
 
       forgetPasswordResult.reset();
     },
-    [dispatch, forgetPasswordResult, handleOnEmailErrorBtnClicked],
+    [dispatch, forgetPasswordResult, handleOnEmailErrorBtnClicked]
   );
 
   useEffect(() => {
@@ -128,79 +123,94 @@ const ForgotPassword = () => {
     return error.data.message;
   }, [forgetPasswordResult.error, forgetPasswordResult.isError]);
 
+  const handleOpenLoginModal = useCallback(() => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/login",
+      })
+    );
+  }, [dispatch, router]);
+
   return (
     <>
-      <Head>
-        <title>Forgot password</title>
-      </Head>
-
-      <div
-        className={classNames(
-          "w-full px-6 lg:w-[550px] max-w-[100%] h-[480px] rounded-3xl bg-white dark:bg-[#0f0f0f]",
-          "lg:drop-shadow-[0_4px_40px_rgba(0,0,0,0.1)] py-[50px] lg:px-[60px] mb-[2%]",
-        )}
-      >
-        <div className="font-bold text-h2 text-main text-left mb-9">
-          {lang["auth/password-help"]}
-        </div>
-        <div className="text-base leading-5 mb-4 text-left dark:text-gray-6">
-          {lang["auth/password-help-details"]}
-        </div>
-        <div className="mt-5 mb-8">
-          <div className="flex flex-col">
-            <div className="relative mt-1">
-              <Input
-                placeholder="Enter email address"
-                className={classNames(
-                  "input-md mt-1 placeholder:text-[#171717]/30 w-full",
-                  errors.requireEmail || errors.validEmail || errors.notRegisteredEmail
-                    ? "input-error"
-                    : "input-border",
-                )}
-                maxLength={100}
-                value={authState.email || ""}
-                onChange={handleOnChangeEmail}
-                onEnter={handleOnRetrievePasswordBtnClicked}
-              />
+      <div className={classNames("login-form max-w-full pt-[30px] pb-[20px] m-auto")}>
+        <div className="max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
+          <div className="text-left">
+            <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary lg:mt-[9px]">
+              Forgot Your Password?
             </div>
-            {forgetPasswordResult.isError && (
-              <label className="text-h9 leading-[18px] text-[#D72E33] pt-1">
-                {getErrorMessage()}
-              </label>
-            )}
-            {errors.requireEmail && (
-              <label className="text-h9 leading-[18px] text-[#D72E33] pt-1">
-                {errors.requireEmail}
-              </label>
-            )}
-            {errors.validEmail && (
-              <label className="text-h9 leading-[18px] text-[#D72E33] pt-1">
-                {errors.validEmail}
-              </label>
-            )}
+            <div className="title-small-m text-Label-Secondary dark:text-Dark-Label-Secondary">
+              No Worries, We’ll send you reset instructions.
+            </div>
           </div>
-        </div>
-        <div>
-          <Button
-            onClick={handleOnRetrievePasswordBtnClicked}
-            className="contained-primary btn-lg w-full font-bold text-white mb-8"
-          >
-            {bLoadingForgotPassword === "pending" && (
-              <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4">
-                <LoadingIcon className="fill-icon animate-spin" />
+          <form className="flex flex-col justify-start items-stretch">
+            <div className="flex flex-col mb-[30px] last:mb-0">
+              <div className="mb-2 leading-5 last:mb-0">
+                <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+                  {lang["rte/email"]}
+                </label>
+                <span className="text-Primary-Primary">*</span>
               </div>
-            )}
-            {lang["button/submit"]}
-          </Button>
-        </div>
-        <Link href="/login">
-          <a className="flex flex-row text-h9 leading-5 text-[#00A0F2] cursor-pointer">
-            <div className="flex items-center mr-3">
-              <ArrowBackIcon />
+              <div className="relative">
+                <Input
+                  placeholder="Enter your E-mail"
+                  className={classNames(
+                    "input-md placeholder:text-black/30 w-full",
+                    errors.requireEmail || errors.validEmail || errors.notRegisteredEmail
+                      ? "input-error"
+                      : "input-border"
+                  )}
+                  maxLength={100}
+                  value={authState.email || ""}
+                  onChange={handleOnChangeEmail}
+                  onEnter={handleOnRetrievePasswordBtnClicked}
+                />
+              </div>
+              {forgetPasswordResult.isError && (
+                <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+                  {getErrorMessage()}
+                </label>
+              )}
+              {errors.requireEmail && (
+                <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+                  {errors.requireEmail}
+                </label>
+              )}
+              {errors.validEmail && (
+                <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+                  {errors.validEmail}
+                </label>
+              )}
             </div>
-            {lang["button/back-to-login"]}
-          </a>
-        </Link>
+            <div>
+              <Button
+                onClick={handleOnRetrievePasswordBtnClicked}
+                type="button"
+                className="contained-primary btn-lg w-full font-medium"
+              >
+                {bLoadingForgotPassword === "pending" && (
+                  <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-2">
+                    <LoadingIcon className="fill-icon animate-spin" />
+                  </div>
+                )}
+                Send link to email
+              </Button>
+            </div>
+            <div className="flex justify-end mt-5">
+              <div className="text-Label-Primary dark:text-Dark-Label-Primary title-small-m leading-[14px]">
+                Go back to the
+                <div
+                  className="ml-1 inline-block cursor-pointer select-none title-small-m text-Colors-Blue dark:text-Dark-Colors-Blue underline"
+                  onClick={handleOpenLoginModal}
+                >
+                  Log in
+                </div>{" "}
+                page.
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </>
   );

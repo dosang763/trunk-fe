@@ -1,7 +1,6 @@
 import { SerializedError } from "@reduxjs/toolkit";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/dist/query";
 import classNames from "classnames";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useCallback, useContext, useEffect, useState } from "react";
 import methods from "validator";
@@ -93,7 +92,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       ref: refStorage ? refStorage : "",
     });
 
-    if (resLogin.data?.success) {
+    if (resLogin.data?.statusCode === 201) {
       dispatch(authActions.setToken("true"));
       channelLogin.postMessage("Login success!");
     }
@@ -122,7 +121,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       handleOnEmailErrorBtnClicked();
       dispatch(authActions.setEmail(event.target.value));
     },
-    [dispatch, handleOnEmailErrorBtnClicked],
+    [dispatch, handleOnEmailErrorBtnClicked]
   );
 
   const handleOnChangePassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
@@ -130,7 +129,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       handleOnPasswordErrorBtnClicked();
       setPassword(event.target.value);
     },
-    [handleOnPasswordErrorBtnClicked],
+    [handleOnPasswordErrorBtnClicked]
   );
 
   const handleOnPasswordTypeBtnClicked = useCallback(() => {
@@ -143,7 +142,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       if ("status" in error && typeof error.status === "number") return error.status;
       return undefined;
     },
-    [],
+    []
   );
 
   const getMsgFromError = useCallback(
@@ -152,7 +151,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       const errorMsg = error as Record<string, { message: string }>;
       return errorMsg.data.message[0];
     },
-    [],
+    []
   );
 
   useEffect(() => {
@@ -163,7 +162,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
         toastMessageActions.addToastMessage({
           title: errorMsg === "Password wrong!" ? "Incorrect email or password!" : errorMsg || "",
           type: "danger",
-        }),
+        })
       );
     }
   }, [isError, dispatch, error]);
@@ -228,7 +227,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             className={classNames(
               "input-md placeholder:text-black/30 w-full",
               "w-full pr-10",
-              errors.requireEmail || errors.validEmail ? "input-error" : "input-border",
+              errors.requireEmail || errors.validEmail ? "input-error" : "input-border"
             )}
             value={authState.email || ""}
             maxLength={100}
@@ -236,13 +235,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             autoComplete="off"
           />
         </div>
-        {
-          (errors.requireEmail || errors.validEmail) &&
-          (<label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+        {(errors.requireEmail || errors.validEmail) && (
+          <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
             {errors.requireEmail || errors.validEmail}
           </label>
-          )
-        }
+        )}
       </div>
     );
   }, [lang, errors.requireEmail, errors.validEmail, authState.email, handleOnChangeEmail]);
@@ -267,7 +264,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               showPassword ? "font-primary" : "font-primary",
               errors.requirePassword || errors.passwordNotMatch
                 ? "input-error pr-20"
-                : "input-border",
+                : "input-border"
             )}
             value={password}
             maxLength={30}
@@ -291,12 +288,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             </div>
           )}
         </div>
-        {(errors.requirePassword || errors.passwordNotMatch) &&
-          (<label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
+        {(errors.requirePassword || errors.passwordNotMatch) && (
+          <label className="text-h9 text-State-Error leading-[18px] mt-[5px]">
             {errors.requirePassword || errors.passwordNotMatch}
-          </label>)
-        }
-
+          </label>
+        )}
       </div>
     );
   }, [
@@ -315,16 +311,28 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/sign-up",
-      }),
+      })
+    );
+  }, [dispatch, router]);
+
+  const handleOpenForgotPasswordModal = useCallback(() => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/forgot-password",
+      })
     );
   }, [dispatch, router]);
 
   return (
-
     <>
-      <div className={classNames("login-form max-w-full pt-[50px] pb-[20px] m-auto", props.className)}>
+      <div
+        className={classNames("login-form max-w-full pt-[50px] pb-[20px] m-auto", props.className)}
+      >
         <div className="max-w-[400px] w-full m-auto flex flex-col gap-[50px]">
-          <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary text-center lg:mt-[9px]">{lang["auth/login"]}</div>
+          <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary text-center lg:mt-[9px]">
+            {lang["auth/login"]}
+          </div>
 
           <SocialLogin />
           <form className="flex flex-col justify-start items-stretch">
@@ -354,21 +362,24 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               <span>{lang["button/log-in-now"]}</span>
             </Button>
 
-
             <div className="flex justify-between mt-5 mb-[15px]">
               <div className="text-Label-Secondary dark:text-Dark-Label-Secondary title-small-m leading-5">
                 Not a member yet?
                 {/* <Link href="/register"> */}
-                <div className="ml-1 inline-block cursor-pointer select-none title-small-b text-State-Positive underline" onClick={handleOpenSignUpModal}>
+                <div
+                  className="ml-1 inline-block cursor-pointer select-none title-small-b text-State-Positive underline"
+                  onClick={handleOpenSignUpModal}
+                >
                   {lang["button/sign-up"]}
                 </div>
                 {/* </Link> */}
               </div>
-              <Link href="/forgot-password">
-                <a className="cursor-pointer select-none title-small-b text-State-Positive leading-5 underline">
-                  Forgot Your Password?
-                </a>
-              </Link>
+              <div
+                className="cursor-pointer select-none title-small-b text-State-Positive leading-5 underline"
+                onClick={handleOpenForgotPasswordModal}
+              >
+                Forgot Your Password?
+              </div>
             </div>
             <TermsAgreement />
           </form>

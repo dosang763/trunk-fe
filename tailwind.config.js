@@ -159,6 +159,9 @@ module.exports = {
         Inputs: {
           "Placeholder-Text": "#3C3C4399",
         },
+        Colors: {
+          Blue: "#007AFF",
+        },
         Dark: {
           Label: {
             Primary: "#FFFFFF",
@@ -181,6 +184,9 @@ module.exports = {
           },
           Inputs: {
             "Placeholder-Text": "#EBEBF599",
+          },
+          Colors: {
+            Blue: "#0A84FF",
           },
         },
       },

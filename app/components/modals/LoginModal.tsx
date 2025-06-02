@@ -5,7 +5,6 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import { accessLogin } from "@/app/constants/key";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-// import systemApi from "@/app/services/query/endpoints/system";
 import Image from "next/image";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
 import LoginForm from "../LoginForm";
@@ -20,14 +19,12 @@ export interface ILoginModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   };
 }
 
-
 const LoginModal = ({ container }: ILoginModalProps) => {
   const [authenticated, setAuthenticated] = useState<boolean>(false);
   const authState = useAppSelector((state) => state.auth);
   const [isLoading, setLoading] = useState(true);
   const { sanction } = useAppSelector((state) => state.accessibility);
   const dispatch = useAppDispatch();
-  // const [getSystemSettingData] = systemApi.useLazyGetSystemSettingDataQuery();
   const [getImageAccessPageSetting] = settingAPI.useLazyGetSettingUserQuery();
   const [accessPage, setAccessPage] = useState<TSystemSettingData>({
     accessPage: 1,
@@ -62,9 +59,6 @@ const LoginModal = ({ container }: ILoginModalProps) => {
           accessPage: res.isSuccess ? 1 : 0,
           imageAccessPageOff: res.originalArgs ? res.originalArgs : null,
         });
-        // const res = await getSystemSettingData(undefined);
-        // if (!res.data) return;
-        // setAccessPage(res?.data?.data);
       } else {
         setAccessPage({
           accessPage: 1,
@@ -84,11 +78,10 @@ const LoginModal = ({ container }: ILoginModalProps) => {
           propsState: {
             reasons: message,
           },
-        }),
+        })
       );
     }
   }, [sanction, dispatch]);
-
 
   return !authenticated ? (
     <Modal container={container} className="w-[960px] !p-0">
@@ -96,9 +89,13 @@ const LoginModal = ({ container }: ILoginModalProps) => {
         <div
           className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"
           style={{
-            backgroundImage: `url(${process.env.NEXT_PUBLIC_CLOUDFRONT_URL}/images/bg-login-v2.png)`,
+            backgroundImage: "url(/images/login-img.png)",
           }}
-        />
+        >
+          <div className="font-rocksalt top-[24px] left-[38px] absolute text-[30px] text-Label-Primary">
+            Welcome!
+          </div>
+        </div>
         {isLoading ? (
           <div className="flex flex-1 items-center justify-center min-h-[716px] max-h-[calc(100vh-200px)]">
             <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
@@ -120,7 +117,6 @@ const LoginModal = ({ container }: ILoginModalProps) => {
           </div>
         )}
       </div>
-
     </Modal>
   ) : null;
 };

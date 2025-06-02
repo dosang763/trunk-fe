@@ -166,6 +166,9 @@ import ConfirmRefillStaminaR2eModal from "../components/modals/ConfirmRefillStam
 import ConfirmRefillHPR2eModal from "../components/modals/ConfirmRefillHPR2eModal";
 import LoginModal, { ILoginModalProps } from "../components/modals/LoginModal";
 import SignUpModal, { ISignUpModalProps } from "../components/modals/SignUpModal";
+import ForgotPasswordModal, {
+  IForgotPasswordModalProps,
+} from "../components/modals/ForgotPasswordModal";
 
 export const MODALS = [
   "popup/abort-selling",
@@ -234,6 +237,7 @@ export const MODALS = [
   "popup/confirm-register-referral-code",
   "popup/login",
   "popup/sign-up",
+  "popup/forgot-password",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -846,6 +850,16 @@ class Modal implements IModal {
 
       case "popup/sign-up": {
         return React.createElement<ISignUpModalProps>(SignUpModal, {
+          container,
+          propsState: this._propsState as {
+            onConfirmHandler?: () => void;
+            onCloseHandler?: () => void;
+          },
+        });
+      }
+
+      case "popup/forgot-password": {
+        return React.createElement<IForgotPasswordModalProps>(ForgotPasswordModal, {
           container,
           propsState: this._propsState as {
             onConfirmHandler?: () => void;

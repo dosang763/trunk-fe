@@ -143,6 +143,7 @@ module.exports = {
         Fills: {
           Primary: "#787880",
           Tertiary: "#7878801F",
+          Quaternary: "#78788014",
         },
         BG: {
           Primary: "#FFFFFF",
@@ -172,6 +173,7 @@ module.exports = {
           Fills: {
             Primary: "#787880",
             Tertiary: "#7878803D",
+            Quaternary: "#7878802E",
           },
           BG: {
             Primary: "#1E1E1E",
@@ -607,6 +609,11 @@ module.exports = {
           fontSize: "14px",
           lineHeight: "20px",
         },
+        ".title-h2": {
+          fontSize: "24px",
+          lineHeight: "28px",
+          fontWeight: 700,
+        },
         ".title-huge": {
           fontSize: "20px",
           lineHeight: "26px",
@@ -640,6 +647,12 @@ module.exports = {
           lineHeight: "130%",
           fontWeight: 700,
           letterSpacing: "-0.5%",
+        },
+        ".title-small-r": {
+          fontSize: "14px",
+          lineHeight: "20px",
+          fontWeight: 400,
+          letterSpacing: "-0.2px",
         },
         ".text-h1": {
           fontSize: "48px",

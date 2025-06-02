@@ -1,58 +1,53 @@
-import Head from "next/head";
-import { useRouter } from "next/router";
-import Image from "next/image";
-import Header from "./commons/Header";
 import classNames from "classnames";
-import { useContext } from "react";
-import AppContext from "../contexts/AppContext";
+import Email from "./icons/Email";
+type Props = {
+  email?: string;
+  setStep?: (step: number) => void;
+};
 
-const ResendPassword = () => {
-  const router = useRouter();
-  const { lang } = useContext(AppContext).state;
-
-  const handleOnRetrievePasswordBtnClicked = () => {
-    router.push("/forgot-password");
-  };
-
+const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
   return (
-    <div className="flex flex-col items-stretch lg:items-center justify-center w-screen min-h-screen lg:p-5 dark:bg-[#0f0f0f]">
-      <Head>
-        <title>{lang["comp/reset-password"]}</title>
-      </Head>
-      <Header bAlwaysOnTop className="lg:hidden" />
-
+    <>
       <div
         className={classNames(
-          "grow lg:grow-0 flex flex-col justify-center items-center lg:w-[508px] max-w-[100%] rounded-3xl",
-          "bg-white dark:bg-[#272829] lg:drop-shadow-[0_4px_40px_rgba(0,0,0,0.1)] py-[42px] lg:px-10 px-6 mb-[2%]",
+          "resend-password-form max-w-full pt-[30px] pb-[20px] px-5 lg:px-0 m-auto"
         )}
       >
-        <Image
-          src={`${process.env.NEXT_PUBLIC_CLOUDFRONT_URL}/svg/email-verify.svg`}
-          alt=""
-          width="120px"
-          height="120px"
-        />
-
-        <p className="text-3xl leading-10 font-bold text-black dark:text-white text-center mt-9 mb-4">
-          {lang["comp/we-have-sent-email"]}{" "}
-          <span className="whitespace-nowrap">{lang["comp/reset-pass"]}</span>.{" "}
-          <span className="whitespace-nowrap">{lang["comp/please-check-it"]}</span>
-        </p>
-        <p className="text-base leading-5 text-black/50 dark:text-white/50 text-center mb-3">
-          {lang["comp/this-mail-maybe"]}
-        </p>
-        <p className="text-base leading-5 text-black/50 dark:text-white/50 text-center">
-          {lang["comp/havent-received"]}{" "}
-          <span
-            className="text-secondary-3 decoration-[#5796EA] cursor-pointer font-semibold"
-            onClick={handleOnRetrievePasswordBtnClicked}
-          >
-            {lang["comp/resend-link"]}
-          </span>
-        </p>
+        <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col">
+          <div className="flex items-center gap-[15px]">
+            <Email className="w-[44px] h-[44px]" />
+            <div className="title-h2 text-Label-Primary dark:text-Dark-Label-Primary">
+              Check your email! 
+            </div>
+          </div>
+          <div className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary mt-[30px]">
+            We just sent a link to reset your password to
+            <div className="title-small-m text-State-Positive">{email}</div>
+          </div>
+          <div className="title-small-r text-Label-Secondary dark:text-Dark-Label-Secondary mt-[15px]">
+            Sometimes it might land in your spam folder, so make sure to check there too!
+          </div>
+          <div className="title-small-r bg-Fills-Quaternary dark:bg-Dark-Fills-Quaternary rounded-[5px] p-[10px] mt-[50px]">
+            Didn’t get the email?{" "}
+            <span
+              className="text-State-Positive cursor-pointer"
+              onClick={() => setStep && setStep(0)}
+            >
+              Resend Link
+            </span>
+          </div>
+          <div className="title-small-r bg-Fills-Quaternary dark:bg-Dark-Fills-Quaternary rounded-[5px] p-[10px] mt-[5px]">
+            Wrong email address?{" "}
+            <span
+              className="text-State-Positive cursor-pointer"
+              onClick={() => setStep && setStep(0)}
+            >
+              Change Email Address
+            </span>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

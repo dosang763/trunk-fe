@@ -35,8 +35,12 @@ const rules: TRule[] = [
     message: "Please enter a valid email address",
   },
 ];
+type Props = {
+  setStep?: (step: number) => void;
+  setEmail?: (email: string) => void;
+};
 
-const ForgotPassword = () => {
+const ForgotPassword: React.FC<Props> = ({ setStep, setEmail }) => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const validator = useValidator(rules);
@@ -102,8 +106,10 @@ const ForgotPassword = () => {
   }, [forgotPasswordErrors, bLoadingForgotPassword, dispatch]);
 
   useEffect(() => {
-    if (forgetPasswordResult.isSuccess) {
-      router.push("/resend-password");
+    if (forgetPasswordResult.isSuccess && setStep && setEmail) {
+      // router.push("/resend-password");
+      setStep(1);
+      setEmail(authState.email?.trim() || "");
     }
   }, [authState.email, dispatch, forgetPasswordResult.isSuccess, router]);
 

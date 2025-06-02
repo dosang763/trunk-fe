@@ -11,6 +11,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
 import ForgotPassword from "../ForgotPassword";
+import ResendPassword from "../ResendPassword";
 
 export interface IForgotPasswordModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
@@ -22,6 +23,8 @@ export interface IForgotPasswordModalProps extends BaseHTMLAttributes<HTMLDivEle
 
 const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
   const [authenticated, setAuthenticated] = useState<boolean>(false);
+  const [step, setStep] = useState<number>(0);
+  const [email, setEmail] = useState<string>("");
   const authState = useAppSelector((state) => state.auth);
   const [isLoading, setLoading] = useState(true);
   const { sanction } = useAppSelector((state) => state.accessibility);
@@ -90,7 +93,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
       className={classNames(
         "!p-0",
         "mx-0 lg:mx-6",
-        "w-full lg:w-[960px]",
+        "w-full lg:w-[800px]",
         "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
         "lg:max-h-[80vh] lg:h-[auto]",
         "absolute lg:relative",
@@ -119,7 +122,11 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
         ) : (
           <div className="flex-1 flex-col justify-center items-center grow shrink min-h-[550px]">
             {Number(accessPage.accessPage) ? (
-              <ForgotPassword />
+              step === 0 ? (
+                <ForgotPassword setStep={setStep} setEmail={setEmail} />
+              ) : (
+                <ResendPassword />
+              )
             ) : (
               <Image
                 width="450px"

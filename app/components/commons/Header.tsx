@@ -442,11 +442,11 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
             isExpandClick={accessibilityState.bMenuOn}
             className={classNames(authState.isAuth && "ml-8")}
           />
-          <ThemeSwitcher className="ml-8 hidden xl:flex" />
+          <ThemeSwitcher className="ml-8 hidden 3xl:flex" />
           {/* <SwitchLanguages className="ml-2" /> */}
         </div>
-        <ThemeSwitcher className="ml-8 flex xl:hidden" />
-        <div className="xl:hidden flex items-center">
+        <ThemeSwitcher className="ml-8 flex 3xl:hidden" />
+        <div className="3xl:hidden flex items-center">
           <div onClick={handleOnMenuBtnClicked}>
             <MenuIcon className="fill-icon relative w-[24px] h-[19px]" />
           </div>

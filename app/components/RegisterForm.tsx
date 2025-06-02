@@ -32,7 +32,7 @@ const rules: TRule[] = [
     type: "requireEmail",
     method: methods.isEmpty,
     when: false,
-    message: "This field is required",
+    message: "Please enter a valid email address.",
   },
   {
     field: "email",
@@ -53,7 +53,8 @@ const rules: TRule[] = [
     type: "securityPassword",
     method: securityPassword,
     when: false,
-    message: "The password does not meet the requirements",
+    message:
+      "Min. 8 characters including letters, numbers and more than 1 special character(e.g. !@#$)",
   },
   {
     field: "confirmPassword",
@@ -68,7 +69,7 @@ const rules: TRule[] = [
     method: matchPassword,
     when: true,
     args: ["password"],
-    message: "Passwords do not match",
+    message: "Oops! Your passwords don’t match. Please try again. ",
   },
 ];
 
@@ -195,15 +196,15 @@ export const RegisterForm = (): React.ReactElement => {
     return (
       <div className="flex flex-col mb-5 last:mb-0">
         <div className="mb-2 leading-5 last:mb-0">
-          <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
-            {lang["auth/email-address"]}
+          <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
+            Email
           </label>
           <span className="text-Primary-Primary">*</span>
         </div>
         <div className="relative">
           <Input
             name="email"
-            placeholder="Enter email address"
+            placeholder="Enter your E-mail"
             className={classNames(
               "input-md placeholder:text-black/30 w-full",
               "w-full pr-10",
@@ -255,7 +256,7 @@ export const RegisterForm = (): React.ReactElement => {
     return (
       <div className="flex flex-col mb-5 last:mb-0">
         <div className="mb-2 leading-5 last:mb-0">
-          <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+          <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
             {lang["auth/password"]}
           </label>
           <span className="text-Primary-Primary">*</span>
@@ -322,7 +323,7 @@ export const RegisterForm = (): React.ReactElement => {
     return (
       <div className="flex flex-col mb-5 last:mb-0">
         <div className="mb-2 leading-5 last:mb-0">
-          <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+          <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
             {lang["auth/confirm-password"]}
           </label>
           <span className="text-Primary-Primary">*</span>

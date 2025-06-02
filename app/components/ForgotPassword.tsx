@@ -147,7 +147,7 @@ const ForgotPassword = () => {
           <form className="flex flex-col justify-start items-stretch">
             <div className="flex flex-col mb-[30px] last:mb-0">
               <div className="mb-2 leading-5 last:mb-0">
-                <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+                <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
                   {lang["rte/email"]}
                 </label>
                 <span className="text-Primary-Primary">*</span>

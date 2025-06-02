@@ -84,7 +84,7 @@ const LoginModal = ({ container }: ILoginModalProps) => {
   }, [sanction, dispatch]);
 
   return !authenticated ? (
-    <Modal container={container} className="w-[960px] !p-0">
+    <Modal container={container} className="w-[960px] !p-0 mx-0 lg:mx-6">
       <div className="flex w-full items-stretch">
         <div
           className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"

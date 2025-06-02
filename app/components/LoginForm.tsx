@@ -215,7 +215,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     return (
       <div className="flex flex-col mb-5 last:mb-0">
         <div className="mb-2 leading-5 last:mb-0">
-          <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+          <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
             {lang["rte/email"]}
           </label>
           <span className="text-Primary-Primary">*</span>
@@ -248,7 +248,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     return (
       <div className="flex flex-col mb-5 last:mb-0">
         <div className="mb-2 leading-5 last:mb-0">
-          <label className="text-h9 text-Label-Primary dark:text-Dark-Label-Primary">
+          <label className="title-small-m text-Label-Primary dark:text-Dark-Label-Primary">
             {lang["auth/password"]}{" "}
           </label>
           <span className="text-Primary-Primary">*</span>
@@ -327,9 +327,12 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   return (
     <>
       <div
-        className={classNames("login-form max-w-full pt-[50px] pb-[20px] m-auto", props.className)}
+        className={classNames(
+          "login-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto",
+          props.className
+        )}
       >
-        <div className="max-w-[400px] w-full m-auto flex flex-col gap-[50px]">
+        <div className="max-w-full lg:max-w-[400px] w-full m-auto flex flex-col gap-[50px]">
           <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary text-center lg:mt-[9px]">
             {lang["auth/login"]}
           </div>

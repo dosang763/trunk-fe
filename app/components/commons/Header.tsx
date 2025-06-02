@@ -366,7 +366,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
           sticky: bAlwaysOnTop,
           "top-0": bAlwaysOnTop,
         },
-        "h-[60px] flex flex-row items-center justify-between px-8",
+        "h-[60px] lg:h-[70px] flex flex-row items-center justify-between px-8",
         "bg-header-light dark:bg-header-dark transition-colors select-none",
         (router.pathname === ROUTER.MY_CHARACTERS ||
           router.pathname === "/[page]/[nftType]/[id]" ||
@@ -381,10 +381,11 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         </Head>
       )}
 
-      <div onClick={handleOnLogoBtnClicked} className="max-w-[225px] w-[112px] h-[44px] relative">
-        <LogoHeader />
-      </div>
-      <div className={classNames("flex gap-[24px]", authState.isAuth && "!gap-0")}>
+      <div className={classNames("flex gap-[24px]")}>
+        <div onClick={handleOnLogoBtnClicked} className="w-[120px] h-[18px] relative">
+          <LogoHeader />
+        </div>
+
         <div className="hidden tablet-sm:flex flex-row">
           <div
             className={classNames(
@@ -413,7 +414,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                       (item as any).value === ROUTER.READ_TO_EARN)) && (
                     <div
                       className={classNames(
-                        "absolute bottom-[-26px] 3xl:bottom-[-18px]",
+                        "absolute bottom-[-23px] 3xl:bottom-[-23px]",
                         "h-[3px] rounded-[50px] w-full",
                         "bg-white dark:bg-main"
                       )}
@@ -438,6 +439,10 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
               );
             })}
           </div>
+        </div>
+      </div>
+      <div className={classNames("flex gap-[24px]", authState.isAuth && "!gap-0")}>
+        <div className="hidden tablet-sm:flex flex-row">
           <LoginLogout
             isExpandClick={accessibilityState.bMenuOn}
             className={classNames(authState.isAuth && "ml-8")}

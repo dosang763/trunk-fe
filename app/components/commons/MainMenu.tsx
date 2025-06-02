@@ -1,19 +1,20 @@
+import { useWindowWidth } from "@/app/hooks/useWindowWidth";
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import React, { useCallback, useContext } from "react";
 import ReactDOM from "react-dom";
+import { TWebtoonComicsTabOptions } from "../../classes/Comic";
 import { MENU_CODE, ROUTER } from "../../constants/route";
 import AppContext from "../../contexts/AppContext";
 import { accessibilityActions } from "../../features/accessibility/accessibilitySlice";
+import { comicSliceActions } from "../../features/comic/comicSlice";
 import { marketplaceActions } from "../../features/marketplace/marketplaceSlice";
 import { TRoute } from "../../features/route/routeSlice";
 import { sidebarFilterActions } from "../../features/sidebarFilter/sidebarFilterSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import CloseIcon from "../icons/CloseIcon";
-import { LoginLogout } from "./LoginLogout";
-import { comicSliceActions } from "../../features/comic/comicSlice";
-import { TWebtoonComicsTabOptions } from "../../classes/Comic";
 import SiteBasicIcon from "../icons/SiteBasicIcon";
+import { LoginLogout } from "./LoginLogout";
 
 interface Props {
   container: HTMLElement;
@@ -25,6 +26,7 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
   const dispatch = useAppDispatch();
   const { lang } = useContext(AppContext).state;
   const { menuStatus } = useAppSelector((state) => state.menuStatus);
+  const windowWidth = useWindowWidth();
 
   const checkMenuStatus = (code: string) => {
     if (menuStatus.length > 0) {
@@ -50,7 +52,7 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
         router.push(page);
       }
     },
-    [router],
+    [router]
   );
 
   const handleOnMarketplaceRouteClicked = useCallback(() => {
@@ -71,13 +73,13 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
 
   return ReactDOM.createPortal(
     <>
-      {window.innerWidth < 960 && (
+      {windowWidth < 1280 && (
         <React.Fragment>
           <aside
             className={classNames(
               "fixed top-0 bottom-0 left-0 overflow-hidden z-[1000] overflow-y-auto overscroll-y-contain",
               "bg-white dark:bg-[#0f0f0f] p-6 transition-colors",
-              "flex flex-col justify-start items-stretch w-full",
+              "flex flex-col justify-start items-stretch w-full"
             )}
             onClick={handleOnClicked}
           >
@@ -105,7 +107,7 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
               <div
                 className={classNames(
                   "py-[9px]",
-                  !checkMenuStatus(MENU_CODE.MARKETPLACE) && "hidden",
+                  !checkMenuStatus(MENU_CODE.MARKETPLACE) && "hidden"
                 )}
                 onClick={handleOnMarketplaceRouteClicked}
               >
@@ -120,7 +122,7 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
               <div
                 className={classNames(
                   "py-[9px]",
-                  !checkMenuStatus(MENU_CODE.MY_CHARACTERS) && "hidden",
+                  !checkMenuStatus(MENU_CODE.MY_CHARACTERS) && "hidden"
                 )}
                 onClick={() => handleClickOnTab(ROUTER.MY_CHARACTERS)}
               >
@@ -141,7 +143,7 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
               <div
                 className={classNames(
                   "py-[9px]",
-                  !checkMenuStatus(MENU_CODE.LINK_TREE) && "hidden",
+                  !checkMenuStatus(MENU_CODE.LINK_TREE) && "hidden"
                 )}
                 onClick={() => handleClickOnTab(ROUTER.LINK_TREE)}
               >
@@ -152,15 +154,10 @@ export const MainMenu = ({ showLoginBtn = true, container }: Props): React.React
               {showLoginBtn && <LoginLogout bOnMainMenu />}
             </div>
           </aside>
-          <div
-            className={classNames(
-              "absolute top-0 left-0 right-0 h-[200vh] bg-white dark:bg-[#0f0f0f] z-[90]",
-            )}
-          ></div>
         </React.Fragment>
       )}
     </>,
 
-    container,
+    container
   );
 };

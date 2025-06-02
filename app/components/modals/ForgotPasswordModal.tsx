@@ -1,3 +1,4 @@
+import { SettingGroup } from "@/app/classes/API-enum";
 import { LOCAL_STORAGE_KEYS } from "@/app/classes/Storage";
 import { TSystemSettingData } from "@/app/classes/System";
 import Modal from "@/app/components/bases/Modal";
@@ -5,10 +6,10 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import { accessLogin } from "@/app/constants/key";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import settingAPI from "@/app/services/query/endpoints/setting";
+import classNames from "classnames";
 import Image from "next/image";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
-import settingAPI from "@/app/services/query/endpoints/setting";
-import { SettingGroup } from "@/app/classes/API-enum";
 import ForgotPassword from "../ForgotPassword";
 
 export interface IForgotPasswordModalProps extends BaseHTMLAttributes<HTMLDivElement> {
@@ -84,7 +85,20 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
   }, [sanction, dispatch]);
 
   return !authenticated ? (
-    <Modal container={container} className="w-[800px] !p-0">
+    <Modal
+      container={container}
+      className={classNames(
+        "!p-0",
+        "mx-0 lg:mx-6",
+        "w-full lg:w-[960px]",
+        "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
+        "lg:max-h-[80vh] lg:h-[auto]",
+        "absolute lg:relative",
+        "top-[30px] lg:top-0",
+        "left-0 lg:left-0",
+        "rounded-none lg:rounded-[20px]"
+      )}
+    >
       <div className="flex w-full items-stretch">
         <div
           className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"
@@ -103,7 +117,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
             </div>
           </div>
         ) : (
-          <div className="flex-1 flex-col justify-center items-center grow shrink bg-[#F8F8F8] dark:bg-[#0f0f0f] min-h-[550px]">
+          <div className="flex-1 flex-col justify-center items-center grow shrink min-h-[550px]">
             {Number(accessPage.accessPage) ? (
               <ForgotPassword />
             ) : (

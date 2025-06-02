@@ -43,7 +43,7 @@ export default function Modal({
           "absolute top-5 right-5 z-10",
           "w-[30px] h-[30px] rounded-[8px]",
           "flex items-center justify-center cursor-pointer",
-          "bg-Fills-Tertiary dark:bg-Dark-Fills-Tertiary",
+          "bg-Fills-Tertiary dark:bg-Dark-Fills-Tertiary"
         )}
       >
         <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary w-[10.5px] h-[10.5px]" />
@@ -67,14 +67,14 @@ export default function Modal({
       ></div>
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 p-6 bg-BG-Primary dark:bg-Dark-BG-Primary rounded-2xl max-h-[80vh] overflow-auto lg:max-h-full ",
-          className,
+          "flex flex-col items-start relative mx-6 p-6 bg-BG-Primary dark:bg-Dark-BG-Primary rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full ",
+          className
         )}
       >
         {renderCloseBtn()}
         {children}
       </div>
     </div>,
-    container,
+    container
   );
 }

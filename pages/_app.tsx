@@ -12,7 +12,7 @@ import {
   addTransaction,
   contractActions,
 } from "@/app/features/contract/contractSlice";
-import TransactionUpdater, { BlockNumberUpdater } from "@/app/features/contract/updater";
+import TransactionUpdater from "@/app/features/contract/updater";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { isRoute, routeActions } from "@/app/features/route/routeSlice";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
@@ -392,7 +392,7 @@ function App({ children }: { children: React.ReactElement }) {
       <ToastMessage container={document.body} />
       {modalQueue}
       {children}
-      <BlockNumberUpdater />
+      {/* <BlockNumberUpdater /> */}
       <TransactionUpdater />
     </AppContext.Provider>
   );

@@ -18,7 +18,7 @@ export const Input = React.forwardRef<
     (event: React.KeyboardEvent<HTMLInputElement>) => {
       onEnter && event.key === "Enter" && onEnter();
     },
-    [onEnter],
+    [onEnter]
   );
   const [isFocus, setIsFocus] = useState<boolean>(autoFocus);
 
@@ -35,7 +35,7 @@ export const Input = React.forwardRef<
           classNameContainer,
           {
             "border-Label-Secondary dark:border-white/70": isFocus,
-          },
+          }
         )}
         onFocus={() => setIsFocus(true)}
         onBlur={() => setIsFocus(false)}
@@ -45,7 +45,7 @@ export const Input = React.forwardRef<
           className={cn(
             className,
             "font-input outline-none",
-            "bg-transparent py-2 w-full mr-[14px]",
+            "bg-transparent py-2 w-full mr-[14px]"
           )}
           {...props}
         />
@@ -69,12 +69,12 @@ export const Input = React.forwardRef<
           props.type === "date"
             ? "dark:invert"
             : [
-              "text-Label-Primary dark:text-Dark-Label-Primary",
-              "border-Label-Tertiary dark:border-Dark-Label-Tertiary focus:border-Label-Primary dark:focus:border-Dark-Label-Primary",
-              "placeholder:text-Label-Secondary dark:placeholder:text-Dark-Label-Secondary",
-              "disabled:border-Label-Secondary/30 disabled:bg-gray-f1",
-              "dark:text-white dark:border-white/10 dark:focus:border-white/70 dark:placeholder:text-white/30",
-            ],
+                "text-Label-Primary dark:text-Dark-Label-Primary",
+                "border-[1.5px] border-Label-Tertiary dark:border-Dark-Label-Tertiary focus:border-Label-Primary dark:focus:border-Dark-Label-Primary",
+                "placeholder:text-Label-Secondary dark:placeholder:text-Dark-Label-Secondary",
+                "disabled:border-Label-Secondary/30 disabled:bg-gray-f1",
+                "dark:text-white dark:border-white/10 dark:focus:border-white/70 dark:placeholder:text-white/30",
+              ]
         )}
         {...props}
       />

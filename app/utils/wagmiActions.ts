@@ -25,7 +25,7 @@ import {
 
 const getAddressAbi = (
   typeContract: TContract,
-  chainId: number,
+  chainId: number
 ): { address: `0x${string}` | null; abi: Abi | null } => {
   switch (typeContract) {
     case "token":
@@ -76,7 +76,7 @@ export const wagmiReadContract = async (props: TWagmiParams): Promise<ReadContra
 };
 
 export const wagmiWriteContract = async (
-  props: TWagmiParams,
+  props: TWagmiParams
 ): Promise<TWagmiWriteContractReturn> => {
   try {
     const { typeContract, functionName, chainId, args } = props;
@@ -118,7 +118,7 @@ export const wagmiWriteContract = async (
 
 export const wagmiGetContract = (
   typeContract: TContract,
-  chainId: number,
+  chainId: number
 ): GetContractResult | null => {
   const { address, abi } = getAddressAbi(typeContract, chainId);
   if (!address || !abi) return null;

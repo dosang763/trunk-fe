@@ -134,8 +134,12 @@ const ForgotPassword = () => {
 
   return (
     <>
-      <div className={classNames("login-form max-w-full pt-[30px] pb-[20px] m-auto")}>
-        <div className="max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
+      <div
+        className={classNames(
+          "forgot-password-form max-w-full pt-[30px] pb-[20px] px-5 lg:px-0 m-auto"
+        )}
+      >
+        <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
           <div className="text-left">
             <div className="title-huge text-Label-Primary dark:text-Dark-Label-Primary lg:mt-[9px]">
               Forgot Your Password?

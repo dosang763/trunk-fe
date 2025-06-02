@@ -159,7 +159,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
   }, [options, menuStatus]);
 
   const [conditionForHeaderMenu, setConditionForHeaderMenu] = useState(
-    window.innerWidth >= 960 && window.innerWidth < 1200,
+    window.innerWidth >= 960 && window.innerWidth < 1200
   );
 
   const titlePage = useMemo(() => {
@@ -179,14 +179,14 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
       e.stopPropagation();
       dispatch(accessibilityActions.toggleMenu());
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickTab = useCallback(
     (
       page: string,
       route: string,
-      item: { label: string | undefined; value: string; newTab?: boolean },
+      item: { label: string | undefined; value: string; newTab?: boolean }
     ) => {
       if (item.newTab) {
         window.open(page, "_blank", "noopener,noreferrer");
@@ -199,14 +199,14 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         router.push(
           item.value === "/my-profile" && !!localStorage.getItem(BACK_TO_MY_COLLECTION)
             ? ROUTER.MY_COLLECTION
-            : page,
+            : page
         );
       }
       localStorage.removeItem(BACK_TO_MY_COLLECTION);
       dispatch(sidebarFilterActions.clearAllFilter());
       dispatch(marketplaceActions.resetFilter());
     },
-    [dispatch, router],
+    [dispatch, router]
   );
 
   const handleOnLogoBtnClicked = useCallback(() => {
@@ -227,7 +227,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
           toastMessageActions.addToastMessage({
             type: "danger",
             title: "You need to select the network that you will use first !!!",
-          }),
+          })
         );
         router.push(ROUTER.HOME);
       }
@@ -236,7 +236,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         modalSliceActions.addToQueue({
           type: "popup/require-create-new-wallet",
           propsState: { bCloseBtn: false, bBlockClickBGCloseModal: true },
-        }),
+        })
       );
     }
   }, [router, dispatch, profileState.myProfile.userProfile]);
@@ -249,7 +249,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
     const currentDateFromLocal = localStorage.getItem("currentDay");
     const listUserId = JSON.parse(localStorage.getItem("listUserIdSignin") || "[]");
     const currentUser = listUserId.find(
-      (ele: IUserInfoData) => ele.userId === profileState.myProfile.userProfile?.id,
+      (ele: IUserInfoData) => ele.userId === profileState.myProfile.userProfile?.id
     );
     return (
       currentDateFromLocal !== moment().format("YYYY-MM-DD") ||
@@ -265,7 +265,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         modalSliceActions.addToQueue({
           type: "popup/notification-individual",
           propsState: data.data,
-        }),
+        })
       );
       getNotificationsIndividualCount(data.data.id);
     }
@@ -312,7 +312,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         JSON.parse(listAccountOfAllEmail)[profileState.myProfile.userProfile.id];
       localStorage.setItem(
         LOCAL_STORAGE_KEYS.listAccountStorage,
-        JSON.stringify(listAccountStorage),
+        JSON.stringify(listAccountStorage)
       );
     }
   }, [listAccountOfAllEmail, profileState.myProfile.userProfile?.id]);
@@ -327,7 +327,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         JSON.parse(listAccountOfAllEmail)[profileState.myProfile.userProfile.id];
       localStorage.setItem(
         LOCAL_STORAGE_KEYS.listAccountStorage,
-        JSON.stringify(listAccountStorage),
+        JSON.stringify(listAccountStorage)
       );
     }
   }, [profileState, listAccountOfAllEmail]);
@@ -358,7 +358,6 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
     }
   }, [dispatch, router.query.tab]);
 
-
   return (
     <header
       className={classNames(
@@ -367,13 +366,13 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
           sticky: bAlwaysOnTop,
           "top-0": bAlwaysOnTop,
         },
-        "h-[75px] flex flex-row items-center justify-between px-8",
+        "h-[60px] flex flex-row items-center justify-between px-8",
         "bg-header-light dark:bg-header-dark transition-colors select-none",
         (router.pathname === ROUTER.MY_CHARACTERS ||
           router.pathname === "/[page]/[nftType]/[id]" ||
           router.pathname === "/marketplace/[nftType]/[id]") &&
-        "lg:min-w-[1240px] lg:w-full",
-        className,
+          "lg:min-w-[1240px] lg:w-full",
+        className
       )}
     >
       {titlePage && (
@@ -389,7 +388,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
         <div className="hidden tablet-sm:flex flex-row">
           <div
             className={classNames(
-              "flex flex-row items-center gap-[30px] -mx-5 tablet-sm:-mx-2 2xl:-mx-5",
+              "flex flex-row items-center gap-[30px] -mx-5 tablet-sm:-mx-2 2xl:-mx-5"
             )}
           >
             {mapOptions.map((item: any, index) => {
@@ -400,9 +399,9 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                     "cursor-pointer h-full flex items-center relative",
                     "transition-transform duration-300 ease-in",
                     index <= mapOptions.length - 1 &&
-                    index > 4 &&
-                    conditionForHeaderMenu &&
-                    "!hidden",
+                      index > 4 &&
+                      conditionForHeaderMenu &&
+                      "!hidden"
                   )}
                   onClick={() => handleClickTab(item.value, item.value, item)}
                 >
@@ -412,14 +411,14 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                       (item as any).value === ROUTER.READ_TO_EARN) ||
                     (routeState.here === ROUTER.MY_CHARACTERS &&
                       (item as any).value === ROUTER.READ_TO_EARN)) && (
-                      <div
-                        className={classNames(
-                          "absolute bottom-[-26px] 3xl:bottom-[-18px]",
-                          "h-[3px] rounded-[50px] w-full",
-                          "bg-white dark:bg-main",
-                        )}
-                      ></div>
-                    )}
+                    <div
+                      className={classNames(
+                        "absolute bottom-[-26px] 3xl:bottom-[-18px]",
+                        "h-[3px] rounded-[50px] w-full",
+                        "bg-white dark:bg-main"
+                      )}
+                    ></div>
+                  )}
                   <div
                     className={classNames(
                       "text-base",
@@ -430,7 +429,7 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
                         (routeState.here === ROUTER.MY_CHARACTERS &&
                           item.value === ROUTER.READ_TO_EARN)
                         ? "text-white dark:text-main"
-                        : "text-white/50",
+                        : "text-white/50"
                     )}
                   >
                     {item.label}
@@ -443,10 +442,11 @@ export default function Header({ bAlwaysOnTop, className }: Props): React.ReactE
             isExpandClick={accessibilityState.bMenuOn}
             className={classNames(authState.isAuth && "ml-8")}
           />
-          <ThemeSwitcher className="ml-8 hidden 3xl:flex" />
+          <ThemeSwitcher className="ml-8 hidden xl:flex" />
           {/* <SwitchLanguages className="ml-2" /> */}
         </div>
-        <div className="3xl:hidden flex items-center">
+        <ThemeSwitcher className="ml-8 flex xl:hidden" />
+        <div className="xl:hidden flex items-center">
           <div onClick={handleOnMenuBtnClicked}>
             <MenuIcon className="fill-icon relative w-[24px] h-[19px]" />
           </div>

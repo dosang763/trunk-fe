@@ -19,7 +19,6 @@ import { Button } from "../bases/Button";
 import LogoutIcon from "../icons/LogoutIcon";
 import { SGTIcon } from "../icons/SGTIcon";
 import { SRTIcon } from "../icons/SRTIcon";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   bOnMainMenu?: boolean;
@@ -72,7 +71,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
         setIsExpand(!isExpand);
       }
     },
-    [isExpand, authState.isAuth, isMobile],
+    [isExpand, authState.isAuth, isMobile]
   );
 
   const handleOnExpandedPanelClicked = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -97,7 +96,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
       e.stopPropagation();
       router.push(ROUTER.LOGIN);
     },
-    [router],
+    [router]
   );
 
   const handleOpenUpgradeModal = useCallback(() => {
@@ -105,7 +104,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/login",
-      }),
+      })
     );
   }, [dispatch, router]);
 
@@ -115,7 +114,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
         <Button
           className={classNames(
             className,
-            "px-[14px] py-[9px] dark:border-white/10 w-full tablet-sm:w-fit tablet-sm:ml-[20px] contained-primary",
+            "px-[14px] py-[9px] dark:border-white/10 w-full tablet-xl:w-fit tablet-xl:ml-[20px] contained-primary"
           )}
           onClick={handleOpenUpgradeModal}
         >
@@ -123,7 +122,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
         </Button>
       </div>
     ),
-    [className, handleOnLoginBtnClicked, lang],
+    [className, handleOnLoginBtnClicked, lang]
   );
 
   const handleClickOnTab = useCallback(
@@ -134,7 +133,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
       }
       router.push(page);
     },
-    [router],
+    [router]
   );
 
   const renderInfoUser = useCallback(() => {
@@ -144,7 +143,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
           <div
             className={classNames(
               "border-b-[1px] border-black/10 dark:border-white/10 mb-[20px] w-full text-black/70 dark:text-white/70 text-[18px] leading-[18px] font-[600] flex flex-col gap-[5px] justify-start items-start pb-[10px]",
-              !authState.isAuth && "w-full tablet-sm:w-[325px] border-b-0 mb-0",
+              !authState.isAuth && "w-full tablet-sm:w-[325px] border-b-0 mb-0"
             )}
           >
             {window.innerWidth >= 960 && window.innerWidth < 1200 && (
@@ -158,7 +157,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
                 <div
                   className={classNames(
                     "py-[9px]",
-                    !checkMenuStatus(MENU_CODE.LINK_TREE) && "hidden",
+                    !checkMenuStatus(MENU_CODE.LINK_TREE) && "hidden"
                   )}
                   onClick={() => handleClickOnTab(ROUTER.LINK_TREE, false)}
                 >
@@ -166,10 +165,6 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
                 </div>
               </>
             )}
-            <div className="pt-[7px] tablet-sm:pt-0 flex flex-row justify-between items-center w-full">
-              {lang["common/mode"]}
-              <ThemeSwitcher />
-            </div>
           </div>
         )}
         {authState.isAuth && (
@@ -179,7 +174,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
                 <div
                   className={classNames(
                     "flex justify-center items-center bg-black/70 rounded-[50%]",
-                    "w-[27px] h-[27px] text-base font-semibold text-white",
+                    "w-[27px] h-[27px] text-base font-semibold text-white"
                   )}
                 >
                   {userProfile && <p>{userProfile.email.slice(0, 1).toUpperCase()}</p>}
@@ -190,7 +185,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
               <div
                 className={classNames(
                   "text-base font-semibold text-center dark:text-white flex items-center",
-                  "max-w-[300px] whitespace-nowrap text-ellipsis overflow-hidden",
+                  "max-w-[300px] whitespace-nowrap text-ellipsis overflow-hidden"
                 )}
               >
                 {userProfile?.email || (userProfile?.social && userProfile?.social.socialId)}
@@ -199,7 +194,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
             <div
               className={classNames(
                 "mt-[10px] border dark:border-white/10 rounded-lg w-[285px] dark:text-white font-semibold",
-                bOnMainMenu && "!w-full",
+                bOnMainMenu && "!w-full"
               )}
             >
               <div className="flex justify-between items-center h-10 px-4">
@@ -255,7 +250,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
     return (
       <div
         onClick={handleOnBalanceClicked}
-        className={classNames(className, "relative select-none", bOnMainMenu && "w-full")}
+        className={classNames(className, "relative select-none xl:ml-5", bOnMainMenu && "w-full")}
       >
         {authState.isAuth && !isMobile && (
           <>
@@ -267,7 +262,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
                 "max-w-[250px] lg:w-auto",
                 bOnMainMenu
                   ? "text-black dark:text-white hidden lg:block"
-                  : "text-white hidden 3xl:flex",
+                  : "text-white hidden 3xl:flex"
               )}
             >
               <div className="w-5 h-5 min-w-[20px]">
@@ -283,7 +278,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
                 <div
                   className={classNames(
                     "h-full",
-                    bOnMainMenu ? "bg-black dark:bg-white/30" : "bg-white/30",
+                    bOnMainMenu ? "bg-black dark:bg-white/30" : "bg-white/30"
                   )}
                 ></div>
               </div>
@@ -307,7 +302,7 @@ export const LoginLogout = ({ className, bOnMainMenu, isExpandClick }: Props) =>
               isMobile && "top-[48px] !right-[-25px] !rounded-[10px]",
               !authState.isAuth && "top-[50px] !right-[-50px]",
               "flex flex-col items-center justify-center h-fit",
-              "bg-white rounded-xl shadow-lg border dark:border-transparent",
+              "bg-white rounded-xl shadow-lg border dark:border-transparent"
             )}
             onClick={handleOnExpandedPanelClicked}
           >

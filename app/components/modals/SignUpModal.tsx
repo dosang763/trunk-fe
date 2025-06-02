@@ -11,6 +11,7 @@ import settingAPI from "@/app/services/query/endpoints/setting";
 import Image from "next/image";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
 import { RegisterForm } from "../RegisterForm";
+import classNames from "classnames";
 
 export interface ISignUpModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
@@ -74,7 +75,20 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
   }, [getImageAccessPageSetting]);
 
   return !authenticated ? (
-    <Modal container={container} className="w-[960px] !p-0">
+    <Modal
+      container={container}
+      className={classNames(
+        "!p-0",
+        "mx-0 lg:mx-6",
+        "w-full lg:w-[960px]",
+        "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
+        "lg:max-h-[80vh] lg:h-[auto]",
+        "absolute lg:relative",
+        "top-[30px] lg:top-0",
+        "left-0 lg:left-0",
+        "rounded-none lg:rounded-[20px]"
+      )}
+    >
       <div className="flex w-full items-stretch">
         <div
           className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex"
@@ -93,7 +107,7 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
             </div>
           </div>
         ) : (
-          <div className="flex-1 flex-col justify-center items-center grow shrink bg-[#F8F8F8] dark:bg-[#0f0f0f] min-h-[716px]">
+          <div className="flex-1 flex-col justify-center items-center grow shrink  min-h-[716px]">
             {Number(accessPage.accessPage) ? (
               <RegisterForm />
             ) : (

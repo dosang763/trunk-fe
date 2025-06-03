@@ -1,17 +1,14 @@
 deploy:
-	  #yarn build
-	  rsync -avhzL --delete \
-           --exclude node_modules \
-            --exclude .husky \
-            --exclude .idea \
-            --exclude .vscode \
-            --exclude .git \
-            --exclude out \
-             --exclude .next \
-        . sotatek@172.16.1.12:toomics/r2e-user-fe
+	rsync -vazh -e "ssh -p 22" --delete --exclude .git \
+	--exclude .vscode \
+	--exclude .idea \
+	--exclude .env \
+	--exclude node_modules \
+	--exclude .next \
+	. sotatek@211.110.64.88:/home/sotatek/trunk/fe-user/
+	ssh sotatek@211.110.64.88 "cd /home/sotatek/trunk/fe-user/ && docker compose up --build -d"
 
-build:
-	git checkout develop
-	git pull
-	yarn build
-	pm2 restart 1
+build: 
+        git pull
+        docker compose build
+        docker compose up -d

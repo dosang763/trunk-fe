@@ -9,6 +9,6 @@ deploy:
 	ssh sotatek@211.110.64.88 "cd /home/sotatek/trunk/fe-user/ && docker compose up --build -d"
 
 build: 
-        git pull
-        docker compose build
-        docker compose up -d
+	git pull
+	docker compose build
+	docker compose up -d

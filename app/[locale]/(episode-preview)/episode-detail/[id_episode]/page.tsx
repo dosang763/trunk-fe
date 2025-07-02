@@ -3,7 +3,7 @@ import { ContentService } from "@/services/content/ContentService";
 import { Metadata } from "next";
 
 interface IParamPage {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id_episode: string }>;
   searchParams: Promise<{ id?: string }>;
 }
 export async function generateMetadata({
@@ -21,9 +21,9 @@ export async function generateMetadata({
 }
 
 const Page = async ({ params, searchParams }: IParamPage) => {
-  const { id } = await params;
+  const { id_episode } = await params;
   const { id: idContent } = await searchParams;
-  return <ReadEpisode id={id} idContent={idContent} />;
+  return <ReadEpisode id={id_episode} idContent={idContent} />;
 };
 
 export default Page;

@@ -2,10 +2,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin();
-
 const nextConfig: NextConfig = {
-  reactStrictMode: false,
+  // reactStrictMode: false,
   /* config options here */
   images: {
     remotePatterns: [
@@ -33,5 +31,7 @@ const nextConfig: NextConfig = {
     },
   },
 };
+
+const withNextIntl = createNextIntlPlugin();
 
 export default withNextIntl(nextConfig);

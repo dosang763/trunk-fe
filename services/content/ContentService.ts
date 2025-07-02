@@ -1,0 +1,97 @@
+import { AxiosRequestConfig } from "axios";
+import axiosInstance from "../AxiosSetup";
+import {
+  IReqContentClassification,
+  IReqDailyCalendar,
+  IReqRecentlyWatched,
+  IReqSaveRecentlyWatched,
+  TReqContentBanner,
+  TResContentBanner,
+  TResContentClassification,
+  TResContentDailyCalendar,
+  TResRecentlyWatched,
+} from "./ContentService.type";
+import { TResContentGenreList } from "./types/GenreList.type";
+import {
+  IReqContentDetail,
+  TResContentDetail,
+} from "./types/ContentDetail.type";
+import { IReqEpisodeDetail, TResEpisodeDetail } from "./types/Episode.type";
+
+export const ContentService = {
+  getContentBanner: (
+    params: TReqContentBanner,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResContentBanner>("/content/display-content", {
+      ...config,
+      params,
+    });
+  },
+  getDailyCalendar: (
+    params: IReqDailyCalendar,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResContentDailyCalendar>(
+      "/content/daily-calendar",
+      { ...config, params }
+    );
+  },
+  getRecentlyRead: (params: IReqDailyCalendar, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResContentDailyCalendar>(
+      "/content/recently-watched",
+      { ...config, params }
+    );
+  },
+  getContentClassification: (
+    params: IReqContentClassification,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResContentClassification>(
+      "/content/content-classification",
+      { ...config, params }
+    );
+  },
+  getContentGenreList: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResContentGenreList>(
+      "/content/genre-home-list",
+      config
+    );
+  },
+  getEpisodeDetail: (
+    params: IReqEpisodeDetail,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResEpisodeDetail>(
+      `/content/episode-detail/${params.id}`,
+      config
+    );
+  },
+  getContentDetail: (
+    params: IReqContentDetail,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResContentDetail>(
+      `/content/detail/${params.id}`,
+      config
+    );
+  },
+  getRecentlyWatched: (
+    params?: IReqRecentlyWatched,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResRecentlyWatched>("/content/recently-watched", {
+      ...config,
+      params,
+    });
+  },
+  saveRecentlyWatched: (
+    params?: IReqSaveRecentlyWatched,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.post<boolean>("/content/recently-watched", {
+      ...config,
+      params,
+    });
+  },
+};

@@ -1,0 +1,102 @@
+import axios, { AxiosError } from "axios";
+import { baseURL } from "@/constants/env";
+import {
+  accessTokenStorage,
+  refreshTokenStorage,
+} from "@/stores/storageManager";
+import refreshToken from "./refreshToken";
+import _ from "lodash";
+import { authActions } from "@/stores/auth/authSlice";
+import { store } from "@/stores/store";
+
+let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
+
+function isUnauthorizedError(error: AxiosError<unknown>) {
+  return (
+    error.response?.status === 401 &&
+    !error.response.config.url?.includes("refresh-token")
+  );
+}
+
+const axiosInstance = axios.create({
+  baseURL,
+  withCredentials: false, //chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
+  headers: {
+    "Content-Type": "application/json",
+    // "Access-Control-Allow-Origin": "*",
+    // "Access-Control-Allow-Credentials": "true",
+  },
+});
+
+axiosInstance.interceptors.request.use(
+  (config) => {
+    const token = accessTokenStorage.get();
+    const authHeader = `Bearer ${token}`;
+    if (token) config.headers[`Authorization`] = authHeader;
+
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    config.headers["Timezone"] = timezone;
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+axiosInstance.interceptors.response.use(
+  async (res) => res,
+  async (error: AxiosError<unknown>) => {
+    const originalConfig = _.clone(error?.config);
+    if (!originalConfig) return;
+
+    if (isUnauthorizedError(error)) {
+      try {
+        if (!refreshingFn) {
+          refreshingFn = refreshToken();
+        }
+
+        // originalConfig.sent = true;
+        const [newAccessToken, newRefreshToken] = await refreshingFn;
+        accessTokenStorage.set(newAccessToken);
+        refreshTokenStorage.set(newRefreshToken);
+
+        if (newAccessToken) {
+          originalConfig.headers.set(
+            "authorization",
+            `Bearer ${newAccessToken}`
+          );
+          // retry original request
+          try {
+            return await axios.request(originalConfig);
+          } catch (innerError) {
+            logout();
+            console.log("error inner", innerError);
+            if (isUnauthorizedError(innerError as AxiosError<unknown>)) {
+              throw innerError;
+            }
+            //  else {
+            //   handleError(error);
+            // }
+          }
+        }
+      } catch (error) {
+        console.log("error refesh", error);
+        logout();
+        // redirect to /login and clear token
+      } finally {
+        console.log("reset");
+        refreshingFn = undefined;
+      }
+      accessTokenStorage.delete();
+      refreshTokenStorage.delete();
+      logout();
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+const logout = () => {
+  store.dispatch(authActions.logout());
+};
+
+export default axiosInstance;

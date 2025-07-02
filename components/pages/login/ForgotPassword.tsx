@@ -1,0 +1,138 @@
+import React, { useEffect, useState } from "react";
+
+import classNames from "classnames";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import AppInput from "@/components/base/AppInput";
+import { useForm } from "react-hook-form";
+import { useAppDispatch } from "@/stores/hook";
+import AppButton from "@/components/base/AppButton";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { IErrorResponse } from "@/services/type";
+
+type FormData = {
+  email: string;
+};
+
+const defaultValues: FormData = {
+  email: "",
+};
+
+type Props = {
+  email?: string;
+  setStep?: (step: number) => void;
+  setEmail?: (email: string) => void;
+};
+
+const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
+  const dispatch = useAppDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorSignIn, setErrorSignIn] = useState<string>("");
+
+  const {
+    formState: { errors },
+    reset,
+    register,
+    clearErrors,
+    handleSubmit,
+  } = useForm<FormData>({
+    defaultValues,
+    reValidateMode: "onSubmit",
+  });
+
+  const actionSubmit = async (data: FormData) => {
+    try {
+      setIsLoading(true);
+      await dispatch(authAsyncActions.resendForgotPassword(data)).unwrap();
+      setStep?.(1);
+      setEmail?.(data.email);
+    } catch (error) {
+      console.log(error);
+      setErrorSignIn((error as IErrorResponse).message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOpenLoginModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/login",
+      })
+    );
+  };
+
+  useEffect(() => {
+    if (email)
+      reset({
+        email,
+      });
+  }, [email, reset]);
+
+  return (
+    <form onSubmit={handleSubmit(actionSubmit)}>
+      <div
+        className={classNames(
+          "forgot-password-form max-w-full pt-[30px] pb-[20px] px-5 lg:px-0 m-auto"
+        )}
+      >
+        <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
+          <div className="text-left">
+            <div className="text-lg text-primary2 font-bold lg:mt-[9px]">
+              Forgot Your Password?
+            </div>
+            <div className="title-sm leading-5 text-secondary/60 mt-[5px]">
+              No Worries, We’ll send you reset instructions.
+            </div>
+          </div>
+          <div className="flex flex-col justify-start items-stretch">
+            <AppInput
+              label="Email"
+              variant="outlined"
+              placeholder="Enter your E-mail"
+              required
+              {...register("email", {
+                required: "This field is required",
+                pattern: {
+                  value:
+                    /^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/,
+                  message: "Please enter a valid E-mail address.",
+                },
+              })}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value.trim() !== "") {
+                  clearErrors("email");
+                }
+                register("email").onChange(e);
+              }}
+              error={errors.email?.message}
+            />
+            {errorSignIn && (
+              <span className="mt-1 text-sm leading-5 text-error">
+                {errorSignIn}
+              </span>
+            )}
+            <AppButton type="submit" className="mt-[30px]" disabled={isLoading}>
+              Reset Password
+            </AppButton>
+            <div className="flex justify-end mt-5">
+              <div className="text-sm leading-[100%] font-medium">
+                Go back to the
+                <div
+                  className="ml-1 inline-block cursor-pointer text-blue underline"
+                  onClick={handleOpenLoginModal}
+                >
+                  Log in
+                </div>{" "}
+                page.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+};
+
+export default ForgotPassword;

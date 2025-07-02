@@ -1,0 +1,138 @@
+import {
+  ContentSettingType,
+  DISPLAY_TYPE,
+  EDAYS,
+  SETTING_KEY,
+  SettingGroup,
+  SORT_BY,
+  SORT_DIRECTION,
+  STATUS,
+} from "@/constants/enum";
+import { IMetaPage, IResponseData, TRequestPage } from "../type";
+import { IEpisode } from "./types/Episode.type";
+import { IContent as IContentRecentlyWatched } from "./types/Content.type";
+import { IContentWatched } from "@/stores/content/contentWatchedSlice";
+
+export type TReqContentBanner = {
+  type: DISPLAY_TYPE;
+};
+
+export type IReqDailyCalendar = Partial<TRequestPage> & {
+  key: EDAYS | string;
+};
+
+export interface IContent extends IMetaPage {
+  contents: IDataContent[];
+}
+
+export type TResContentDailyCalendar = IResponseData<IContent>;
+
+export interface IDataContent {
+  id: number;
+  key: string;
+  value: string;
+  contents: IContentContent[];
+  episodeCount: number;
+}
+
+export interface IContentContent {
+  id: number;
+  title: string;
+  imagePc: string;
+  imageMobile: string;
+  genre: Genre;
+  expectedReleaseDate: string;
+  episodeCount: number;
+  contentSettings: ContentSettingInfo[];
+  userContents: ContentSettingInfo[];
+}
+
+export interface ContentSettingInfo {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  setting?: SettingInfo;
+  status: STATUS;
+  type: ContentSettingType;
+}
+
+export interface SettingInfo {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  key: string;
+  value: string;
+  group: SettingGroup;
+  order: number;
+  status: STATUS;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  name: string;
+}
+
+export type IReqContentClassification = Partial<TRequestPage> & {
+  settingKey?: SETTING_KEY;
+  genreId?: number;
+};
+
+export type TResContentClassification = IResponseData<IContent>;
+
+export interface IDisplayBanner {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  type: string;
+  status: string;
+  order: number;
+  content: IContentBanner;
+  genre: Genre;
+}
+
+export interface IContentBanner {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  status: string;
+  viewCount: number;
+}
+
+export type TResContentBanner = IResponseData<{
+  displays: IDisplayBanner[];
+}>;
+
+export interface IReqRecentlyWatched extends Partial<TRequestPage> {
+  sortBy?: SORT_BY;
+  sortOrder?: SORT_DIRECTION;
+}
+
+export interface IRecentlyWatched {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  type: string;
+  status: string;
+  lastUpdateTime: string;
+  episode: Omit<IEpisode, "content" | "images">;
+  content: IContentRecentlyWatched;
+}
+
+export type TResRecentlyWatched = IResponseData<IRecentlyWatched[]>;
+
+export interface IReqSaveRecentlyWatched {
+  contentIds: IContentWatched[];
+}

@@ -1,0 +1,41 @@
+import classNames from "classnames";
+import Image from "next/image";
+
+export interface IDataRecentlyItem {
+  id: number;
+  title?: string;
+  imageUrl?: string;
+}
+
+interface DisplayItemProps {
+  data: Partial<IDataRecentlyItem>;
+  className?: string;
+  onHandleClick?: () => void;
+}
+const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
+  return (
+    <div
+      className={classNames(
+        "flex flex-col gap-[10px] rounded-[5px]",
+        className
+      )}
+      onClick={onHandleClick}
+    >
+      {data.imageUrl ? (
+        <Image
+          src={data.imageUrl}
+          alt=""
+          width={163}
+          height={240}
+          className="w-full h-[163px] rounded-[5px] object-cover border border-black/6"
+        />
+      ) : (
+        <div className="w-[163px] h-[240px] rounded-[5px] bg-neutral-gray8/16"></div>
+      )}
+
+      <div className="font-bold text-sm">{data.title}</div>
+    </div>
+  );
+};
+
+export default DisplayItem;

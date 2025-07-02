@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import NoticeSection from "../../common/NoticeSection";
+import ItemCard from "@/components/common/ItemCard";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useLayoutEffect, useMemo, useState } from "react";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
+import { SETTING_KEY } from "@/constants/enum";
+import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
+import Skeleton from "@/components/common/Skeleton";
+import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+
+const NewSection = () => {
+  const dispatch = useAppDispatch();
+  const { contentClassification } = useAppSelector((state) => state.content);
+  const [isLoading, setIsLoading] = useState(false);
+  const { getReadTime } = UseRecentlyContentRead();
+
+  const content = useMemo(
+    () => contentClassification?.[0]?.contents || [],
+    [contentClassification]
+  );
+
+  useLayoutEffect(() => {
+    (async () => {
+      setIsLoading(true);
+      await dispatch(
+        contentAsyncActions.getContentClassification({
+          settingKey: SETTING_KEY.NEW,
+        })
+      ).finally(() => setIsLoading(false));
+    })();
+    return () => {
+      dispatch(contentActions.resetcontentClassification());
+    };
+  }, [dispatch]);
+  return (
+    <div className="container max-w-8xl mx-auto px-5 pt-[30px]">
+      <NoticeSection
+        title="New"
+        description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+        className="hidden sm:flex mb-[30px]"
+      />
+      <Skeleton
+        loading={isLoading}
+        items={
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+            <DisplayEmptyItems lengthItem={8} className="h-[455px]" />
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          {content.map((e, i) => {
+            const isNew = e.contentSettings.findIndex(
+              (i) => i.setting?.key === SETTING_KEY.NEW
+            );
+            const isPopular = e.contentSettings.findIndex(
+              (i) => i.setting?.key === SETTING_KEY.POPULAR
+            );
+
+            return (
+              <Link href={`/episode/${e.id}`} passHref key={i} className="">
+                <ItemCard
+                  id={i}
+                  title={e.title}
+                  imageUrl={e.imagePc}
+                  totalEpisode={e.episodeCount}
+                  readPageEpisode={getReadTime(e.id)}
+                  isNew={isNew > -1}
+                  isPopular={isPopular > -1}
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </Skeleton>
+    </div>
+  );
+};
+
+export default NewSection;

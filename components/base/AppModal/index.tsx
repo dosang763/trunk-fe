@@ -1,0 +1,93 @@
+"use client";
+
+import CloseIcon from "@/public/icons/close.svg";
+
+import ReactDOM from "react-dom";
+import cn from "classnames";
+import { useCallback, useEffect, useState } from "react";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import classNames from "classnames";
+
+type Props = {
+  children: React.ReactNode;
+  className?: string;
+  container: HTMLElement;
+  bCloseBtn?: boolean;
+  bBlockClickBGCloseModal?: boolean;
+  onCloseHandler?: () => void;
+};
+export default function AppModal({
+  children,
+  className,
+  container,
+  bCloseBtn = true,
+  bBlockClickBGCloseModal,
+  onCloseHandler,
+}: Props): React.ReactElement {
+  const dispatch = useAppDispatch();
+  const [visible, setVisible] = useState(false);
+
+  const handleOnCloseBtnClicked = useCallback(() => {
+    onCloseHandler?.();
+    dispatch(modalSliceActions.shiftFromQueue());
+  }, [dispatch, onCloseHandler]);
+
+  const handleClickBackground = useCallback(() => {
+    if (bBlockClickBGCloseModal) return;
+    handleOnCloseBtnClicked();
+  }, [handleOnCloseBtnClicked, bBlockClickBGCloseModal]);
+
+  useEffect(() => {
+    const scrollBarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    document.body.classList.add("overflow-hidden");
+    document.body.style.paddingRight = `${scrollBarWidth}px`;
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+      document.body.style.paddingRight = "";
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 10);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return ReactDOM.createPortal(
+    <div
+      className={classNames(
+        "fixed top-0 left-0 bottom-0 right-0 z-50 flex justify-center items-center transition-all duration-300 ease-in-out",
+        visible ? "opacity-100" : "opacity-0 pointer-events-none"
+      )}
+    >
+      <div
+        onClick={handleClickBackground}
+        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40"
+      ></div>
+      <div
+        className={cn(
+          "flex flex-col items-start relative mx-6 p-6 bg-white dark:bg-white rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full",
+          visible ? "scale-100" : "scale-95",
+          className
+        )}
+      >
+        {bCloseBtn && (
+          <div
+            onClick={handleOnCloseBtnClicked}
+            className={cn(
+              "absolute top-5 right-5 z-10",
+              "w-[30px] h-[30px] rounded-[8px]",
+              "flex items-center justify-center cursor-pointer",
+              "bg-tertiary/12 dark:bg-Dark-Fills-Tertiary"
+            )}
+          >
+            <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary" />
+          </div>
+        )}
+        {children}
+      </div>
+    </div>,
+    container
+  );
+}

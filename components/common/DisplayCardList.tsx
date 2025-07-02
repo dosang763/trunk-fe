@@ -1,0 +1,53 @@
+"use client";
+
+import Link from "next/link";
+import DisplayEmptyItems from "./DisplayEmptyItems";
+import ItemCard from "./ItemCard";
+
+export interface IDataCardItem {
+  id: number;
+  imageUrl: string;
+  title?: string;
+  description?: string;
+  author?: string;
+  totalEpisode?: number;
+  readPageEpisode?: number;
+  topRank?: number;
+  isNew?: boolean;
+  isPopular?: boolean;
+  isUp?: boolean;
+}
+
+interface IDisplayCardListProps {
+  data: IDataCardItem[];
+  isGenEmptyItems?: boolean;
+  itemLength?: number;
+  withTopRank?: boolean;
+}
+
+const DisplayCardList = ({
+  data,
+  itemLength = 4,
+  withTopRank,
+}: IDisplayCardListProps) => {
+  const list = data && data.length ? data.slice(0, itemLength) : [];
+  const iterationsLength =
+    itemLength - list.length > 0 ? itemLength - list.length : 0;
+  return (
+    <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px]">
+      {list.map((item, index) => (
+        <Link href={`/episode/${item.id}`} passHref key={index}>
+          <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} />
+        </Link>
+      ))}
+      {iterationsLength > 0 && (
+        <DisplayEmptyItems
+          lengthItem={iterationsLength}
+          className="h-[455px]"
+        />
+      )}
+    </div>
+  );
+};
+
+export default DisplayCardList;

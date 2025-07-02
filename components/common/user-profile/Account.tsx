@@ -1,0 +1,56 @@
+"use client";
+
+import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
+import GoogleIcon from "@/public/icons/google.svg";
+
+import AppButton from "@/components/base/AppButton";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+
+interface AccountProps {
+  onClick?: () => void;
+}
+const Account = ({ onClick }: AccountProps) => {
+  const dispatch = useAppDispatch();
+  const { isAuth, user } = useAppSelector((state) => state.auth);
+  const handleOpenLoginModal = () => {
+    dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    onClick?.();
+  };
+
+  return (
+    <div className="flex flex-row items-center gap-3">
+      <div className="border border-secondary/30 rounded-[10px] p-2.5">
+        {isAuth ? <GoogleIcon /> : <SmileyHappyIcon />}
+      </div>
+      {isAuth ? (
+        <div className="flex flex-col">
+          <div className="text-sm font-bold text-primary2">{user?.email}</div>
+          <div className="text-secondary/60 text-sm leading-[130%] font-medium">
+            Google account
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col">
+          <div className="text-sm font-bold text-primary2">No Account</div>
+          <div className="text-secondary/60 text-sm leading-[130%] font-medium">
+            Sign in to unlock more features
+          </div>
+        </div>
+      )}
+      {isAuth ? null : (
+        <AppButton
+          variant="outlined"
+          color="tertiary"
+          size="s"
+          className="rounded-[10px]"
+          onClick={handleOpenLoginModal}
+        >
+          Login
+        </AppButton>
+      )}
+    </div>
+  );
+};
+
+export default Account;

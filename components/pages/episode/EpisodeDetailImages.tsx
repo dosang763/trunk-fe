@@ -1,0 +1,173 @@
+"use client";
+
+import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
+import LogoTrunkIcon from "@/public/icons/logo-trunk.svg";
+
+import AppButton from "@/components/base/AppButton";
+import classNames from "classnames";
+import Image from "next/image";
+import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
+import { IEpisode } from "@/services/content/types/Episode.type";
+import { IContentDetail } from "@/services/content/types/ContentDetail.type";
+import { useMemo } from "react";
+import Skeleton from "@/components/common/Skeleton";
+import { useRouter } from "next/navigation";
+
+interface EpisodeDetailImagesProps {
+  contentDetail?: IContentDetail;
+  episodeDetail?: IEpisode;
+  setIsHiddenHeaderFooter: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const EpisodeDetailImages = ({
+  contentDetail,
+  episodeDetail,
+  setIsHiddenHeaderFooter,
+}: EpisodeDetailImagesProps) => {
+  const router = useRouter();
+  const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
+
+  const episodeNext = useMemo(() => {
+    const currentIndex =
+      contentDetail?.content?.episodes?.findIndex(
+        (i) => i.id === episodeDetail?.id
+      ) ?? -1;
+
+    if (currentIndex > -1) {
+      return contentDetail?.content?.episodes?.[currentIndex + 1];
+    } else {
+      return null;
+    }
+  }, [contentDetail, episodeDetail]);
+
+  const handleNextPageEpisode = () => {
+    if (episodeNext?.id && episodeNext?.paymentType === PAYMENT_TYPE.FREE) {
+      router.push(
+        `/episode-detail/${episodeNext?.id}?id=${contentDetail?.content?.id}`
+      );
+    }
+  };
+
+  return (
+    <div
+      className={classNames(
+        "container max-w-7xl mx-auto 2xl:px-10 min-h-[100vh] h-full",
+        {
+          "bg-white": isBGWhite,
+          "bg-black": !isBGWhite,
+        }
+      )}
+    >
+      <div className="max-w-[720px] mx-auto pb-[161px] lg:pb-[66px]">
+        <div onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}>
+          {episodeDetail?.images?.map((img, index) =>
+            img.path ? (
+              <div key={index} className="">
+                <Image
+                  src={img.path}
+                  alt=""
+                  unoptimized
+                  width={720}
+                  height={405}
+                  className="w-full h-full"
+                />
+              </div>
+            ) : null
+          )}
+        </div>
+        <div className="mt-[100px]">
+          {episodeNext && (
+            <div className="flex justify-center py-[20px] h-[108px] items-center">
+              <div
+                className={classNames(
+                  "flex justify-between items-center w-full p-4 border rounded-[5px]",
+                  {
+                    "bg-neutral-gray8/16": !isBGWhite,
+                    "border-neutral-gray8/16": !isBGWhite,
+                    "border-secondary/18": isBGWhite,
+                  }
+                )}
+              >
+                <div className="flex gap-[10px]">
+                  <div className="w-[100px] h-[78px] rounded-[3px] overflow-hidden relative">
+                    <Skeleton
+                      loading={!episodeNext?.thumbnail}
+                      className="h-full"
+                      items={<div className="h-full bg-skeleton"></div>}
+                      time={0}
+                    >
+                      <Image
+                        src={episodeNext?.thumbnail || ""}
+                        alt=""
+                        fill
+                        className="w-full h-full object-cover"
+                      />
+                    </Skeleton>
+                  </div>
+                  <div className="flex flex-col justify-center gap-1">
+                    <div
+                      className={classNames(
+                        "font-bold text-base leading-[22px] text-primary2",
+                        {
+                          "text-white": !isBGWhite,
+                          "text-black": isBGWhite,
+                        }
+                      )}
+                    >
+                      {episodeNext?.title}
+                    </div>
+                    <div
+                      className={classNames("text-sm leading-5 font-medium", {
+                        "text-neutral-gray8/60": !isBGWhite,
+                        "text-primary2/60": isBGWhite,
+                      })}
+                    >
+                      Episode{" "}
+                      {episodeNext?.episodeNumber || episodeNext?.episodeString}
+                    </div>
+                  </div>
+                </div>
+                <AppButton
+                  variant="custom"
+                  className={classNames("btn-primary text-[12px] rotate-180", {
+                    "text-white": !isBGWhite,
+                    "text-primary2": isBGWhite,
+                  })}
+                  onClick={handleNextPageEpisode}
+                >
+                  <ChevronLeft24Icon />
+                </AppButton>
+              </div>
+            </div>
+          )}
+          <div className="flex flex-col justify-center items-center py-[80px]">
+            <div
+              className={classNames("text-lg font-bold", {
+                "text-black": isBGWhite,
+                "text-white": !isBGWhite,
+              })}
+            >
+              This TRUNK webtoon is protected by copyright law.
+            </div>
+            <div
+              className={classNames(
+                `text-sm leading-5 font-medium mb-5 mt-2.5`,
+                {
+                  "text-secondary/60": isBGWhite,
+                  "text-neutral-gray8/60": !isBGWhite,
+                }
+              )}
+            >
+              Any unauthorized use, reproduction, or distribution is strictly
+              prohibited and may result in legal consequences under the
+              applicable copyright and intellectual property laws.
+            </div>
+            <LogoTrunkIcon className="mt-2.5" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EpisodeDetailImages;

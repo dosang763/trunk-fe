@@ -1,0 +1,68 @@
+"use client";
+
+import { BaseHTMLAttributes, useState } from "react";
+import classNames from "classnames";
+import AppModal from "@/components/base/AppModal";
+import { RegisterForm } from "@/components/pages/login/RegisterForm";
+import { Rock_Salt } from "next/font/google";
+
+const rockSalt = Rock_Salt({
+  subsets: ["latin"],
+  display: "swap",
+  fallback: ["sans-serif"],
+  weight: ["400"],
+});
+
+export interface ISignUpModalProps extends BaseHTMLAttributes<HTMLDivElement> {
+  container: HTMLElement;
+  propsState: {
+    onConfirmHandler?: () => void;
+    onCloseHandler?: () => void;
+  };
+}
+
+const SignUpModal = ({ container }: ISignUpModalProps) => {
+  const [isLoading] = useState(false);
+  return (
+    <AppModal
+      container={container}
+      className={classNames(
+        "!p-0",
+        "mx-0 lg:mx-6",
+        "w-full lg:w-[800px]",
+        "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
+        "lg:max-h-[80vh] lg:h-[auto]",
+        "absolute lg:relative",
+        "top-[30px] lg:top-0",
+        "left-0 lg:left-0",
+        "rounded-none lg:rounded-[20px]"
+      )}
+    >
+      <div className="flex w-full items-stretch">
+        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/sign-up-banner.png)] bg-right-top bg-size-[69%]">
+          <div
+            className={classNames(
+              "top-[24px] left-[38px] absolute text-[30px] text-Label-Primary",
+              rockSalt.className
+            )}
+          >
+            Welcome!
+          </div>
+        </div>
+        {isLoading ? (
+          <div className="flex flex-1 items-center justify-center min-h-[716px] max-h-[calc(100vh-200px)]">
+            <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
+              Loading...
+            </div>
+          </div>
+        ) : (
+          <div className="flex-1 flex-col justify-center items-center grow shrink  min-h-[716px]">
+            <RegisterForm />
+          </div>
+        )}
+      </div>
+    </AppModal>
+  );
+};
+
+export default SignUpModal;

@@ -1,0 +1,58 @@
+"use client";
+
+import DisplayCardList from "@/components/common/DisplayCardList";
+import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
+import Skeleton from "@/components/common/Skeleton";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useEffect, useState } from "react";
+import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
+// import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+
+const GenreHomeList = () => {
+  const dispatch = useAppDispatch();
+  const { contentGenreList } = useAppSelector((state) => state.content);
+  // const { getReadTime } = UseRecentlyContentRead();
+  const [isLoading, setIsLoading] = useState(false);
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(contentAsyncActions.getContentGenreList()).finally(() =>
+      setIsLoading(false)
+    );
+  }, [dispatch]);
+
+  console.log(contentGenreList);
+
+  return (
+    <Skeleton
+      loading={isLoading}
+      items={
+        <>
+          <GenreHomeListSkeleton />
+          <GenreHomeListSkeleton />
+        </>
+      }
+    >
+      {contentGenreList.map((genre) => (
+        <div
+          key={genre.id}
+          className="container max-w-7xl mx-auto px-5 mt-[60px]"
+        >
+          <div className="container max-w-7xl mx-auto mt-[60px]">
+            <DisplayCardListWrapper title={genre.name}>
+              <DisplayCardList
+                data={genre.displays.map((i) => ({
+                  imageUrl: i.content.imagePc,
+                  title: i.content.title,
+                  id: i.content.id,
+                }))}
+              />
+            </DisplayCardListWrapper>
+          </div>
+        </div>
+      ))}
+    </Skeleton>
+  );
+};
+
+export default GenreHomeList;

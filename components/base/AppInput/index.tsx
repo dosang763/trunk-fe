@@ -1,0 +1,148 @@
+"use client";
+
+import _ from "lodash";
+import React, { forwardRef, InputHTMLAttributes, useRef } from "react";
+import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form";
+import classNames from "classnames";
+import { mergeRef } from "@/utils/mergeRef";
+
+export type InputVariant = "contained" | "outlined" | "text";
+
+export interface AppInputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: React.ReactNode | string;
+  type?: InputHTMLAttributes<HTMLInputElement>["type"];
+  value?: string;
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  placeholder?: string;
+  error?:
+    | string
+    | FieldError
+    | Merge<FieldError, FieldErrorsImpl<Record<string, unknown>>>
+    | undefined;
+  maxLength?: number;
+  disabled?: boolean;
+  className?: string;
+  classNameLabel?: string;
+  classNameInput?: string;
+  renderPrefixInput?: React.ReactNode;
+  renderSuffixInput?: React.ReactNode;
+  bgColor?: string;
+  name?: string;
+  autoComplete?: string;
+
+  variant?: InputVariant;
+}
+
+const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
+  {
+    label,
+    type = "text",
+    value,
+    onChange,
+    placeholder,
+    maxLength,
+    error,
+    disabled,
+    className,
+    classNameLabel,
+    classNameInput,
+    renderPrefixInput,
+    renderSuffixInput,
+    bgColor = "white",
+    name,
+    variant = "contained",
+
+    required,
+    ...rest
+  },
+  ref
+) {
+  const genId = Math.random();
+  const innerRef = useRef<HTMLInputElement>(null);
+
+  const baseRef = mergeRef(ref, innerRef);
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    const trimmedValue = newValue.trimStart();
+    const e1 = _.clone(e);
+
+    if (onChange) {
+      e1.target.value = trimmedValue;
+      onChange(e1);
+    }
+  };
+
+  const inputClasses: {
+    [key in InputVariant]: string;
+  } = {
+    contained:
+      "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-transparent focus:border-transparent",
+    outlined:
+      "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
+    text: "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent",
+  };
+
+  return (
+    <div className={`w-full flex flex-col ${className}`}>
+      {label && (
+        <label
+          htmlFor={`${name}${genId}`}
+          className={classNames(
+            "text-sm leading-5 mb-2 normal-case text-neutral font-medium -tracking-wide",
+            classNameLabel
+          )}
+        >
+          {label} {required && <span className="text-error">*</span>}
+        </label>
+      )}
+      <span className={`relative grid grid-cols-1 rounded-[5px] ${bgColor}`}>
+        {renderPrefixInput && (
+          <span className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            {renderPrefixInput}
+          </span>
+        )}
+        <input
+          ref={baseRef}
+          id={`${name}${genId}`}
+          name={name}
+          type={type}
+          value={value}
+          maxLength={maxLength}
+          onChange={handleChange}
+          disabled={disabled}
+          autoComplete={rest.autoComplete || "off"}
+          placeholder={placeholder}
+          className={classNames(
+            "row-start-1 col-start-1",
+            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium ${bgColor} 
+              placeholder:text-secondary/60 border`,
+            inputClasses[variant],
+            {
+              "text-text-primary border-error focus:border-error": error,
+              "border-transparent":
+                (variant === "contained" || variant === "text") && !error,
+              "border-secondary/30 focus:border-primary2":
+                variant === "outlined" && !error,
+              "text-disabled bg-disabled/12 border-transparent": disabled,
+              "ps-10": renderPrefixInput,
+              "pr-10": renderSuffixInput,
+            },
+            classNameInput
+          )}
+          // required={required}
+          {...rest}
+        />
+        {renderSuffixInput && (
+          <span className="row-start-1 col-start-1 justify-self-end self-center pr-4">
+            {renderSuffixInput}
+          </span>
+        )}
+      </span>
+      {typeof error === "string" && (
+        <span className="mt-2 text-btn-sm text-error">{error}</span>
+      )}
+    </div>
+  );
+});
+
+export default AppInput;

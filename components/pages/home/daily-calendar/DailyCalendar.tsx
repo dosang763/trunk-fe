@@ -1,0 +1,74 @@
+"use client";
+
+import DisplayCardList, {
+  IDataCardItem,
+} from "@/components/common/DisplayCardList";
+import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
+import DayFilter from "./DayFilter";
+import { useEffect, useMemo } from "react";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
+import Skeleton from "@/components/common/Skeleton";
+import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
+import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+
+const DailyCalendar = () => {
+  const dispatch = useAppDispatch();
+  const { dayFilter, dailyCalendarPreview } = useAppSelector(
+    (state) => state.content
+  );
+  const { getReadTime } = UseRecentlyContentRead();
+  const contents = useMemo<IDataCardItem[]>(
+    () =>
+      dailyCalendarPreview && dailyCalendarPreview.contents
+        ? dailyCalendarPreview.contents?.map((item) => ({
+            imageUrl: item.imagePc,
+            title: item.title,
+            id: item.id,
+            totalEpisode: item.episodeCount,
+            readPageEpisode: getReadTime(item.id),
+          }))
+        : [],
+    [dailyCalendarPreview, getReadTime]
+  );
+
+  useEffect(() => {
+    dispatch(
+      contentAsyncActions.getDailyCalendar({
+        page: 1,
+        limit: 4,
+        key: dayFilter,
+      })
+    );
+  }, [dispatch, dayFilter]);
+
+  return (
+    <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
+      <DisplayCardListWrapper
+        title="Daily Calendar"
+        renderButtonRight={() => (
+          <DayFilter
+            selectedDay={dayFilter}
+            onSelectDay={(day) => dispatch(contentActions.setDay(day))}
+          />
+        )}
+      >
+        <Skeleton
+          loading={false}
+          items={
+            <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+              <DisplayEmptyItems lengthItem={4} className="h-[455px]" />
+            </div>
+          }
+        >
+          <DisplayCardList data={contents} />
+        </Skeleton>
+      </DisplayCardListWrapper>
+    </div>
+  );
+};
+
+export default DailyCalendar;

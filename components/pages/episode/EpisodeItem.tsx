@@ -1,0 +1,70 @@
+import LockWhite24Icon from "@/public/icons/lock-white24.svg";
+
+import Image from "next/image";
+
+interface EpisodeItemProps {
+  id: number;
+  imageUrl: string;
+  episodeNumber: string;
+  title: string;
+  paidType: string;
+  locked?: boolean;
+  isUp?: boolean;
+  onClick?: () => void;
+}
+
+const EpisodeItem = ({
+  id,
+  title,
+  episodeNumber,
+  imageUrl,
+  paidType = "FREE",
+  locked,
+  isUp,
+  onClick,
+}: EpisodeItemProps) => {
+  return (
+    <div
+      key={id}
+      className="border-t border-secondary/14 py-2 px-2.5 lg:px-0 flex flex-row hover:bg-tertiary/8 cursor-pointer"
+      onClick={onClick}
+    >
+      <div className="max-w-[90px] lg:max-w-[160px] h-[70px] lg:h-[125px] w-full relative rounded-base overflow-hidden">
+        <Image
+          src={imageUrl}
+          alt=""
+          fill
+          unoptimized
+          className="w-full h-full object-cover"
+        />
+        {locked && (
+          <div className="absolute top-0 left-0 w-full h-full bg-black/40 flex justify-center items-center">
+            <LockWhite24Icon />
+          </div>
+        )}
+      </div>
+      <div className="flex justify-between items-center w-full">
+        <div className="flex flex-col lg:flex-row justify-start items-start lg:items-center px-5 lg:px-0 gap-[5px] lg:gap-0">
+          <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold">
+            {episodeNumber}
+          </div>
+          <div className="px-0 lg:px-2.5">
+            {title}
+            {isUp && (
+              <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">
+                Up
+              </span>
+            )}
+          </div>
+        </div>
+        {paidType && (
+          <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60">
+            {paidType}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default EpisodeItem;

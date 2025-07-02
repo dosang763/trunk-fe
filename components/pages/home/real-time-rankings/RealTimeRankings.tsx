@@ -1,0 +1,42 @@
+"use client";
+
+import DisplayCardList from "@/components/common/DisplayCardList"; // IDataCardItem,
+import DisplayCardListWrapper from "../../../common/DisplayCardListWrapper";
+import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
+import Skeleton from "@/components/common/Skeleton";
+
+const RealTimeRankings = () => {
+  // const mockData: IDataCardItem[] = [
+  //   {
+  //     id: 1,
+  //     title: "Test",
+  //     imageUrl: "https://example.com/images/rain-pc.jpg",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Test",
+  //     imageUrl: "https://example.com/images/rain-pc.jpg",
+  //   },
+  // ];
+  return (
+    <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
+      <DisplayCardListWrapper
+        title="Real Time Rankings"
+        onClickButtonRight={() => {}}
+      >
+        <Skeleton
+          loading={true}
+          items={
+            <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+              <DisplayEmptyItems lengthItem={4} className="h-[455px]" />
+            </div>
+          }
+        >
+          <DisplayCardList data={[]} withTopRank />
+        </Skeleton>
+      </DisplayCardListWrapper>
+    </div>
+  );
+};
+
+export default RealTimeRankings;

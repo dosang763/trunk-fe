@@ -83,7 +83,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
   };
 
   return (
-    <div className={`w-full flex flex-col ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       {label && (
         <label
           htmlFor={`${name}${genId}`}

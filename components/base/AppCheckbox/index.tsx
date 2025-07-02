@@ -3,24 +3,42 @@
 import classNames from "classnames";
 import React from "react";
 
+type Size = "s" | "m" | "l";
 interface Props {
   checked?: boolean;
   disabled?: boolean;
   children?: React.ReactNode;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
+  classNameInput?: string;
+  size?: Size;
 }
 
-function AppCheckbox({ checked, children, onChange, className }: Props) {
+function AppCheckbox({
+  checked,
+  children,
+  onChange,
+  className,
+  classNameInput,
+  size = "m",
+}: Props) {
   return (
     <div className={classNames("inline-flex items-center", className)}>
-      <label className="flex items-center cursor-pointer ">
+      <label className="flex items-center cursor-pointer">
         <div className="relative flex">
           <input
             type="checkbox"
             checked={checked}
             onChange={onChange}
-            className="peer w-7 h-7 cursor-pointer transition-all appearance-none rounded border-2 border-secondary/30 checked:bg-primary checked:border-primary"
+            className={classNames(
+              "peer cursor-pointer transition-all appearance-none rounded border-2 border-secondary/30 checked:bg-primary checked:border-primary",
+              {
+                "w-7 h-7": size === "l",
+                "w-5 h-5": size === "m",
+                "w-3 h-3": size === "s",
+              },
+              classNameInput
+            )}
           />
           <span className="absolute text-secondary/18 peer-checked:text-white top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
             <svg

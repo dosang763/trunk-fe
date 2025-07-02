@@ -4,7 +4,7 @@ import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import classNames from "classnames";
 import Account from "./Account";
 import Subscription from "./Subscription";
@@ -16,7 +16,18 @@ import { authActions } from "@/stores/auth/authSlice";
 import MyLibrary from "./MyLibrary";
 import Gender from "./Gender";
 import Setting from "./Setting";
+import Link from "next/link";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+
+interface ExpandContextType {
+  isExpand: boolean;
+  setIsExpand: (value: boolean) => void;
+}
+const ExpandContext = createContext<ExpandContextType>({
+  isExpand: false,
+  setIsExpand: () => {},
+});
 
 const LoginLogout = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,66 +36,85 @@ const LoginLogout = () => {
   const dispatch = useAppDispatch();
   const { isAuth } = useAppSelector((state) => state.auth);
   const handleLogout = () => {
-    dispatch(authActions.logout());
-    dispatch(contentWatchedActions.resetContentWatched());
     setIsExpand(false);
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/confirm",
+        propsState: {
+          title: "Logout",
+          description: "Are you sure you want to log out?",
+          confirmText: "Logout",
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+          onConfirmHandler: () => {
+            dispatch(authActions.logout());
+            dispatch(contentWatchedActions.resetContentWatched());
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
+      })
+    );
   };
   useClickOutside([containerRef], () => {
     setIsExpand(false);
   });
 
   return (
-    <div ref={containerRef} className="relative">
-      {isAuth ? (
-        <div
-          className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-          onClick={() => setIsExpand(!isExpand)}
-        >
-          <GoogleIcon />
-        </div>
-      ) : (
-        <div
-          className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-          onClick={() => setIsExpand(!isExpand)}
-        >
-          <UserProfile1Icon />
-        </div>
-      )}
+    <ExpandContext.Provider value={{ isExpand, setIsExpand }}>
+      <div ref={containerRef} className="relative">
+        {isAuth ? (
+          <div
+            className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
+            onClick={() => setIsExpand(!isExpand)}
+          >
+            <GoogleIcon />
+          </div>
+        ) : (
+          <div
+            className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
+            onClick={() => setIsExpand(!isExpand)}
+          >
+            <UserProfile1Icon />
+          </div>
+        )}
 
-      {isExpand && (
-        <div
-          className={classNames(
-            "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
-            "min-w-[360px] flex flex-col gap-5",
-            "bg-white rounded-xl shadow-lg border border-secondary/60"
-          )}
-        >
-          <Account onClick={setIsExpand.bind(null, false)} />
-          <Subscription />
-          {isAuth && (
-            <>
-              <MyLibrary />
-              <Gender />
-            </>
-          )}
-          <LanguageSelect />
-          {isAuth && <Setting />}
-          <div className="h-px bg-secondary/18" />
-          <AccessibilityMore />
-          {isAuth && (
-            <>
-              <div className="h-px bg-secondary/18" />
-              <AppButton
-                variant="plain"
-                color="secondary"
-                className="font-bold text-base leading-[22px] text-primary2"
-                onClick={handleLogout}
-              >
-                Logout
-              </AppButton>
-            </>
-          )}
-          {/* <>
+        {isExpand && (
+          <div
+            className={classNames(
+              "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
+              "min-w-[360px] flex flex-col gap-5",
+              "bg-white rounded-xl shadow-lg border border-secondary/60"
+            )}
+          >
+            <Account onClick={setIsExpand.bind(null, false)} />
+            <Subscription />
+            {isAuth && (
+              <>
+                <Link href="/my-library" passHref>
+                  <MyLibrary />
+                </Link>
+                <Gender />
+              </>
+            )}
+            <LanguageSelect />
+            {isAuth && <Setting />}
+            <div className="h-px bg-secondary/18" />
+            <AccessibilityMore />
+            {isAuth && (
+              <>
+                <div className="h-px bg-secondary/18" />
+                <AppButton
+                  variant="plain"
+                  color="secondary"
+                  className="font-bold text-base leading-[22px] text-primary2"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </AppButton>
+              </>
+            )}
+            {/* <>
             <div className={classNames("flex flex-row gap-[10px] items-center w-full")}>
               {!userProfile?.social ? (
                 <div
@@ -149,10 +179,12 @@ const LoginLogout = () => {
               </div>
             </Button>
           </> */}
-        </div>
-      )}
-    </div>
+          </div>
+        )}
+      </div>
+    </ExpandContext.Provider>
   );
 };
 
 export default LoginLogout;
+export const useExpand = () => useContext(ExpandContext);

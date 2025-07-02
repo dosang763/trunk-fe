@@ -8,6 +8,7 @@ interface IDisplayCardListWrapperProps {
   onClickButtonRight?: () => void;
   renderButtonRight?: () => React.ReactNode;
   children?: React.ReactNode;
+  className?: string;
 }
 
 const DisplayCardListWrapper = ({
@@ -15,15 +16,20 @@ const DisplayCardListWrapper = ({
   onClickButtonRight,
   renderButtonRight,
   children,
+  className,
 }: IDisplayCardListWrapperProps) => {
   return (
     <>
       <div
-        className={classNames("flex justify-between  gap-2.5", {
-          "flex-col md:flex-row items-baseline md:items-center":
-            renderButtonRight,
-          "flex-row items-end md:items-center": !renderButtonRight,
-        })}
+        className={classNames(
+          "flex justify-between gap-2.5",
+          {
+            "flex-col md:flex-row items-baseline md:items-center":
+              renderButtonRight,
+            "flex-row items-end md:items-center": !renderButtonRight,
+          },
+          className
+        )}
       >
         <div>
           <div className="flex justify-start gap-[5px]">

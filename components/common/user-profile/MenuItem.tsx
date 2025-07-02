@@ -1,15 +1,19 @@
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 
-interface MenuItemProps {
+export interface MenuItemProps {
   title: string;
   icon: React.ReactNode;
   value?: string;
+  onHandleClick?: () => void;
 }
 
-const MenuItem = ({ icon, title, value }: MenuItemProps) => {
+const MenuItem = ({ icon, title, value, onHandleClick }: MenuItemProps) => {
   return (
-    <div className="flex flex-row items-center justify-between py-[5px] px-2.5">
-      <div className="flex flex-row items-center gap-2.5">
+    <div
+      className="flex flex-row items-center justify-between py-[5px] px-2.5"
+      onClick={onHandleClick}
+    >
+      <div className="flex flex-row items-center gap-2.5 cursor-pointer">
         {icon}
         <div>{title}</div>
       </div>
@@ -17,7 +21,10 @@ const MenuItem = ({ icon, title, value }: MenuItemProps) => {
         {value && (
           <div className="font-medium text-tiny leading-[130%]">{value}</div>
         )}
-        <ChevronRight24Icon className="cursor-pointer" />
+        <ChevronRight24Icon
+          className="cursor-pointer"
+          onClick={onHandleClick}
+        />
       </div>
     </div>
   );

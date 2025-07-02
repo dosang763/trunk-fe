@@ -1,8 +1,15 @@
 import Globe1Icon from "@/public/icons/globe-01.svg";
-import MenuItem from "./MenuItem";
+import MenuItem, { MenuItemProps } from "./MenuItem";
 
-const MyLibrary = () => {
-  return <MenuItem title="My Library" icon={<Globe1Icon />} />;
+type TMyLibraryProps = Partial<MenuItemProps>;
+const MyLibrary = ({ onHandleClick }: TMyLibraryProps) => {
+  return (
+    <MenuItem
+      title="My Library"
+      icon={<Globe1Icon />}
+      onHandleClick={onHandleClick}
+    />
+  );
 };
 
 export default MyLibrary;

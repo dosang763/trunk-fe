@@ -1,0 +1,83 @@
+import AppButton from "@/components/base/AppButton";
+import AppModal from "@/components/base/AppModal";
+import AppRadio from "@/components/base/AppRadio";
+
+export interface IFilterOption {
+  id: number;
+  label: string;
+  value: string | number | readonly string[];
+  name: string;
+}
+
+export interface IFilterOptionByModalProps {
+  container: HTMLElement;
+  propsState?: {
+    title: string;
+    list: IFilterOption[];
+    defaultChecked?: string;
+    onConfirmHandler?: () => void;
+    onCloseHandler?: () => void;
+  };
+}
+
+const FilterOptionByModal = ({
+  container,
+  propsState,
+}: IFilterOptionByModalProps) => {
+  const { list, title, defaultChecked, onCloseHandler, onConfirmHandler } =
+    propsState || {
+      list: [],
+      title: "Sort By",
+      defaultChecked: "",
+    };
+  return (
+    <AppModal
+      onCloseHandler={onCloseHandler}
+      container={container}
+      className="w-[405px] pt-12 pb-14 lg:px-10"
+    >
+      <div className="flex text-center w-full">
+        <div className="w-full">
+          <h2 className="leading-[130%] font-bold dark:text-white">{title}</h2>
+          <div className="mt-[30px] flex flex-col gap-4 mb-[50px]">
+            {list.length > 0 && (
+              <div className="flex flex-col gap-5">
+                {list.map((s, index) => (
+                  <AppRadio
+                    key={`${s.label}${index}`}
+                    name={s.name}
+                    value={s.value}
+                    defaultChecked={defaultChecked === s.value}
+                  >
+                    {s.label}
+                  </AppRadio>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="flex flex-row mt-[30px] text-base leading-[22px] font-[600] gap-2.5">
+            <AppButton
+              onClick={onCloseHandler}
+              variant="outlined"
+              color="tertiary"
+              size="m"
+            >
+              Cancel
+            </AppButton>
+            <AppButton
+              onClick={onConfirmHandler}
+              variant="contained"
+              color="primary"
+              size="m"
+              className="flex-1"
+            >
+              Apply
+            </AppButton>
+          </div>
+        </div>
+      </div>
+    </AppModal>
+  );
+};
+
+export default FilterOptionByModal;

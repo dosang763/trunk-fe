@@ -4,7 +4,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { IDataCardItem } from "./DisplayCardList";
 
-type ItemCardProps = IDataCardItem & {
+export type ItemCardProps = IDataCardItem & {
   className?: string;
 };
 const ItemCard = ({
@@ -28,10 +28,12 @@ const ItemCard = ({
     >
       <div className="w-full h-[455px] relative rounded-[inherit] border border-black/6">
         <Image
-          src={imageUrl}
+          src={imageUrl || ""}
           alt=""
           fill
-          // unoptimized
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          unoptimized
+          priority
           className="w-full h-full object-cover rounded-base overflow-hidden"
         />
         {(isNew || isPopular) && (

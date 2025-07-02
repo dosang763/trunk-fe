@@ -14,6 +14,13 @@ import ForgotPasswordModal, {
 import SubscriptionModal, {
   ISubscriptionModalProps,
 } from "@/components/common/modals/SubscriptionModal";
+import FilterOptionByModal, {
+  IFilterOption,
+  IFilterOptionByModalProps,
+} from "@/components/common/modals/FilterOptionByModal";
+import ConfirmModal, {
+  IConfirmModalProps,
+} from "@/components/common/modals/ConfirmModal";
 
 export const MODALS = [
   "popup/login",
@@ -21,6 +28,8 @@ export const MODALS = [
   "popup/forgot-password",
   "popup/verification-email",
   "popup/subscription",
+  "popup/filter-option-by",
+  "popup/confirm",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -83,7 +92,6 @@ class Modal implements IModal {
           },
         });
       }
-
       case "popup/sign-up": {
         return React.createElement<ISignUpModalProps>(SignUpModal, {
           container,
@@ -93,7 +101,6 @@ class Modal implements IModal {
           },
         });
       }
-
       case "popup/verification-email": {
         return React.createElement<IVerificationEmailModalProps>(
           VerificationEmailModal,
@@ -105,7 +112,6 @@ class Modal implements IModal {
           }
         );
       }
-
       case "popup/forgot-password": {
         return React.createElement<IForgotPasswordModalProps>(
           ForgotPasswordModal,
@@ -118,12 +124,39 @@ class Modal implements IModal {
           }
         );
       }
-
       case "popup/subscription": {
         return React.createElement<ISubscriptionModalProps>(SubscriptionModal, {
           container,
           propsState: this._propsState as {
             email: string;
+          },
+        });
+      }
+      case "popup/filter-option-by": {
+        return React.createElement<IFilterOptionByModalProps>(
+          FilterOptionByModal,
+          {
+            container,
+            propsState: this._propsState as {
+              list: IFilterOption[];
+              title: string;
+              defaultChecked?: string;
+              onConfirmHandler?: () => void;
+              onCloseHandler?: () => void;
+            },
+          }
+        );
+      }
+      case "popup/confirm": {
+        return React.createElement<IConfirmModalProps>(ConfirmModal, {
+          container,
+          propsState: this._propsState as {
+            title: string;
+            description: string;
+            cancelText?: string;
+            confirmText?: string;
+            onConfirmHandler?: () => void;
+            onCloseHandler?: () => void;
           },
         });
       }

@@ -73,7 +73,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       await dispatch(authAsyncActions.login(data)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
       dispatch(authAsyncActions.fetchProfile({ email: data.email }));
-
+      // dispatch(contentWatchedActions.resetContentWatched());
       //Update contentWatched
       dispatch(contentAsyncActions.getRecentlyWatched())
         .unwrap()
@@ -184,7 +184,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               error={errors.password?.message}
             />
 
-            <AppCheckbox className="mt-5">Keep me logged in</AppCheckbox>
+            <AppCheckbox className="mt-5" size="l">
+              Keep me logged in
+            </AppCheckbox>
 
             {errorSignIn && (
               <span className="mt-1 text-base leading-5 text-error">

@@ -140,6 +140,7 @@ class Modal implements IModal {
             propsState: this._propsState as {
               list: IFilterOption[];
               title: string;
+              checked: IFilterOption["value"];
               defaultChecked?: string;
               onConfirmHandler?: () => void;
               onCloseHandler?: () => void;

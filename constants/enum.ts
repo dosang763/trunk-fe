@@ -76,7 +76,8 @@ export enum BACKGROUND_COLOR {
 export enum SORT_BY {
   LATEST = "latest",
   UPDATED = "updated",
-  TITLE = "title",
+  TITLE_AZ = "title-asc",
+  TITLE_ZA = "title-desc",
 }
 
 export enum SORT_DIRECTION {

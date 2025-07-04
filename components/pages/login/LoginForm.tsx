@@ -14,12 +14,11 @@ import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { IErrorResponse } from "@/services/type";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
 import {
-  contentWatchedActions,
-  IContentInfo,
+  contentWatchedAsyncActions,
   IContentWatched,
 } from "@/stores/content/contentWatchedSlice";
+import { IContent } from "@/services/content/types/Content.type";
 
 type FormData = {
   email: string;
@@ -59,7 +58,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
-    .map((i: { idsEpisodeRead: number[]; contentInfo?: IContentInfo }) =>
+    .map((i: { idsEpisodeRead: number[]; contentInfo?: IContent }) =>
       [...i.idsEpisodeRead].map((id) => ({
         contentId: i.contentInfo?.id as number,
         episodeId: id,
@@ -73,28 +72,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       await dispatch(authAsyncActions.login(data)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
       dispatch(authAsyncActions.fetchProfile({ email: data.email }));
-      // dispatch(contentWatchedActions.resetContentWatched());
       //Update contentWatched
-      dispatch(contentAsyncActions.getRecentlyWatched())
-        .unwrap()
-        .then((res) => {
-          dispatch(
-            contentWatchedActions.setMultiContent(
-              res.map((i) => ({
-                contentId: i.content.id,
-                episodeId: i.episode.id,
-                contentInfo: {
-                  id: i.content.id,
-                  title: i.content.title,
-                  imagePc: i.content.imagePc,
-                },
-              }))
-            )
-          );
-        });
+      dispatch(contentWatchedAsyncActions.getRecentlyWatched());
       if (contentWatched.length > 0)
         dispatch(
-          contentAsyncActions.saveRecentlyWatched({
+          contentWatchedAsyncActions.saveRecentlyWatched({
             contentIds: contentWatched,
           })
         );
@@ -148,6 +130,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               variant="outlined"
               placeholder="Enter your Email"
               required
+              autoFocus
               {...register("email", {
                 required: "This field is required",
                 pattern: {

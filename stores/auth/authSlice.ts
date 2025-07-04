@@ -101,8 +101,6 @@ const _logout: CaseReducer<TAuthState> = (state) => {
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
-
-  //
 };
 
 // const _resetLoadingResetPassword: CaseReducer<TAuthState> = (state) => {

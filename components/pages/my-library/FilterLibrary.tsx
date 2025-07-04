@@ -1,0 +1,157 @@
+"use client";
+
+import Search24Icon from "@/public/icons/search1.svg";
+import Search18Icon from "@/public/icons/search18.svg";
+import ArrowFillDown24Icon from "@/public/icons/Arrow-Fill-Down24.svg";
+
+import AppButton from "@/components/base/AppButton";
+import AppCheckbox from "@/components/base/AppCheckbox";
+import AppInput from "@/components/base/AppInput";
+import classNames from "classnames";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { SORT_BY } from "@/constants/enum";
+import { sortByList } from "./helper";
+import { useMemo } from "react";
+import { contentActions } from "@/stores/content/contentSlice";
+import { IParamsRecentlyRead } from "@/services/content/ContentService.type";
+
+interface FilterLibraryProps {
+  isChecked?: boolean;
+  isEditLibrary?: boolean;
+  selected: IParamsRecentlyRead[];
+  total?: number;
+  setIsEditLibrary?: (value: boolean) => void;
+  onHandleCheckAll?: (value: boolean) => void;
+  onHandleCancel?: () => void;
+  onHandleDelete?: () => void;
+  onHandleEditLibrary?: () => void;
+}
+
+const FilterLibrary = ({
+  isChecked,
+  isEditLibrary,
+  selected = [],
+  total = 0,
+  onHandleCheckAll,
+  onHandleCancel,
+  onHandleDelete,
+  onHandleEditLibrary,
+}: FilterLibraryProps) => {
+  const dispatch = useAppDispatch();
+  const { sortBy } = useAppSelector((state) => state.content);
+
+  const sortName = useMemo(
+    () => sortByList.find((i) => i.value === sortBy)?.label,
+    [sortBy]
+  );
+
+  const onHandleClickSortBy = () => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/filter-option-by",
+        propsState: {
+          title: "Sort By",
+          list: sortByList,
+          checked: sortBy,
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+          onConfirmHandler: (value: string) => {
+            dispatch(contentActions.setSortBy(value as SORT_BY));
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
+      })
+    );
+  };
+  return (
+    <>
+      {isEditLibrary ? (
+        <div className="flex flex-row items-center justify-between py-1 mt-3.5">
+          <div className="flex flex-row items-center gap-3.5">
+            <AppCheckbox
+              className=""
+              size="l"
+              checked={isChecked}
+              onChange={(e) => {
+                onHandleCheckAll?.(e.target.checked);
+              }}
+            />
+            <div className="inline-block">
+              <span
+                className={classNames("text-base leading-[22px] font-bold", {
+                  "text-error": selected.length > 0,
+                })}
+              >
+                {selected.length}
+              </span>
+              <span className="hidden sm:inline ml-1 text-secondary/60 text-base">
+                Title Selected
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-row gap-1">
+            <AppButton
+              variant="outlined"
+              color="tertiary"
+              size="s"
+              className="w-[124px] transition-none"
+              onClick={onHandleCancel}
+            >
+              Cancel
+            </AppButton>
+            <AppButton
+              variant="contained"
+              color="primary"
+              size="s"
+              className="w-[124px] transition-none"
+              onClick={onHandleDelete}
+            >
+              Delete
+            </AppButton>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-row items-center justify-between py-1 mt-3.5">
+          <div className="text-sm font-bold">All ({total})</div>
+          <div className="flex flex-row gap-1">
+            <AppInput
+              variant="outlined"
+              className="bg-tertiary/8 ml-auto w-[42px] focus-within:w-full sm:max-w-full sm:w-full sm:focus-within:max-w-[300px] transition-all duration-100 ease-in-out overflow-hidden"
+              classNamePrefixInput="not-sm:pl-2.5"
+              placeholder="Search Titles"
+              renderPrefixInput={
+                <>
+                  <Search24Icon className="hidden sm:block text-secondary/60" />
+                  <Search18Icon className="block sm:hidden text-secondary/60" />
+                </>
+              }
+            />
+            <AppButton
+              variant="outlined"
+              color="tertiary"
+              size="s"
+              className="min-w-[120px] transition-none justify-between!"
+              onClick={onHandleClickSortBy}
+            >
+              <span>{sortName}</span>
+              <ArrowFillDown24Icon />
+            </AppButton>
+            <AppButton
+              variant="outlined"
+              color="tertiary"
+              size="s"
+              className="min-w-[64px] transition-none"
+              onClick={onHandleEditLibrary}
+            >
+              Edit
+            </AppButton>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default FilterLibrary;

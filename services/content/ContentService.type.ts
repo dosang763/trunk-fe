@@ -10,7 +10,7 @@ import {
 } from "@/constants/enum";
 import { IMetaPage, IResponseData, TRequestPage } from "../type";
 import { IEpisode } from "./types/Episode.type";
-import { IContent as IContentRecentlyWatched } from "./types/Content.type";
+import { IContent } from "./types/Content.type";
 import { IContentWatched } from "@/stores/content/contentWatchedSlice";
 
 export type TReqContentBanner = {
@@ -21,11 +21,11 @@ export type IReqDailyCalendar = Partial<TRequestPage> & {
   key: EDAYS | string;
 };
 
-export interface IContent extends IMetaPage {
+export interface IContentData extends IMetaPage {
   contents: IDataContent[];
 }
 
-export type TResContentDailyCalendar = IResponseData<IContent>;
+export type TResContentDailyCalendar = IResponseData<IContentData>;
 
 export interface IDataContent {
   id: number;
@@ -82,7 +82,7 @@ export type IReqContentClassification = Partial<TRequestPage> & {
   genreId?: number;
 };
 
-export type TResContentClassification = IResponseData<IContent>;
+export type TResContentClassification = IResponseData<IContentData>;
 
 export interface IDisplayBanner {
   id: number;
@@ -128,11 +128,19 @@ export interface IRecentlyWatched {
   status: string;
   lastUpdateTime: string;
   episode: Omit<IEpisode, "content" | "images">;
-  content: IContentRecentlyWatched;
+  content: IContent;
 }
 
 export type TResRecentlyWatched = IResponseData<IRecentlyWatched[]>;
 
 export interface IReqSaveRecentlyWatched {
   contentIds: IContentWatched[];
+}
+
+export interface IParamsRecentlyRead {
+  contentId: number;
+  episodeId: number;
+}
+export interface IReqDeleteRecentlyReads {
+  contentIds: IParamsRecentlyRead[];
 }

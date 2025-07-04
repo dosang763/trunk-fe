@@ -1,24 +1,30 @@
-import { CaseReducer, createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-export interface IContentInfo {
-  id: number;
-  title: string;
-  imagePc: string;
-}
+import { ContentService } from "@/services/content/ContentService";
+import {
+  IReqRecentlyWatched,
+  IReqSaveRecentlyWatched,
+} from "@/services/content/ContentService.type";
+import { IContent } from "@/services/content/types/Content.type";
+import {
+  CaseReducer,
+  createAsyncThunk,
+  createSlice,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
 
 export interface IContentWatched {
   contentId: number;
   episodeId: number;
-  contentInfo?: IContentInfo;
+  contentInfo?: IContent;
 }
 
 export interface IContentWatchedView {
   [key: number]: {
-    idsEpisodeRead: number[];
+    idsEpisodeRead?: number[];
     lastReadEpisode?: IContentWatched;
     nextEpisodeId?: number;
-    contentInfo?: IContentInfo;
-  };
+    contentInfo?: IContent;
+  } | null;
 }
 
 export type TContentWatchedState = {
@@ -42,7 +48,10 @@ function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
       contentInfo,
     };
   } else {
-    if (!existing.idsEpisodeRead.includes(episodeId)) {
+    if (
+      existing.idsEpisodeRead &&
+      !existing.idsEpisodeRead.includes(episodeId)
+    ) {
       existing.idsEpisodeRead.push(episodeId);
     }
     existing.lastReadEpisode = item;
@@ -54,23 +63,6 @@ const _setSingleContent: CaseReducer<
   PayloadAction<IContentWatched>
 > = (state, action) => {
   updateWatchedItem(state, action.payload);
-  // const { contentId, episodeId } = action.payload;
-
-  // const existingContent = state.contentWatchedView?.[contentId];
-
-  // if (!existingContent) {
-  //   state.contentWatchedView[contentId] = {
-  //     idsEpisodeRead: [action.payload.episodeId],
-  //     lastReadEpisode: action.payload,
-  //     contentInfo: action.payload.contentInfo,
-  //   };
-  // } else {
-  //   const { idsEpisodeRead } = existingContent;
-  //   if (!idsEpisodeRead.includes(episodeId)) {
-  //     idsEpisodeRead.push(episodeId);
-  //   }
-  //   existingContent.lastReadEpisode = action.payload;
-  // }
 };
 const _setMultiContent: CaseReducer<
   TContentWatchedState,
@@ -83,20 +75,40 @@ const _resetContentWatched: CaseReducer<TContentWatchedState> = (state) => {
   state.contentWatched = [];
   state.contentWatchedView = {};
 };
-// const getDailyCalendar = createAsyncThunk(
-//   "content/getDailyCalendar",
-//   async (options: IReqDailyCalendar, { rejectWithValue }) => {
-//     try {
-//       const response = await ContentService.getDailyCalendar(options);
-//       return response.data.data;
-//     } catch (err) {
-//       if (err instanceof AxiosError) {
-//         return rejectWithValue(err.response?.data);
-//       }
-//       return rejectWithValue(err);
-//     }
-//   }
-// );
+const _removeContentWatched: CaseReducer<
+  TContentWatchedState,
+  PayloadAction<number>
+> = (state, action) => {
+  delete state.contentWatchedView[action.payload];
+};
+
+const getRecentlyWatched = createAsyncThunk(
+  "content/getRecentlyWatched",
+  async (options: IReqRecentlyWatched | undefined, { rejectWithValue }) => {
+    try {
+      const response = await ContentService.getRecentlyWatched(options);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const saveRecentlyWatched = createAsyncThunk(
+  "content/saveRecentlyWatched",
+  async (options: IReqSaveRecentlyWatched, { rejectWithValue }) => {
+    try {
+      await ContentService.saveRecentlyWatched(options);
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 
 const contentWatchedSlice = createSlice({
   name: "contentWatchedSlice",
@@ -105,15 +117,29 @@ const contentWatchedSlice = createSlice({
     setSingleContent: _setSingleContent,
     resetContentWatched: _resetContentWatched,
     setMultiContent: _setMultiContent,
+    removeContentWatched: _removeContentWatched,
   },
-  extraReducers: () => {
-    // builder
-    //   .addCase(getDailyCalendar.pending, () => {})
-    //   .addCase(getDailyCalendar.fulfilled, (state, action) => {
-    //     state.dailyCalendar = action.payload;
-    //     state.dailyCalendarPreview = action.payload.contents?.[0];
-    //   })
-    //   .addCase(getDailyCalendar.rejected, () => {});
+  extraReducers: (builder) => {
+    builder
+      .addCase(getRecentlyWatched.pending, () => {})
+      .addCase(getRecentlyWatched.fulfilled, (state, action) => {
+        const data = action.payload.map((i) => ({
+          contentId: i.content.id,
+          episodeId: i.episode.id,
+          contentInfo: i.content,
+          // contentInfo: {
+          //   id: i.content.id,
+          //   title: i.content.title,
+          //   imagePc: i.content.imagePc,
+          // },
+        }));
+        data.forEach((item) => updateWatchedItem(state, item));
+      })
+      .addCase(getRecentlyWatched.rejected, () => {});
+    builder
+      .addCase(saveRecentlyWatched.pending, () => {})
+      .addCase(saveRecentlyWatched.fulfilled, () => {})
+      .addCase(saveRecentlyWatched.rejected, () => {});
   },
 });
 
@@ -121,7 +147,8 @@ const { reducer, actions } = contentWatchedSlice;
 
 export const contentWatchedActions = actions;
 export const contentWatchedAsyncActions = {
-  // getDailyCalendar,
+  getRecentlyWatched,
+  saveRecentlyWatched,
 };
 
 export default reducer;

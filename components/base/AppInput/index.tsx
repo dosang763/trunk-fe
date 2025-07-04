@@ -23,7 +23,9 @@ export interface AppInputProps extends InputHTMLAttributes<HTMLInputElement> {
   disabled?: boolean;
   className?: string;
   classNameLabel?: string;
+  classNameRoot?: string;
   classNameInput?: string;
+  classNamePrefixInput?: string;
   renderPrefixInput?: React.ReactNode;
   renderSuffixInput?: React.ReactNode;
   bgColor?: string;
@@ -44,8 +46,10 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
     error,
     disabled,
     className,
+    classNameRoot = "",
     classNameLabel,
     classNameInput,
+    classNamePrefixInput,
     renderPrefixInput,
     renderSuffixInput,
     bgColor = "white",
@@ -83,7 +87,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
   };
 
   return (
-    <div className={`flex flex-col ${className}`}>
+    <div className={`flex flex-col ${classNameRoot}`}>
       {label && (
         <label
           htmlFor={`${name}${genId}`}
@@ -95,9 +99,27 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           {label} {required && <span className="text-error">*</span>}
         </label>
       )}
-      <span className={`relative grid grid-cols-1 rounded-[5px] ${bgColor}`}>
+      <span
+        className={classNames(
+          "relative grid grid-cols-1 rounded-[5px] border",
+          bgColor,
+          {
+            "border-transparent":
+              ((variant === "contained" || variant === "text") && !error) ||
+              disabled,
+            "border-secondary/30 focus-within:border-primary2":
+              variant === "outlined" && !error,
+          },
+          className
+        )}
+      >
         {renderPrefixInput && (
-          <span className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <span
+            className={classNames(
+              "absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none",
+              classNamePrefixInput
+            )}
+          >
             {renderPrefixInput}
           </span>
         )}
@@ -115,15 +137,11 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           className={classNames(
             "row-start-1 col-start-1",
             `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium ${bgColor} 
-              placeholder:text-secondary/60 border`,
+              placeholder:text-secondary/60`,
             inputClasses[variant],
             {
               "text-text-primary border-error focus:border-error": error,
-              "border-transparent":
-                (variant === "contained" || variant === "text") && !error,
-              "border-secondary/30 focus:border-primary2":
-                variant === "outlined" && !error,
-              "text-disabled bg-disabled/12 border-transparent": disabled,
+              "text-disabled bg-disabled/12": disabled,
               "ps-10": renderPrefixInput,
               "pr-10": renderSuffixInput,
             },

@@ -22,7 +22,7 @@ export default function Header({
             sticky: bAlwaysOnTop,
             "top-0": bAlwaysOnTop,
           },
-          "h-[60px] lg:h-[70px] flex flex-row items-center justify-between px-8",
+          "h-[60px] lg:h-[70px] flex flex-row items-center justify-between px-5 sm:px-8",
           "bg-primary2 dark:bg-Dark-BG-Primary transition-colors",
           className
         )}

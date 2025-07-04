@@ -5,7 +5,7 @@ import {
   configureStore,
 } from "@reduxjs/toolkit";
 import storage from "redux-persist/lib/storage"; // defaults to localStorage for web
-import info from "./info/infoSlice";
+import profile from "./profile/profileSlice";
 import modal from "./modal/modalSlice";
 import accessibility from "./accessibility/accessibilitySlice";
 import auth from "./auth/authSlice";
@@ -14,16 +14,16 @@ import contentWatched from "./content/contentWatchedSlice";
 import {
   persistReducer,
   persistStore,
-  FLUSH,
-  REHYDRATE,
-  PAUSE,
-  PERSIST,
-  PURGE,
-  REGISTER,
+  // FLUSH,
+  // REHYDRATE,
+  // PAUSE,
+  // PERSIST,
+  // PURGE,
+  // REGISTER,
 } from "redux-persist";
 
 const rootReducer = combineReducers({
-  info,
+  profile,
   auth,
   modal,
   accessibility,
@@ -42,9 +42,10 @@ export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      },
+      // serializableCheck: {
+      //   ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      // },
+      serializableCheck: false,
     }),
 });
 

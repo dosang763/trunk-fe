@@ -2,6 +2,7 @@
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
 import GoogleIcon from "@/public/icons/google.svg";
+import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { createContext, useContext, useRef, useState } from "react";
@@ -19,6 +20,8 @@ import Setting from "./Setting";
 import Link from "next/link";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { useRouter } from "next/navigation";
+import MyAccount from "./MyAccount";
 
 interface ExpandContextType {
   isExpand: boolean;
@@ -30,11 +33,14 @@ const ExpandContext = createContext<ExpandContextType>({
 });
 
 const LoginLogout = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isExpand, setIsExpand] = useState(false);
-
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const { isAuth } = useAppSelector((state) => state.auth);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const container2Ref = useRef<HTMLDivElement>(null);
+  const [isExpand, setIsExpand] = useState(false);
+
   const handleLogout = () => {
     setIsExpand(false);
     dispatch(
@@ -51,14 +57,60 @@ const LoginLogout = () => {
             dispatch(authActions.logout());
             dispatch(contentWatchedActions.resetContentWatched());
             dispatch(modalSliceActions.shiftFromQueue());
+            router.push("/");
           },
         },
       })
     );
   };
-  useClickOutside([containerRef], () => {
+  useClickOutside([containerRef, container2Ref], () => {
     setIsExpand(false);
   });
+
+  const Menu = () => {
+    return (
+      <>
+        <Account onClick={setIsExpand.bind(null, false)} />
+        <Subscription />
+        {isAuth && (
+          <>
+            <Link
+              href="/my-library"
+              passHref
+              onClick={() => setIsExpand(false)}
+            >
+              <MyLibrary />
+            </Link>
+            <Link
+              href="/my-account"
+              passHref
+              onClick={() => setIsExpand(false)}
+            >
+              <MyAccount />
+            </Link>
+            <Gender />
+          </>
+        )}
+        <LanguageSelect />
+        {isAuth && <Setting />}
+        <div className="h-px bg-secondary/18" />
+        <AccessibilityMore />
+        {isAuth && (
+          <>
+            <div className="h-px bg-secondary/18" />
+            <AppButton
+              variant="plain"
+              color="secondary"
+              className="font-bold text-base leading-[22px] text-primary2"
+              onClick={handleLogout}
+            >
+              Logout
+            </AppButton>
+          </>
+        )}
+      </>
+    );
+  };
 
   return (
     <ExpandContext.Provider value={{ isExpand, setIsExpand }}>
@@ -83,104 +135,43 @@ const LoginLogout = () => {
           <div
             className={classNames(
               "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
-              "min-w-[360px] flex flex-col gap-5",
-              "bg-white rounded-xl shadow-lg border border-secondary/60"
+              "min-w-[360px] flex-col gap-5",
+              "bg-white rounded-xl shadow-lg border border-secondary/60",
+              "hidden sm:flex"
             )}
           >
-            <Account onClick={setIsExpand.bind(null, false)} />
-            <Subscription />
-            {isAuth && (
-              <>
-                <Link href="/my-library" passHref>
-                  <MyLibrary />
-                </Link>
-                <Gender />
-              </>
-            )}
-            <LanguageSelect />
-            {isAuth && <Setting />}
-            <div className="h-px bg-secondary/18" />
-            <AccessibilityMore />
-            {isAuth && (
-              <>
-                <div className="h-px bg-secondary/18" />
-                <AppButton
-                  variant="plain"
-                  color="secondary"
-                  className="font-bold text-base leading-[22px] text-primary2"
-                  onClick={handleLogout}
-                >
-                  Logout
-                </AppButton>
-              </>
-            )}
-            {/* <>
-            <div className={classNames("flex flex-row gap-[10px] items-center w-full")}>
-              {!userProfile?.social ? (
-                <div
-                  className={classNames(
-                    "flex justify-center items-center bg-black/70 rounded-[50%]",
-                    "w-[27px] h-[27px] text-base font-semibold text-white"
-                  )}
-                >
-                  {userProfile && <p>{userProfile.email.slice(0, 1).toUpperCase()}</p>}
-                </div>
-              ) : (
-                <>{iconSocial && <div className={iconSocial.class}>{iconSocial.icon}</div>}</>
-              )}
-              <div
-                className={classNames(
-                  "text-base font-semibold text-center dark:text-white flex items-center",
-                  "max-w-[300px] whitespace-nowrap text-ellipsis overflow-hidden"
-                )}
-              >
-                {userProfile?.email || (userProfile?.social && userProfile?.social.socialId)}
-              </div>
-            </div>
-            <div
-              className={classNames(
-                "mt-[10px] border dark:border-white/10 rounded-lg w-[285px] dark:text-white font-semibold",
-                bOnMainMenu && "!w-full"
-              )}
-            >
-              <div className="flex justify-between items-center h-10 px-4">
-                <div className="flex items-center">
-                  <div className="w-4 h-4 min-w-[16px] min-h-[16px] mr-1">
-                    <SGTIcon />
-                  </div>
-                  FLKZ
-                </div>
-                <div className="whitespace-nowrap text-ellipsis overflow-hidden max-w-[calc((100%-90px))]">
-                  {formatIntBalance(userProfile?.GTAvailable, 4)}
-                </div>
-              </div>
-              <hr className="dark:border-white/10" />
-              <div className="flex justify-between items-center h-10 px-4">
-                <div className="flex items-center">
-                  <div className="w-4 h-4 min-w-[16px] min-h-[16px] mr-1">
-                    <SRTIcon />
-                  </div>
-                  EP
-                </div>
-                <div className="whitespace-nowrap text-ellipsis overflow-hidden max-w-[calc((100%-90px))]">
-                  {formatIntBalance(userProfile?.RTAvailable, 4)}
-                </div>
-              </div>
-            </div>
-            <Button
-              className={classNames("contained-secondary mt-[10px] !w-full")}
-              onClick={handleOnLogoutBtnClicked}
-            >
-              <div className="text-base leading-[22px] font-semibold pr-2">
-                {lang["button/log-out"]}
-              </div>
-              <div className="w-icon h-[18px] grow-0 shrink-0">
-                <LogoutIcon />
-              </div>
-            </Button>
-          </> */}
+            <Menu />
           </div>
         )}
+      </div>
+      <div
+        ref={container2Ref}
+        className={classNames("fixed top-0 left-0 w-full h-full bg-white", {
+          hidden: !isExpand,
+          "block sm:hidden": isExpand,
+        })}
+      >
+        <div className="mt-[30px] mb-5 px-5 ml-auto">
+          <div
+            className={classNames(
+              "ml-auto",
+              "w-[30px] h-[30px] rounded-[8px]",
+              "flex items-center justify-center cursor-pointer",
+              "bg-tertiary/12 dark:bg-Dark-Fills-Tertiary"
+            )}
+            onClick={() => setIsExpand(!isExpand)}
+          >
+            <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary" />
+          </div>
+        </div>
+        <div
+          className={classNames(
+            "pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
+            "min-w-[360px] flex flex-col gap-5"
+          )}
+        >
+          <Menu />
+        </div>
       </div>
     </ExpandContext.Provider>
   );

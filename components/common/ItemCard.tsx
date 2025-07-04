@@ -26,7 +26,7 @@ const ItemCard = ({
         className
       )}
     >
-      <div className="w-full h-[455px] relative rounded-[inherit] border border-black/6">
+      <div className="w-full h-[230px] sm:h-[455px] relative rounded-[inherit] border border-black/6">
         <Image
           src={imageUrl || ""}
           alt=""

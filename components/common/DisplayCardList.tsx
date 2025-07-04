@@ -34,7 +34,7 @@ const DisplayCardList = ({
   const iterationsLength =
     itemLength - list.length > 0 ? itemLength - list.length : 0;
   return (
-    <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px]">
+    <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px]">
       {list.map((item, index) => (
         <Link href={`/episode/${item.id}`} passHref key={index}>
           <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} />
@@ -43,7 +43,7 @@ const DisplayCardList = ({
       {iterationsLength > 0 && (
         <DisplayEmptyItems
           lengthItem={iterationsLength}
-          className="h-[455px]"
+          className="h-[230px] sm:h-[455px]"
         />
       )}
     </div>

@@ -3,11 +3,14 @@
 import ComicsListHome from "@/components/pages/home/recently-read/ComicsListHome";
 import { useAppSelector } from "@/stores/hook";
 import { IDataRecentlyItem } from "./DisplayItem";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+  const [isUnderSm] = useWindowResizeMobile(640);
+
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView).map(
     (i) => {
       return {
@@ -23,7 +26,7 @@ const RecentlyRead = () => {
         list={list}
         title="Recently Read"
         iconUrl=""
-        itemLength={7}
+        itemLength={isUnderSm ? 2 : 7}
         onHandleClick={() => {}}
       />
     </div>

@@ -9,8 +9,8 @@ const UseRecentlyContentRead = () => {
   );
   const getReadTime = useCallback(
     (id: number) => {
-      const a = contentWatchedView[id];
-      return a?.idsEpisodeRead.length;
+      const info = contentWatchedView[id];
+      return info?.idsEpisodeRead && info?.idsEpisodeRead.length;
     },
     [contentWatchedView]
   );

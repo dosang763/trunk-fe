@@ -8,15 +8,16 @@ import { AxiosError } from "axios";
 import { DAYList } from "@/constants/const";
 import {
   IContentContent,
-  IContent,
   IReqContentClassification,
   IReqDailyCalendar,
   IDataContent,
+  IContentData,
   IReqRecentlyWatched,
-  IReqSaveRecentlyWatched,
+  IRecentlyWatched,
+  IReqDeleteRecentlyReads,
 } from "@/services/content/ContentService.type";
 import { ContentService } from "@/services/content/ContentService";
-import { EDAYS, SETTING_KEY } from "@/constants/enum";
+import { EDAYS, SETTING_KEY, SORT_BY } from "@/constants/enum";
 import { IGenreContent } from "@/services/content/types/GenreList.type";
 import {
   IEpisode,
@@ -28,7 +29,7 @@ import {
 } from "@/services/content/types/ContentDetail.type";
 
 export type TAuthState = {
-  dailyCalendar?: IContent;
+  dailyCalendar?: IContentData;
   dailyCalendarPreview?: IDataContent;
   dayFilter: EDAYS | string;
 
@@ -41,7 +42,9 @@ export type TAuthState = {
   episodeDetailFilter?: string;
   episodeRecentlyRead?: IEpisode;
 
+  sortBy: SORT_BY;
   contentDetail?: IContentDetail;
+  contentRecentlyReads: IRecentlyWatched[];
 };
 
 const initialState: TAuthState = {
@@ -52,6 +55,8 @@ const initialState: TAuthState = {
   contentCompletedPreview: [],
   contentGenreList: [],
   episodeRecentlyRead: undefined,
+  contentRecentlyReads: [],
+  sortBy: SORT_BY.LATEST,
 };
 
 const _setDay: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -59,6 +64,14 @@ const _setDay: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
   action
 ) => {
   state.dayFilter = action.payload || state.dayFilter;
+};
+const _setSortBy: CaseReducer<TAuthState, PayloadAction<SORT_BY>> = (
+  state,
+  action
+) => {
+  console.log(action.payload);
+
+  state.sortBy = action.payload;
 };
 const _resetEpisodeDetail: CaseReducer<TAuthState> = (state) => {
   state.episodeDetail = undefined;
@@ -75,33 +88,6 @@ const getDailyCalendar = createAsyncThunk(
     try {
       const response = await ContentService.getDailyCalendar(options);
       return response.data.data;
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        return rejectWithValue(err.response?.data);
-      }
-      return rejectWithValue(err);
-    }
-  }
-);
-const getRecentlyWatched = createAsyncThunk(
-  "content/getRecentlyWatched",
-  async (options: IReqRecentlyWatched | undefined, { rejectWithValue }) => {
-    try {
-      const response = await ContentService.getRecentlyWatched(options);
-      return response.data.data;
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        return rejectWithValue(err.response?.data);
-      }
-      return rejectWithValue(err);
-    }
-  }
-);
-const saveRecentlyWatched = createAsyncThunk(
-  "content/saveRecentlyWatched",
-  async (options: IReqSaveRecentlyWatched, { rejectWithValue }) => {
-    try {
-      await ContentService.saveRecentlyWatched(options);
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -180,12 +166,40 @@ const getContentDetail = createAsyncThunk(
     }
   }
 );
+const getRecentlyReads = createAsyncThunk(
+  "content/getRecentlyReads",
+  async (options: IReqRecentlyWatched | undefined, { rejectWithValue }) => {
+    try {
+      const response = await ContentService.getRecentlyWatched(options);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const deleteRecentlyReads = createAsyncThunk(
+  "content/deleteRecentlyReads",
+  async (options: IReqDeleteRecentlyReads, { rejectWithValue }) => {
+    try {
+      await ContentService.deleteRecentlyReads(options);
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 
 const contentSlice = createSlice({
   name: "contentSlice",
   initialState,
   reducers: {
     setDay: _setDay,
+    setSortBy: _setSortBy,
     resetEpisodeDetail: _resetEpisodeDetail,
     resetContentDetail: _resetContentDetail,
     resetcontentClassification: _resetcontentClassification,
@@ -198,12 +212,6 @@ const contentSlice = createSlice({
         state.dailyCalendarPreview = action.payload.contents?.[0];
       })
       .addCase(getDailyCalendar.rejected, () => {});
-    builder
-      .addCase(getRecentlyWatched.pending, () => {})
-      .addCase(getRecentlyWatched.fulfilled, (state, action) => {
-        console.log(action.payload);
-      })
-      .addCase(getRecentlyWatched.rejected, () => {});
     builder
       .addCase(getContentClassification.pending, () => {})
       .addCase(getContentClassification.fulfilled, (state, action) => {
@@ -247,9 +255,11 @@ const contentSlice = createSlice({
         state.contentDetail = undefined;
       });
     builder
-      .addCase(saveRecentlyWatched.pending, () => {})
-      .addCase(saveRecentlyWatched.fulfilled, () => {})
-      .addCase(saveRecentlyWatched.rejected, (state) => {
+      .addCase(getRecentlyReads.pending, () => {})
+      .addCase(getRecentlyReads.fulfilled, (state, action) => {
+        state.contentRecentlyReads = action.payload;
+      })
+      .addCase(getRecentlyReads.rejected, (state) => {
         state.contentDetail = undefined;
       });
   },
@@ -260,12 +270,12 @@ const { reducer, actions } = contentSlice;
 export const contentActions = actions;
 export const contentAsyncActions = {
   getDailyCalendar,
-  getRecentlyWatched,
-  saveRecentlyWatched,
   getContentClassification,
   getContentGenreList,
   getEpisodeDetail,
   getContentDetail,
+  getRecentlyReads,
+  deleteRecentlyReads,
 };
 
 export default reducer;

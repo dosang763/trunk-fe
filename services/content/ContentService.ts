@@ -3,6 +3,7 @@ import axiosInstance from "../AxiosSetup";
 import {
   IReqContentClassification,
   IReqDailyCalendar,
+  IReqDeleteRecentlyReads,
   IReqRecentlyWatched,
   IReqSaveRecentlyWatched,
   TReqContentBanner,
@@ -92,6 +93,15 @@ export const ContentService = {
     return axiosInstance.post<boolean>("/content/recently-watched", {
       ...config,
       params,
+    });
+  },
+  deleteRecentlyReads: (
+    body?: IReqDeleteRecentlyReads,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.delete<boolean>("/content/recently-watched", {
+      ...config,
+      data: body,
     });
   },
 };

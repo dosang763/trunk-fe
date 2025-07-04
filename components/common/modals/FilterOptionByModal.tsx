@@ -1,6 +1,7 @@
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import AppRadio from "@/components/base/AppRadio";
+import { useState } from "react";
 
 export interface IFilterOption {
   id: number;
@@ -14,8 +15,9 @@ export interface IFilterOptionByModalProps {
   propsState?: {
     title: string;
     list: IFilterOption[];
+    checked: IFilterOption["value"];
     defaultChecked?: string;
-    onConfirmHandler?: () => void;
+    onConfirmHandler?: (value: IFilterOption["value"]) => void;
     onCloseHandler?: () => void;
   };
 }
@@ -24,12 +26,21 @@ const FilterOptionByModal = ({
   container,
   propsState,
 }: IFilterOptionByModalProps) => {
-  const { list, title, defaultChecked, onCloseHandler, onConfirmHandler } =
-    propsState || {
-      list: [],
-      title: "Sort By",
-      defaultChecked: "",
-    };
+  const {
+    list,
+    title,
+    checked,
+    defaultChecked,
+    onCloseHandler,
+    onConfirmHandler,
+  } = propsState || {
+    list: [],
+    title: "Sort By",
+    checked: "",
+    defaultChecked: "",
+  };
+  const [checkedStash, setCheckedStash] =
+    useState<IFilterOption["value"]>(checked);
   return (
     <AppModal
       onCloseHandler={onCloseHandler}
@@ -47,7 +58,9 @@ const FilterOptionByModal = ({
                     key={`${s.label}${index}`}
                     name={s.name}
                     value={s.value}
+                    checked={checkedStash === s.value}
                     defaultChecked={defaultChecked === s.value}
+                    onChange={(e) => setCheckedStash(e.target.value)}
                   >
                     {s.label}
                   </AppRadio>
@@ -65,7 +78,7 @@ const FilterOptionByModal = ({
               Cancel
             </AppButton>
             <AppButton
-              onClick={onConfirmHandler}
+              onClick={onConfirmHandler?.bind(null, checkedStash)}
               variant="contained"
               color="primary"
               size="m"

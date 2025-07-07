@@ -91,9 +91,12 @@ const MyLibrary = () => {
         className="mt-2.5 sm:mt-[30px]"
       />
       <FilterLibrary
-        isChecked={selected.length === contentRecentlyReads.length}
+        isChecked={
+          contentRecentlyReads.length > 0 &&
+          selected.length === contentRecentlyReads.length
+        }
         isEditLibrary={isEditLibrary}
-        selected={selected}
+        totalSelected={selected.length}
         total={contentRecentlyReads?.length}
         onHandleCheckAll={(checked) => {
           if (checked) {

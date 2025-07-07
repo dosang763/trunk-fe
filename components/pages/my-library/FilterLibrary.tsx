@@ -14,12 +14,11 @@ import { SORT_BY } from "@/constants/enum";
 import { sortByList } from "./helper";
 import { useMemo } from "react";
 import { contentActions } from "@/stores/content/contentSlice";
-import { IParamsRecentlyRead } from "@/services/content/ContentService.type";
 
 interface FilterLibraryProps {
   isChecked?: boolean;
   isEditLibrary?: boolean;
-  selected: IParamsRecentlyRead[];
+  totalSelected?: number;
   total?: number;
   setIsEditLibrary?: (value: boolean) => void;
   onHandleCheckAll?: (value: boolean) => void;
@@ -31,7 +30,7 @@ interface FilterLibraryProps {
 const FilterLibrary = ({
   isChecked,
   isEditLibrary,
-  selected = [],
+  totalSelected = 0,
   total = 0,
   onHandleCheckAll,
   onHandleCancel,
@@ -81,10 +80,10 @@ const FilterLibrary = ({
             <div className="inline-block">
               <span
                 className={classNames("text-base leading-[22px] font-bold", {
-                  "text-error": selected.length > 0,
+                  "text-error": totalSelected > 0,
                 })}
               >
-                {selected.length}
+                {totalSelected}
               </span>
               <span className="hidden sm:inline ml-1 text-secondary/60 text-base">
                 Title Selected

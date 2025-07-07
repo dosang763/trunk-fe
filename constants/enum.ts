@@ -84,3 +84,9 @@ export enum SORT_DIRECTION {
   ASC = "asc",
   DESC = "desc",
 }
+
+export enum GENRE {
+  MALE = "male",
+  FEMALE = "female",
+  OTHER = "other",
+}

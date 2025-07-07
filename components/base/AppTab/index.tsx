@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import Link from "next/link";
 
 export interface ITab {
   label: string;
@@ -7,10 +8,11 @@ export interface ITab {
 interface AppTabProps {
   tab?: string;
   listTab: ITab[];
-  setTab?: React.Dispatch<React.SetStateAction<string>>;
   className?: string;
+  withLink?: boolean;
+  setTab?: React.Dispatch<React.SetStateAction<string>>;
 }
-const AppTab = ({ tab, listTab, setTab, className }: AppTabProps) => {
+const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
   return (
     <div
       className={classNames(
@@ -18,22 +20,39 @@ const AppTab = ({ tab, listTab, setTab, className }: AppTabProps) => {
         className
       )}
     >
-      {listTab.map((t) => (
-        <div
-          key={t.value}
-          className={classNames(
-            "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer",
-            "transition-all duration-75 ease-in-out",
-            "border-b-[3px] border-transparent",
-            {
-              "font-bold! border-primary2!": tab === t.value,
-            }
-          )}
-          onClick={() => setTab?.(t.value)}
-        >
-          {t.label}
-        </div>
-      ))}
+      {listTab.map((t) =>
+        withLink ? (
+          <Link
+            key={t.value}
+            href={`?tab=${t.value}`}
+            className={classNames(
+              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer",
+              "transition-all duration-75 ease-in-out",
+              "border-b-[3px] border-transparent",
+              {
+                "font-bold! border-primary2!": tab === t.value,
+              }
+            )}
+          >
+            {t.label}
+          </Link>
+        ) : (
+          <div
+            key={t.value}
+            className={classNames(
+              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer",
+              "transition-all duration-75 ease-in-out",
+              "border-b-[3px] border-transparent",
+              {
+                "font-bold! border-primary2!": tab === t.value,
+              }
+            )}
+            onClick={() => setTab?.(t.value)}
+          >
+            {t.label}
+          </div>
+        )
+      )}
     </div>
   );
 };

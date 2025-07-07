@@ -181,7 +181,7 @@ const AppPagination = ({
               onClick={item.onClick}
               disabled={item.disabled}
               className={classNames(
-                "text-base font-bold w-8 aspect-square rounded-xs border border-neutral-gray5 cursor-pointer",
+                "text-base font-bold w-10 aspect-square rounded-md border border-secondary/30 cursor-pointer",
                 {
                   "text-white bg-primary2 border-transparent": item.selected,
                   "text-primary2": !item.selected,
@@ -199,7 +199,7 @@ const AppPagination = ({
               onClick={item.onClick}
               disabled={item.disabled}
               className={classNames(
-                "flex items-center justify-center w-8 aspect-square border border-neutral-gray5",
+                "flex items-center justify-center w-10 aspect-square",
                 {
                   "cursor-not-allowed": item.disabled,
                   "cursor-pointer": !item.disabled,

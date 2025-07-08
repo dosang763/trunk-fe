@@ -3,7 +3,6 @@
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import NoticeSection from "@/components/common/NoticeSection";
 import Skeleton from "@/components/common/Skeleton";
-import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useCallback, useLayoutEffect, useState } from "react";
 import LibraryEmpty from "./LibraryEmpty";
 
@@ -28,7 +27,6 @@ const MyLibrary = () => {
   const [selected, setSelected] = useState<IParamsRecentlyRead[]>([]);
   const [tab, setTab] = useState<string>(tabList[0].value);
   const [isLoading, setIsLoading] = useState(false);
-  const { getReadTime } = UseRecentlyContentRead();
   const [isUnderSm] = useWindowResizeMobile(640);
 
   const fetchContent = useCallback(async () => {
@@ -126,14 +124,14 @@ const MyLibrary = () => {
           <LibraryEmpty className="mt-[30px]" />
         ) : (
           <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            {contentRecentlyReads.map((e, i) => (
+            {contentRecentlyReads.map((e) => (
               <ItemCardSelect
-                id={i}
-                key={i}
+                key={e.content.id}
+                id={e.content.id}
                 title={e.content.title}
                 imageUrl={e.content.imagePc}
-                totalEpisode={1}
-                readPageEpisode={getReadTime(e.content.id)}
+                totalEpisode={e.content.countEpisode}
+                readPageEpisode={e.content.countUserContent}
                 checked={
                   selected.findIndex((i) => i.contentId === e.content.id) > -1
                 }

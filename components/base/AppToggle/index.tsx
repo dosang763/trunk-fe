@@ -1,6 +1,6 @@
 import classNames from "classnames";
 
-type Size = "s" | "m" | "l";
+// type Size = "s" | "m" | "l";
 type Color = "primary" | "secondary" | "tertiary";
 interface AppToggleprops {
   className?: string;

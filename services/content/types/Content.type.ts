@@ -15,4 +15,7 @@ export interface IContent {
   genre: IGenre;
   status: string;
   viewCount: number;
+
+  countEpisode: number;
+  countUserContent: number;
 }

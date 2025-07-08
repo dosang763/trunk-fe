@@ -125,7 +125,7 @@ const contentWatchedSlice = createSlice({
         state.contentWatchedView = {};
       })
       .addCase(getRecentlyWatched.fulfilled, (state, action) => {
-        const data = action.payload.map((i) => ({
+        const data = action.payload.userContents.map((i) => ({
           contentId: i.content.id,
           episodeId: i.episode.id,
           contentInfo: i.content,

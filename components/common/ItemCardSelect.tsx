@@ -3,6 +3,7 @@
 import classNames from "classnames";
 import ItemCard, { ItemCardProps } from "./ItemCard";
 import AppCheckbox from "../base/AppCheckbox";
+import Link from "next/link";
 
 type ItemCardSelectProps = ItemCardProps & {
   isEdit?: boolean;
@@ -20,7 +21,7 @@ const ItemCardSelect = ({
     <div className="relative">
       {isEdit && (
         <AppCheckbox
-          className="absolute z-10 top-2.5 left-2.5"
+          className="absolute z-10 top-2.5 left-2.5 select-none"
           classNameInput="bg-white"
           size="l"
           checked={checked}
@@ -29,10 +30,17 @@ const ItemCardSelect = ({
           }}
         />
       )}
-      <ItemCard
-        {...rest}
-        className={classNames("hover: scale-100!", rest.className)}
-      />
+      <Link href={`/episode/${rest.id}`} passHref>
+        <ItemCard
+          {...rest}
+          className={classNames(
+            {
+              "lg:hover:scale-none!": isEdit,
+            },
+            rest.className
+          )}
+        />
+      </Link>
     </div>
   );
 };

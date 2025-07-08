@@ -131,7 +131,9 @@ export interface IRecentlyWatched {
   content: IContent;
 }
 
-export type TResRecentlyWatched = IResponseData<IRecentlyWatched[]>;
+export type TResRecentlyWatched = IResponseData<{
+  userContents: IRecentlyWatched[];
+}>;
 
 export interface IReqSaveRecentlyWatched {
   contentIds: IContentWatched[];

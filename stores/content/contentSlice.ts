@@ -181,7 +181,7 @@ const getRecentlyReads = createAsyncThunk(
   async (options: IReqRecentlyWatched | undefined, { rejectWithValue }) => {
     try {
       const response = await ContentService.getRecentlyWatched(options);
-      return response.data.data;
+      return response?.data?.data?.userContents || [];
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);

@@ -2,20 +2,18 @@
 
 import SortVerticalIcon from "@/public/icons/sort-vertical18.svg";
 
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppSelector } from "@/stores/hook";
 import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useState } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
 import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
-import { useRouter } from "next/navigation";
 import { capitalizeFirstLetter } from "@/utils";
+import useContent from "@/hooks/useContent";
 
 const EpisodeList = () => {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
+  const { goViewEpisode } = useContent();
   const { contentDetail, episodes: list } = useAppSelector(
     (state) => state.content
   );
@@ -33,21 +31,6 @@ const EpisodeList = () => {
 
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");
-  };
-  const handleClickViewEpisode = (episode: EpisodeInfo) => {
-    if (episode.paymentType === PAYMENT_TYPE.PAID) {
-      return dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/subscription",
-        })
-      );
-    }
-    if (contentDetail?.content?.id && episode?.id) {
-      //Redirect to episode detail
-      router.push(
-        `/episode-detail/${episode.id}?id=${contentDetail?.content.id}`
-      );
-    }
   };
 
   const getPaidType = (episode: EpisodeInfo, fallback: string = "FREE") => {
@@ -106,7 +89,7 @@ const EpisodeList = () => {
                 capitalizeFirstLetter(episode.paymentType)
               )}
               locked={episode.paymentType === PAYMENT_TYPE.PAID}
-              onClick={() => handleClickViewEpisode(episode)}
+              onClick={() => goViewEpisode(episode)}
             />
           </>
         ))}

@@ -8,7 +8,7 @@ import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 import AppButton from "@/components/base/AppButton";
 import classNames from "classnames";
 import { useLayoutEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppDispatch } from "@/stores/hook";
 import {
   contentActions,
   contentAsyncActions,
@@ -16,9 +16,10 @@ import {
 import Link from "next/link";
 import EpisodeDetailImages from "./EpisodeDetailImages";
 import AppLoading from "@/components/common/AppLoading";
-import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
+import { BACKGROUND_COLOR } from "@/constants/enum";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useRouter } from "next/navigation";
+import useContent from "@/hooks/useContent";
 
 interface ReadEpisodeProps {
   id: string;
@@ -29,9 +30,8 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const dispatch = useAppDispatch();
-  const { episodeDetail, contentDetail, episodes } = useAppSelector(
-    (state) => state.content
-  );
+  const { episodeDetail, contentDetail, episodes, goViewEpisode } =
+    useContent();
   const content = contentDetail?.content;
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
@@ -98,13 +98,15 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const onHandlePrev = () => {
     const episodePrev =
       episodeCurrentIndex > -1 && episodes[episodeCurrentIndex - 1];
-    if (episodePrev && episodePrev?.paymentType === PAYMENT_TYPE.FREE)
-      router.push(`${episodePrev.id}?id=${contentDetail?.content.id}`);
+    if (episodePrev) {
+      goViewEpisode(episodePrev);
+    }
   };
   const onHandleNext = () => {
     const episodeNext = episodes[episodeCurrentIndex + 1];
-    if (episodeNext && episodeNext?.paymentType === PAYMENT_TYPE.FREE)
-      router.push(`${episodeNext.id}?id=${contentDetail?.content.id}`);
+    if (episodeNext) {
+      goViewEpisode(episodeNext);
+    }
   };
 
   return (

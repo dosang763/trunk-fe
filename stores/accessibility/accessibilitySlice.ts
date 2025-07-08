@@ -15,6 +15,8 @@ export type TAccessibilityState = {
   theme?: TTheme;
   sanction?: boolean;
   isLoading?: boolean;
+
+  isExpandQuickPanel: boolean;
 };
 
 const initialState: TAccessibilityState = {
@@ -23,6 +25,8 @@ const initialState: TAccessibilityState = {
   bMobileSidebarOn: false,
   bLanguagePanelOn: false,
   isLoading: false,
+
+  isExpandQuickPanel: false,
 };
 
 const _toggleMenu: CaseReducer<
@@ -31,47 +35,40 @@ const _toggleMenu: CaseReducer<
 > = (state, action) => {
   state.bMenuOn = action.payload ?? !state.bMenuOn;
 };
-
 const _hiddenMenu: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
 > = (state) => {
   state.bMenuOn = false;
 };
-
 const _toggleSidebar: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
 > = (state, action) => {
   state.bSidebarOn = action.payload ?? !state.bSidebarOn;
 };
-
 const _toggleMobileSidebar: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
 > = (state, action) => {
   state.bMobileSidebarOn = action.payload ?? !state.bMobileSidebarOn;
 };
-
 const _toggleLanguagePanel: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
 > = (state, action) => {
   state.bLanguagePanelOn = action.payload ?? !state.bLanguagePanelOn;
 };
-
 const _turnOffAllMenu: CaseReducer<TAccessibilityState> = (state) => {
   state.bLanguagePanelOn = false;
   state.bMenuOn = false;
   // state.bSidebarOn = false;
 };
-
 const _toggleTheme: CaseReducer<TAccessibilityState> = (state) => {
   const theme = state.theme !== "dark" ? "dark" : "light";
   state.theme = theme;
   window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
 };
-
 const _toggleSanction: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
@@ -79,14 +76,12 @@ const _toggleSanction: CaseReducer<
   const sanction = action.payload ?? !state.sanction;
   state.sanction = sanction;
 };
-
 const _setLoading: CaseReducer<
   TAccessibilityState,
   PayloadAction<boolean | undefined>
 > = (state, action) => {
   state.isLoading = action.payload;
 };
-
 const _setTheme: CaseReducer<TAccessibilityState, PayloadAction<TTheme>> = (
   state,
   action
@@ -94,6 +89,12 @@ const _setTheme: CaseReducer<TAccessibilityState, PayloadAction<TTheme>> = (
   const theme = action.payload;
   state.theme = theme;
   window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
+};
+const _setIsExpandQuickPanel: CaseReducer<
+  TAccessibilityState,
+  PayloadAction<boolean | undefined>
+> = (state, action) => {
+  state.isExpandQuickPanel = action.payload ?? !state.isExpandQuickPanel;
 };
 
 const accessibilitySlice = createSlice({
@@ -110,6 +111,8 @@ const accessibilitySlice = createSlice({
     toggleTheme: _toggleTheme,
     toggleSanction: _toggleSanction,
     setLoading: _setLoading,
+
+    setIsExpandQuickPanel: _setIsExpandQuickPanel,
   },
 });
 const { actions, reducer } = accessibilitySlice;

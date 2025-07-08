@@ -24,7 +24,7 @@ function AppCheckbox({
 }: Props) {
   return (
     <div className={classNames("inline-flex items-center", className)}>
-      <label className="flex items-center cursor-pointer">
+      <label className="flex items-center">
         <div className="relative flex">
           <input
             type="checkbox"

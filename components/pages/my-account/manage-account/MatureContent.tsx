@@ -1,10 +1,17 @@
+"use client";
+
 import AppToggle from "@/components/base/AppToggle";
 import SectionGrid from "../components/SectionGrid";
+import { useAppSelector } from "@/stores/hook";
+import useManageAccount from "../hooks/useManageAccount";
 
 const MatureContent = () => {
+  const { onHandleSubmit } = useManageAccount();
+  const { profile } = useAppSelector((state) => state.auth);
+
   return (
     <SectionGrid title="Mature Content">
-      <div className="flex flex-row items-center justify-between gap-2.5 flex-1">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 flex-1">
         <div className="flex flex-col gap-2.5">
           <div className="text-base leading-full text-primary2 font-medium">
             Show mature content (I’m over 18)
@@ -14,7 +21,15 @@ const MatureContent = () => {
             When this enabled, mature stories may be shown on home and Search.
           </div>
         </div>
-        <AppToggle className="" />
+        <AppToggle
+          className="ml-auto"
+          checked={profile?.isMatureContent}
+          onHandleChange={(data) =>
+            onHandleSubmit({
+              isMatureContent: data,
+            })
+          }
+        />
       </div>
     </SectionGrid>
   );

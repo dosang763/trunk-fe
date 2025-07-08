@@ -1,11 +1,16 @@
+"use client";
+
 import AppButton from "@/components/base/AppButton";
+import useAccessibility from "@/hooks/useAccessibility";
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
 import Image from "next/image";
+import Link from "next/link";
 
 const Subscription = () => {
+  const { setIsExpandQuickPanel } = useAccessibility();
   return (
-    <div>
+    <Link href="/subscription" passHref onClick={() => setIsExpandQuickPanel()}>
       <div className="flex flex-row items-center justify-between bg-neutral-gray4 p-4 rounded-lg">
         <div>
           <div className="text-base leading-[22px] font-bold">
@@ -33,7 +38,7 @@ const Subscription = () => {
           SUBSCRIBE
         </AppButton>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -1,5 +1,7 @@
 import { ContentSettingType, SettingGroup, STATUS } from "@/constants/enum";
 import { IResponseData } from "../../type";
+import { IProfile } from "@/services/auth/AuthService.type";
+import { IContent } from "./Content.type";
 
 export interface IContentDetail {
   content: ContentDetail;
@@ -27,20 +29,22 @@ export interface ContentDetail {
 
 export interface ContentSettingInfo {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   deletedAt: null;
   setting?: SettingInfo;
   status: STATUS;
   type: ContentSettingType;
   lastUpdateTime?: string;
   episode?: EpisodeInfo;
+  user?: IProfile;
+  content?: IContent;
 }
 
 export interface SettingInfo {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   deletedAt: null;
   key: string;
   value: string;

@@ -24,6 +24,7 @@ import {
   IReqEpisodeDetail,
 } from "@/services/content/types/Episode.type";
 import {
+  EpisodeInfo,
   IContentDetail,
   IReqContentDetail,
 } from "@/services/content/types/ContentDetail.type";
@@ -45,6 +46,7 @@ export type TAuthState = {
   sortBy: SORT_BY;
   contentDetail?: IContentDetail;
   contentRecentlyReads: IRecentlyWatched[];
+  episodes: (EpisodeInfo & { isRead?: boolean })[];
 };
 
 const initialState: TAuthState = {
@@ -57,6 +59,7 @@ const initialState: TAuthState = {
   episodeRecentlyRead: undefined,
   contentRecentlyReads: [],
   sortBy: SORT_BY.LATEST,
+  episodes: [],
 };
 
 const _setDay: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -69,9 +72,16 @@ const _setSortBy: CaseReducer<TAuthState, PayloadAction<SORT_BY>> = (
   state,
   action
 ) => {
-  console.log(action.payload);
-
   state.sortBy = action.payload;
+};
+const _setIsReadEpisode: CaseReducer<TAuthState, PayloadAction<number>> = (
+  state,
+  action
+) => {
+  const episode = state.episodes.find((i) => i.id === action.payload);
+  if (episode) {
+    episode.isRead = true;
+  }
 };
 const _resetEpisodeDetail: CaseReducer<TAuthState> = (state) => {
   state.episodeDetail = undefined;
@@ -200,6 +210,7 @@ const contentSlice = createSlice({
   reducers: {
     setDay: _setDay,
     setSortBy: _setSortBy,
+    setIsReadEpisode: _setIsReadEpisode,
     resetEpisodeDetail: _resetEpisodeDetail,
     resetContentDetail: _resetContentDetail,
     resetcontentClassification: _resetcontentClassification,
@@ -250,6 +261,7 @@ const contentSlice = createSlice({
       .addCase(getContentDetail.pending, () => {})
       .addCase(getContentDetail.fulfilled, (state, action) => {
         state.contentDetail = action.payload;
+        state.episodes = action.payload.content.episodes;
       })
       .addCase(getContentDetail.rejected, (state) => {
         state.contentDetail = undefined;
@@ -260,7 +272,7 @@ const contentSlice = createSlice({
         state.contentRecentlyReads = action.payload;
       })
       .addCase(getRecentlyReads.rejected, (state) => {
-        state.contentDetail = undefined;
+        state.contentRecentlyReads = [];
       });
   },
 });

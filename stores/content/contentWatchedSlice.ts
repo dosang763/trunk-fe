@@ -15,7 +15,7 @@ import { AxiosError } from "axios";
 export interface IContentWatched {
   contentId: number;
   episodeId: number;
-  contentInfo?: IContent;
+  contentInfo?: Partial<IContent>;
 }
 
 export interface IContentWatchedView {
@@ -23,7 +23,7 @@ export interface IContentWatchedView {
     idsEpisodeRead?: number[];
     lastReadEpisode?: IContentWatched;
     nextEpisodeId?: number;
-    contentInfo?: IContent;
+    contentInfo?: Partial<IContent>;
   } | null;
 }
 
@@ -121,7 +121,9 @@ const contentWatchedSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getRecentlyWatched.pending, () => {})
+      .addCase(getRecentlyWatched.pending, (state) => {
+        state.contentWatchedView = {};
+      })
       .addCase(getRecentlyWatched.fulfilled, (state, action) => {
         const data = action.payload.map((i) => ({
           contentId: i.content.id,

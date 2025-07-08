@@ -5,8 +5,15 @@ type Color = "primary" | "secondary" | "tertiary";
 interface AppToggleprops {
   className?: string;
   color?: Color;
+  checked?: boolean;
+  onHandleChange?: (e: boolean) => void;
 }
-const AppToggle = ({ className, color = "primary" }: AppToggleprops) => {
+const AppToggle = ({
+  className,
+  color = "primary",
+  checked,
+  onHandleChange,
+}: AppToggleprops) => {
   const colorMap = {
     primary: "peer-checked:bg-primary",
     secondary: "peer-checked:bg-secondary",
@@ -19,7 +26,12 @@ const AppToggle = ({ className, color = "primary" }: AppToggleprops) => {
         className
       )}
     >
-      <input type="checkbox" className="sr-only peer" />
+      <input
+        type="checkbox"
+        className="sr-only peer"
+        checked={checked}
+        onChange={(e) => onHandleChange?.(e.target.checked)}
+      />
       <div
         className={classNames(
           "relative w-[51px] h-[31px] bg-gray-200",

@@ -1,7 +1,9 @@
 import { AuthService } from "@/services/auth/AuthService";
 import {
+  IProfile,
   IReqLogin,
   IReqResetPassword,
+  IReqUpdateProfile,
   IReqUserProfile,
   IUser,
 } from "@/services/auth/AuthService.type";
@@ -43,6 +45,7 @@ export type TAuthState = {
   refreshToken?: string;
   isAuth?: boolean;
   user?: IUser;
+  profile?: IProfile;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -53,6 +56,7 @@ const initialState: TAuthState = {
   token: undefined,
   refreshToken: undefined,
   user: undefined,
+  profile: undefined,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -98,6 +102,7 @@ const _logout: CaseReducer<TAuthState> = (state) => {
   state.isAuth = false;
   state.user = undefined;
   state.refreshToken = undefined;
+  state.profile = undefined;
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
@@ -188,12 +193,39 @@ const resendForgotPassword = createAsyncThunk(
   }
 );
 
-const fetchProfile = createAsyncThunk(
-  "auth/profile",
+const getUserInfo = createAsyncThunk(
+  "auth/getUserInfo",
   async (params: IReqUserProfile, { rejectWithValue }) => {
     try {
-      const response = await AuthService.getProfile(params);
+      const response = await AuthService.getUserInfo(params);
       return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const getProfile = createAsyncThunk(
+  "auth/getProfile",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await AuthService.getProfile();
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const updateProfile = createAsyncThunk(
+  "auth/updateProfile",
+  async (body: IReqUpdateProfile, { rejectWithValue }) => {
+    try {
+      await AuthService.updateProfile(body);
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -285,12 +317,19 @@ const authSlice = createSlice({
         state.user = undefined;
       });
 
-    builder.addCase(fetchProfile.fulfilled, (state, action) => {
+    builder.addCase(getUserInfo.fulfilled, (state, action) => {
       state.user = action.payload;
     });
-    builder.addCase(fetchProfile.rejected, (state) => {
+    builder.addCase(getUserInfo.rejected, (state) => {
       state.user = undefined;
     });
+    builder
+      .addCase(getProfile.fulfilled, (state, action) => {
+        state.profile = action.payload;
+      })
+      .addCase(getProfile.rejected, (state) => {
+        state.profile = undefined;
+      });
 
     // builder.addCase(forgotPassword.pending, (state) => {
     //   state.bLoadingForgotPassword = "pending";
@@ -376,7 +415,9 @@ export const authAsyncActions = {
   login,
   register,
   resendForgotPassword,
-  fetchProfile,
+  getUserInfo,
+  getProfile,
+  updateProfile,
   // forgotPassword,
   // resetPassword,
   // setPassword,

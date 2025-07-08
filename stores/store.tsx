@@ -11,6 +11,7 @@ import accessibility from "./accessibility/accessibilitySlice";
 import auth from "./auth/authSlice";
 import content from "./content/contentSlice";
 import contentWatched from "./content/contentWatchedSlice";
+import account from "./account/accountSlice";
 import {
   persistReducer,
   persistStore,
@@ -29,6 +30,7 @@ const rootReducer = combineReducers({
   accessibility,
   content,
   contentWatched,
+  account,
 });
 
 const persisrConfig = {

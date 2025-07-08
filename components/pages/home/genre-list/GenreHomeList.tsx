@@ -20,9 +20,6 @@ const GenreHomeList = () => {
       setIsLoading(false)
     );
   }, [dispatch]);
-
-  console.log(contentGenreList);
-
   return (
     <Skeleton
       loading={isLoading}

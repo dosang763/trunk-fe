@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
 import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
@@ -16,7 +16,9 @@ import { capitalizeFirstLetter } from "@/utils";
 const EpisodeList = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { contentDetail } = useAppSelector((state) => state.content);
+  const { contentDetail, episodes: list } = useAppSelector(
+    (state) => state.content
+  );
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
@@ -24,10 +26,6 @@ const EpisodeList = () => {
     ? contentWatchedView[contentDetail?.content.id]
     : null;
   const [direction, setDirection] = useState<"ASC" | "DESC">("ASC");
-  const list = useMemo(
-    () => contentDetail?.content.episodes || [],
-    [contentDetail?.content.episodes]
-  );
   const indexFirstEpisodeHasPaid = list.findIndex(
     (i) => i.paymentType === PAYMENT_TYPE.PAID
   );

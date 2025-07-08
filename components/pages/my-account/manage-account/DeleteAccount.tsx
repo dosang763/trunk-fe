@@ -7,8 +7,8 @@ interface DeleteAccountProps {
 }
 const DeleteAccount = ({ onHandleDelete }: DeleteAccountProps) => {
   return (
-    <div className="p-10 bg-tertiary/8 rounded-lg flex flex-row justify-between items-center gap-2.5">
-      <div className="flex flex-col gap-2.5">
+    <div className="p-5 md:p-10 bg-tertiary/8 rounded-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 lg:gap-2.5">
+      <div className="flex flex-col gap-2.5 max-w-[522px] w-full">
         <div className="text-primary text-base leading-[22px] font-medium">
           Unhappy?
         </div>
@@ -17,12 +17,12 @@ const DeleteAccount = ({ onHandleDelete }: DeleteAccountProps) => {
           your account and all its data, here’s the place.
         </div>
       </div>
-      <div className="flex flex-row items-center gap-2.5">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center gap-2.5 max-lg:w-full">
         <div className="text-sm leading-5 text-secondary/60">
           Want to delete your account?
         </div>
         <div
-          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer"
+          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer whitespace-nowrap"
           onClick={onHandleDelete}
         >
           <Trash18Icon />

@@ -5,7 +5,7 @@ import MenuItem from "./MenuItem";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
-import { useExpand } from "./LoginLogout";
+import useAccessibility from "@/hooks/useAccessibility";
 
 const languageList: IFilterOption[] = [
   {
@@ -36,9 +36,10 @@ const languageList: IFilterOption[] = [
 
 const LanguageSelect = () => {
   const dispatch = useAppDispatch();
-  const { setIsExpand } = useExpand();
+  const { setIsExpandQuickPanel } = useAccessibility();
+
   const onHandleClick = () => {
-    setIsExpand(false);
+    setIsExpandQuickPanel();
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/filter-option-by",

@@ -5,14 +5,53 @@ import Iphone01Icon from "@/public/icons/iphone-01.svg";
 
 import SectionGrid from "../components/SectionGrid";
 import AppPagination from "@/components/common/AppPagination";
+import { useCallback, useLayoutEffect, useState } from "react";
+import { IDevice } from "@/services/auth/AuthService.type";
+import { AuthService } from "@/services/auth/AuthService";
+import { formatDate } from "@/utils/formatDate";
+import useManageAccount from "../hooks/useManageAccount";
 
 const ManageDevices = () => {
+  const { logoutDevice } = useManageAccount();
+  const [devices, setDevices] = useState<IDevice[]>([]);
+  const [page, setPage] = useState(1);
+  const [limit] = useState(5);
+  const [total, setTotal] = useState(0);
+  const [totalPage, setTotalPage] = useState(0);
+
+  const fetchDevices = useCallback(async () => {
+    const params = {
+      page,
+      limit,
+    };
+    const res = await AuthService.getDevices(params);
+    const data = res.data.data;
+    setTotal(data.total);
+    setTotalPage(data.totalPages);
+    setDevices(data.data);
+  }, [limit, page]);
+
+  const handleLogoutDevice = useCallback(
+    (uuid: string) => {
+      logoutDevice({ uuid }).then(() => {
+        fetchDevices();
+      });
+    },
+    [fetchDevices, logoutDevice]
+  );
+
+  useLayoutEffect(() => {
+    fetchDevices();
+  }, [fetchDevices, limit, page]);
+
+  console.log(devices);
+
   return (
     <SectionGrid title="Manage Devices">
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col gap-[5px]">
           <div className="text-base font-medium text-primary2">
-            2 Signed in Devices
+            {total} Signed in Devices
           </div>
           <div className="text-tiny leading-[130%] text-secondary/60 font-medium">
             All of your active sessions are listed below. End any sessions you
@@ -20,10 +59,20 @@ const ManageDevices = () => {
           </div>
         </div>
         <div className="flex flex-col gap-2.5">
-          <DeviceItem />
-          <DeviceItem />
+          {devices.map((device, index) => (
+            <DeviceItem
+              key={index}
+              {...device}
+              logoutDevice={(uuid) => handleLogoutDevice(uuid)}
+            />
+          ))}
         </div>
-        <AppPagination className="mx-auto" />
+        <AppPagination
+          className="mx-auto flex-wrap"
+          defaultPage={page}
+          count={totalPage}
+          onPageChange={setPage}
+        />
       </div>
     </SectionGrid>
   );
@@ -31,39 +80,58 @@ const ManageDevices = () => {
 
 export default ManageDevices;
 
-const DeviceItem = () => {
+interface DeviceItemProps extends IDevice {
+  logoutDevice?: (uuid: string) => void;
+}
+const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
+  const {
+    browser,
+    os,
+    ipAddress,
+    platform,
+    updatedAt: date,
+    uuid,
+  } = data || {};
   const isCurrent = false;
-
+  const locale = "Seoul, South Korea";
   const renderDevice = () => {
     return isCurrent ? (
-      <div className="text-sm font-bold text-primary2">Current</div>
+      <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap">
+        Current
+      </div>
     ) : (
-      <div className="text-sm font-bold text-primary">Log out</div>
+      <div
+        className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap"
+        onClick={logoutDevice?.bind(null, uuid)}
+      >
+        Log out
+      </div>
     );
   };
   return (
-    <div className="flex flex-row justify-between items-center gap-2.5 px-5 py-4 border border-secondary/18 rounded-lg">
-      <div className="flex flex-row items-center gap-2.5">
-        <ComputerIcon />
-        <div className="flex flex-col">
-          <div className="text-sm font-bold text-primary2">Android</div>
-          <div className="text-sm leading-5 text-secondary/60">
-            Samsung Browser
+    <div className="flex flex-row justify-between items-start gap-5 px-5 py-4 border border-secondary/18 rounded-lg">
+      <span className="block md:hidden">
+        {platform === "pc" ? <ComputerIcon /> : <Iphone01Icon />}
+      </span>
+      <div className="flex flex-col md:flex-row justify-between items-center gap-2.5 w-full">
+        <div className="flex flex-row items-center gap-2.5 w-full">
+          <span className="hidden md:block">
+            {platform === "pc" ? <ComputerIcon /> : <Iphone01Icon />}
+          </span>
+          <div className="flex flex-col">
+            <div className="text-sm font-bold text-primary2">{os}</div>
+            <div className="text-sm leading-5 text-secondary/60">{browser}</div>
           </div>
         </div>
-      </div>
-      <div className="flex flex-col">
-        <div className="text-sm leading-5 text-primary2">
-          Seoul, South Korea
+        <div className="flex flex-col w-full">
+          <div className="text-sm leading-5 text-primary2">{locale}</div>
+          <div className="text-sm leading-5 text-secondary/60">{ipAddress}</div>
         </div>
-        <div className="text-sm leading-5 text-secondary/60">
-          118.235.12.101
+        <div className="text-sm leading-5 text-primary2 w-full">
+          {formatDate(date, "MMM D, YYYY h:mm A")}
         </div>
+        {renderDevice()}
       </div>
-      <div className="text-sm leading-5 text-primary2">
-        Aug 8, 2024 10:27 PM
-      </div>
-      {renderDevice()}
     </div>
   );
 };

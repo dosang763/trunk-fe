@@ -90,3 +90,8 @@ export enum GENRE {
   FEMALE = "female",
   OTHER = "other",
 }
+
+export enum DELETE_STEP {
+  ENTER_PASSWORD,
+  CONFIRM,
+}

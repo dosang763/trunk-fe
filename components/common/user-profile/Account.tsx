@@ -6,16 +6,16 @@ import GoogleIcon from "@/public/icons/google.svg";
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import Link from "next/link";
+import useAccessibility from "@/hooks/useAccessibility";
 
-interface AccountProps {
-  onClick?: () => void;
-}
-const Account = ({ onClick }: AccountProps) => {
+const Account = () => {
   const dispatch = useAppDispatch();
   const { isAuth, user } = useAppSelector((state) => state.auth);
+  const { setIsExpandQuickPanel } = useAccessibility();
   const handleOpenLoginModal = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
-    onClick?.();
+    setIsExpandQuickPanel();
   };
 
   return (
@@ -25,7 +25,13 @@ const Account = ({ onClick }: AccountProps) => {
       </div>
       {isAuth ? (
         <div className="flex flex-col">
-          <div className="text-sm font-bold text-primary2">{user?.email}</div>
+          <Link
+            href="/my-account"
+            passHref
+            onClick={() => setIsExpandQuickPanel()}
+          >
+            <div className="text-sm font-bold text-primary2">{user?.email}</div>
+          </Link>
           <div className="text-secondary/60 text-sm leading-[130%] font-medium">
             Google account
           </div>

@@ -16,22 +16,25 @@ import {
 import Link from "next/link";
 import EpisodeDetailImages from "./EpisodeDetailImages";
 import AppLoading from "@/components/common/AppLoading";
-import { BACKGROUND_COLOR } from "@/constants/enum";
+import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { useRouter } from "next/navigation";
 
 interface ReadEpisodeProps {
   id: string;
   idContent?: string;
 }
 const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const dispatch = useAppDispatch();
-  const { episodeDetail, contentDetail } = useAppSelector(
+  const { episodeDetail, contentDetail, episodes } = useAppSelector(
     (state) => state.content
   );
   const content = contentDetail?.content;
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
+  const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
 
   useLayoutEffect(() => {
     (async () => {
@@ -43,40 +46,35 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
             contentAsyncActions.getContentDetail({ id: Number(idContent) })
           ),
         ]);
+        dispatch(contentActions.setIsReadEpisode(Number(id)));
         setIsLoading(false);
-
         //if not access > redirect to comic detail
       }
     })();
   }, [dispatch, id, idContent]);
-
   useLayoutEffect(() => {
     const handleScroll = () => {
       // setIsHiddenHeaderFooter(true);
       const bottom =
         Math.ceil(window.innerHeight + window.scrollY) >=
         document.documentElement.scrollHeight;
-      const top = window.pageYOffset === 0;
+      // const top = window.pageYOffset === 0;
       if (bottom) {
-        console.log(bottom, top);
-
+        // console.log(bottom, top);
         setIsHiddenHeaderFooter(false);
       }
       // handleCompleteR2e(true);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
   useLayoutEffect(() => {
     return () => {
       dispatch(contentActions.resetEpisodeDetail());
     };
   }, [dispatch]);
-
   useLayoutEffect(() => {
     if (id && idContent && contentDetail) {
       //Save episode id to local storage
@@ -93,6 +91,21 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
       );
     }
   }, [contentDetail, dispatch, id, idContent]);
+
+  const onHandleBackList = () => {
+    router.push(`/episode/${contentDetail?.content.id}`);
+  };
+  const onHandlePrev = () => {
+    const episodePrev =
+      episodeCurrentIndex > -1 && episodes[episodeCurrentIndex - 1];
+    if (episodePrev && episodePrev?.paymentType === PAYMENT_TYPE.FREE)
+      router.push(`${episodePrev.id}?id=${contentDetail?.content.id}`);
+  };
+  const onHandleNext = () => {
+    const episodeNext = episodes[episodeCurrentIndex + 1];
+    if (episodeNext && episodeNext?.paymentType === PAYMENT_TYPE.FREE)
+      router.push(`${episodeNext.id}?id=${contentDetail?.content.id}`);
+  };
 
   return (
     <>
@@ -119,7 +132,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
               </div>
             </Link>
             <div className="flex flex-col lg:flex-row lg:items-center lg:ml-[30px]">
-              <ChevronLeft24Icon />
+              <ChevronLeft24Icon className="text-white" />
               <div className="ml-[15px] text-white">{content?.title}</div>
               <div
                 className={classNames(
@@ -147,6 +160,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           <AppButton
             variant="custom"
             className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+            onClick={onHandlePrev}
           >
             <NextSliderIcon className="rotate-180" />
             Previous
@@ -159,6 +173,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           <AppButton
             variant="custom"
             className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+            onClick={onHandleBackList}
           >
             <MenuListIcon />
             List
@@ -171,21 +186,11 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           <AppButton
             variant="custom"
             className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+            onClick={onHandleNext}
           >
             Next
             <NextSliderIcon />
           </AppButton>
-        </div>
-        <div
-        // className={`fixed flex items-center bottom-[43px] sm:bottom-[54px] lg:bottom-[76px] right-0 sm:right-[20px] lg:right-[40px] transition-transform duration-300 ${
-        //   isShowWarningAndError && isHiddenHeaderFooter
-        //     ? "transform translate-y-[180px] sm:translate-y-[194px] lg:translate-y-[225px]"
-        //     : isHiddenHeaderFooter
-        //     ? "transform translate-y-[100px] sm:translate-y-[111px] lg:translate-y-[133px]"
-        //     : ""
-        // }`}
-        >
-          {/* <ShowTimerR2eBody /> */}
         </div>
       </div>
     </>

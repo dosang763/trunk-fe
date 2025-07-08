@@ -8,6 +8,7 @@ import refreshToken from "./refreshToken";
 import _ from "lodash";
 import { authActions } from "@/stores/auth/authSlice";
 import { store } from "@/stores/store";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 
 let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
 
@@ -97,6 +98,8 @@ axiosInstance.interceptors.response.use(
 
 const logout = () => {
   store.dispatch(authActions.logout());
+  store.dispatch(contentWatchedActions.resetContentWatched());
+  window.location.href = "/";
 };
 
 export default axiosInstance;

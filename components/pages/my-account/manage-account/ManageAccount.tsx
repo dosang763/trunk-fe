@@ -1,26 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect } from "react";
 import AccountInfo from "./AccountInfo";
 import DeleteAccount from "./DeleteAccount";
 import Gender from "./Gender";
 import ManageDevices from "./ManageDevices";
 import MatureContent from "./MatureContent";
+import useManageAccount from "../hooks/useManageAccount";
+import DeleteStep from "./delete-step/DeleteStep";
+import useScrollTop from "@/hooks/useScrollTop";
 
 const ManageAccount = () => {
-  const [isDeleteAccount, setIsDeleteAccount] = useState(false);
+  const { getProfile, isStepDeleteAccount, setIsDeleteAccount } =
+    useManageAccount();
+  const { scrollToTop } = useScrollTop();
+
+  useLayoutEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
+  const onHandleDelete = () => {
+    setIsDeleteAccount(true);
+    scrollToTop();
+  };
   return (
     <div className="container max-w-8xl mx-auto px-5 pt-5 pb-[100px] sm:pt-[30px] flex flex-col gap-5">
-      {!isDeleteAccount ? (
+      {!isStepDeleteAccount ? (
         <>
           <AccountInfo />
           <MatureContent />
           <Gender />
           <ManageDevices />
-          <DeleteAccount onHandleDelete={() => setIsDeleteAccount(true)} />
+          <DeleteAccount onHandleDelete={onHandleDelete} />
         </>
       ) : (
-        <>Delete account</>
+        <DeleteStep />
       )}
     </div>
   );

@@ -3,9 +3,9 @@ import Moon24Icon from "@/public/icons/moon24.svg";
 
 import MenuItem from "./MenuItem";
 import { useAppDispatch } from "@/stores/hook";
-import { useExpand } from "./LoginLogout";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
+import useAccessibility from "@/hooks/useAccessibility";
 
 const themeList: IFilterOption[] = [
   {
@@ -30,9 +30,9 @@ const themeList: IFilterOption[] = [
 
 const AccessibilityMore = () => {
   const dispatch = useAppDispatch();
-  const { setIsExpand } = useExpand();
+  const { setIsExpandQuickPanel } = useAccessibility();
   const onHandleClickTheme = () => {
-    setIsExpand(false);
+    setIsExpandQuickPanel();
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/filter-option-by",

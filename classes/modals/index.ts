@@ -21,6 +21,9 @@ import FilterOptionByModal, {
 import ConfirmModal, {
   IConfirmModalProps,
 } from "@/components/common/modals/ConfirmModal";
+import GoodbyeModal, {
+  IGoodbyeModalProps,
+} from "@/components/common/modals/GoodbyeModal";
 
 export const MODALS = [
   "popup/login",
@@ -30,6 +33,7 @@ export const MODALS = [
   "popup/subscription",
   "popup/filter-option-by",
   "popup/confirm",
+  "popup/goodbye-now",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -156,6 +160,15 @@ class Modal implements IModal {
             description: string;
             cancelText?: string;
             confirmText?: string;
+            onConfirmHandler?: () => void;
+            onCloseHandler?: () => void;
+          },
+        });
+      }
+      case "popup/goodbye-now": {
+        return React.createElement<IGoodbyeModalProps>(GoodbyeModal, {
+          container,
+          propsState: this._propsState as {
             onConfirmHandler?: () => void;
             onCloseHandler?: () => void;
           },

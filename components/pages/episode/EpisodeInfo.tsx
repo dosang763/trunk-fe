@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation";
 import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
 import { toastError } from "@/components/base/Toast";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import LogoPlaceholder from "@/components/common/LogoPlaceholder";
+import Skeleton from "@/components/common/Skeleton";
 
 const EpisodeInfo = () => {
   const router = useRouter();
@@ -103,13 +105,19 @@ const EpisodeInfo = () => {
         }
       >
         <div className="w-full h-[339px] relative overflow-hidden rounded-t-[inherit]">
-          <Image
-            src={content?.imagePc || ""}
-            alt=""
-            className="w-full object-cover"
-            loading="lazy"
-            fill
-          />
+          <Skeleton
+            loading={!content?.imagePc}
+            items={<LogoPlaceholder className="h-full" />}
+            className="h-full"
+          >
+            <Image
+              src={content?.imagePc || ""}
+              alt=""
+              className="w-full object-cover"
+              loading="lazy"
+              fill
+            />
+          </Skeleton>
         </div>
         <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white lg:bg-none lg:static">
           {classification && (

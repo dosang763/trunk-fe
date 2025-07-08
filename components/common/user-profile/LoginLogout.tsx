@@ -5,7 +5,7 @@ import GoogleIcon from "@/public/icons/google.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { createContext, useContext, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import classNames from "classnames";
 import Account from "./Account";
 import Subscription from "./Subscription";
@@ -17,32 +17,23 @@ import { authActions } from "@/stores/auth/authSlice";
 import MyLibrary from "./MyLibrary";
 import Gender from "./Gender";
 import Setting from "./Setting";
-import Link from "next/link";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { useRouter } from "next/navigation";
-import MyAccount from "./MyAccount";
-
-interface ExpandContextType {
-  isExpand: boolean;
-  setIsExpand: (value: boolean) => void;
-}
-const ExpandContext = createContext<ExpandContextType>({
-  isExpand: false,
-  setIsExpand: () => {},
-});
+import { usePathname, useRouter } from "next/navigation";
+import useAccessibility from "@/hooks/useAccessibility";
 
 const LoginLogout = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useAppDispatch();
   const { isAuth } = useAppSelector((state) => state.auth);
+  const { isExpandQuickPanel, setIsExpandQuickPanel } = useAccessibility();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const container2Ref = useRef<HTMLDivElement>(null);
-  const [isExpand, setIsExpand] = useState(false);
 
   const handleLogout = () => {
-    setIsExpand(false);
+    setIsExpandQuickPanel(false);
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/confirm",
@@ -64,30 +55,20 @@ const LoginLogout = () => {
     );
   };
   useClickOutside([containerRef, container2Ref], () => {
-    setIsExpand(false);
+    setIsExpandQuickPanel(false);
   });
+  useEffect(() => {
+    setIsExpandQuickPanel(false);
+  }, [pathname, setIsExpandQuickPanel]);
 
   const Menu = () => {
     return (
       <>
-        <Account onClick={setIsExpand.bind(null, false)} />
+        <Account />
         <Subscription />
         {isAuth && (
           <>
-            <Link
-              href="/my-library"
-              passHref
-              onClick={() => setIsExpand(false)}
-            >
-              <MyLibrary />
-            </Link>
-            <Link
-              href="/my-account"
-              passHref
-              onClick={() => setIsExpand(false)}
-            >
-              <MyAccount />
-            </Link>
+            <MyLibrary />
             <Gender />
           </>
         )}
@@ -113,25 +94,25 @@ const LoginLogout = () => {
   };
 
   return (
-    <ExpandContext.Provider value={{ isExpand, setIsExpand }}>
+    <>
       <div ref={containerRef} className="relative">
         {isAuth ? (
           <div
             className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-            onClick={() => setIsExpand(!isExpand)}
+            onClick={() => setIsExpandQuickPanel()}
           >
             <GoogleIcon />
           </div>
         ) : (
           <div
             className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-            onClick={() => setIsExpand(!isExpand)}
+            onClick={() => setIsExpandQuickPanel()}
           >
             <UserProfile1Icon />
           </div>
         )}
 
-        {isExpand && (
+        {isExpandQuickPanel && (
           <div
             className={classNames(
               "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
@@ -147,8 +128,8 @@ const LoginLogout = () => {
       <div
         ref={container2Ref}
         className={classNames("fixed top-0 left-0 w-full h-full bg-white", {
-          hidden: !isExpand,
-          "block sm:hidden": isExpand,
+          hidden: !isExpandQuickPanel,
+          "block sm:hidden": isExpandQuickPanel,
         })}
       >
         <div className="mt-[30px] mb-5 px-5 ml-auto">
@@ -159,7 +140,7 @@ const LoginLogout = () => {
               "flex items-center justify-center cursor-pointer",
               "bg-tertiary/12 dark:bg-Dark-Fills-Tertiary"
             )}
-            onClick={() => setIsExpand(!isExpand)}
+            onClick={setIsExpandQuickPanel.bind(null, false)}
           >
             <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary" />
           </div>
@@ -173,9 +154,8 @@ const LoginLogout = () => {
           <Menu />
         </div>
       </div>
-    </ExpandContext.Provider>
+    </>
   );
 };
 
 export default LoginLogout;
-export const useExpand = () => useContext(ExpandContext);

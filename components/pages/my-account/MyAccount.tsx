@@ -4,14 +4,18 @@ import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import ManageAccount from "./manage-account/ManageAccount";
 import ManageSubscription from "./manage-subscription/ManageSubscription";
+import { useEffect } from "react";
+import useManageAccount from "./hooks/useManageAccount";
 interface MyAccountProps {
   tab: string;
 }
 const MyAccount = ({ tab }: MyAccountProps) => {
+  const { setIsDeleteAccount } = useManageAccount();
   const tabSelected =
     tab === tabList[1].value ? tabList[1].value : tabList[0].value;
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [isUnderSm] = useWindowResizeMobile(640);
+  useEffect(() => {
+    setIsDeleteAccount(false);
+  }, [setIsDeleteAccount, tabSelected]);
   return (
     <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4">
       <div className="border-b border-secondary/18 bg-white">

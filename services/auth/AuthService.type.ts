@@ -1,4 +1,5 @@
-import { IData } from "../type";
+import { STATUS } from "@/constants/enum";
+import { IData, IDataWithPage, IResponseData } from "../type";
 
 export interface IReqLogin {
   email: string;
@@ -72,8 +73,72 @@ export interface IUser {
   refreshTokenExpiresAt: string;
 }
 
-export type TResProfile = IData<IUser>;
+export interface IProfile {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  email: string;
+  status: STATUS;
+  signUpIp: null;
+  verificationIp: null;
+  totalPurchases: number;
+  platform: string;
+  ref: null;
+  gender: null;
+  agreeUseInfomation: null;
+  agreeUseInfomationAt: null;
+  isMatureContent: boolean;
+  sessions: Session[];
+}
+export interface Session {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  uuid: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  status: STATUS;
+  lastUpdateTimestamp: string;
+  os: string;
+}
+
+export type TResUserInfo = IData<IUser>;
+export type TResProfile = IData<IProfile>;
 
 export interface IReqUserProfile {
   email: string;
+}
+
+export interface IReqUpdateProfile {
+  gender: string;
+  isMatureContent: boolean;
+  agreeUseInfomation: boolean;
+  oldPassword: string;
+  newPassword: string;
+}
+
+export interface IDevice {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  uuid: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  status: STATUS;
+  lastUpdateTimestamp: string;
+  os: string;
+  user: IProfile;
+}
+
+export type TResDevices = IResponseData<IDataWithPage<IDevice[]>>;
+
+export interface IReqLogoutDevice {
+  uuid: string;
 }

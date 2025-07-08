@@ -29,9 +29,7 @@ function AppRadio({
   size = "m",
 }: Props) {
   return (
-    <label
-      className={classNames("flex items-center cursor-pointer", className)}
-    >
+    <label className={classNames("flex items-center", className)}>
       <input
         type="radio"
         name={name}
@@ -40,7 +38,7 @@ function AppRadio({
         defaultChecked={defaultChecked}
         onChange={onChange}
         className={classNames(
-          "appearance-none relative",
+          "appearance-none relative cursor-pointer shrink-0",
           "border-2 border-secondary/30 rounded-full",
           "before:content-[''] before:bg-secondary/18 before:absolute before:inset-[6px] before:rounded-full",
           "checked:before:bg-white checked:bg-primary checked:border-primary",

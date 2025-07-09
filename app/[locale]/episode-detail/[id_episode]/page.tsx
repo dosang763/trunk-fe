@@ -2,14 +2,12 @@ import ReadEpisode from "@/components/pages/episode/ReadEpisode";
 import { ContentService } from "@/services/content/ContentService";
 import { Metadata } from "next";
 
-interface IParamPage {
-  params: Promise<{ id_episode: string }>;
-  searchParams: Promise<{ id?: string }>;
-}
-export async function generateMetadata({
-  searchParams,
-}: IParamPage): Promise<Metadata> {
-  const { id: idContent } = await searchParams;
+type Params = Promise<{ id_episode: string }>;
+type SearchParams = Promise<{ id: string }>;
+export async function generateMetadata(props: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const { id: idContent } = await props.searchParams;
   const res = await ContentService.getContentDetail({
     id: Number(idContent),
   });
@@ -20,10 +18,13 @@ export async function generateMetadata({
   };
 }
 
-const Page = async ({ params, searchParams }: IParamPage) => {
-  const { id_episode } = await params;
-  const { id: idContent } = await searchParams;
+export default async function Page(props: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
+  const { id_episode } = params;
+  const { id: idContent } = searchParams;
   return <ReadEpisode id={id_episode} idContent={idContent} />;
-};
-
-export default Page;
+}

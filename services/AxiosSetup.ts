@@ -6,9 +6,14 @@ import {
 } from "@/stores/storageManager";
 import refreshToken from "./refreshToken";
 import _ from "lodash";
-import { authActions } from "@/stores/auth/authSlice";
 import { store } from "@/stores/store";
+import { authActions } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+let storeInstance: typeof store;
+
+export const injectStore = (_store: typeof store) => {
+  storeInstance = _store;
+};
 
 let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
 
@@ -97,8 +102,8 @@ axiosInstance.interceptors.response.use(
 );
 
 const logout = () => {
-  store.dispatch(authActions.logout());
-  store.dispatch(contentWatchedActions.resetContentWatched());
+  storeInstance.dispatch(authActions.logout());
+  storeInstance.dispatch(contentWatchedActions.resetContentWatched());
   window.location.href = "/";
 };
 

@@ -5,6 +5,10 @@ import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { useAppSelector } from "./hook";
 import AppLoading from "@/components/common/AppLoading";
+import { injectStore } from "@/services/AxiosSetup";
+import { store } from "./store";
+
+injectStore(store);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,

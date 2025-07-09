@@ -153,7 +153,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               variant="outlined"
               placeholder="Password"
               required
-              className="mt-5"
+              classNameRoot="mt-5"
               {...register("password", {
                 required: "This field is required",
               })}

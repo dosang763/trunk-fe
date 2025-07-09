@@ -26,13 +26,15 @@ const GenreFilter = ({
 
   useLayoutEffect(() => {
     setIsLoading(true);
-    ContentService.getContentGenreList()
-      .then((res) => {
-        setList(
-          res.data.data.genres.map((i) => ({ value: i.id, label: i.name }))
-        );
-      })
-      .finally(() => setIsLoading(false));
+    (async () => {
+      await ContentService.getContentGenreList()
+        .then((res) => {
+          setList(
+            res.data.data.genres.map((i) => ({ value: i.id, label: i.name }))
+          );
+        })
+        .finally(() => setIsLoading(false));
+    })();
   }, []);
 
   const isActive = (value: number) => selected === value;

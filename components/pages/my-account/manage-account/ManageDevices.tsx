@@ -44,8 +44,6 @@ const ManageDevices = () => {
     fetchDevices();
   }, [fetchDevices, limit, page]);
 
-  console.log(devices);
-
   return (
     <SectionGrid title="Manage Devices">
       <div className="flex flex-col gap-5 w-full">

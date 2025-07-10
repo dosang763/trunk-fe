@@ -35,6 +35,7 @@ const EpisodeItem = ({
           alt=""
           fill
           unoptimized
+          priority
           className="w-full h-full object-cover"
         />
         {locked && (

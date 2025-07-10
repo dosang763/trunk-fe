@@ -142,3 +142,8 @@ export type TResDevices = IResponseData<IDataWithPage<IDevice[]>>;
 export interface IReqLogoutDevice {
   uuid: string;
 }
+
+export interface IReqResetPasswordToken {
+  token: string;
+  password: string;
+}

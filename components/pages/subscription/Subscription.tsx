@@ -1,3 +1,5 @@
+"use client";
+
 import Pickyourplan3x from "@/public/images/pickyourplan3x.png";
 import TPick from "@/public/images/T-Pick.png";
 import TYour from "@/public/images/T-Your.png";
@@ -7,12 +9,29 @@ import Star3Icon from "@/public/icons/Star3.svg";
 import StarLargeIcon from "@/public/icons/StarLarge.svg";
 
 import Image from "next/image";
-import SubscriptionItem from "./SubscriptionItem";
+import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
+import useSubscription from "@/hooks/useSubscription";
+import classNames from "classnames";
+// import { useLayoutEffect } from "react";
 
 const Subscription = () => {
+  const { subscriptionPlansData } = useSubscription();
+  const list = subscriptionPlansData
+    .sort((a, b) => a.duration_day - b.duration_day)
+    .map((i) => ({
+      ...i,
+      periodType: i.duration_day < 30 ? "D" : "M",
+      period: i.duration_day < 30 ? i.duration_day : i.duration_day / 30,
+      descriptionList: i.description.split("\n"),
+    })) as ISubscriptionItemProps[];
+
+  // useLayoutEffect(() => {
+  //   getAllSubscriptionActive();
+  // }, [getAllSubscriptionActive]);
+
   return (
     <div className="min-h-screen bg-primary2 text-white">
-      <div className="container max-w-8xl pt-[30px] mx-auto">
+      <div className="container max-w-8xl pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />
           <Star3Icon className="absolute left-[0%] -top-[10%] rotate-[58deg]" />
@@ -51,7 +70,14 @@ const Subscription = () => {
           </div>
         </div>
         <div className="">
-          <div className="p-5 sm:p-10 flex flex-col gap-2.5 text-center">
+          <div
+            className={classNames(
+              "p-5 sm:p-10 flex flex-col gap-2.5 text-center",
+              {
+                hidden: !list?.length,
+              }
+            )}
+          >
             <div className="text-[24px] sm:text-[40px] leading-[28px] sm:leading-[34px] font-extrabold">
               VIP Subscription
             </div>
@@ -59,10 +85,17 @@ const Subscription = () => {
               Read faster. Unlock more. Boost your story time.
             </span>
           </div>
-          <div className="px-5 md:px-[60px] pt-0 sm:pt-[30px] pb-5 md:pb-10 grid grid-cols-1 lg:grid-cols-3 gap-x-[30px] gap-y-5">
-            <SubscriptionItem />
-            <SubscriptionItem isPopular />
-            <SubscriptionItem isCurrent />
+          <div
+            className={classNames(
+              "px-5 md:px-[60px] pt-0 sm:pt-[30px] pb-5 md:pb-10 grid grid-cols-1 lg:grid-cols-3 gap-x-[30px] gap-y-5",
+              {
+                hidden: !list?.length,
+              }
+            )}
+          >
+            {list?.map((i) => (
+              <SubscriptionItem key={i.id} {...i} />
+            ))}
           </div>
           <div className="px-5 md:px-[60px] pt-5 pb-[100px]">
             <div className="bg-tertiary/8 text-white/40 p-[30px] rounded-[20px]">

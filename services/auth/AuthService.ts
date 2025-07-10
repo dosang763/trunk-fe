@@ -4,6 +4,7 @@ import {
   IReqLogoutDevice,
   IReqRegister,
   IReqResetPassword,
+  IReqResetPasswordToken,
   IReqUpdateProfile,
   IReqUserProfile,
   IResLogin,
@@ -33,6 +34,20 @@ export const AuthService = {
       data,
       config
     );
+  },
+  checkTokenResetPassword(token: string, config?: AxiosRequestConfig) {
+    return axiosInstance.get<boolean>("/auth/check-forgot-password-token", {
+      ...config,
+      params: { token },
+    });
+  },
+  resetPassword: (
+    body: Partial<IReqResetPasswordToken>,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.put<boolean>("/auth/reset-password", body, {
+      ...config,
+    });
   },
   refreshToken(refreshToken: string, config?: AxiosRequestConfig) {
     return axiosInstance.post<IResRefreshToken>(

@@ -155,6 +155,8 @@ a {
   --breakpoint-same-xs: 23.4375rem;
   --breakpoint-2xl: 100rem;
   --breakpoint-3xl: 120rem;
+
+  --spacing-scrollbar: 15px;
 }
 
 @layer base {

@@ -33,6 +33,7 @@ export interface AppInputProps extends InputHTMLAttributes<HTMLInputElement> {
   autoComplete?: string;
 
   variant?: InputVariant;
+  hintMessage?: React.ReactNode | string;
 }
 
 const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
@@ -57,6 +58,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
     variant = "contained",
 
     required,
+    hintMessage,
     ...rest
   },
   ref
@@ -109,6 +111,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
               disabled,
             "border-secondary/30 focus-within:border-primary2":
               variant === "outlined" && !error,
+            "text-text-primary border-error focus:border-error": error,
           },
           className
         )}
@@ -140,7 +143,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
               placeholder:text-secondary/60`,
             inputClasses[variant],
             {
-              "text-text-primary border-error focus:border-error": error,
+              // "text-text-primary border-error focus:border-error": error,
               "text-disabled bg-disabled/12": disabled,
               "ps-10": renderPrefixInput,
               "pr-10": renderSuffixInput,
@@ -156,6 +159,11 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           </span>
         )}
       </span>
+      {typeof hintMessage === "string" ? (
+        <span className="mt-2 text-tiny text-secondary/60">{hintMessage}</span>
+      ) : (
+        hintMessage
+      )}
       {typeof error === "string" && (
         <span className="mt-2 text-btn-sm text-error">{error}</span>
       )}

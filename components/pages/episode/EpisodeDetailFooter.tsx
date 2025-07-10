@@ -1,0 +1,63 @@
+import NextSliderIcon from "@/public/icons/next-slider.svg";
+import MenuListIcon from "@/public/icons/menu-list.svg";
+
+import AppButton from "@/components/base/AppButton";
+import useContent from "@/hooks/useContent";
+import classNames from "classnames";
+
+interface EpisodeDetailFooterProps {
+  isHiddenHeaderFooter: boolean;
+}
+const EpisodeDetailFooter = ({
+  isHiddenHeaderFooter,
+}: EpisodeDetailFooterProps) => {
+  const { onHandleBackList, onHandleNext, onHandlePrev } = useContent();
+
+  return (
+    <div
+      className={classNames(
+        "fixed bottom-0 left-0 right-0 transition-transform duration-300 text-white flex justify-center items-center gap-2 bg-[rgba(47,47,47,1)] h-[44px] lg:h-[66px] w-full transform",
+        {
+          "translate-y-full": isHiddenHeaderFooter,
+        }
+      )}
+    >
+      <AppButton
+        variant="custom"
+        className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+        onClick={onHandlePrev}
+      >
+        <NextSliderIcon className="rotate-180" />
+        <span className="hidden lg:block">Previous</span>
+      </AppButton>
+      <div
+        className={classNames(
+          "relative top-1/2 -translate-y-1/2 h-[20%] min-h-[1em] w-px self-stretch border-t-0 bg-neutral-gray8/16"
+        )}
+      />
+      <AppButton
+        variant="custom"
+        className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+        onClick={onHandleBackList}
+      >
+        <MenuListIcon />
+        <span className="hidden lg:block">List</span>
+      </AppButton>
+      <div
+        className={classNames(
+          "relative top-1/2 -translate-y-1/2 h-[20%] min-h-[1em] w-px self-stretch border-t-0 bg-neutral-gray8/16"
+        )}
+      />
+      <AppButton
+        variant="custom"
+        className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
+        onClick={onHandleNext}
+      >
+        <span className="hidden lg:block">Next</span>
+        <NextSliderIcon />
+      </AppButton>
+    </div>
+  );
+};
+
+export default EpisodeDetailFooter;

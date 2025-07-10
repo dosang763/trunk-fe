@@ -9,7 +9,8 @@ const useContent = () => {
   const dispatch = useAppDispatch();
   const contentState = useAppSelector((state) => state.content);
   const { user, isAuth } = useAppSelector((state) => state.auth);
-  const { contentDetail } = contentState;
+  const { contentDetail, episodes } = contentState;
+  const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
 
   const router = useRouter();
 
@@ -39,8 +40,30 @@ const useContent = () => {
     },
     [contentDetail?.content?.id, dispatch, isAuth, router, user]
   );
+  const onHandleBackList = () => {
+    router.push(`/episode/${contentDetail?.content.id}`);
+  };
+  const onHandlePrev = () => {
+    const episodePrev =
+      episodeCurrentIndex > -1 && episodes[episodeCurrentIndex - 1];
+    if (episodePrev) {
+      goViewEpisode(episodePrev);
+    }
+  };
+  const onHandleNext = () => {
+    const episodeNext = episodes[episodeCurrentIndex + 1];
+    if (episodeNext) {
+      goViewEpisode(episodeNext);
+    }
+  };
 
-  return { ...contentState, goViewEpisode };
+  return {
+    ...contentState,
+    goViewEpisode,
+    onHandleBackList,
+    onHandlePrev,
+    onHandleNext,
+  };
 };
 
 export default useContent;

@@ -18,6 +18,9 @@ export interface Display {
   status: string;
   order: number;
   content: Content;
+
+  countEpisode: number;
+  countUserContent: number;
 }
 
 export interface Content {

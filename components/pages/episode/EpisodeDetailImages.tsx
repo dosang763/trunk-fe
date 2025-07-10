@@ -9,7 +9,7 @@ import Image from "next/image";
 import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
 import { IEpisode } from "@/services/content/types/Episode.type";
 import { IContentDetail } from "@/services/content/types/ContentDetail.type";
-import { useMemo } from "react";
+import React, { useMemo } from "react";
 import Skeleton from "@/components/common/Skeleton";
 import { useRouter } from "next/navigation";
 
@@ -59,23 +59,29 @@ const EpisodeDetailImages = ({
       )}
     >
       <div className="max-w-[720px] mx-auto pb-[161px] lg:pb-[66px]">
-        <div onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}>
-          {episodeDetail?.images?.map((img, index) =>
-            img.path ? (
-              <div key={index} className="">
-                <Image
-                  src={img.path}
-                  alt=""
-                  unoptimized
-                  width={720}
-                  height={405}
-                  className="w-full h-full"
-                />
-              </div>
-            ) : null
-          )}
+        <div
+          className="flex flex-col items-center"
+          onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}
+        >
+          {episodeDetail?.images?.map((img, index) => (
+            <React.Fragment key={index}>
+              {img.path ? (
+                <div className="">
+                  <Image
+                    src={img.path}
+                    alt=""
+                    priority
+                    unoptimized
+                    width={720}
+                    height={405}
+                    className="w-full h-full"
+                  />
+                </div>
+              ) : null}
+            </React.Fragment>
+          ))}
         </div>
-        <div className="mt-[100px]">
+        <div className="mt-[100px] px-5 sm:px-0">
           {episodeNext && (
             <div className="flex justify-center py-[20px] h-[108px] items-center">
               <div
@@ -97,10 +103,12 @@ const EpisodeDetailImages = ({
                       time={0}
                     >
                       <Image
-                        src={episodeNext?.thumbnail || ""}
+                        src={episodeNext?.thumbnail}
                         alt=""
-                        fill
-                        className="w-full h-full object-cover"
+                        priority
+                        width={100}
+                        height={78}
+                        className="w-full h-full object-fill"
                       />
                     </Skeleton>
                   </div>
@@ -142,7 +150,7 @@ const EpisodeDetailImages = ({
           )}
           <div className="flex flex-col justify-center items-center py-[80px]">
             <div
-              className={classNames("text-lg font-bold", {
+              className={classNames("text-lg font-bold text-center", {
                 "text-black": isBGWhite,
                 "text-white": !isBGWhite,
               })}
@@ -151,7 +159,7 @@ const EpisodeDetailImages = ({
             </div>
             <div
               className={classNames(
-                `text-sm leading-5 font-medium mb-5 mt-2.5`,
+                `text-sm leading-5 font-medium mb-5 mt-2.5 text-center`,
                 {
                   "text-secondary/60": isBGWhite,
                   "text-neutral-gray8/60": !isBGWhite,

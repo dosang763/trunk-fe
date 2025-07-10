@@ -19,12 +19,12 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         slidesPerView={isUnderSm ? 1 : 2}
         spaceBetween={3}
         centeredSlides={!isUnderSm}
-        // autoplay={{
-        //   delay: 3000,
-        //   pauseOnMouseEnter: true,
-        //   waitForTransition: true,
-        //   disableOnInteraction: true,
-        // }}
+        autoplay={{
+          delay: 3000,
+          pauseOnMouseEnter: true,
+          waitForTransition: true,
+          disableOnInteraction: true,
+        }}
         loop={!!(images.length > 4)}
         navigation={{
           nextEl: ".swiper-button-next-custom",
@@ -39,12 +39,11 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
       >
         {images.map((i, index) => (
           <SwiperSlide key={index} className="flex!">
-            <div className="w-full h-full text-center mx-auto flex justify-center items-center">
+            <div className="relative w-full h-full text-center mx-auto flex justify-center items-center">
               <Image
                 src={i}
                 alt=""
-                width={800}
-                height={400}
+                fill
                 unoptimized
                 className="w-full h-full object-cover"
               />

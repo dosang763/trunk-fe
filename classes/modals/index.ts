@@ -24,6 +24,15 @@ import ConfirmModal, {
 import GoodbyeModal, {
   IGoodbyeModalProps,
 } from "@/components/common/modals/GoodbyeModal";
+import ExpiredResetPasswordModal, {
+  IExpiredResetPasswordModalProps,
+} from "@/components/common/modals/ExpiredResetPasswordModal";
+import ResetPasswordSuccessModal, {
+  IResetPasswordSuccessModalProps,
+} from "@/components/common/modals/ResetPasswordSuccessModal";
+import ResetPasswordModal, {
+  IResetPasswordModalProps,
+} from "@/components/common/modals/ResetPasswordModal";
 
 export const MODALS = [
   "popup/login",
@@ -34,6 +43,9 @@ export const MODALS = [
   "popup/filter-option-by",
   "popup/confirm",
   "popup/goodbye-now",
+  "popup/expired-reset-password",
+  "popup/reset-password-success",
+  "popup/reset-password",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -131,9 +143,6 @@ class Modal implements IModal {
       case "popup/subscription": {
         return React.createElement<ISubscriptionModalProps>(SubscriptionModal, {
           container,
-          propsState: this._propsState as {
-            email: string;
-          },
         });
       }
       case "popup/filter-option-by": {
@@ -173,6 +182,33 @@ class Modal implements IModal {
             onCloseHandler?: () => void;
           },
         });
+      }
+      case "popup/expired-reset-password": {
+        return React.createElement<IExpiredResetPasswordModalProps>(
+          ExpiredResetPasswordModal,
+          {
+            container,
+          }
+        );
+      }
+      case "popup/reset-password-success": {
+        return React.createElement<IResetPasswordSuccessModalProps>(
+          ResetPasswordSuccessModal,
+          {
+            container,
+          }
+        );
+      }
+      case "popup/reset-password": {
+        return React.createElement<IResetPasswordModalProps>(
+          ResetPasswordModal,
+          {
+            container,
+            propsState: this._propsState as {
+              token: string;
+            },
+          }
+        );
       }
 
       default:

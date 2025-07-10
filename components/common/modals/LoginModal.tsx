@@ -52,7 +52,7 @@ const LoginModal = ({ container }: ILoginModalProps) => {
         "absolute lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:rounded-[20px]"
+        "rounded-[20px]"
       )}
     >
       <div className="flex w-full items-stretch">

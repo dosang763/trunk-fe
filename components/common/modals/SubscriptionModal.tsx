@@ -1,12 +1,12 @@
+"use client";
+
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
+import useModal from "@/hooks/useModal";
+import Link from "next/link";
 
 export interface ISubscriptionModalProps {
   container: HTMLElement;
-  onCloseHandler?: () => void;
-  propsState?: {
-    email: string;
-  };
 }
 
 interface ISubscriptionOption {
@@ -19,10 +19,8 @@ interface ISubscriptionOption {
   isPopular?: boolean;
 }
 
-const SubscriptionModal = ({
-  container,
-  onCloseHandler,
-}: ISubscriptionModalProps) => {
+const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
+  const { shift } = useModal();
   const listSubscription: ISubscriptionOption[] = [
     {
       id: 1,
@@ -51,11 +49,7 @@ const SubscriptionModal = ({
     },
   ];
   return (
-    <AppModal
-      onCloseHandler={onCloseHandler}
-      container={container}
-      className="w-[500px] pt-12 pb-14 lg:px-10"
-    >
+    <AppModal container={container} className="w-[500px] pt-12 pb-14 lg:px-10">
       <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">
@@ -95,15 +89,16 @@ const SubscriptionModal = ({
             ))}
           </div>
           <div className="flex flex-col mt-[30px] text-base leading-[22px] font-[600]">
-            <AppButton
-              // onClick={handleResendMail}
-              variant="plain"
-              color="tertiary"
-              size="s"
-              className="w-fit rounded-[10px] mx-auto underline text-btn-sm font-medium text-primary2"
-            >
-              Explore Subscription
-            </AppButton>
+            <Link href="/subscription" passHref onClick={shift}>
+              <AppButton
+                variant="plain"
+                color="tertiary"
+                size="s"
+                className="w-fit rounded-[10px] mx-auto underline text-btn-sm font-medium text-primary2"
+              >
+                Explore Subscription
+              </AppButton>
+            </Link>
           </div>
         </div>
       </div>

@@ -104,7 +104,7 @@ axiosInstance.interceptors.response.use(
 const logout = () => {
   storeInstance.dispatch(authActions.logout());
   storeInstance.dispatch(contentWatchedActions.resetContentWatched());
-  window.location.href = "/";
+  // window.location.href = "/";
 };
 
 export default axiosInstance;

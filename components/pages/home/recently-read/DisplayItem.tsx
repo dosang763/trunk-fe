@@ -25,6 +25,7 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
         <Image
           src={data.imageUrl}
           alt=""
+          priority
           width={163}
           height={240}
           className="w-full h-[163px] rounded-[5px] object-cover border border-black/6"

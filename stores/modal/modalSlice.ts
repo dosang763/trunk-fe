@@ -13,7 +13,7 @@ const _addToQueue: CaseReducer<TModalState, PayloadAction<TModalData>> = (
   state,
   action
 ) => {
-  if (state.queue.indexOf(action.payload) !== -1) return;
+  if (state.queue.findIndex((i) => i.type === action.payload.type) > -1) return;
   state.queue.push(action.payload);
 };
 
@@ -27,6 +27,8 @@ const _switchTo: CaseReducer<TModalState, PayloadAction<TModalData>> = (
 };
 
 const _shiftFromQueue: CaseReducer<TModalState> = (state) => {
+  console.log("aaanvvv");
+
   state.queue.shift();
 };
 

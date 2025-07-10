@@ -104,7 +104,7 @@ const EpisodeInfo = () => {
           "relative w-full h-full lg:rounded-[15px] border border-black/6"
         }
       >
-        <div className="w-full h-[339px] relative overflow-hidden rounded-t-[inherit]">
+        <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit]">
           <Skeleton
             loading={!content?.imagePc}
             items={<LogoPlaceholder className="h-full" />}
@@ -114,7 +114,8 @@ const EpisodeInfo = () => {
               src={content?.imagePc || ""}
               alt=""
               className="w-full object-cover"
-              loading="lazy"
+              priority
+              unoptimized
               fill
             />
           </Skeleton>

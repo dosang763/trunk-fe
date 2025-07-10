@@ -4,14 +4,15 @@ import DisplayCardList from "@/components/common/DisplayCardList";
 import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import Skeleton from "@/components/common/Skeleton";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppDispatch } from "@/stores/hook";
 import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
+import useContent from "@/hooks/useContent";
 // import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
-  const { contentGenreList } = useAppSelector((state) => state.content);
+  const { contentGenreList } = useContent();
   // const { getReadTime } = UseRecentlyContentRead();
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
@@ -20,6 +21,9 @@ const GenreHomeList = () => {
       setIsLoading(false)
     );
   }, [dispatch]);
+
+  console.log(contentGenreList);
+
   return (
     <Skeleton
       loading={isLoading}
@@ -42,6 +46,8 @@ const GenreHomeList = () => {
                   imageUrl: i.content.imagePc,
                   title: i.content.title,
                   id: i.content.id,
+                  totalEpisode: i.countEpisode,
+                  readPageEpisode: i.countUserContent,
                 }))}
               />
             </DisplayCardListWrapper>

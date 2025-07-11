@@ -1,15 +1,14 @@
 "use client";
 import useModal from "@/hooks/useModal";
 import { AuthService } from "@/services/auth/AuthService";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
-const AppValidate = () => {
+const AppResetPassword = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("reset-password");
-  const { openModal, queue } = useModal();
-  console.log(queue);
-
+  const { openModal } = useModal();
   useEffect(() => {
     const validateToken = async () => {
       if (!token) return;
@@ -26,13 +25,17 @@ const AppValidate = () => {
         openModal({
           type: "popup/expired-reset-password",
         });
+      } finally {
+        //clear token in url
+        const newUrl = window.location.pathname;
+        router.replace(newUrl);
       }
     };
 
     validateToken();
-  }, [openModal, token]);
+  }, [openModal, router, token]);
 
   return <></>;
 };
 
-export default AppValidate;
+export default AppResetPassword;

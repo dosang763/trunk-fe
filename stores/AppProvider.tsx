@@ -7,7 +7,7 @@ import { useAppSelector } from "./hook";
 import AppLoading from "@/components/common/AppLoading";
 import { injectStore } from "@/services/AxiosSetup";
 import { store } from "./store";
-import AppValidate from "./AppValidate";
+import AppResetPassword from "./AppResetPassword";
 
 injectStore(store);
 
@@ -44,7 +44,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       />
       {modalQueue}
       {children}
-      <AppValidate />
+      <AppResetPassword />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

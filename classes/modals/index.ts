@@ -33,6 +33,9 @@ import ResetPasswordSuccessModal, {
 import ResetPasswordModal, {
   IResetPasswordModalProps,
 } from "@/components/common/modals/ResetPasswordModal";
+import AlertLoginComicsModal, {
+  IAlertLoginComicsModalProps,
+} from "@/components/common/modals/AlertLoginComicsModal";
 
 export const MODALS = [
   "popup/login",
@@ -46,6 +49,7 @@ export const MODALS = [
   "popup/expired-reset-password",
   "popup/reset-password-success",
   "popup/reset-password",
+  "popup/alert-login-comics",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -207,6 +211,14 @@ class Modal implements IModal {
             propsState: this._propsState as {
               token: string;
             },
+          }
+        );
+      }
+      case "popup/alert-login-comics": {
+        return React.createElement<IAlertLoginComicsModalProps>(
+          AlertLoginComicsModal,
+          {
+            container,
           }
         );
       }

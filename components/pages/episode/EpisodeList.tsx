@@ -29,11 +29,9 @@ const EpisodeList = () => {
     (i) => i.paymentType === PAYMENT_TYPE.PAID
   );
   const episodeLength = contentDetail?.content?.episodes?.length || 0;
-
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");
   };
-
   const getPaidType = (episode: EpisodeInfo, fallback: string = "FREE") => {
     if (
       contentWatchedViewByContentId &&

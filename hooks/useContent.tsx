@@ -30,7 +30,9 @@ const useContent = () => {
       }
 
       if (!episode.nonUserViewing && isUnauthenticated) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+        dispatch(
+          modalSliceActions.addToQueue({ type: "popup/alert-login-comics" })
+        );
         return;
       }
 

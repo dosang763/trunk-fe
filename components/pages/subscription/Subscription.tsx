@@ -12,22 +12,22 @@ import Image from "next/image";
 import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
 import useSubscription from "@/hooks/useSubscription";
 import classNames from "classnames";
-// import { useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 
 const Subscription = () => {
-  const { subscriptionPlansData } = useSubscription();
+  const { subscriptionPlansData, getAllSubscription } = useSubscription();
   const list = subscriptionPlansData
-    .sort((a, b) => a.duration_day - b.duration_day)
+    .sort((a, b) => a.durationDays - b.durationDays)
     .map((i) => ({
       ...i,
-      periodType: i.duration_day < 30 ? "D" : "M",
-      period: i.duration_day < 30 ? i.duration_day : i.duration_day / 30,
+      periodType: i.durationDays < 30 ? "D" : "M",
+      period: i.durationDays < 30 ? i.durationDays : i.durationDays / 30,
       descriptionList: i.description.split("\n"),
     })) as ISubscriptionItemProps[];
 
-  // useLayoutEffect(() => {
-  //   getAllSubscriptionActive();
-  // }, [getAllSubscriptionActive]);
+  useLayoutEffect(() => {
+    getAllSubscription();
+  }, [getAllSubscription]);
 
   return (
     <div className="min-h-screen bg-primary2 text-white">

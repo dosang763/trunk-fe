@@ -1,13 +1,14 @@
+"use client";
+
 import Check20Icon from "@/public/icons/check20.svg";
 import BGAroundIcon from "@/public/icons/bg-around.svg";
 
 import AppButton from "@/components/base/AppButton";
 import classNames from "classnames";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
+import useSubscription from "@/hooks/useSubscription";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
-  isPopular?: boolean;
-  isCurrent?: boolean;
   descriptionList?: string[];
   periodType?: "D" | "M";
   period?: number;
@@ -16,14 +17,24 @@ export interface ISubscriptionItemProps extends ISubscriptionPlan {
 
 const SubscriptionItem = ({
   isPopular,
-  isCurrent,
   descriptionList,
   name,
   periodType,
   period = 0,
   price,
   isSaleOff,
+  ...rest
 }: ISubscriptionItemProps) => {
+  const { isLoading, subscriptionPlanId, registerSubscription } =
+    useSubscription();
+  const isCurrent = subscriptionPlanId === rest.id;
+  const onHandleClick = async () => {
+    registerSubscription({
+      planId: rest.id,
+      paymentMethod: "paypal",
+      currency: rest.currency,
+    });
+  };
   return (
     <div
       className={classNames(
@@ -97,7 +108,8 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          disabled={isCurrent}
+          disabled={isCurrent || isLoading}
+          onClick={onHandleClick}
         >
           Select Plan
         </AppButton>

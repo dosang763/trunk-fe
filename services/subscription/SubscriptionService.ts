@@ -1,20 +1,28 @@
 import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../AxiosSetup";
-import { TSubscriptionResponse } from "./SubscriptionService.type";
+import {
+  TRegisterSubscriptionParams,
+  TSubscriptionResponse,
+} from "./SubscriptionService.type";
 
 export const SubscriptionService = {
-  getAllSubscription: (config?: AxiosRequestConfig) => {
-    return axiosInstance.get<TSubscriptionResponse>(
-      "/admin/subscription-plans",
-      config
-    );
+  getAllSubscriptionByCurrency: (
+    currency: string,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TSubscriptionResponse>("/payment/payment-plans", {
+      ...config,
+      params: { currency },
+    });
   },
-  getAllSubscriptionActive: (config?: AxiosRequestConfig) => {
-    return axiosInstance.get<TSubscriptionResponse>(
-      "/admin/subscription-plans/active",
-      {
-        ...config,
-      }
+  registerSubscription: (
+    data: TRegisterSubscriptionParams,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.post<TSubscriptionResponse>(
+      "/payment/create-payment-intent",
+      data,
+      config
     );
   },
 };

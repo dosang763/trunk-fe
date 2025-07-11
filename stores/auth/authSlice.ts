@@ -5,6 +5,7 @@ import {
   IReqResetPassword,
   IReqUpdateProfile,
   IReqUserProfile,
+  ISubscriptionProfile,
   IUser,
 } from "@/services/auth/AuthService.type";
 import axiosInstance from "@/services/AxiosSetup";
@@ -46,6 +47,7 @@ export type TAuthState = {
   isAuth?: boolean;
   user?: IUser;
   profile?: IProfile;
+  subscriptions: ISubscriptionProfile[];
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -57,6 +59,7 @@ const initialState: TAuthState = {
   refreshToken: undefined,
   user: undefined,
   profile: undefined,
+  subscriptions: [],
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -103,6 +106,7 @@ const _logout: CaseReducer<TAuthState> = (state) => {
   state.user = undefined;
   state.refreshToken = undefined;
   state.profile = undefined;
+  state.subscriptions = [];
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
@@ -259,54 +263,16 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(login.pending, () => {
-        // state.bLogging = "pending";
-        // state.loginError = undefined;
-      })
+      .addCase(login.pending, () => {})
       .addCase(login.fulfilled, (state, action) => {
         const { access_token, refresh_token } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
         state.isAuth = !!access_token;
-        // if (state.user) {
-        //   state.user.username = action.payload.username;
-        // }
-        // window &&
-        //   window.localStorage.setItem(
-        //     LOCAL_STORAGE_KEYS.accessToken,
-        //     accessToken || ""
-        //   );
-        // window &&
-        //   window.localStorage.setItem(
-        //     LOCAL_STORAGE_KEYS.refreshToken,
-        //     refreshToken || ""
-        //   );
       })
       .addCase(login.rejected, (state) => {
-        // state.bLogging = "rejected";
-        // const message = (action.payload as Error)?.message;
-        // state.loginErrorMessage = message;
-
-        // switch (type) {
-        //   case "auth/validate/username/exist":
-        //     {
-        //       state.loginError = {
-        //         username: message[0],
-        //       };
-        //     }
-        //     break;
-        //   case "auth/validate/password/incorrect":
-        //     state.loginError = {
-        //       password: message[0],
-        //     };
-        // }
-
         state.token = undefined;
         state.refreshToken = undefined;
-        // state.loginError = {
-        //     username,
-        //     password,
-        // };
       });
     builder
       .addCase(register.pending, () => {})
@@ -326,85 +292,11 @@ const authSlice = createSlice({
     builder
       .addCase(getProfile.fulfilled, (state, action) => {
         state.profile = action.payload;
+        state.subscriptions = action.payload.subscriptions;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
       });
-
-    // builder.addCase(forgotPassword.pending, (state) => {
-    //   state.bLoadingForgotPassword = "pending";
-    //   state.forgotPasswordErrors = undefined;
-    // });
-    // builder.addCase(forgotPassword.fulfilled, (state) => {
-    //   state.bLoadingForgotPassword = "fulfilled";
-    // });
-    // builder.addCase(forgotPassword.rejected, (state, action) => {
-    //   state.bLoadingForgotPassword = "rejected";
-    //   const message = (action.payload as ForgotPasswordErrors)?.message;
-    //   const conflict = (action.payload as ForgotPasswordErrors)?.conflict;
-    //   state.token = undefined;
-    //   state.refreshToken = undefined;
-    //   state.forgotPasswordErrors = { message, conflict };
-    // });
-
-    // builder.addCase(resetPassword.pending, (state) => {
-    //   state.bLoadingResetPassword = "pending";
-    // });
-    // builder.addCase(resetPassword.fulfilled, (state) => {
-    //   state.bLoadingResetPassword = "fulfilled";
-    // });
-    // builder.addCase(resetPassword.rejected, (state) => {
-    //   state.bLoadingResetPassword = "rejected";
-    // });
-
-    // builder.addCase(setPassword.pending, (state) => {
-    //   state.bLoadingSetPassword = "pending";
-    // });
-    // builder.addCase(setPassword.fulfilled, (state) => {
-    //   state.bLoadingSetPassword = "fulfilled";
-    // });
-    // builder.addCase(setPassword.rejected, (state) => {
-    //   state.bLoadingSetPassword = "rejected";
-    // });
-
-    // builder.addCase(fetchResetPasswordToken.fulfilled, (state) => {
-    //   state.bResetPasswordTokenExpired = false;
-    // });
-    // builder.addCase(fetchResetPasswordToken.rejected, (state) => {
-    //   state.bResetPasswordTokenExpired = true;
-    // });
-    // builder.addCase(fetchSetPasswordToken.fulfilled, (state) => {
-    //   state.bSetPasswordTokenExpired = false;
-    // });
-    // builder.addCase(fetchSetPasswordToken.rejected, (state) => {
-    //   state.bSetPasswordTokenExpired = true;
-    // });
-    // builder
-    //   .addCase(refreshToken.fulfilled, (state, action) => {
-    //     state.bLoadingRefreshToken = "fulfilled";
-    //     const accessToken = action.payload.data.access_token;
-    //     const refreshToken = action.payload.data.refresh_token;
-    //     state.token = accessToken;
-    //     state.refreshToken = refreshToken;
-    //     window && window.localStorage.setItem(LOCAL_STORAGE_KEYS.accessToken, accessToken || "");
-    //     window && window.localStorage.setItem(LOCAL_STORAGE_KEYS.refreshToken, refreshToken || "");
-    //     window.localStorage.removeItem(LOCAL_STORAGE_KEYS.expired);
-    //     state.bAccessTokenExpired = false;
-    //     state.bAdminAct = false;
-    //     state.bFiveMinutesLeft = false;
-    //   })
-    //   .addCase(refreshToken.pending, (state) => {
-    //     state.bLoadingRefreshToken = "pending";
-    //   })
-    //   .addCase(refreshToken.rejected, (state) => {
-    //     state.bLoadingRefreshToken = "rejected";
-    //     state.token = undefined;
-    //     state.refreshToken = undefined;
-    //     window.localStorage.removeItem(LOCAL_STORAGE_KEYS.expired);
-    //     state.bAccessTokenExpired = false;
-    //     state.bAdminAct = false;
-    //     state.bFiveMinutesLeft = false;
-    //   });
   },
 });
 

@@ -90,6 +90,37 @@ export interface IProfile {
   agreeUseInfomationAt: null;
   isMatureContent: boolean;
   sessions: Session[];
+  subscriptions: ISubscriptionProfile[];
+}
+
+export interface ISubscriptionProfile {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  currency: string;
+  status: STATUS;
+  startedAt: string;
+  expiresAt: string;
+  autoRenew: boolean;
+  isTrial: boolean;
+  trialDays: number;
+  subscriptionPlan: ISubscriptionPlan;
+}
+
+export interface ISubscriptionPlan {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  name: string;
+  description: string;
+  price: string;
+  discountPrice: null;
+  isPopular: boolean;
+  durationDays: number;
+  currency: string;
+  status: STATUS;
 }
 export interface Session {
   id: number;

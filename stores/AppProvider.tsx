@@ -3,26 +3,31 @@
 import { useModalQueue } from "@/hooks/useModalQueue";
 import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
-import { useAppSelector } from "./hook";
 import AppLoading from "@/components/common/AppLoading";
 import { injectStore } from "@/services/AxiosSetup";
 import { store } from "./store";
 import AppResetPassword from "./AppResetPassword";
+import useModal from "@/hooks/useModal";
+import useAccessibility from "@/hooks/useAccessibility";
+import useAuth from "@/hooks/useAuth";
 
 injectStore(store);
-
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const modalState = useAppSelector((state) => state.modal);
-  const { isLoading } = useAppSelector((state) => state.accessibility);
-
+  const modalState = useModal();
+  const { getProfile } = useAuth();
+  const { isLoading } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(false);
 
   useEffect(() => {
     setIsAppReady(true);
   }, [setIsAppReady]);
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
 
   // Render static version during SSR and hydration
   if (!isAppReady) return null;

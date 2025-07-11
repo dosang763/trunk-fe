@@ -15,11 +15,13 @@ const _resetSubscriptionPlans: CaseReducer<TSubscriptionState> = (state) => {
   state.subscriptionPlans = [];
 };
 
-const getAllSubscriptionActive = createAsyncThunk(
-  "content/getAllSubscriptionActive",
-  async (_, { rejectWithValue }) => {
+const getAllSubscriptionByCurrency = createAsyncThunk(
+  "content/getAllSubscriptionByCurrency",
+  async (currency: string, { rejectWithValue }) => {
     try {
-      const response = await SubscriptionService.getAllSubscriptionActive();
+      const response = await SubscriptionService.getAllSubscriptionByCurrency(
+        currency
+      );
       return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -38,11 +40,11 @@ const subscriptionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getAllSubscriptionActive.pending, () => {})
-      .addCase(getAllSubscriptionActive.fulfilled, (state, action) => {
+      .addCase(getAllSubscriptionByCurrency.pending, () => {})
+      .addCase(getAllSubscriptionByCurrency.fulfilled, (state, action) => {
         state.subscriptionPlans = action.payload;
       })
-      .addCase(getAllSubscriptionActive.rejected, () => {});
+      .addCase(getAllSubscriptionByCurrency.rejected, () => {});
   },
 });
 
@@ -50,7 +52,7 @@ const { reducer, actions } = subscriptionSlice;
 
 export const subscriptionActions = actions;
 export const subscriptionAsyncActions = {
-  getAllSubscriptionActive,
+  getAllSubscriptionByCurrency,
 };
 
 export default reducer;

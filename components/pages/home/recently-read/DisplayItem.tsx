@@ -28,6 +28,7 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
           priority
           width={163}
           height={240}
+          unoptimized
           className="w-full h-[163px] rounded-[5px] object-cover border border-black/6"
         />
       ) : (

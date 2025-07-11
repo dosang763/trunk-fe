@@ -8,13 +8,16 @@ export interface ISubscriptionPlan {
   name: string;
   description: string;
   price: string;
-  duration_day: number;
+  discountPrice: null;
+  isPopular: boolean;
+  durationDays: number;
   currency: string;
   status: string;
-  subscriptions: unknown[];
 }
 
-// export type TSubscriptionRequest = {
-
-// }
+export type TRegisterSubscriptionParams = {
+  planId: number;
+  paymentMethod: string;
+  currency: string;
+};
 export type TSubscriptionResponse = IData<ISubscriptionPlan[]>;

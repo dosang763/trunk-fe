@@ -44,6 +44,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 src={i}
                 alt=""
                 fill
+                priority
                 unoptimized
                 className="w-full h-full object-cover"
               />

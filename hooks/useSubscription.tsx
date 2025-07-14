@@ -6,6 +6,7 @@ import { AxiosError } from "axios";
 import { useCallback, useMemo, useState } from "react";
 import useAuth from "./useAuth";
 import useModal from "./useModal";
+import { TRequestPage } from "@/services/type";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -13,8 +14,6 @@ const useSubscription = () => {
     (state) => state.subscription
   );
   const { isAuth, getProfile, subscriptions } = useAuth();
-  console.log(subscriptions);
-
   const { openModal } = useModal();
   const languageCurrency = "USD";
   const subscriptionPlansData = useMemo(() => {
@@ -23,6 +22,9 @@ const useSubscription = () => {
     );
   }, [subscriptionPlans]);
   const [isLoading, setIsLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [limit] = useState(1);
+  const [total, setTotal] = useState(10);
 
   const subscriptionPlanId = subscriptions?.[0]?.subscriptionPlan?.id;
   const getAllSubscription = useCallback(() => {
@@ -52,6 +54,17 @@ const useSubscription = () => {
     },
     [getProfile, isAuth, openModal]
   );
+  const getPaymentHistory = useCallback(async () => {
+    const params: TRequestPage = {
+      page,
+      limit,
+    };
+    const data = await dispatch(
+      subscriptionAsyncActions.getHistorySubscription(params)
+    ).unwrap();
+
+    setTotal(data.total);
+  }, [dispatch, limit, page]);
   return {
     ...subscriptionState,
     subscriptionPlansData,
@@ -59,6 +72,13 @@ const useSubscription = () => {
     subscriptionPlanId,
     getAllSubscription,
     registerSubscription,
+    getPaymentHistory,
+
+    page,
+    limit,
+    total,
+    setPage,
+    setTotal,
   };
 };
 

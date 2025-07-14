@@ -48,16 +48,16 @@ export const RegisterForm = (): React.ReactElement => {
   const actionSubmit = async (data: FormData) => {
     try {
       setIsLoading(true);
-      const res = await dispatch(authAsyncActions.register(data)).unwrap();
+      await dispatch(authAsyncActions.register(data)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/verification-email",
-          propsState: {
-            email: res.email,
-          },
-        })
-      );
+      // dispatch(
+      //   modalSliceActions.addToQueue({
+      //     type: "popup/verification-email",
+      //     propsState: {
+      //       email: res.email,
+      //     },
+      //   })
+      // );
     } catch (error) {
       console.log(error);
       setErrorSignIn((error as IErrorResponse).message);

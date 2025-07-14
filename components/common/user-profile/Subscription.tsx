@@ -2,25 +2,56 @@
 
 import AppButton from "@/components/base/AppButton";
 import useAccessibility from "@/hooks/useAccessibility";
+import useAuth from "@/hooks/useAuth";
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const Subscription = () => {
+  const router = useRouter();
+  const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
   const { setIsExpandQuickPanel } = useAccessibility();
+
+  const redirectToSubscription = () => {
+    setIsExpandQuickPanel();
+    if (!isAuth || !mySubscriptionPlan) {
+      router.push("/subscription");
+      return;
+    }
+
+    router.push("/my-account?tab=subscription");
+  };
+
   return (
-    <Link href="/subscription" passHref onClick={() => setIsExpandQuickPanel()}>
+    <div>
       <div className="flex flex-row items-center justify-between bg-neutral-gray4 p-4 rounded-lg">
-        <div>
-          <div className="text-base leading-[22px] font-bold">
-            No subscription in use.
+        {mySubscriptionPlan ? (
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
+            <span className="text-sm leading-5 font-medium">
+              My Subscription:
+            </span>
+            <span
+              className="text-base leading-[22px] font-bold cursor-pointer"
+              onClick={redirectToSubscription}
+            >
+              {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
+            </span>
           </div>
-          <div className="font-medium text-tiny leading-[130%] text-secondary/60">
-            Activate subscription
+        ) : (
+          <div>
+            <div className="text-base leading-[22px] font-bold">
+              No subscription in use.
+            </div>
+            <div className="font-medium text-tiny leading-[130%] text-secondary/60">
+              Activate subscription
+            </div>
           </div>
-        </div>
-        <ChevronRight24Icon />
+        )}
+        <ChevronRight24Icon
+          className="cursor-pointer"
+          onClick={redirectToSubscription}
+        />
       </div>
       <div className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white">
         <div className="flex flex-col gap-1">
@@ -38,7 +69,7 @@ const Subscription = () => {
           SUBSCRIBE
         </AppButton>
       </div>
-    </Link>
+    </div>
   );
 };
 

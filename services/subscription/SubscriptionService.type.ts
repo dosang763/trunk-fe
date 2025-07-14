@@ -1,4 +1,5 @@
-import { IData } from "../type";
+import { ISubscriptionProfile } from "../auth/AuthService.type";
+import { IData, IDataWithPage, IResponseData } from "../type";
 
 export interface ISubscriptionPlan {
   id: number;
@@ -21,3 +22,21 @@ export type TRegisterSubscriptionParams = {
   currency: string;
 };
 export type TSubscriptionResponse = IData<ISubscriptionPlan[]>;
+
+export interface IHistorySubscription {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  amount: string;
+  currency: string;
+  status: string;
+  method: string;
+  idempotencyKey: string;
+  providerTransactionId: null;
+  providerTransactionStatus: null;
+  subscription: ISubscriptionProfile;
+}
+export type THistorySubscriptionResponse = IResponseData<
+  IDataWithPage<IHistorySubscription[]>
+>;

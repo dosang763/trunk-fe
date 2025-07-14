@@ -1,9 +1,11 @@
 import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../AxiosSetup";
 import {
+  THistorySubscriptionResponse,
   TRegisterSubscriptionParams,
   TSubscriptionResponse,
 } from "./SubscriptionService.type";
+import { TRequestPage } from "../type";
 
 export const SubscriptionService = {
   getAllSubscriptionByCurrency: (
@@ -23,6 +25,15 @@ export const SubscriptionService = {
       "/payment/create-payment-intent",
       data,
       config
+    );
+  },
+  getPaymentHistory: (params: TRequestPage, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<THistorySubscriptionResponse>(
+      "/user/payment-history",
+      {
+        ...config,
+        params,
+      }
     );
   },
 };

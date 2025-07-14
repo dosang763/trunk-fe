@@ -1,14 +1,20 @@
 import { CaseReducer, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
-import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
+import {
+  IHistorySubscription,
+  ISubscriptionPlan,
+} from "@/services/subscription/SubscriptionService.type";
 import { SubscriptionService } from "@/services/subscription/SubscriptionService";
+import { TRequestPage } from "@/services/type";
 
 export type TSubscriptionState = {
   subscriptionPlans: ISubscriptionPlan[];
+  historySubscriptions: IHistorySubscription[];
 };
 
 const initialState: TSubscriptionState = {
   subscriptionPlans: [],
+  historySubscriptions: [],
 };
 
 const _resetSubscriptionPlans: CaseReducer<TSubscriptionState> = (state) => {
@@ -16,12 +22,26 @@ const _resetSubscriptionPlans: CaseReducer<TSubscriptionState> = (state) => {
 };
 
 const getAllSubscriptionByCurrency = createAsyncThunk(
-  "content/getAllSubscriptionByCurrency",
+  "subscription/getAllSubscriptionByCurrency",
   async (currency: string, { rejectWithValue }) => {
     try {
       const response = await SubscriptionService.getAllSubscriptionByCurrency(
         currency
       );
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const getHistorySubscription = createAsyncThunk(
+  "subscription/getHistorySubscription",
+  async (params: TRequestPage, { rejectWithValue }) => {
+    try {
+      const response = await SubscriptionService.getPaymentHistory(params);
       return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -45,6 +65,12 @@ const subscriptionSlice = createSlice({
         state.subscriptionPlans = action.payload;
       })
       .addCase(getAllSubscriptionByCurrency.rejected, () => {});
+    builder
+      .addCase(getHistorySubscription.pending, () => {})
+      .addCase(getHistorySubscription.fulfilled, (state, action) => {
+        state.historySubscriptions = action.payload.data;
+      })
+      .addCase(getHistorySubscription.rejected, () => {});
   },
 });
 
@@ -53,6 +79,7 @@ const { reducer, actions } = subscriptionSlice;
 export const subscriptionActions = actions;
 export const subscriptionAsyncActions = {
   getAllSubscriptionByCurrency,
+  getHistorySubscription,
 };
 
 export default reducer;

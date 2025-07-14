@@ -1,6 +1,6 @@
 "use client";
 
-import EmptyIcon from "@/public/icons/Empty.svg";
+// import EmptyIcon from "@/public/icons/Empty.svg";
 
 import React, { memo, forwardRef } from "react";
 import { useIntersectionObserver } from "../../../hooks/useIntersectionObserver";
@@ -53,7 +53,7 @@ const AppTable = memo(
         onPageChange,
         currentPage: _currentPage,
         className,
-        noData,
+        noData = "No Data",
         minHeightTable = "min-h-[480px]",
         renderPagination,
         hasOverflow = true,
@@ -81,15 +81,8 @@ const AppTable = memo(
         <div className={className?.root}>
           <div
             className={classNames(
-              `${hasOverflow ? "overflow-x-auto!" : ""} ${
-                data?.length === 0
-                  ? "border-[0px] lg:border-[1px]"
-                  : "border-[1px]"
-              }`,
-              "rounded-lg overflow-hidden",
-              {
-                "border-secondary/18": data && data?.length > 0,
-              }
+              `${hasOverflow ? "overflow-x-auto!" : ""}`,
+              "border border-secondary/18 rounded-lg overflow-hidden"
             )}
           >
             <table
@@ -133,13 +126,7 @@ const AppTable = memo(
                   <tr>
                     <td colSpan={columns.length} className="text-center">
                       <div className="flex flex-col py-16 items-center justify-center gap-2 w-full h-full">
-                        {noData ? (
-                          noData
-                        ) : (
-                          <>
-                            <EmptyIcon />
-                          </>
-                        )}
+                        {noData ? noData : <>{/* <EmptyIcon /> */}</>}
                       </div>
                     </td>
                   </tr>

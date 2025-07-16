@@ -12,6 +12,7 @@ import { IContentDetail } from "@/services/content/types/ContentDetail.type";
 import React, { useMemo } from "react";
 import Skeleton from "@/components/common/Skeleton";
 import { useRouter } from "next/navigation";
+import { sortedImageUrl } from "@/utils/utils";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -26,6 +27,12 @@ const EpisodeDetailImages = ({
 }: EpisodeDetailImagesProps) => {
   const router = useRouter();
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
+
+  console.log(episodeDetail);
+  const listImage = useMemo(() => {
+    if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
+    return sortedImageUrl(episodeDetail.images.map((i) => i.path));
+  }, [episodeDetail]);
 
   const episodeNext = useMemo(() => {
     const currentIndex =
@@ -63,12 +70,12 @@ const EpisodeDetailImages = ({
           className="flex flex-col items-center"
           onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}
         >
-          {episodeDetail?.images?.map((img, index) => (
+          {listImage.map((img, index) => (
             <React.Fragment key={index}>
-              {img.path ? (
+              {img ? (
                 <div className="">
                   <Image
-                    src={img.path}
+                    src={img}
                     alt=""
                     priority
                     unoptimized

@@ -1,5 +1,7 @@
 "use client";
 
+import ChevronRight1 from "@/public/icons/chevron-right1.svg";
+
 import AppButton from "@/components/base/AppButton/index";
 import AppInput from "@/components/base/AppInput/index";
 import AppInputPassword from "@/components/base/AppInputPassword/index";
@@ -18,19 +20,27 @@ import LanguageSwitch from "@/components/common/LanguageSwitch";
 import AppToggleSwitch from "@/components/base/AppToggleSwitch";
 import DrawerMenu from "@/layouts/DrawerMenu";
 import { Popover, Whisper } from "rsuite";
-import SwitchLocale from "@/layouts/SwitchLocale";
+import { useTranslations } from "next-intl";
+import useAccessibility from "@/hooks/useAccessibility";
+import SwitchLocaleOld from "@/layouts/SwitchLocaleOld";
 
+// const t = await getTranslations("cancellation_policy"); //for client
 const UiKit = () => {
+  const { languageName, theme, openModalLocale, toggleThemeMode } =
+    useAccessibility();
+
   const [selected, setSelected] = useState<string[]>([]);
   const [selected2, setSelected2] = useState<string>("");
   const [input, setInput] = useState("");
   const [checked, setChecked] = useState(false);
 
+  const t = useTranslations("common");
+
   if (isProdMode) return notFound();
 
   return (
     <div className="container mx-auto px-4 py-10">
-      <h1 className="mb-5 font-bold">Montserrat</h1>
+      <h1 className="mb-5 font-bold dark:text-primary">Montserrat</h1>
       <h1>Typography:</h1>
       <div className="flex flex-row justify-between">
         <div className="flex flex-col">
@@ -98,6 +108,9 @@ const UiKit = () => {
         required
       />
       <h1 className="mt-7">I18n:</h1>
+      <div>{t("hello_world")}</div>
+
+      <h1 className="mt-7">Modal:</h1>
       <div>
         <div>123</div>
         <div>
@@ -114,8 +127,23 @@ const UiKit = () => {
           </Whisper>
         </div>
       </div>
-      <SwitchLocale />
-      {/* <div>{t("title")}</div> */}
+
+      <h1 className="mt-7">Select locale:</h1>
+      <SwitchLocaleOld />
+      <div
+        className="w-full md:w-fit rounded-[5px] py-2 px-3.5 border border-secondary/30 flex flex-row items-center justify-between md:justify-start cursor-pointer select-none text-btn-base font-medium"
+        onClick={openModalLocale}
+      >
+        {languageName} <ChevronRight1 />
+      </div>
+
+      <h1 className="mt-7">Navigation:</h1>
+      <div>
+        Theme:{" "}
+        <AppButton onClick={toggleThemeMode} size="s">
+          {theme}
+        </AppButton>
+      </div>
 
       <h1 className="mt-7">Navigation:</h1>
       <div className="flex flex-row gap-2 items-start h-14">

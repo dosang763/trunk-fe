@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
-import SwitchLocale from "./SwitchLocale";
+import SwitchLocale from "./SwitchLocaleOld";
 import { useTranslations } from "next-intl";
 import AppButton from "@/components/base/AppButton";
 import { HEADER_NAV_LINKS } from "@/constants/links";

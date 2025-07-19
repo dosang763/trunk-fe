@@ -10,6 +10,7 @@ import AppResetPassword from "./AppResetPassword";
 import useModal from "@/hooks/useModal";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
+import AppTheme from "./AppTheme";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -49,6 +50,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       />
       {modalQueue}
       {children}
+      <AppTheme />
       <AppResetPassword />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>

@@ -40,3 +40,4 @@ export const refreshTokenStorage = new createStorage(
   "localStorage",
   "REFRESH_TOKEN"
 );
+export const themeLocalStorage = new createStorage("localStorage", "THEME");

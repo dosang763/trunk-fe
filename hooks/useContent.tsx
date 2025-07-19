@@ -8,7 +8,9 @@ import { useCallback } from "react";
 const useContent = () => {
   const dispatch = useAppDispatch();
   const contentState = useAppSelector((state) => state.content);
-  const { user, isAuth } = useAppSelector((state) => state.auth);
+  const { user, isAuth, isHasSubscription } = useAppSelector(
+    (state) => state.auth
+  );
   const { contentDetail, episodes } = contentState;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
 
@@ -16,16 +18,25 @@ const useContent = () => {
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
+      console.log(episode);
+
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
       const isUnauthenticated = !isAuth && !user;
       const contentId = contentDetail?.content?.id;
+      const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
 
       if (isPaid) {
         if (isUnauthenticated) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
-        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+        if (!isHasSubscription) {
+          dispatch(
+            modalSliceActions.addToQueue({ type: "popup/subscription" })
+          );
+        } else {
+          router.push(episodeDetailUrl);
+        }
         return;
       }
 
@@ -37,10 +48,17 @@ const useContent = () => {
       }
 
       if (contentId && episode.id) {
-        router.push(`/episode-detail/${episode.id}?id=${contentId}`);
+        router.push(episodeDetailUrl);
       }
     },
-    [contentDetail?.content?.id, dispatch, isAuth, router, user]
+    [
+      contentDetail?.content?.id,
+      dispatch,
+      isAuth,
+      isHasSubscription,
+      router,
+      user,
+    ]
   );
   const onHandleBackList = () => {
     router.push(`/episode/${contentDetail?.content.id}`);

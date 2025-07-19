@@ -1,26 +1,30 @@
 import { SubscriptionService } from "@/services/subscription/SubscriptionService";
 import { TRegisterSubscriptionParams } from "@/services/subscription/SubscriptionService.type";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { subscriptionAsyncActions } from "@/stores/subscription/subscriptionSlice";
-import { AxiosError } from "axios";
+import {
+  subscriptionActions,
+  subscriptionAsyncActions,
+} from "@/stores/subscription/subscriptionSlice";
 import { useCallback, useMemo, useState } from "react";
 import useAuth from "./useAuth";
 import useModal from "./useModal";
 import { TRequestPage } from "@/services/type";
+import useAccessibility from "./useAccessibility";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
   const { subscriptionPlans, ...subscriptionState } = useAppSelector(
     (state) => state.subscription
   );
-  const { isAuth, getProfile, subscriptions } = useAuth();
+  const { isAuth, subscriptions } = useAuth();
   const { openModal } = useModal();
-  const languageCurrency = "USD";
+  const { languageCurrency } = useAccessibility();
   const subscriptionPlansData = useMemo(() => {
     return subscriptionPlans.filter(
-      (i) => i.currency.toLowerCase() === languageCurrency.toLowerCase()
+      (i) => i.currency.toLowerCase() === languageCurrency?.toLowerCase()
     );
-  }, [subscriptionPlans]);
+  }, [languageCurrency, subscriptionPlans]);
+  const [isLoadingFetch, setIsLoadingFetch] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [limit] = useState(1);
@@ -28,10 +32,15 @@ const useSubscription = () => {
 
   const subscriptionPlanId = subscriptions?.[0]?.subscriptionPlan?.id;
   const getAllSubscription = useCallback(() => {
-    dispatch(
-      subscriptionAsyncActions.getAllSubscriptionByCurrency(languageCurrency)
-    );
-  }, [dispatch]);
+    if (languageCurrency) {
+      setIsLoadingFetch(true);
+      dispatch(
+        subscriptionAsyncActions.getAllSubscriptionByCurrency(languageCurrency)
+      )
+        .unwrap()
+        .finally(() => setIsLoadingFetch(false));
+    }
+  }, [dispatch, languageCurrency]);
   const registerSubscription = useCallback(
     async (data: TRegisterSubscriptionParams) => {
       if (!isAuth) {
@@ -41,18 +50,11 @@ const useSubscription = () => {
         return;
       }
       setIsLoading(true);
-      try {
-        await SubscriptionService.registerSubscription(data);
-        await getProfile();
-      } catch (err) {
-        if (err instanceof AxiosError) {
-          console.log(err.response?.data.message);
-        }
-      } finally {
-        setIsLoading(false);
-      }
+      return await SubscriptionService.registerSubscription(data).finally(() =>
+        setIsLoadingFetch(false)
+      );
     },
-    [getProfile, isAuth, openModal]
+    [isAuth, openModal]
   );
   const getPaymentHistory = useCallback(async () => {
     const params: TRequestPage = {
@@ -65,14 +67,19 @@ const useSubscription = () => {
 
     setTotal(data.total);
   }, [dispatch, limit, page]);
+  const resetSubsccriptionPlan = useCallback(() => {
+    dispatch(subscriptionActions.resetSubscriptionPlans());
+  }, [dispatch]);
   return {
     ...subscriptionState,
     subscriptionPlansData,
     isLoading,
+    isLoadingFetch,
     subscriptionPlanId,
     getAllSubscription,
     registerSubscription,
     getPaymentHistory,
+    resetSubsccriptionPlan,
 
     page,
     limit,

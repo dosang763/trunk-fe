@@ -11,9 +11,11 @@ export default function RightHeader() {
     <div>
       <div className="flex flex-row gap-[10px] items-center">
         <ThemeSwitcher />
-        <div className="p-2.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer">
-          <Search1 />
-        </div>
+        <Link href="/search" passHref>
+          <div className="p-2.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer">
+            <Search1 />
+          </div>
+        </Link>
         <LoginLogout />
         <Link href="/subscription" passHref className="hidden md:flex w-1/2">
           <AppButton

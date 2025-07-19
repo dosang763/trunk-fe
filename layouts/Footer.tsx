@@ -1,5 +1,4 @@
 import LogoIcon from "@/public/icons/Logo-trunk-footer.svg";
-import ChevronRight1 from "@/public/icons/chevron-right1.svg";
 import InstagramWhiteIcon from "@/public/icons/Instagram.svg";
 import GoogleWhiteIcon from "@/public/icons/google-white.svg";
 import AppleWhiteIcon from "@/public/icons/apple-white.svg";
@@ -11,6 +10,7 @@ import { DetailedHTMLProps, HTMLAttributes } from "react";
 import classNames from "classnames";
 import React from "react";
 import { FOOTER_LINKS } from "@/constants/links";
+import SwitchLocale from "./SwitchLocale";
 
 export default function Footer(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
@@ -48,9 +48,7 @@ export default function Footer(
                 </div>
               ))}
             </div>
-            <div className="w-full md:w-fit rounded-[5px] py-2 px-3.5 border border-secondary/30 flex flex-row items-center justify-between md:justify-start cursor-pointer select-none text-btn-base font-medium">
-              English <ChevronRight1 />
-            </div>
+            <SwitchLocale />
           </div>
         </div>
         <div className="text-sm leading-5 font-medium text-secondary/60 flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t border-neutral-gray3/25">

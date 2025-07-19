@@ -1,10 +1,10 @@
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+import { ThemeMode } from "@/constants/enum";
 import { CaseReducer, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const THEMES = ["dark", "light"] as const;
-export type TTheme = (typeof THEMES)[number];
-export function isTheme(type: string): type is TTheme {
-  return THEMES.includes(type as TTheme);
+export function isTheme(type: string): type is ThemeMode {
+  return THEMES.includes(type as ThemeMode);
 }
 
 export type TAccessibilityState = {
@@ -12,7 +12,7 @@ export type TAccessibilityState = {
   bSidebarOn: boolean;
   bMobileSidebarOn: boolean;
   bLanguagePanelOn: boolean;
-  theme?: TTheme;
+  theme: ThemeMode;
   sanction?: boolean;
   isLoading?: boolean;
 
@@ -25,6 +25,7 @@ const initialState: TAccessibilityState = {
   bMobileSidebarOn: false,
   bLanguagePanelOn: false,
   isLoading: false,
+  theme: ThemeMode.LIGHT,
 
   isExpandQuickPanel: false,
 };
@@ -65,7 +66,8 @@ const _turnOffAllMenu: CaseReducer<TAccessibilityState> = (state) => {
   // state.bSidebarOn = false;
 };
 const _toggleTheme: CaseReducer<TAccessibilityState> = (state) => {
-  const theme = state.theme !== "dark" ? "dark" : "light";
+  const theme =
+    state.theme !== ThemeMode.DARK ? ThemeMode.DARK : ThemeMode.LIGHT;
   state.theme = theme;
   window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
 };
@@ -82,13 +84,12 @@ const _setLoading: CaseReducer<
 > = (state, action) => {
   state.isLoading = action.payload;
 };
-const _setTheme: CaseReducer<TAccessibilityState, PayloadAction<TTheme>> = (
+const _setTheme: CaseReducer<TAccessibilityState, PayloadAction<ThemeMode>> = (
   state,
   action
 ) => {
   const theme = action.payload;
   state.theme = theme;
-  window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
 };
 const _setIsExpandQuickPanel: CaseReducer<
   TAccessibilityState,

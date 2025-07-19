@@ -13,6 +13,7 @@ export interface ISubscriptionItemProps extends ISubscriptionPlan {
   periodType?: "D" | "M";
   period?: number;
   isSaleOff?: boolean;
+  className?: string;
 }
 
 const SubscriptionItem = ({
@@ -23,6 +24,7 @@ const SubscriptionItem = ({
   period = 0,
   price,
   isSaleOff,
+  className,
   ...rest
 }: ISubscriptionItemProps) => {
   const { isLoading, subscriptionPlanId, registerSubscription } =
@@ -39,7 +41,8 @@ const SubscriptionItem = ({
     <div
       className={classNames(
         "bg-tertiary/8 hover:bg-primary2/10 border border-white/10 overflow-hidden rounded-[20px]",
-        isPopular && "border-primary!"
+        isPopular && "border-primary!",
+        className
       )}
     >
       <div className="flex flex-row items-start justify-between px-[30px] py-[26px] border-b border-neutral-gray3/25">

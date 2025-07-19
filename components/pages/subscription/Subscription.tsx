@@ -87,14 +87,19 @@ const Subscription = () => {
           </div>
           <div
             className={classNames(
-              "px-5 md:px-[60px] pt-0 sm:pt-[30px] pb-5 md:pb-10 grid grid-cols-1 lg:grid-cols-3 gap-x-[30px] gap-y-5",
+              "px-5 md:px-[60px] pt-0 sm:pt-[30px] pb-5 md:pb-10 flex flex-row justify-start flex-wrap gap-x-[30px] gap-y-5",
               {
                 hidden: !list?.length,
+                "justify-center!": list?.length < 4,
               }
             )}
           >
             {list?.map((i) => (
-              <SubscriptionItem key={i.id} {...i} />
+              <SubscriptionItem
+                key={i.id}
+                {...i}
+                className="w-full md:w-[calc(100%/2-20px)] lg:w-[calc(100%/3-20px)]"
+              />
             ))}
           </div>
           <div className="px-5 md:px-[60px] pt-5 pb-[100px]">

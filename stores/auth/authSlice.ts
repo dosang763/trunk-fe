@@ -48,6 +48,7 @@ export type TAuthState = {
   user?: IUser;
   profile?: IProfile;
   subscriptions: ISubscriptionProfile[];
+  isHasSubscription: boolean;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -60,6 +61,7 @@ const initialState: TAuthState = {
   user: undefined,
   profile: undefined,
   subscriptions: [],
+  isHasSubscription: false,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -107,6 +109,7 @@ const _logout: CaseReducer<TAuthState> = (state) => {
   state.refreshToken = undefined;
   state.profile = undefined;
   state.subscriptions = [];
+  state.isHasSubscription = false;
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
@@ -293,6 +296,7 @@ const authSlice = createSlice({
       .addCase(getProfile.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
+        state.isHasSubscription = action.payload.subscriptions?.length > 0;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;

@@ -7,6 +7,7 @@ export enum LOCAL_STORAGE_KEY {
   TOKEN = "TOKEN",
   REFRESH_TOKEN = "REFRESH_TOKEN",
   AUTH = "auth",
+  THEME = "theme",
 }
 
 export enum SettingGroup {

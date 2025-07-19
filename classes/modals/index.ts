@@ -159,7 +159,7 @@ class Modal implements IModal {
               title: string;
               checked: IFilterOption["value"];
               defaultChecked?: string;
-              onConfirmHandler?: () => void;
+              onConfirmHandler?: (value: IFilterOption["value"]) => void;
               onCloseHandler?: () => void;
             },
           }

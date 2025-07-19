@@ -5,19 +5,19 @@ import SortVerticalIcon from "@/public/icons/sort-vertical18.svg";
 import { useAppSelector } from "@/stores/hook";
 import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
 import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
 import { capitalizeFirstLetter } from "@/utils";
 import useContent from "@/hooks/useContent";
 import React from "react";
+import useAuth from "@/hooks/useAuth";
 
 const EpisodeList = () => {
+  const { isHasSubscription } = useAuth();
   const { goViewEpisode } = useContent();
-  const { contentDetail, episodes: list } = useAppSelector(
-    (state) => state.content
-  );
+  const { contentDetail, episodes: list } = useContent();
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
@@ -25,9 +25,10 @@ const EpisodeList = () => {
     ? contentWatchedView[contentDetail?.content.id]
     : null;
   const [direction, setDirection] = useState<"ASC" | "DESC">("ASC");
-  const indexFirstEpisodeHasPaid = list.findIndex(
-    (i) => i.paymentType === PAYMENT_TYPE.PAID
-  );
+  const indexFirstEpisodeHasPaid = useMemo(() => {
+    if (isHasSubscription) return -1;
+    return list.findIndex((i) => i.paymentType === PAYMENT_TYPE.PAID);
+  }, [isHasSubscription, list]);
   const episodeLength = contentDetail?.content?.episodes?.length || 0;
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");
@@ -86,7 +87,9 @@ const EpisodeList = () => {
                 episode,
                 capitalizeFirstLetter(episode.paymentType)
               )}
-              locked={episode.paymentType === PAYMENT_TYPE.PAID}
+              locked={
+                episode.paymentType === PAYMENT_TYPE.PAID && !isHasSubscription
+              }
               onClick={() => goViewEpisode(episode)}
             />
           </React.Fragment>

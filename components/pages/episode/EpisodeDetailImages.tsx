@@ -58,7 +58,7 @@ const EpisodeDetailImages = ({
   return (
     <div
       className={classNames(
-        "container max-w-7xl mx-auto 2xl:px-10 min-h-[100vh] h-full",
+        "container max-w-6xl1 mx-auto px-5 min-h-[100vh] h-full",
         {
           "bg-white": isBGWhite,
           "bg-black": !isBGWhite,

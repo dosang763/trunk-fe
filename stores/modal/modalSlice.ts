@@ -27,8 +27,6 @@ const _switchTo: CaseReducer<TModalState, PayloadAction<TModalData>> = (
 };
 
 const _shiftFromQueue: CaseReducer<TModalState> = (state) => {
-  console.log("aaanvvv");
-
   state.queue.shift();
 };
 

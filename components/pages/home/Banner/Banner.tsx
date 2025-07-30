@@ -19,7 +19,11 @@ const Banner = () => {
   }, []);
 
   if (banner.length === 0) return null;
-  return <SlideBanner images={banner} />;
+  return (
+    <div className="container max-w-6xl1 mx-auto px-5">
+      <SlideBanner images={banner} />
+    </div>
+  );
 };
 
 export default Banner;

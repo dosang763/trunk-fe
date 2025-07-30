@@ -23,7 +23,7 @@ const MyAccount = ({ tab }: MyAccountProps) => {
           withLink
           listTab={tabList}
           tab={tabSelected}
-          className="container max-w-8xl mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0"
+          className="container max-w-6xl1 mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0"
         />
       </div>
       {tabSelected === tabList[0].value && <ManageAccount />}

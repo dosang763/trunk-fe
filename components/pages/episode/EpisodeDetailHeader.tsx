@@ -21,7 +21,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
         }
       )}
     >
-      <div className="flex container max-w-7xl mx-auto px-2.5 sm:px-[20px] 2xl:px-10 items-center">
+      <div className="flex container max-w-6xl1 mx-auto px-5 items-center">
         <Link href="/" passHref>
           <div className="relative hidden lg:block">
             <SiteBasicIcon className="text-white" />

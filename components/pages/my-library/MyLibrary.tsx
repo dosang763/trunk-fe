@@ -71,7 +71,7 @@ const MyLibrary = () => {
   }, [fetchContent]);
 
   return (
-    <div className="container max-w-8xl mx-auto px-5 pt-5 sm:pt-[30px]">
+    <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
         title="My Library"
         description={

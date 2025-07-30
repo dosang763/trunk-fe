@@ -58,7 +58,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           <div className="swiper-button-next-custom z-[1] absolute right-[20%] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
             <NextSlideIcon />
           </div>
-          <div className="swiper-button-prev-custom z-[1] absolute left-[20%] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
+          <div className="swiper-button-prev-custom z-[1] absolute left-[calc(20%+40px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
             <PrevSlideIcon />
           </div>
         </>

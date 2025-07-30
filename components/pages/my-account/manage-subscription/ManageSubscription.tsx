@@ -9,7 +9,7 @@ const ManageSubscription = () => {
   const { mySubscriptionPlan } = useAuth();
   const isHasSubscription = !!mySubscriptionPlan;
   return (
-    <div className="container max-w-8xl mx-auto px-5 pt-5 pb-[100px] sm:pt-[30px] flex flex-col gap-5">
+    <div className="container max-w-6xl1 mx-auto px-5 pt-5 pb-[100px] sm:pt-[30px] flex flex-col gap-5">
       {isHasSubscription ? (
         <>
           <MyPlan />

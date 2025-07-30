@@ -30,7 +30,7 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                "font-bold! border-primary2!": tab === t.value,
+                "font-bold! border-primary2!": tab == t.value,
               }
             )}
           >
@@ -44,7 +44,7 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                "font-bold! border-primary2!": tab === t.value,
+                "font-bold! border-primary2!": tab == t.value,
               }
             )}
             onClick={() => setTab?.(t.value)}

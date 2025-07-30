@@ -39,7 +39,7 @@ const NewSection = () => {
     };
   }, [dispatch]);
   return (
-    <div className="container max-w-8xl mx-auto px-5 pt-[30px]">
+    <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
       <NoticeSection
         title="New"
         description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"

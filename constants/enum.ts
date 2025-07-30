@@ -2,7 +2,10 @@ export enum ThemeMode {
   LIGHT = "light",
   DARK = "dark",
 }
-
+export enum TRICK_ACCORDION {
+  SINGLE = "single",
+  MULTI = "multi",
+}
 export enum LOCAL_STORAGE_KEY {
   TOKEN = "TOKEN",
   REFRESH_TOKEN = "REFRESH_TOKEN",

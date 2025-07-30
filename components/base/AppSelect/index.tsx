@@ -190,6 +190,7 @@ const AppSelect = forwardRef<HTMLDivElement, AppSelectProps>(function AppSelect(
               "absolute z-10 w-full min-w-[150px] max-h-64 overflow-auto flex flex-col gap-1 shadow-sm custom-scrollbar",
               "border border-neutral-gray5",
               "bg-white",
+              " transition-all duration-300",
               {
                 "pt-0": enableSearch,
               }
@@ -219,7 +220,7 @@ const AppSelect = forwardRef<HTMLDivElement, AppSelectProps>(function AppSelect(
                 <li
                   key={option.value + option.label + index}
                   className={classNames(
-                    "flex items-center cursor-pointer text-neutral hover:bg-neutral-gray3 w-full",
+                    "flex items-center cursor-pointer text-neutral hover:bg-neutral-100 hover:text-blue w-full",
                     "flex items-center space-x-2 cursor-pointer",
                     {
                       "bg-neutral-gray3": value === option.value,

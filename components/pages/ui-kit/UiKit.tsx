@@ -23,6 +23,7 @@ import { Popover, Whisper } from "rsuite";
 import { useTranslations } from "next-intl";
 import useAccessibility from "@/hooks/useAccessibility";
 import SwitchLocaleOld from "@/layouts/SwitchLocaleOld";
+import AppSelectBox from "@/components/base/AppSelectBox";
 
 // const t = await getTranslations("cancellation_policy"); //for client
 const UiKit = () => {
@@ -396,7 +397,39 @@ const UiKit = () => {
           />
         </div>
       </div>
-
+      <AppSelect
+        label={"Label"}
+        placeholder="Select"
+        value={selected2}
+        options={[
+          { value: "1", label: "1" },
+          { value: "2", label: "2" },
+        ]}
+        onChange={(e) => setSelected2(e)}
+        required
+      />
+      <AppMultiSelect
+        label="Label"
+        value={selected}
+        onChange={(value) => {
+          setSelected(value);
+        }}
+        options={[
+          { group: "Spa" },
+          { value: "1", label: "1" },
+          { value: "2", label: "2" },
+          { group: "Hair" },
+          { value: "3", label: "3" },
+          { value: "4", label: "4" },
+        ]}
+        required
+      />
+      <AppSelectBox
+        options={[
+          { value: "1", label: "1" },
+          { value: "2", label: "2" },
+        ]}
+      ></AppSelectBox>
       <h1 className="mt-7">Toggle switch:</h1>
       <LanguageSwitch />
       <AppToggleSwitch

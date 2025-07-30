@@ -31,7 +31,7 @@ const Subscription = () => {
 
   return (
     <div className="min-h-screen bg-primary2 text-white">
-      <div className="container max-w-8xl pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
+      <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />
           <Star3Icon className="absolute left-[0%] -top-[10%] rotate-[58deg]" />
@@ -87,7 +87,7 @@ const Subscription = () => {
           </div>
           <div
             className={classNames(
-              "px-5 md:px-[60px] pt-0 sm:pt-[30px] pb-5 md:pb-10 flex flex-row justify-start flex-wrap gap-x-[30px] gap-y-5",
+              "px-5 pt-0 sm:pt-[30px] pb-5 md:pb-10 flex flex-row justify-start flex-wrap gap-x-[30px] gap-y-5",
               {
                 hidden: !list?.length,
                 "justify-center!": list?.length < 4,
@@ -102,7 +102,7 @@ const Subscription = () => {
               />
             ))}
           </div>
-          <div className="px-5 md:px-[60px] pt-5 pb-[100px]">
+          <div className="px-5 pt-5 pb-[100px]">
             <div className="bg-tertiary/8 text-white/40 p-[30px] rounded-[20px]">
               <ul className="list-disc list-inside">
                 <li className="flex items-start gap-2 text-sm leading-5">

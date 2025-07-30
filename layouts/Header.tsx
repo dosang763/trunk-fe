@@ -22,14 +22,15 @@ export default function Header({
             sticky: bAlwaysOnTop,
             "top-0": bAlwaysOnTop,
           },
-          "h-[60px] lg:h-[70px] flex flex-row items-center justify-between px-5 sm:px-8",
           "bg-primary2 dark:bg-Dark-BG-Primary transition-colors",
           "border-b border-neutral-gray8/16",
           className
         )}
       >
-        <MiddleHeader />
-        <RightHeader />
+        <div className="container max-w-6xl1 mx-auto flex flex-row items-center justify-between h-[60px] lg:h-[70px] px-5">
+          <MiddleHeader />
+          <RightHeader />
+        </div>
       </header>
       <div className="flex flex-row lg:hidden min-h-[50px] bg-secondary2 justify-around items-center gap-4 3lg:gap-[30px] text-white font-medium">
         {HEADER_NAV_LINKS.map((nav, i) => (

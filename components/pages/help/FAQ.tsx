@@ -32,7 +32,7 @@ const FAQ = () => {
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
       <h1 className="font-extrabold text-primary2">FAQ</h1>
       <CategoryTabs
-        tabSelected={listTab[0]}
+        tabSelected={listTab[0].id}
         listTab={listTab}
         onTabChange={(tab) => console.log(tab)}
       />

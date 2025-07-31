@@ -94,7 +94,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
         <label
           htmlFor={`${name}${genId}`}
           className={classNames(
-            "text-sm leading-5 mb-2 normal-case text-neutral font-medium -tracking-wide",
+            "text-btn-sm font-semibold text-primary2 mb-2 leading-5 normal-case -tracking-wide",
             classNameLabel
           )}
         >

@@ -3,10 +3,13 @@
 import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import Notifications from "./Notifications";
-import AppSelectBox from "@/components/base/AppSelectBox";
 import { usePathname, useRouter } from "next/navigation";
 import FAQ from "./FAQ";
 import QuestionAnswer from "./question-answer/QuestionAnswer";
+import AppSelectBox from "@/components/base/AppSelectBox";
+import TermOfService from "./TermOfService";
+import PrivacyPolicy from "./PrivacyPolicy";
+import CookiePolicy from "./CookiePolicy";
 
 interface HelpProps {
   tab: string;
@@ -30,15 +33,20 @@ const Help = ({ tab }: HelpProps) => {
           className="container max-w-6xl1 mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0 hidden lg:flex"
         />
       </div>
-      <AppSelectBox
-        defaultValue={tabSelected}
-        options={tabList}
-        onChange={onHandleChange}
-        className="container max-w-8xl mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0 flex lg:hidden"
-      />
+      <div className="container max-w-6xl1 mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0 flex lg:hidden">
+        <AppSelectBox
+          defaultValue={tabSelected}
+          options={tabList}
+          onChange={onHandleChange}
+          className="w-full"
+        />
+      </div>
       {tabSelected === tabList[0].value && <Notifications />}
       {tabSelected === tabList[1].value && <FAQ />}
       {tabSelected === tabList[2].value && <QuestionAnswer />}
+      {tabSelected === tabList[3].value && <TermOfService />}
+      {tabSelected === tabList[4].value && <PrivacyPolicy />}
+      {tabSelected === tabList[5].value && <CookiePolicy />}
     </div>
   );
 };

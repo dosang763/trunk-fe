@@ -23,6 +23,7 @@ import { Popover, Whisper } from "rsuite";
 import { useTranslations } from "next-intl";
 import useAccessibility from "@/hooks/useAccessibility";
 import SwitchLocaleOld from "@/layouts/SwitchLocaleOld";
+import AppSelectBox1 from "@/components/base/AppSelectBox/index1";
 import AppSelectBox from "@/components/base/AppSelectBox";
 
 // const t = await getTranslations("cancellation_policy"); //for client
@@ -36,11 +37,28 @@ const UiKit = () => {
   const [checked, setChecked] = useState(false);
 
   const t = useTranslations("common");
+  const [value, setValue] = useState("1");
 
   if (isProdMode) return notFound();
 
   return (
     <div className="container mx-auto px-4 py-10">
+      <AppSelectBox
+        options={[
+          { value: "1", label: "1" },
+          { value: "2", label: "2" },
+        ]}
+        value={value}
+        onChange={(value) => setValue(value as string)}
+      ></AppSelectBox>
+      Value: {value}
+      <AppButton
+        onClick={() => {
+          setValue((prev) => (prev === "2" ? "1" : "2"));
+        }}
+      >
+        Toggle random
+      </AppButton>
       <h1 className="mb-5 font-bold dark:text-primary">Montserrat</h1>
       <h1>Typography:</h1>
       <div className="flex flex-row justify-between">
@@ -110,7 +128,6 @@ const UiKit = () => {
       />
       <h1 className="mt-7">I18n:</h1>
       <div>{t("hello_world")}</div>
-
       <h1 className="mt-7">Modal:</h1>
       <div>
         <div>123</div>
@@ -128,7 +145,6 @@ const UiKit = () => {
           </Whisper>
         </div>
       </div>
-
       <h1 className="mt-7">Select locale:</h1>
       <SwitchLocaleOld />
       <div
@@ -137,7 +153,6 @@ const UiKit = () => {
       >
         {languageName} <ChevronRight1 />
       </div>
-
       <h1 className="mt-7">Navigation:</h1>
       <div>
         Theme:{" "}
@@ -145,7 +160,6 @@ const UiKit = () => {
           {theme}
         </AppButton>
       </div>
-
       <h1 className="mt-7">Navigation:</h1>
       <div className="flex flex-row gap-2 items-start h-14">
         <AppLink to={"/ui-kit"}>Link</AppLink>
@@ -245,7 +259,6 @@ const UiKit = () => {
           Disable + tertiary + outlined
         </AppButton>
       </div>
-
       <div className="flex flex-row gap-2 items-end justify-start pl-5 py-5 mt-5 bg-blue-400 h-[100px]">
         <AppButton variant="plain" size="l" color="primary">
           Text + size l
@@ -397,39 +410,49 @@ const UiKit = () => {
           />
         </div>
       </div>
-      <AppSelect
-        label={"Label"}
-        placeholder="Select"
-        value={selected2}
-        options={[
-          { value: "1", label: "1" },
-          { value: "2", label: "2" },
-        ]}
-        onChange={(e) => setSelected2(e)}
-        required
-      />
-      <AppMultiSelect
-        label="Label"
-        value={selected}
-        onChange={(value) => {
-          setSelected(value);
-        }}
-        options={[
-          { group: "Spa" },
-          { value: "1", label: "1" },
-          { value: "2", label: "2" },
-          { group: "Hair" },
-          { value: "3", label: "3" },
-          { value: "4", label: "4" },
-        ]}
-        required
-      />
-      <AppSelectBox
-        options={[
-          { value: "1", label: "1" },
-          { value: "2", label: "2" },
-        ]}
-      ></AppSelectBox>
+      <div className="flex flex-col gap-5">
+        <AppSelect
+          label={"Label"}
+          placeholder="Select"
+          value={selected2}
+          options={[
+            { value: "1", label: "1" },
+            { value: "2", label: "2" },
+          ]}
+          onChange={(e) => setSelected2(e)}
+          required
+        />
+        <AppMultiSelect
+          label="Label"
+          value={selected}
+          onChange={(value) => {
+            setSelected(value);
+          }}
+          options={[
+            { group: "Spa" },
+            { value: "1", label: "1" },
+            { value: "2", label: "2" },
+            { group: "Hair" },
+            { value: "3", label: "3" },
+            { value: "4", label: "4" },
+          ]}
+          required
+        />
+        <AppSelectBox1
+          options={[
+            { value: "1", label: "1" },
+            { value: "2", label: "2" },
+          ]}
+        ></AppSelectBox1>
+        <AppSelectBox
+          options={[
+            { value: "1", label: "1" },
+            { value: "2", label: "2" },
+          ]}
+          value={"2"}
+          defaultValue={"2"}
+        ></AppSelectBox>
+      </div>
       <h1 className="mt-7">Toggle switch:</h1>
       <LanguageSwitch />
       <AppToggleSwitch
@@ -437,15 +460,12 @@ const UiKit = () => {
         onChange={(e) => setChecked(e.target.checked)}
       />
       {checked ? <span>Checked</span> : <span>Not Checked</span>}
-
       <h1 className="mt-7">Drawer Menu:</h1>
       <DrawerMenu />
       {/* <DrawerNav /> */}
-
       <h1 className="mt-7">Pagination:</h1>
       <AppPagination count={50} defaultPage={1} />
       <AppCountdown seconds={100} onFinish={() => toastSuccess("Finish")} />
-
       <h1 className="mt-7">Toast:</h1>
       <div className="flex flex-col">
         <h2
@@ -465,10 +485,8 @@ const UiKit = () => {
           Toast error
         </h2>
       </div>
-
       <h1 className="mt-7">Flag:</h1>
       <span className="fi fis fi-gr"></span>
-
       <h1 className="mt-7">Color:</h1>
       <div className="flex flex-row">
         <div className="w-1/6 h-12 bg-success" />

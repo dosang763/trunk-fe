@@ -99,3 +99,7 @@ export enum DELETE_STEP {
   ENTER_PASSWORD,
   CONFIRM,
 }
+export enum QAA_TYPE {
+  COMPLETION = "completion",
+  WAITING = "waiting",
+}

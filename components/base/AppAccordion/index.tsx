@@ -1,16 +1,33 @@
+"use client";
+
+import LabelReply40Icon from "@/public/icons/label-reply40.svg";
 import ChevronDown24Icon from "@/public/icons/chevron-down24.svg";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
-import { TRICK_ACCORDION } from "@/constants/enum";
+import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
 
+export interface IReply {
+  id: number;
+  content: string;
+}
+export interface IAccordionItem {
+  id: number;
+  title: string;
+  content: string;
+  status?: QAA_TYPE;
+  time?: string;
+  replies?: IReply[];
+}
 interface AppAccordionProps {
   trick?: TRICK_ACCORDION;
-  list: { id: number; title: string; content: string }[];
+  list: IAccordionItem[];
+  children?: (item: IAccordionItem) => React.ReactNode;
 }
 const AppAccordion = ({
   list,
-  trick = TRICK_ACCORDION.SINGLE,
+  trick = TRICK_ACCORDION.MULTI,
+  children,
 }: AppAccordionProps) => {
   const [itemExpan, setItemExpan] = useState<number[]>([]);
 
@@ -25,19 +42,26 @@ const AppAccordion = ({
 
   return (
     <div className="flex flex-col items-start gap-2.5">
-      {list.map((item) => (
-        <AccordionItem
-          key={item.id}
-          title={item.title}
-          content={item.content}
-          open={
-            trick === "multi"
-              ? itemExpan.includes(item.id)
-              : itemExpan[0] === item.id
-          }
-          onToggle={() => handleExpan(item.id)}
-        />
-      ))}
+      {list.map((item) =>
+        children ? (
+          children(item)
+        ) : (
+          <AccordionItem
+            key={item.id}
+            title={item.title}
+            content={item.content}
+            status={item.status}
+            time={item.time}
+            replies={item.replies}
+            open={
+              trick === "multi"
+                ? itemExpan.includes(item.id)
+                : itemExpan[0] === item.id
+            }
+            onToggle={() => handleExpan(item.id)}
+          />
+        )
+      )}
     </div>
   );
 };
@@ -46,14 +70,20 @@ export default AppAccordion;
 
 interface AccordionItemProps {
   title?: string;
+  time?: string;
   content?: string;
   open: boolean;
+  status?: QAA_TYPE;
+  replies?: IReply[];
   onToggle: () => void;
 }
 const AccordionItem = ({
   open,
+  time,
   title = "Title",
   content = "Content",
+  status,
+  replies,
   onToggle,
 }: AccordionItemProps) => {
   const [height, setHeight] = useState("0px");
@@ -68,6 +98,19 @@ const AccordionItem = ({
       }
     }
   }, [open, contentRef]);
+
+  const renderStatus = useCallback((status?: QAA_TYPE) => {
+    switch (status) {
+      case QAA_TYPE.COMPLETION:
+        return (
+          <span className="text-primary text-sm font-bold">Completion</span>
+        );
+      case QAA_TYPE.WAITING:
+        return <span className="text-blue text-sm font-bold">Waiting</span>;
+      default:
+        return null;
+    }
+  }, []);
   return (
     <div className="w-full border border-secondary/18 rounded-lg">
       <button
@@ -76,14 +119,24 @@ const AccordionItem = ({
       >
         <div className="flex flex-row items-center gap-[30px]">
           <span className="text-primary font-bold text-huge">Q</span>
-          <span className="font-medium text-base text-primary2">{title}</span>
+          <span className="flex flex-col items-start gap-[5px]">
+            <span className="font-medium text-base text-primary2">{title}</span>
+            {time && (
+              <span className="text-tiny leading-[130%] font-medium text-secondary/60">
+                {time}
+              </span>
+            )}
+          </span>
         </div>
-        <ChevronDown24Icon
-          className={classNames(
-            "transition-transform duration-300 rotate-0",
-            `${open ? "rotate-180" : ""}`
-          )}
-        />
+        <span className="flex flex-row items-center gap-[30px]">
+          {renderStatus(status)}
+          <ChevronDown24Icon
+            className={classNames(
+              "transition-transform duration-300 rotate-0",
+              `${open ? "rotate-180" : ""}`
+            )}
+          />
+        </span>
       </button>
       <div
         id="content-1"
@@ -92,10 +145,10 @@ const AccordionItem = ({
           maxHeight: height,
         }}
         className={classNames(
-          "overflow-hidden transition-all duration-300 ease-in-out"
+          "overflow-hidden transition-all duration-300 ease-in-out bg-tertiary/8"
         )}
       >
-        <div className="p-10 flex flex-row items-start gap-[15px] bg-tertiary/8">
+        <div className="p-10 flex flex-row items-start gap-[15px]">
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
             A
           </div>
@@ -103,6 +156,21 @@ const AccordionItem = ({
             {content}
           </div>
         </div>
+        {replies && replies.length && (
+          <>
+            {replies.map((item) => (
+              <div
+                key={item.id}
+                className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18"
+              >
+                <LabelReply40Icon className="shrink-0" />
+                <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
+                  {item.content}
+                </div>
+              </div>
+            ))}
+          </>
+        )}
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import ArrowFillDown24Icon from "@/public/icons/Arrow-Fill-Down24.svg";
 
 import classNames from "classnames";
 import React, { useState, useEffect, useCallback } from "react";
+import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form";
 import { usePopper } from "react-popper";
 
 export type TOption = {
@@ -16,6 +17,11 @@ export interface AppSelectBoxProps {
   className?: string;
   textClassName?: string;
   placeHolder?: string;
+  error?:
+    | string
+    | FieldError
+    | Merge<FieldError, FieldErrorsImpl<Record<string, unknown>>>
+    | undefined;
   options: TOption[];
   value?: string | number;
   defaultValue?: string | number;
@@ -27,6 +33,7 @@ const AppSelectBox = ({
   className,
   textClassName,
   placeHolder = "Select an option",
+  error,
   options,
   value,
   defaultValue,
@@ -105,6 +112,7 @@ const AppSelectBox = ({
           {
             // "cursor-not-allowed text-black bg-black/10 border-black/10":
             //   disabled,
+            "border-primary!": !!error,
             "border-black!": open,
           },
           rootClassName
@@ -198,6 +206,10 @@ const AppSelectBox = ({
             </div>
           ))}
         </div>
+      )}
+
+      {typeof error === "string" && (
+        <span className="mt-2 text-btn-sm text-error">{error}</span>
       )}
     </div>
   );

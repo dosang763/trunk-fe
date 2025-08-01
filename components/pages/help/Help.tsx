@@ -2,7 +2,7 @@
 
 import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
-import Notifications from "./Notifications";
+import Notifications from "./notifications/Notifications";
 import { usePathname, useRouter } from "next/navigation";
 import FAQ from "./FAQ";
 import QuestionAnswer from "./question-answer/QuestionAnswer";

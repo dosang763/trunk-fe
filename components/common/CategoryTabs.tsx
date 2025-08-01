@@ -20,7 +20,7 @@ const CategoryTabs = ({
   const [tab, setTab] = useState(tabSelected);
   if (listTab.length === 0) return null;
   return (
-    <div className="flex flex-row items-center gap-2.5">
+    <div className="flex flex-row flex-wrap items-center gap-2.5">
       {listTab.map((item) => (
         <AppButton
           key={item.id}

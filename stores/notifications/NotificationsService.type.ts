@@ -1,0 +1,33 @@
+import { IResponseData, TRequestPage } from "../../services/type";
+
+export interface INotificationSystemData {
+  status: string;
+  message: string;
+  data: INotificationSystem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+export interface INotificationSystem {
+  id: number;
+  name: string;
+  title: string;
+  status: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+}
+
+export type TNotificationSystemParams = TRequestPage;
+export type TNotificationSystemDetailParams = {
+  id: number;
+};
+export type TNotificationSystemResponse =
+  IResponseData<INotificationSystemData>;
+export type TNotificationSystemDetailResponse = IResponseData<{
+  status: string;
+  message: string;
+  data: INotificationSystem;
+}>;

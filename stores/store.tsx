@@ -13,6 +13,8 @@ import content from "./content/contentSlice";
 import contentWatched from "./content/contentWatchedSlice";
 import account from "./account/accountSlice";
 import subscription from "./subscription/subscriptionSlice";
+import notification from "./notifications/notificationsSlice";
+import questionAnswer from "./question-answer/questionAnswerSlice";
 import {
   persistReducer,
   persistStore,
@@ -33,6 +35,8 @@ const rootReducer = combineReducers({
   contentWatched,
   account,
   subscription,
+  notification,
+  questionAnswer,
 });
 
 const persisrConfig = {

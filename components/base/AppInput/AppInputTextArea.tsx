@@ -78,7 +78,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
             "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
             height,
             {
-              "border-error": error,
+              "border-error!": error,
               "border-neutral-gray5 focus:border-primary2": !error,
             }
           )}

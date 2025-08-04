@@ -104,3 +104,7 @@ export enum QAA_TYPE {
   COMPLETION = "completion",
   WAITING = "waiting",
 }
+export enum LEGAL_TYPE {
+  TERM_OF_USE = "terms_of_use",
+  PRIVACY_POLICY = "privacy_policy",
+}

@@ -14,7 +14,7 @@ export interface IReply {
 export interface IAccordionItem {
   id: number;
   title: string;
-  content: string;
+  content: React.ReactNode;
   status?: QAA_TYPE;
   time?: string;
   replies?: IReply[];
@@ -23,11 +23,13 @@ interface AppAccordionProps {
   trick?: TRICK_ACCORDION;
   list: IAccordionItem[];
   children?: (item: IAccordionItem) => React.ReactNode;
+  onClickItem?: (id: number, expanded?: boolean) => void;
 }
 const AppAccordion = ({
   list,
   trick = TRICK_ACCORDION.MULTI,
   children,
+  onClickItem,
 }: AppAccordionProps) => {
   const [itemExpan, setItemExpan] = useState<number[]>([]);
 
@@ -58,7 +60,10 @@ const AppAccordion = ({
                 ? itemExpan.includes(item.id)
                 : itemExpan[0] === item.id
             }
-            onToggle={() => handleExpan(item.id)}
+            onToggle={(open) => {
+              handleExpan(item.id);
+              onClickItem?.(item.id, open);
+            }}
           />
         )
       )}
@@ -71,11 +76,11 @@ export default AppAccordion;
 interface AccordionItemProps {
   title?: string;
   time?: string;
-  content?: string;
+  content?: React.ReactNode;
   open: boolean;
   status?: QAA_TYPE;
   replies?: IReply[];
-  onToggle: () => void;
+  onToggle: (open: boolean) => void;
 }
 const AccordionItem = ({
   open,
@@ -114,7 +119,7 @@ const AccordionItem = ({
   return (
     <div className="w-full border border-secondary/18 rounded-lg">
       <button
-        onClick={onToggle}
+        onClick={() => onToggle(!open)}
         className="w-full flex justify-between items-center p-5 cursor-pointer"
       >
         <div className="flex flex-row items-center gap-[30px]">

@@ -9,6 +9,8 @@ import { UploadFileService } from "@/services/file/UploadService";
 export type TFilePitch = {
   file: File;
   url: string;
+  isSuccess?: boolean;
+  isLoading?: boolean;
 };
 const AppUploadFileSection = ({
   id,
@@ -19,19 +21,17 @@ const AppUploadFileSection = ({
 }: {
   id: string;
   label?: string;
-  value?: string;
+  value?: string[];
   error?: string;
   required?: boolean;
-  onChange?: (url: string[]) => void;
+  onChange?: (url: { url: string; name: string }[]) => void;
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isUpload, setIsUpload] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-
   const [filesPitch, setFilesPitch] = useState<TFilePitch[]>([]);
-
-  const validateImage = useCallback(async (file: File) => {
+  const validateImage = useCallback(async (file: File): Promise<File> => {
     return new Promise((resolve, reject) => {
       const validFormats = ["image/jpeg", "image/png", "image/jpg"];
       const validExtensions = ["jpg", "jpeg", "png"];
@@ -76,21 +76,34 @@ const AppUploadFileSection = ({
 
   const onChangeFile = useCallback(
     async (newFiles: FileList) => {
-      const validatedFiles: File[] = [];
-      for (const file of Array.from(newFiles)) {
-        try {
-          await validateImage(file);
-          validatedFiles.push(file);
-          setImageError(null);
-        } catch (error) {
-          console.log("Validation error:", error);
-          setImageError((error as unknown as { message: string }).message);
-        }
+      try {
+        const files = await Promise.all(
+          Array.from(newFiles).map(validateImage)
+        );
+        setFilesPitch((prev) => [
+          ...prev,
+          ...files.map((file) => ({ file, url: "" })),
+        ]);
+        setImageError(null);
+      } catch (error) {
+        console.log("Validation error:", error);
+        setImageError((error as unknown as { message: string }).message);
       }
-      setFilesPitch((prev) => [
-        ...prev,
-        ...validatedFiles.map((file) => ({ file, url: "" })),
-      ]);
+      // const validatedFiles: File[] = [];
+      // for (const file of Array.from(newFiles)) {
+      //   try {
+      //     await validateImage(file);
+      //     validatedFiles.push(file);
+      //     setImageError(null);
+      //   } catch (error) {
+      //     console.log("Validation error:", error);
+      //     setImageError((error as unknown as { message: string }).message);
+      //   }
+      // }
+      // setFilesPitch((prev) => [
+      //   ...prev,
+      //   ...validatedFiles.map((file) => ({ file, url: "" })),
+      // ]);
     },
     [validateImage]
   );
@@ -99,24 +112,15 @@ const AppUploadFileSection = ({
     setFilesPitch((prev) => prev.filter((f) => f.url !== file.url));
   }, []);
   const onUploadCompleted = useCallback(
-    (listPath: { url: string; file: File }[]) => {
-      setFilesPitch((curr) =>
-        curr.map((fw) => {
-          const file = listPath.find((file) => file.file === fw.file);
-          return file ? { ...fw, url: file.url } : { ...fw };
-        })
+    (listPath: TFilePitch[]) => {
+      const newArr = filesPitch.map((fw) => {
+        const file = listPath.find((file) => file.file === fw.file);
+        return file ? { ...fw, url: file.url } : { ...fw };
+      });
+      setFilesPitch(newArr);
+      onChange?.(
+        newArr.map((file) => ({ url: file.url, name: file.file.name }))
       );
-      onChange?.(filesPitch.map((file) => file.url));
-      // setFilesPitch((prev) => prev.map((file) => {
-      //   const newFile = response.find((ele) => ele.file.name === file.file.name);
-      //   if (newFile) {
-      //     return {
-      //       ...file,
-      //       url: newFile.url,
-      //     };
-      //   }
-      //   return file;
-      // }));
     },
     [filesPitch, onChange]
   );
@@ -134,6 +138,7 @@ const AppUploadFileSection = ({
         onClick={(e) => isUpload && e.preventDefault()}
         onDrop={async (event) => {
           event.preventDefault();
+          if (isUpload) return;
           const files = event.dataTransfer.files;
           if (files && files.length > 0) {
             onChangeFile(files);
@@ -142,6 +147,7 @@ const AppUploadFileSection = ({
         onDragOver={(event) => {
           event.preventDefault();
           event.stopPropagation();
+          if (isUpload) return;
           setIsDragging(true);
         }}
         onDragLeave={(event) => {
@@ -182,11 +188,6 @@ const AppUploadFileSection = ({
                 : "Add file or drop files here"}
             </div>
           </div>
-          {
-            <span className="flex md:hidden bg-white px-5 py-2 text-black font-medium leading-[19px] rounded-[40px]">
-              Select Image
-            </span>
-          }
         </div>
       </label>
       {imageError ? (
@@ -201,13 +202,6 @@ const AppUploadFileSection = ({
       {error && (
         <span className="mt-1 text-base leading-5 text-error ">{error}</span>
       )}
-
-      {filesPitch.map((item) => (
-        <>
-          {item.file.name}: {item.url}
-        </>
-      ))}
-
       <UploadFile
         filesPitch={filesPitch}
         onHandleDeleteFile={onHandleDeleteFile}
@@ -223,7 +217,7 @@ export default AppUploadFileSection;
 interface UploadFileProps {
   filesPitch: TFilePitch[];
   onHandleDeleteFile?: (file: TFilePitch) => void;
-  onUploadCompleted?: (response: { url: string; file: File }[]) => void;
+  onUploadCompleted?: (response: TFilePitch[]) => void;
   setIsUpload: React.Dispatch<React.SetStateAction<boolean>>;
 }
 const UploadFile = ({
@@ -238,13 +232,24 @@ const UploadFile = ({
       setCurrentLengthOfFile(filesPitch.length);
       const listFileNotUploaded = filesPitch.filter((ele) => !ele.url);
       if (listFileNotUploaded.length === 0) return;
-
       setIsUpload(true);
       const formData = new FormData();
       listFileNotUploaded.forEach((file) => {
         formData.append("files", file.file);
       });
       try {
+        // await new Promise((resolve, reject) => {
+        //   setTimeout(() => {
+        //     resolve(true);
+        //   }, 100000);
+        // });
+        // onUploadCompleted?.([
+        //   ...listFileNotUploaded.map((file) => ({
+        //     url: file.file.name,
+        //     file: file.file,
+        //     isSuccess: true,
+        //   })),
+        // ]);
         const response = await UploadFileService.updateFileSupportAttachment(
           formData
         );
@@ -270,7 +275,7 @@ const UploadFile = ({
     handleUploadFile();
   }, [filesPitch, handleUploadFile]);
   return (
-    <div className="flex flex-wrap items-center flex-col lg:flex-row gap-[5px] pt-[8px]">
+    <div className="flex flex-wrap items-center flex-row gap-[5px] pt-[8px]">
       {filesPitch.map((file: TFilePitch, index) => (
         <>
           {file.url ? (
@@ -279,10 +284,17 @@ const UploadFile = ({
               className="bg-[#000000]/[10%] flex items-center 
               dark:bg-[#ffffff]/[10%] py-[2px] px-[10px] 
                 text-[12px] font-normal dark:text-[#ffffff]/[70%] text-[#000000]/[70%]
-                justify-between gap-[20px] rounded-[5px] w-full lg:w-auto"
+                justify-between gap-[20px] rounded-[5px] w-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div>{file.file.name}</div>
+              <div>
+                {file.file.name}
+                {/* {!isLoading && (
+                  <span className="text-primary">
+                    {!!file.isSuccess ? "" : "(Failed)"}
+                  </span>
+                )} */}
+              </div>
               <div
                 onClick={() => onHandleDeleteFile?.(file)}
                 className="cursor-pointer"

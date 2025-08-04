@@ -1,36 +1,30 @@
-import AppButton from "@/components/base/AppButton";
+import Search36Icon from "@/public/icons/search36.svg";
+
 import classNames from "classnames";
 import TopBingedSeries from "./TopBingedSeries";
-import { useRouter } from "next/navigation";
 
 interface SearchEmptyProps {
   className?: string;
 }
 const SearchEmpty = ({ className }: SearchEmptyProps) => {
-  const router = useRouter();
   return (
     <>
       <div
         className={classNames(
-          "bg-tertiary/8 flex justify-center items-center",
+          "bg-tertiary/8 flex justify-center items-center rounded-lg",
           className
         )}
       >
         <div className="py-[50px] text-center">
+          <Search36Icon className="mx-auto mb-5!" />
           <div className="text-huge font-bold text-primary2">
-            Well, This Looks Empty
+            Sorry, no titles found
           </div>
           <div className="text-sm leading-5 font-medium mt-[5px] text-secondary/60">
-            Go on, find something to read
+            We couldn’t find any matches.
+            <br />
+            try searching for another title.
           </div>
-          <AppButton
-            className="w-[200px] mx-auto mt-5 py-2!"
-            variant="contained"
-            color="primary"
-            onClick={router.push.bind(null, "/")}
-          >
-            Browse Series
-          </AppButton>
         </div>
       </div>
       <TopBingedSeries className="my-[30px] justify-center text-[24px] leading-[28px]" />

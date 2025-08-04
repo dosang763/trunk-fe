@@ -41,6 +41,12 @@ import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 //   callback?: () => void;
 // };
 
+export type LoginInfo = {
+  method: "email" | "other";
+  email: string;
+  showSignBackInModal: boolean;
+};
+
 export type TAuthState = {
   token?: string;
   refreshToken?: string;
@@ -49,6 +55,7 @@ export type TAuthState = {
   profile?: IProfile;
   subscriptions: ISubscriptionProfile[];
   isHasSubscription: boolean;
+  loginInfo: LoginInfo;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -62,6 +69,11 @@ const initialState: TAuthState = {
   profile: undefined,
   subscriptions: [],
   isHasSubscription: false,
+  loginInfo: {
+    method: "email",
+    email: "",
+    showSignBackInModal: false,
+  },
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -70,12 +82,17 @@ const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
 ) => {
   state.token = action.payload;
 };
-
 const _setRefreshToken: CaseReducer<
   TAuthState,
   PayloadAction<string | undefined>
 > = (state, action) => {
   state.refreshToken = action.payload;
+};
+const _setLoginInfo: CaseReducer<TAuthState, PayloadAction<LoginInfo>> = (
+  state,
+  action
+) => {
+  state.loginInfo = action.payload;
 };
 
 // const _setPreviousRoute: CaseReducer<TAuthState, PayloadAction<TRoute>> = (state, action) => {
@@ -102,17 +119,21 @@ const _setRefreshToken: CaseReducer<
 //   state.user = action.payload;
 // };
 
-const _logout: CaseReducer<TAuthState> = (state) => {
-  state.token = undefined;
-  state.isAuth = false;
-  state.user = undefined;
-  state.refreshToken = undefined;
-  state.profile = undefined;
-  state.subscriptions = [];
-  state.isHasSubscription = false;
+const _logout: CaseReducer<
+  TAuthState,
+  PayloadAction<Partial<LoginInfo> | undefined>
+> = (state, action) => {
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
+  return {
+    ...initialState,
+    loginInfo: {
+      method: "email",
+      email: state.loginInfo?.email || "",
+      showSignBackInModal: action.payload?.showSignBackInModal || false,
+    },
+  };
 };
 
 // const _resetLoadingResetPassword: CaseReducer<TAuthState> = (state) => {
@@ -160,7 +181,7 @@ const login = createAsyncThunk(
       refreshTokenStorage.set(refresh_token);
       accessTokenStorage.set(access_token);
       await setCookieToServer(KEY_STORAGE.SESSION, access_token);
-      return { access_token, refresh_token };
+      return { access_token, refresh_token, email: options.email };
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -251,6 +272,7 @@ const authSlice = createSlice({
     // setPreviousRoute: _setPreviousRoute,
     // clearPreviousRoute: _clearPreviousRoute,
     logout: _logout,
+    setLoginInfo: _setLoginInfo,
     // setProfile: _setProfile,
     // resetForgotPasswordErrors: _resetForgotPasswordErrors,
     // resetLoginErrors: _resetLoginErrors,
@@ -268,10 +290,16 @@ const authSlice = createSlice({
     builder
       .addCase(login.pending, () => {})
       .addCase(login.fulfilled, (state, action) => {
-        const { access_token, refresh_token } = action.payload || {};
+        const { access_token, refresh_token, email } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
         state.isAuth = !!access_token;
+
+        state.loginInfo = {
+          method: "email",
+          email,
+          showSignBackInModal: false,
+        };
       })
       .addCase(login.rejected, (state) => {
         state.token = undefined;

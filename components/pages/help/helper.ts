@@ -13,16 +13,16 @@ export const tabList: ITab[] = [
     label: "1:1 Q&A",
     value: "question-answer",
   },
-  {
-    label: "Terms of Service",
-    value: "terms",
-  },
-  {
-    label: "Privacy Policy",
-    value: "privacy",
-  },
-  {
-    label: "Cookie Policy",
-    value: "cookie",
-  },
+  // {
+  //   label: "Terms of Service",
+  //   value: "terms",
+  // },
+  // {
+  //   label: "Privacy Policy",
+  //   value: "privacy",
+  // },
+  // {
+  //   label: "Cookie Policy",
+  //   value: "cookie",
+  // },
 ];

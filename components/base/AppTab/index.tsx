@@ -13,6 +13,8 @@ interface AppTabProps {
   setTab?: React.Dispatch<React.SetStateAction<string>>;
 }
 const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
+  console.log(tab);
+
   return (
     <div
       className={classNames(

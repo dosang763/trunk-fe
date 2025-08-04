@@ -1,6 +1,11 @@
 import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../../services/AxiosSetup";
-import { TLegalParams, TLegalResponse } from "./LegalService.type";
+import {
+  TLegalDetailByNameParams,
+  TLegalDetailByNameResponse,
+  TLegalParams,
+  TLegalResponse,
+} from "./LegalService.type";
 
 export const LegalService = {
   getLegalList: (params: TLegalParams, config?: AxiosRequestConfig) => {
@@ -8,5 +13,17 @@ export const LegalService = {
       ...config,
       params,
     });
+  },
+  getLegalDetailByName: (
+    params: TLegalDetailByNameParams,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TLegalDetailByNameResponse>(
+      `/legal-documents/${params.identifier}`,
+      {
+        ...config,
+        params,
+      }
+    );
   },
 };

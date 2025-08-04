@@ -6,6 +6,11 @@ export interface ILegalData {
   message: string;
   data: ILegal[];
 }
+export interface ILegalDetailByNameData {
+  status: string;
+  message: string;
+  data: ILegal;
+}
 
 export interface ILegal {
   id: number;
@@ -25,4 +30,8 @@ export interface ILegal {
 export type TLegalParams = {
   type: LEGAL_TYPE;
 };
+export type TLegalDetailByNameParams = {
+  identifier: string;
+};
 export type TLegalResponse = IResponseData<ILegalData>;
+export type TLegalDetailByNameResponse = IResponseData<ILegalDetailByNameData>;

@@ -8,14 +8,19 @@ import SectionGrid from "../../components/SectionGrid";
 
 const DeleteStep = () => {
   const [step, setStep] = useState<DELETE_STEP>(DELETE_STEP.ENTER_PASSWORD);
+  const [password, setPassword] = useState<string>("");
+
+  const handlePasswordSubmit = (passwordValue: string) => {
+    setPassword(passwordValue);
+    setStep(DELETE_STEP.CONFIRM);
+  };
+
   return (
     <SectionGrid title="Account Delete">
       {step === DELETE_STEP.ENTER_PASSWORD && (
-        <StepEnterPassword
-          onHandleSubmit={() => setStep(DELETE_STEP.CONFIRM)}
-        />
+        <StepEnterPassword onHandleSubmit={handlePasswordSubmit} />
       )}
-      {step === DELETE_STEP.CONFIRM && <StepConfirm />}
+      {step === DELETE_STEP.CONFIRM && <StepConfirm password={password} />}
     </SectionGrid>
   );
 };

@@ -1,4 +1,4 @@
-import { AuthService } from "@/services/auth/AuthService";
+import { AuthService } from "@/stores/auth/AuthService";
 import {
   IProfile,
   IReqLogin,
@@ -7,7 +7,7 @@ import {
   IReqUserProfile,
   ISubscriptionProfile,
   IUser,
-} from "@/services/auth/AuthService.type";
+} from "@/stores/auth/AuthService.type";
 import axiosInstance from "@/services/AxiosSetup";
 import {
   CaseReducer,

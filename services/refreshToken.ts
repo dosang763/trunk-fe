@@ -1,5 +1,5 @@
 import { refreshTokenStorage } from "@/stores/storageManager";
-import { AuthService } from "./auth/AuthService";
+import { AuthService } from "../stores/auth/AuthService";
 
 const refreshToken = async () => {
   const reToken = refreshTokenStorage.get();

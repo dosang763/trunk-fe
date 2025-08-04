@@ -4,11 +4,20 @@ import AppButton from "@/components/base/AppButton";
 import AppRadio from "@/components/base/AppRadio";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { authActions } from "@/stores/auth/authSlice";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import useManageAccount from "../../hooks/useManageAccount";
+import { AuthService } from "@/stores/auth/AuthService";
+import { toastError } from "@/components/base/Toast";
 
-const StepEnterPassword = () => {
+interface StepConfirmProps {
+  password: string;
+}
+
+const StepConfirm = ({ password }: StepConfirmProps) => {
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const { setIsDeleteAccount } = useManageAccount();
   const [checked, setChecked] = useState(false);
 
@@ -21,7 +30,17 @@ const StepEnterPassword = () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
           onConfirmHandler: () => {
-            console.log("logout");
+            AuthService.deleteAccount({
+              currentPassword: password,
+            })
+              .then(() => {
+                dispatch(modalSliceActions.shiftFromQueue());
+                dispatch(authActions.logout());
+                router.push("/");
+              })
+              .catch((error) => {
+                toastError("Password is incorrect");
+              });
           },
         },
       })
@@ -91,4 +110,4 @@ const StepEnterPassword = () => {
   );
 };
 
-export default StepEnterPassword;
+export default StepConfirm;

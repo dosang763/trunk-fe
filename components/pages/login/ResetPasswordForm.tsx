@@ -8,8 +8,8 @@ import { useForm, useWatch } from "react-hook-form";
 import { IErrorResponse } from "@/services/type";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./helper";
-import { AuthService } from "@/services/auth/AuthService";
 import useModal from "@/hooks/useModal";
+import { AuthService } from "@/stores/auth/AuthService";
 
 type FormData = {
   newPassword: string;

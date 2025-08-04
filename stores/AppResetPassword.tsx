@@ -1,6 +1,6 @@
 "use client";
 import useModal from "@/hooks/useModal";
-import { AuthService } from "@/services/auth/AuthService";
+import { AuthService } from "@/stores/auth/AuthService";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 

@@ -45,7 +45,11 @@ const LoginLogout = () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
           onConfirmHandler: () => {
-            dispatch(authActions.logout());
+            dispatch(
+              authActions.logout({
+                showSignBackInModal: true,
+              })
+            );
             dispatch(contentWatchedActions.resetContentWatched());
             dispatch(modalSliceActions.shiftFromQueue());
             router.push("/");

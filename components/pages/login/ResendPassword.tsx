@@ -19,7 +19,7 @@ const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col">
           <div className="flex items-center gap-[15px]">
             <div className="w-[44px] h-[44px] bg-blue1 rounded-[10px] flex justify-center items-center">
-              <EmailIcon />
+              <EmailIcon className="text-[#2196F3]" />
             </div>
 
             <h2 className="font-bold">Check your email! </h2>

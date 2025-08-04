@@ -102,7 +102,11 @@ axiosInstance.interceptors.response.use(
 );
 
 const logout = () => {
-  storeInstance.dispatch(authActions.logout());
+  storeInstance.dispatch(
+    authActions.logout({
+      showSignBackInModal: true,
+    })
+  );
   storeInstance.dispatch(contentWatchedActions.resetContentWatched());
   // window.location.href = "/";
 };

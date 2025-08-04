@@ -22,7 +22,7 @@ export default function Header({
             sticky: bAlwaysOnTop,
             "top-0": bAlwaysOnTop,
           },
-          "bg-primary2 dark:bg-[#1E1E1E] transition-colors",
+          "bg-primary2 dark:bg-primary2 transition-colors",
           className
         )}
       >

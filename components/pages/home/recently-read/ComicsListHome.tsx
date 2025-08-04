@@ -48,7 +48,7 @@ const ComicsListHome = ({
         </div>
         {onHandleClick && (
           <div
-            className="bg-grey border border-black/20 dark:border-[rgba(78,81,86,1)] bg-white dark:bg-[#1E1E1E] rounded-[8px] cursor-pointer"
+            className="bg-grey border border-black/20 dark:border-[rgba(78,81,86,1)] bg-white dark:bg-primary2 rounded-[8px] cursor-pointer"
             onClick={onHandleClick}
           >
             <div className="px-2.5 py-2.5">

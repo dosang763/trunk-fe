@@ -246,6 +246,22 @@ a {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #ffffff 51.68%);
 }
 
+/* Swiper Pagination Styles */
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--color-tertiary) !important;
+  opacity: 1;
+  border-radius: 50%;
+  margin: 0 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--color-primary) !important;
+  transform: scale(1.2);
+}
 /* CKEditor */
 .ck-content.ck-editor__editable {
   height: 50vh !important;

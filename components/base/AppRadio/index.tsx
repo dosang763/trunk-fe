@@ -34,8 +34,7 @@ function AppRadio({
         type="radio"
         name={name}
         value={value}
-        checked={checked}
-        defaultChecked={defaultChecked}
+        {...(checked !== undefined ? { checked } : { defaultChecked })}
         onChange={onChange}
         className={classNames(
           "appearance-none relative cursor-pointer shrink-0",

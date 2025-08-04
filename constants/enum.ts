@@ -1,6 +1,7 @@
 export enum ThemeMode {
   LIGHT = "light",
   DARK = "dark",
+  SYSTEM = "system",
 }
 export enum TRICK_ACCORDION {
   SINGLE = "single",

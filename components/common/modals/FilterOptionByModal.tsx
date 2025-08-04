@@ -39,8 +39,9 @@ const FilterOptionByModal = ({
     checked: "",
     defaultChecked: "",
   };
-  const [checkedStash, setCheckedStash] =
-    useState<IFilterOption["value"]>(checked);
+  const [checkedStash, setCheckedStash] = useState<IFilterOption["value"]>(
+    defaultChecked || checked
+  );
   return (
     <AppModal
       onCloseHandler={onCloseHandler}

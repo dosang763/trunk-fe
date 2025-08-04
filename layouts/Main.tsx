@@ -6,7 +6,7 @@ export default function Main(
   return (
     <main
       {...props}
-      className="min-h-[calc(100vh-48px)] lg:min-h-[calc(100vh-64px)]"
+      className="min-h-[calc(100vh-48px)] lg:min-h-[calc(100vh-64px)] dark:bg-primary2"
     />
   );
 }

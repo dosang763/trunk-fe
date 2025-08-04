@@ -6,9 +6,21 @@ import useAccessibility from "@/hooks/useAccessibility";
 
 const AppTheme = () => {
   const { setThemeMode } = useAccessibility();
+
   useEffect(() => {
     const savedTheme = themeLocalStorage.get();
-    setThemeMode((savedTheme as ThemeMode) ?? ThemeMode.LIGHT);
+
+    if (
+      savedTheme &&
+      (savedTheme === ThemeMode.LIGHT ||
+        savedTheme === ThemeMode.DARK ||
+        savedTheme === ThemeMode.SYSTEM)
+    ) {
+      setThemeMode(savedTheme as ThemeMode);
+    } else {
+      // Default to system theme if no theme is saved
+      setThemeMode(ThemeMode.SYSTEM);
+    }
   }, [setThemeMode]);
 
   return <></>;

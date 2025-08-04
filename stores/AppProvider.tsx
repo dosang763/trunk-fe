@@ -48,9 +48,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
         theme="dark"
         className="px-4 lg:px-0"
       />
+      <AppTheme />
       {modalQueue}
       {children}
-      <AppTheme />
       <AppResetPassword />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>

@@ -2,7 +2,7 @@ import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { ThemeMode } from "@/constants/enum";
 import { CaseReducer, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-const THEMES = ["dark", "light"] as const;
+const THEMES = ["dark", "light", "system"] as const;
 export function isTheme(type: string): type is ThemeMode {
   return THEMES.includes(type as ThemeMode);
 }
@@ -66,8 +66,14 @@ const _turnOffAllMenu: CaseReducer<TAccessibilityState> = (state) => {
   // state.bSidebarOn = false;
 };
 const _toggleTheme: CaseReducer<TAccessibilityState> = (state) => {
-  const theme =
-    state.theme !== ThemeMode.DARK ? ThemeMode.DARK : ThemeMode.LIGHT;
+  let theme: ThemeMode;
+  if (state.theme === ThemeMode.LIGHT) {
+    theme = ThemeMode.DARK;
+  } else if (state.theme === ThemeMode.DARK) {
+    theme = ThemeMode.SYSTEM;
+  } else {
+    theme = ThemeMode.LIGHT;
+  }
   state.theme = theme;
   window.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, theme);
 };

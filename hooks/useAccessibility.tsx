@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { themeLocalStorage } from "@/stores/storageManager";
 import { useLocale } from "next-intl";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 
 const useAccessibility = () => {
   const pathname = usePathname();
@@ -20,12 +20,38 @@ const useAccessibility = () => {
     .find((i) => i.value === localeI18n)
     ?.currency?.toUpperCase();
 
+  // Function to get browser's color scheme preference
+  const getBrowserTheme = () => {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? ThemeMode.DARK
+        : ThemeMode.LIGHT;
+    }
+    return ThemeMode.LIGHT;
+  };
+
+  // Function to apply theme based on current setting
+  const applyTheme = useCallback((theme: ThemeMode) => {
+    let actualTheme = theme;
+
+    if (theme === ThemeMode.SYSTEM) {
+      actualTheme = getBrowserTheme();
+    }
+
+    if (actualTheme === ThemeMode.LIGHT) {
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
   const setIsExpandQuickPanel = useCallback(
     (data?: boolean) => {
       dispatch(accessibilityActions.setIsExpandQuickPanel(data));
     },
     [dispatch]
   );
+
   const openModalLocale = useCallback(() => {
     dispatch(
       modalSliceActions.addToQueue({
@@ -46,31 +72,53 @@ const useAccessibility = () => {
       })
     );
   }, [dispatch, localeI18n, pathname]);
+
   const setThemeMode = useCallback(
     (theme: ThemeMode) => {
-      if (theme === ThemeMode.LIGHT) {
-        document.documentElement.classList.remove("dark");
-        themeLocalStorage.set(ThemeMode.LIGHT);
-      } else {
-        document.documentElement.classList.add("dark");
-        themeLocalStorage.set(ThemeMode.DARK);
-      }
+      themeLocalStorage.set(theme);
       dispatch(accessibilityActions.setTheme(theme));
+      applyTheme(theme);
     },
-    [dispatch]
+    [dispatch, applyTheme]
   );
+
   const toggleThemeMode = useCallback(() => {
     const savedTheme = themeLocalStorage.get();
-    if (savedTheme === ThemeMode.DARK) {
-      document.documentElement.classList.remove("dark");
-      themeLocalStorage.set(ThemeMode.LIGHT);
-      dispatch(accessibilityActions.setTheme(ThemeMode.LIGHT));
+    if (savedTheme === ThemeMode.LIGHT) {
+      setThemeMode(ThemeMode.DARK);
+    } else if (savedTheme === ThemeMode.DARK) {
+      setThemeMode(ThemeMode.SYSTEM);
     } else {
-      document.documentElement.classList.add("dark");
-      themeLocalStorage.set(ThemeMode.DARK);
-      dispatch(accessibilityActions.setTheme(ThemeMode.DARK));
+      setThemeMode(ThemeMode.LIGHT);
     }
-  }, [dispatch]);
+  }, [setThemeMode]);
+
+  // Listen for browser theme changes when system theme is selected
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const handleThemeChange = () => {
+      const currentTheme = themeLocalStorage.get();
+      if (currentTheme === ThemeMode.SYSTEM) {
+        applyTheme(ThemeMode.SYSTEM);
+      }
+    };
+
+    if (typeof window !== "undefined") {
+      mediaQuery.addEventListener("change", handleThemeChange);
+      return () => mediaQuery.removeEventListener("change", handleThemeChange);
+    }
+  }, [applyTheme]);
+
+  // Apply theme on mount if it's system theme
+  useEffect(() => {
+    const savedTheme = themeLocalStorage.get();
+    if (savedTheme === ThemeMode.SYSTEM) {
+      console.log("Initializing system theme on mount");
+      applyTheme(ThemeMode.SYSTEM);
+    }
+  }, [applyTheme]);
+
   return {
     ...accessibilityState,
     languageName,

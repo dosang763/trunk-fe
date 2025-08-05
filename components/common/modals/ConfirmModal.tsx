@@ -31,7 +31,7 @@ const ConfirmModal = ({ container, propsState }: IConfirmModalProps) => {
       <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">{title}</h2>
-          <div className="mt-[30px] flex flex-col gap-4 mb-[50px]">
+          <div className="mt-[30px] flex flex-col gap-4 mb-[50px] dark:text-white">
             {description}
           </div>
           <div className="flex flex-row mt-[30px] text-base leading-[22px] font-[600] gap-2.5">

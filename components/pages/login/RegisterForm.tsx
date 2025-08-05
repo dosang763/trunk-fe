@@ -87,7 +87,7 @@ export const RegisterForm = (): React.ReactElement => {
         )}
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
-          <div className="text-huge font-bold text-center">
+          <div className="text-huge font-bold text-center dark:text-white">
             Register with your SNS
           </div>
           <SocialLogin />
@@ -115,13 +115,14 @@ export const RegisterForm = (): React.ReactElement => {
                 register("email").onChange(e);
               }}
               error={errors.email?.message}
+              classNameRoot="mt-[10px]"
             />
             <AppInputPassword
               label="Password"
               variant="outlined"
               placeholder="Password"
               required
-              className="mt-5"
+              className="mt-[8px]"
               {...register("password", {
                 required: "This field is required",
               })}
@@ -133,13 +134,15 @@ export const RegisterForm = (): React.ReactElement => {
                 register("password").onChange(e);
               }}
               error={errors.password?.message}
+              classNameRoot="mt-[20px]"
+              classNameLabel="mb-[0px]"
             />
             <AppInputPassword
               label="Confirm Password"
               variant="outlined"
               placeholder="Password"
               required
-              className="mt-5"
+              className="mt-[8px]"
               {...register("rePassword", {
                 required: "This field is required",
                 validate: (value) =>
@@ -153,6 +156,8 @@ export const RegisterForm = (): React.ReactElement => {
                 register("rePassword").onChange(e);
               }}
               error={errors.rePassword?.message}
+              classNameRoot="mt-[20px]"
+              classNameLabel="mb-[0px]"
             />
             {errorSignIn && (
               <span className="mt-1 text-sm leading-5 text-error">
@@ -168,8 +173,8 @@ export const RegisterForm = (): React.ReactElement => {
             >
               Create Account
             </AppButton>
-            <div className="flex justify-between mt-5 mb-[15px]">
-              <div className="text-secondary/60 font-bold text-sm leading-[130%]">
+            <div className="flex justify-center mt-5 mb-[15px]">
+              <div className="text-secondary/60 font-bold text-sm leading-[130%] dark:text-neutral-gray8/60">
                 Are you a Member?
                 <div
                   className="ml-1 inline-block cursor-pointer select-none text-sm text-blue font-bold underline"

@@ -10,9 +10,9 @@ const MyPlan = () => {
   const onHandleCancelPlan = () => {};
   return (
     <SectionGrid title="My Plan">
-      <div className="flex flex-row items-stretch border border-secondary/30 rounded-lg max-w-[526px] w-full h-[90px]">
+      <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-[526px] w-full h-[90px]">
         <div className="flex flex-col justify-center gap-1 items-center flex-1">
-          <span className="text-lg text-primary2 font-bold">
+          <span className="text-lg text-primary2 font-bold dark:text-white">
             {mySubscriptionPlan?.name}
           </span>
           {/* <span className="bg-tertiary/8 rounded-full text-tiny leading-[130%] font-medium max-w-[120px] w-full py-1 text-center">
@@ -23,7 +23,7 @@ const MyPlan = () => {
           <span className="py-0.5 px-2.5 bg-primary text-white rounded-base">
             {mySubscriptionPlan?.discountPrice || 0}% OFF
           </span>
-          <span className="text-primary text-sm font-bold">
+          <span className="text-primary text-sm font-bold dark:text-white">
             $ {mySubscriptionPlan?.price || 0}/month
           </span>
         </div>

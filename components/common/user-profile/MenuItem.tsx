@@ -15,14 +15,16 @@ const MenuItem = ({ icon, title, value, onHandleClick }: MenuItemProps) => {
     >
       <div className="flex flex-row items-center gap-2.5 cursor-pointer">
         {icon}
-        <div>{title}</div>
+        <div className="dark:text-white">{title}</div>
       </div>
       <div className="flex flex-row items-center text-secondary/60">
         {value && (
-          <div className="font-medium text-tiny leading-[130%]">{value}</div>
+          <div className="font-medium text-tiny leading-[130%] dark:text-neutral-gray8/60">
+            {value}
+          </div>
         )}
         <ChevronRight24Icon
-          className="cursor-pointer"
+          className="cursor-pointer dark:text-white"
           onClick={onHandleClick}
         />
       </div>

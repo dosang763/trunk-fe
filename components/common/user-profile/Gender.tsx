@@ -1,8 +1,14 @@
-import Globe1Icon from "@/public/icons/globe-01.svg";
+import GenderIcon from "@/public/icons/icon-gender.svg";
 import MenuItem from "./MenuItem";
 
 const Gender = () => {
-  return <MenuItem title="Gender" icon={<Globe1Icon />} value="Unknown" />;
+  return (
+    <MenuItem
+      title="Gender"
+      icon={<GenderIcon className="dark:text-white" />}
+      value="Unknown"
+    />
+  );
 };
 
 export default Gender;

@@ -12,17 +12,17 @@ const DeleteAccount = ({ onHandleDelete }: DeleteAccountProps) => {
         <div className="text-primary text-base leading-[22px] font-medium">
           Unhappy?
         </div>
-        <div className="text-tiny leading-[130%] text-secondary/60 font-medium">
+        <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-neutral-gray8/60">
           We’ll be sad to see you leave, but if you want to permanently delete
           your account and all its data, here’s the place.
         </div>
       </div>
       <div className="flex flex-col lg:flex-row items-start lg:items-center gap-2.5 max-lg:w-full">
-        <div className="text-sm leading-5 text-secondary/60">
+        <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
           Want to delete your account?
         </div>
         <div
-          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer whitespace-nowrap"
+          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer whitespace-nowrap dark:text-white"
           onClick={onHandleDelete}
         >
           <Trash18Icon />

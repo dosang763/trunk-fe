@@ -59,10 +59,13 @@ const AccessibilityMore = () => {
 
   return (
     <div className="flex flex-col gap-2.5 mb-5">
-      <MenuItem title="Notifications" icon={<Bell24Icon />} />
+      <MenuItem
+        title="Notifications"
+        icon={<Bell24Icon className="dark:text-white" />}
+      />
       <MenuItem
         title="Theme"
-        icon={<Moon24Icon />}
+        icon={<Moon24Icon className="dark:text-white" />}
         onHandleClick={onHandleClickTheme}
       />
     </div>

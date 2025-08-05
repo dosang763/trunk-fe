@@ -31,7 +31,7 @@ function AppCheckbox({
             checked={checked}
             onChange={onChange}
             className={classNames(
-              "peer cursor-pointer transition-all appearance-none rounded border-2 border-secondary/30 checked:bg-primary checked:border-primary",
+              "peer cursor-pointer transition-all appearance-none rounded border-2 border-secondary/30 dark:border-neutral-gray8/30 checked:bg-primary checked:border-primary",
               {
                 "w-7 h-7": size === "l",
                 "w-5 h-5": size === "m",
@@ -40,7 +40,7 @@ function AppCheckbox({
               classNameInput
             )}
           />
-          <span className="absolute text-secondary/18 peer-checked:text-white top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+          <span className="absolute text-secondary/18 peer-checked:text-white top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none dark:text-neutral-gray8/16">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-4 w-4"

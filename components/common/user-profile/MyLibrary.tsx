@@ -1,4 +1,4 @@
-import Globe1Icon from "@/public/icons/globe-01.svg";
+import LibraryIcon from "@/public/icons/icon-library.svg";
 import MenuItem, { MenuItemProps } from "./MenuItem";
 import Link from "next/link";
 import useAccessibility from "@/hooks/useAccessibility";
@@ -11,7 +11,7 @@ const MyLibrary = ({ onHandleClick }: TMyLibraryProps) => {
     <Link href="/my-library" passHref onClick={() => setIsExpandQuickPanel()}>
       <MenuItem
         title="My Library"
-        icon={<Globe1Icon />}
+        icon={<LibraryIcon className="dark:text-white" />}
         onHandleClick={onHandleClick}
       />
     </Link>

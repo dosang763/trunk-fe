@@ -34,10 +34,10 @@ const AppToggle = ({
       />
       <div
         className={classNames(
-          "relative w-[51px] h-[31px] bg-gray-200",
+          "relative w-[51px] h-[31px] bg-gray-200 dark:bg-tertiary/32",
           "peer-focus:outline-none rounded-full",
-          "peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-['']",
-          "after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[27px] after:w-[27px]",
+          "peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] dark:peer-checked:after:border-primary2",
+          "after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[27px] after:w-[27px] dark:after:bg-primary2 dark:after:border-primary2",
           "after:transition-all",
           colorMap[color]
         )}

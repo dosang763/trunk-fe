@@ -16,7 +16,7 @@ const DisplayEmptyItems = ({
     <div
       key={e + 100}
       className={classNames(
-        "flex justify-center items-center bg-neutral-gray4 rounded-[5px]",
+        "flex justify-center items-center bg-neutral-gray4 rounded-[5px] dark:bg-secondary2",
         className
       )}
     >

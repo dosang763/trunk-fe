@@ -67,7 +67,7 @@ export default function AppModal({
       ></div>
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 p-6 bg-white dark:bg-white rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full",
+          "flex flex-col items-start relative mx-6 p-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full",
           visible ? "scale-100" : "scale-95",
           className
         )}
@@ -79,10 +79,10 @@ export default function AppModal({
               "absolute top-5 right-5 z-10",
               "w-[30px] h-[30px] rounded-[8px]",
               "flex items-center justify-center cursor-pointer",
-              "bg-tertiary/12 dark:bg-Dark-Fills-Tertiary"
+              "bg-tertiary/12 dark:bg-tertiary/24"
             )}
           >
-            <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary" />
+            <CloseIcon className="fill-Label-Secondary dark:text-neutral-gray8/60" />
           </div>
         )}
         {children}

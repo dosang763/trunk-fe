@@ -38,9 +38,9 @@ function AppRadio({
         onChange={onChange}
         className={classNames(
           "appearance-none relative cursor-pointer shrink-0",
-          "border-2 border-secondary/30 rounded-full",
+          "border-2 border-secondary/30 rounded-full dark:border-neutral-gray8/30",
           "before:content-[''] before:bg-secondary/18 before:absolute before:inset-[6px] before:rounded-full",
-          "checked:before:bg-white checked:bg-primary checked:border-primary",
+          "checked:before:bg-white checked:bg-primary checked:border-primary dark:before:bg-neutral-gray8/16",
           {
             "w-7 h-7": size === "l",
             "w-6 h-6": size === "m",
@@ -50,7 +50,7 @@ function AppRadio({
         )}
       />
       {children ? (
-        <div className="ml-2.5">{children}</div>
+        <div className="ml-2.5 dark:text-white">{children}</div>
       ) : value ? (
         <div className="ml-2.5">{value}</div>
       ) : null}

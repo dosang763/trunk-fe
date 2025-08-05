@@ -58,11 +58,13 @@ const DailySection = () => {
 
   return (
     <>
-      <div className="container max-w-6xl1 mx-auto px-5 pt-5">
-        <DayOfWeekFilter
-          selectedDay={dataFilter.dayFilter}
-          onClick={(dayFilter) => updateQuery({ dayFilter })}
-        />
+      <div className="border-b border-secondary/18 dark:border-neutral-gray8/16">
+        <div className="container max-w-6xl1 mx-auto px-5 pt-5">
+          <DayOfWeekFilter
+            selectedDay={dataFilter.dayFilter}
+            onClick={(dayFilter) => updateQuery({ dayFilter })}
+          />
+        </div>
       </div>
       <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
         <NoticeSection

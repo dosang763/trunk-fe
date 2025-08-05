@@ -25,7 +25,7 @@ const PaymentHistoryTable = () => {
       title: "Status",
       key: "status",
       rowProps: {
-        className: "min-w-[249px] max-w-[249px] truncate",
+        className: "min-w-[249px] max-w-[249px] truncate ",
       },
       render(_, rowData) {
         const startDate = formatDate(

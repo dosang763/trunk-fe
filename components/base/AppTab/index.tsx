@@ -18,7 +18,7 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
   return (
     <div
       className={classNames(
-        "flex flex-col same-xs:flex-row justify-start items-start gap-4 md:gap-[60px] border-b border-black/6",
+        "flex flex-col same-xs:flex-row justify-start items-start gap-4 md:gap-[60px] border-b border-black/6 dark:border-neutral-gray8/16",
         className
       )}
     >
@@ -28,11 +28,12 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
             key={t.value}
             href={`?tab=${t.value}`}
             className={classNames(
-              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide",
+              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide dark:text-white",
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                "font-bold! border-primary2!": tab == t.value,
+                "font-bold! border-primary2! dark:border-white!":
+                  tab == t.value,
               }
             )}
           >
@@ -42,11 +43,12 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
           <div
             key={t.value}
             className={classNames(
-              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer",
+              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer dark:text-white",
               "transition-all duration-75 ease-in-out",
-              "border-b-[3px] border-transparent",
+              "border-b-[3px] border-black/6 dark:border-neutral-gray8/16",
               {
-                "font-bold! border-primary2!": tab == t.value,
+                "font-bold! border-primary2! dark:border-white!":
+                  tab == t.value,
               }
             )}
             onClick={() => setTab?.(t.value)}

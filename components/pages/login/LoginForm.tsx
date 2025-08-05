@@ -120,7 +120,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
         )}
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
-          <div className="text-huge font-bold text-center">Log In</div>
+          <div className="text-huge font-bold text-center dark:text-white">
+            Log In
+          </div>
 
           <SocialLogin />
           <div className="flex flex-col justify-start items-stretch">
@@ -167,7 +169,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               error={errors.password?.message}
             />
 
-            <AppCheckbox className="mt-5" size="l">
+            <AppCheckbox className="mt-5 dark:text-white" size="l">
               Keep me logged in
             </AppCheckbox>
 
@@ -186,7 +188,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               Log in now
             </AppButton>
             <div className="flex justify-between mt-5 mb-[15px]">
-              <div className="text-secondary/60 dark:text-Dark-Label-Secondary text-sm leading-5">
+              <div className="text-secondary/60 dark:text-neutral-gray8/60 text-sm leading-5 ">
                 Not a member yet?
                 <div
                   className="ml-1 inline-block cursor-pointer select-none text-sm text-blue font-bold underline"

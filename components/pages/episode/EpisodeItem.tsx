@@ -26,7 +26,7 @@ const EpisodeItem = ({
   return (
     <div
       key={id}
-      className="border-t border-secondary/14 py-2 px-2.5 lg:px-0 flex flex-row hover:bg-tertiary/8 cursor-pointer"
+      className="border-t border-secondary/14 dark:border-neutral-gray8/16 py-2 px-2.5 lg:px-0 flex flex-row hover:bg-tertiary/8 dark:hover:bg-tertiary/24 cursor-pointer"
       onClick={onClick}
     >
       <div className="max-w-[90px] lg:max-w-[160px] h-[70px] lg:h-[125px] w-full relative rounded-base overflow-hidden">
@@ -46,10 +46,10 @@ const EpisodeItem = ({
       </div>
       <div className="flex justify-between items-center w-full">
         <div className="flex flex-col lg:flex-row justify-start items-start lg:items-center px-5 lg:px-0 gap-[5px] lg:gap-0">
-          <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold">
+          <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold dark:text-white">
             {episodeNumber}
           </div>
-          <div className="px-0 lg:px-2.5">
+          <div className="px-0 lg:px-2.5 dark:text-white">
             {title}
             {isUp && (
               <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">
@@ -59,7 +59,7 @@ const EpisodeItem = ({
           </div>
         </div>
         {paidType && (
-          <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60">
+          <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white">
             {paidType}
           </div>
         )}

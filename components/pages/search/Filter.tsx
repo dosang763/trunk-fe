@@ -113,17 +113,18 @@ const Filter = ({
         </div>
       ) : (
         <div className="flex flex-row items-center justify-between py-1 mt-3.5">
-          <div className="text-sm font-bold">All ({total})</div>
+          <div className="text-sm font-bold dark:text-white">All ({total})</div>
           <div className="flex flex-row gap-1">
             <AppInput
               variant="outlined"
-              className="bg-tertiary/8 ml-auto w-[42px] focus-within:w-full sm:max-w-full sm:w-full sm:focus-within:max-w-[300px] transition-all duration-100 ease-in-out overflow-hidden"
+              className=" max-h-[36px] bg-tertiary/8 ml-auto w-[42px] focus-within:w-full sm:max-w-full sm:w-full sm:focus-within:max-w-[300px] transition-all duration-100 ease-in-out overflow-hidden dark:bg-tertiary/18 dark:border-neutral-gray8/60 dark:text-white"
               classNamePrefixInput="not-sm:pl-2.5"
+              classNameInput="max-h-[36px] dark:text-white"
               placeholder="Search Titles"
               renderPrefixInput={
                 <>
-                  <Search24Icon className="hidden sm:block text-secondary/60" />
-                  <Search18Icon className="block sm:hidden text-secondary/60" />
+                  <Search24Icon className="hidden sm:block text-secondary/60 dark:text-neutral-gray8/60" />
+                  <Search18Icon className="block sm:hidden text-secondary/60 dark:text-neutral-gray8/60" />
                 </>
               }
             />
@@ -131,17 +132,17 @@ const Filter = ({
               variant="outlined"
               color="tertiary"
               size="s"
-              className="min-w-[120px] transition-none justify-between!"
+              className="min-w-[120px] transition-none justify-between! max-h-[36px]"
               onClick={onHandleClickSortBy}
             >
               <span>{sortName}</span>
-              <ArrowFillDown24Icon />
+              {/* <ArrowFillDown24Icon /> */}
             </AppButton>
             <AppButton
               variant="outlined"
               color="tertiary"
               size="s"
-              className="min-w-[64px] transition-none"
+              className="min-w-[64px] transition-none max-h-[36px]"
               onClick={onHandleEditLibrary}
             >
               Edit

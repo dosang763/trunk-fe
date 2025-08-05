@@ -30,16 +30,20 @@ const Account = () => {
             passHref
             onClick={() => setIsExpandQuickPanel()}
           >
-            <div className="text-sm font-bold text-primary2">{user?.email}</div>
+            <div className="text-sm font-bold text-primary2 dark:text-white">
+              {user?.email}
+            </div>
           </Link>
-          <div className="text-secondary/60 text-sm leading-[130%] font-medium">
+          <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
             Google account
           </div>
         </div>
       ) : (
         <div className="flex flex-col">
-          <div className="text-sm font-bold text-primary2">No Account</div>
-          <div className="text-secondary/60 text-sm leading-[130%] font-medium">
+          <div className="text-sm font-bold text-primary2 dark:text-white">
+            No Account
+          </div>
+          <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
             Sign in to unlock more features
           </div>
         </div>

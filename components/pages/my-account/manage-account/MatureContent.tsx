@@ -13,10 +13,10 @@ const MatureContent = () => {
     <SectionGrid title="Mature Content">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 flex-1">
         <div className="flex flex-col gap-2.5">
-          <div className="text-base leading-full text-primary2 font-medium">
+          <div className="text-base leading-full text-primary2 font-medium dark:text-white">
             Show mature content (I’m over 18)
           </div>
-          <div className="text-tiny leading-[130%] text-secondary/60 font-medium whitespace-pre-line">
+          <div className="text-tiny leading-[130%] text-secondary/60 font-medium whitespace-pre-line dark:text-neutral-gray8/60">
             Mature stories may contain explicit content and adult themes.{"\n"}
             When this enabled, mature stories may be shown on home and Search.
           </div>

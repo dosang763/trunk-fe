@@ -78,7 +78,7 @@ const LoginLogout = () => {
         )}
         <LanguageSelect />
         {isAuth && <Setting />}
-        <div className="h-px bg-secondary/18" />
+        <div className="h-px bg-secondary/18 dark:bg-neutral-gray8/16" />
         <AccessibilityMore />
         {isAuth && (
           <>
@@ -86,7 +86,7 @@ const LoginLogout = () => {
             <AppButton
               variant="plain"
               color="secondary"
-              className="font-bold text-base leading-[22px] text-primary2"
+              className="font-bold text-base leading-[22px] text-primary2 dark:bg-transparent dark:text-white"
               onClick={handleLogout}
             >
               Logout
@@ -121,7 +121,7 @@ const LoginLogout = () => {
             className={classNames(
               "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
               "min-w-[360px] flex-col gap-5",
-              "bg-white rounded-xl shadow-lg border border-secondary/60",
+              "bg-white dark:bg-primary2 rounded-xl shadow-lg border border-secondary/60",
               "hidden sm:flex"
             )}
           >

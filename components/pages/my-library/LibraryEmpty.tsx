@@ -17,7 +17,7 @@ const LibraryEmpty = ({ className }: LibraryEmptyProps) => {
         )}
       >
         <div className="py-[50px] text-center">
-          <div className="text-huge font-bold text-primary2">
+          <div className="text-huge font-bold text-primary2 dark:text-white">
             Well, This Looks Empty
           </div>
           <div className="text-sm leading-5 font-medium mt-[5px] text-secondary/60">

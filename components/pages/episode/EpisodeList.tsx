@@ -52,17 +52,19 @@ const EpisodeList = () => {
   return (
     <div className="h-full w-full pt-[16px] lg:pt-0">
       <div className="flex justify-between px-5 lg:px-0 py-3.5 border-t-2 border-primary2">
-        <div className="text-lg font-bold">{episodeLength} episodes</div>
+        <div className="text-lg font-bold dark:text-white">
+          {episodeLength} episodes
+        </div>
         <div
           className="flex items-center gap-2 cursor-pointer py-[7px]"
           onClick={handleDirection}
         >
           <SortVerticalIcon
-            className={classNames({
+            className={classNames("dark:text-white", {
               "-scale-y-[1]": direction === "DESC",
             })}
           />
-          <div className="text-btn-sm font-medium text-primary2 select-none">
+          <div className="text-btn-sm font-medium text-primary2 select-none dark:text-white">
             Sort Order
           </div>
         </div>

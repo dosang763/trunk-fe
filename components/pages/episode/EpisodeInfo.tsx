@@ -123,7 +123,7 @@ const EpisodeInfo = () => {
         <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white lg:bg-none lg:static">
           {classification && (
             <>
-              <div className="inline text-sm font-bold text-primary2">
+              <div className="inline text-sm font-bold text-primary2 dark:text-white">
                 {classification}
               </div>
               <div
@@ -134,15 +134,17 @@ const EpisodeInfo = () => {
             </>
           )}
           {days && (
-            <div className="inline text-sm font-bold text-primary2">
+            <div className="inline text-sm font-bold text-primary2 dark:text-white">
               Every {days}
             </div>
           )}
-          <h2 className="font-bold text-primary2 mt-2">{content?.title}</h2>
-          <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60">
+          <h2 className="font-bold text-primary2 mt-2 dark:text-white">
+            {content?.title}
+          </h2>
+          <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-white">
             {content?.author.name}
           </div>
-          <div className="mt-4 text-sm leading-5 text-secondary/60">
+          <div className="mt-4 text-sm leading-5 text-secondary/60 dark:text-white">
             {content?.description}
           </div>
         </div>

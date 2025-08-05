@@ -15,7 +15,7 @@ const LanguageSelect = () => {
   return (
     <MenuItem
       title="Language"
-      icon={<Globe1Icon />}
+      icon={<Globe1Icon className="dark:text-white" />}
       value={languageName}
       onHandleClick={onHandleClick}
     />

@@ -25,14 +25,14 @@ const Subscription = () => {
 
   return (
     <div>
-      <div className="flex flex-row items-center justify-between bg-neutral-gray4 p-4 rounded-lg">
+      <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
         {mySubscriptionPlan ? (
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <span className="text-sm leading-5 font-medium">
+            <span className="text-sm leading-5 font-medium dark:text-white">
               My Subscription:
             </span>
             <span
-              className="text-base leading-[22px] font-bold cursor-pointer"
+              className="text-base leading-[22px] font-bold cursor-pointer dark:text-white"
               onClick={redirectToSubscription}
             >
               {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
@@ -40,16 +40,16 @@ const Subscription = () => {
           </div>
         ) : (
           <div>
-            <div className="text-base leading-[22px] font-bold">
+            <div className="text-base leading-[22px] font-bold dark:text-white">
               No subscription in use.
             </div>
-            <div className="font-medium text-tiny leading-[130%] text-secondary/60">
+            <div className="font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
               Activate subscription
             </div>
           </div>
         )}
         <ChevronRight24Icon
-          className="cursor-pointer"
+          className="cursor-pointer dark:text-white"
           onClick={redirectToSubscription}
         />
       </div>

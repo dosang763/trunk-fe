@@ -133,6 +133,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               placeholder="Enter your Email"
               required
               autoFocus
+              autoComplete="email"
               {...register("email", {
                 required: "This field is required",
                 pattern: {
@@ -155,6 +156,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               variant="outlined"
               placeholder="Password"
               required
+              autoComplete="password"
               classNameRoot="mt-5"
               {...register("password", {
                 required: "This field is required",

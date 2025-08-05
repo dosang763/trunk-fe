@@ -1,7 +1,7 @@
 import { ContentSettingType, SettingGroup, STATUS } from "@/constants/enum";
 import { IResponseData } from "../../type";
-import { IProfile } from "@/services/auth/AuthService.type";
 import { IContent } from "./Content.type";
+import { IProfile } from "@/stores/auth/AuthService.type";
 
 export interface IContentDetail {
   content: ContentDetail;

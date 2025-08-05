@@ -2,6 +2,7 @@ import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../AxiosSetup";
 import {
   IReqContentClassification,
+  IReqContentList,
   IReqDailyCalendar,
   IReqDeleteRecentlyReads,
   IReqRecentlyWatched,
@@ -10,6 +11,7 @@ import {
   TResContentBanner,
   TResContentClassification,
   TResContentDailyCalendar,
+  TResContentList,
   TResRecentlyWatched,
 } from "./ContentService.type";
 import { TResContentGenreList } from "./types/GenreList.type";
@@ -102,6 +104,15 @@ export const ContentService = {
     return axiosInstance.delete<boolean>("/content/recently-watched", {
       ...config,
       data: body,
+    });
+  },
+  searchContentList: (
+    params?: IReqContentList,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TResContentList>("/content/search", {
+      ...config,
+      params,
     });
   },
 };

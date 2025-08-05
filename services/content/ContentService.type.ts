@@ -10,7 +10,7 @@ import {
 } from "@/constants/enum";
 import { IMetaPage, IResponseData, TRequestPage } from "../type";
 import { IEpisode } from "./types/Episode.type";
-import { IContent } from "./types/Content.type";
+import { IContent, TContentSearchData } from "./types/Content.type";
 import { IContentWatched } from "@/stores/content/contentWatchedSlice";
 
 export type TReqContentBanner = {
@@ -146,3 +146,16 @@ export interface IParamsRecentlyRead {
 export interface IReqDeleteRecentlyReads {
   contentIds: IParamsRecentlyRead[];
 }
+export interface IReqContentList {
+  keyword?: string;
+  genreId?: number;
+  authorId?: number;
+  status?: STATUS;
+  isAdult?: boolean;
+  limit: number;
+  page: number;
+}
+export type IDataContentList = IMetaPage & {
+  contents: TContentSearchData[];
+};
+export type TResContentList = IResponseData<IDataContentList>;

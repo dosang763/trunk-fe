@@ -39,6 +39,9 @@ import AlertLoginComicsModal, {
 import WelcomeBackLoginModal, {
   IWelcomeBackLoginModalProps,
 } from "@/components/common/modals/WelcomeBackLoginModal";
+import AdultVerificationModal, {
+  IAdultVerificationModalProps,
+} from "@/components/common/modals/AdultVerificationModal";
 
 export const MODALS = [
   "popup/login",
@@ -54,6 +57,7 @@ export const MODALS = [
   "popup/reset-password",
   "popup/alert-login-comics",
   "popup/welcome-back-login",
+  "popup/adult-verification",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -231,6 +235,17 @@ class Modal implements IModal {
           WelcomeBackLoginModal,
           {
             container,
+          }
+        );
+      }
+      case "popup/adult-verification": {
+        return React.createElement<IAdultVerificationModalProps>(
+          AdultVerificationModal,
+          {
+            container,
+            propsState: this._propsState as {
+              onConfirmHandler?: () => void;
+            },
           }
         );
       }

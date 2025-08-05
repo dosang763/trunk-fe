@@ -21,12 +21,12 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         spaceBetween={10}
         slidesPerView={"auto"}
         centeredSlides
-        // autoplay={{
-        //   delay: 3000,
-        //   pauseOnMouseEnter: true,
-        //   waitForTransition: true,
-        //   disableOnInteraction: true,
-        // }}
+        autoplay={{
+          delay: 3000,
+          pauseOnMouseEnter: true,
+          waitForTransition: true,
+          disableOnInteraction: true,
+        }}
         loop={!!(images.length > 4)}
         navigation={{
           nextEl: ".swiper-button-next-custom",

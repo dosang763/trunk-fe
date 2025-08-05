@@ -18,7 +18,7 @@ const DayOfWeekFilter = ({
   return (
     <div
       className={classNames(
-        "flex flex-col xs:flex-row justify-between md:justify-start items-center gap-4 md:gap-[60px]",
+        "flex flex-row flex-wrap justify-between md:justify-start items-center gap-1.5 md:gap-[60px]",
         className
       )}
     >

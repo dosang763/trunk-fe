@@ -10,7 +10,6 @@ interface StepEnterPasswordProps {
 const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const handleSubmit = async () => {
     if (!password.trim()) return;
@@ -24,6 +23,7 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
       } else {
         toastError(response.data.data.message);
       }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       toastError(error.response?.data?.data?.message);
     } finally {

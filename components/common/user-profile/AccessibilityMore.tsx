@@ -7,7 +7,6 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
 import useAccessibility from "@/hooks/useAccessibility";
 import { ThemeMode } from "@/constants/enum";
-import { useEffect, useState } from "react";
 
 const themeList: IFilterOption[] = [
   {

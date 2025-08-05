@@ -2,7 +2,6 @@
 
 import Search24Icon from "@/public/icons/search1.svg";
 import Search18Icon from "@/public/icons/search18.svg";
-import ArrowFillDown24Icon from "@/public/icons/Arrow-Fill-Down24.svg";
 
 import AppButton from "@/components/base/AppButton";
 import AppCheckbox from "@/components/base/AppCheckbox";

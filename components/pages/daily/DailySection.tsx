@@ -75,12 +75,15 @@ const DailySection = () => {
         <Skeleton
           loading={isLoading}
           items={
-            <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
-              <DisplayEmptyItems lengthItem={8} className="h-[455px]" />
+            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+              <DisplayEmptyItems
+                lengthItem={8}
+                className="h-[230px] md:h-[455px]"
+              />
             </div>
           }
         >
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
             {list?.length &&
               list.map((e, i) => (
                 <Link href={`/episode/${e.id}`} passHref key={i} className="">

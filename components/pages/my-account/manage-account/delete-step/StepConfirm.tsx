@@ -38,7 +38,7 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
                 dispatch(authActions.logout());
                 router.push("/");
               })
-              .catch((error) => {
+              .catch(() => {
                 toastError("Password is incorrect");
               });
           },

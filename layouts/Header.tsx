@@ -36,8 +36,9 @@ export default function Header({
           <AppLink
             key={i}
             to={nav.pathname}
+            exact
             className="text-base py-1.5"
-            activeClassName="text-primary border-b-2 border-primary"
+            activeClassName="text-primary"
           >
             {nav.label}
           </AppLink>

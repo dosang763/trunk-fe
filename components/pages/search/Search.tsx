@@ -1,54 +1,76 @@
 "use client";
 
-import Search24Icon from "@/public/icons/search24.svg";
-
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
-import { useCallback, useLayoutEffect, useState } from "react";
-import ItemCardSelect from "@/components/common/ItemCardSelect";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { SORT_BY, SORT_DIRECTION } from "@/constants/enum";
-import { IParamsRecentlyRead } from "@/services/content/ContentService.type";
+import { useCallback, useState } from "react";
 import SearchEmpty from "./SearchEmpty";
-import AppInput from "@/components/base/AppInput";
+import { TContentSearchData } from "@/services/content/types/Content.type";
+import { ContentService } from "@/services/content/ContentService";
+import AppInputSearch from "@/components/base/AppInput/AppInputSearch";
+import { IMetaPage } from "@/services/type";
+import ItemCard from "@/components/common/ItemCard";
+import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import Link from "next/link";
 
 const Search = () => {
-  const dispatch = useAppDispatch();
-  const { contentRecentlyReads, sortBy } = useAppSelector(
-    (state) => state.content
-  );
-
-  const [selected, setSelected] = useState<IParamsRecentlyRead[]>([]);
+  const { getReadTime } = UseRecentlyContentRead();
+  const [query, setQuery] = useState<string>("");
+  const [listResult, setListResult] = useState<TContentSearchData[]>([]);
+  const [meta, setMeta] = useState<Partial<IMetaPage>>({
+    limit: 1000,
+    page: 1,
+    total: 0,
+    totalPages: 0,
+  });
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchContent = useCallback(async () => {
-    setIsLoading(true);
-    const [sort, sortOrder] = sortBy.split("-");
-    dispatch(
-      contentAsyncActions.getRecentlyReads({
-        sortBy: sort as SORT_BY,
-        sortOrder: sortOrder as SORT_DIRECTION,
-      })
-    ).finally(() => setIsLoading(false));
-  }, [dispatch, setIsLoading, sortBy]);
+  const reset = useCallback(() => {
+    setQuery("");
+    setListResult([]);
+    setMeta({
+      limit: 1000,
+      page: 1,
+      total: 0,
+      totalPages: 0,
+    });
+  }, []);
+  const handleSearch = useCallback(
+    async (keyword: string) => {
+      setQuery(keyword);
 
-  useLayoutEffect(() => {
-    fetchContent();
-  }, [fetchContent]);
+      if (keyword === "") {
+        return reset();
+      }
+      setIsLoading(true);
+      try {
+        const res = await ContentService.searchContentList({
+          keyword: keyword,
+          limit: 1000,
+          page: 1,
+        });
+        if (res.status === 200 && res.data.data.contents.length > 0) {
+          setListResult(res.data.data.contents);
+          setMeta({
+            total: res.data.data.total,
+            totalPages: res.data.data.totalPages,
+          });
+        } else {
+          setListResult([]);
+        }
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [reset]
+  );
 
   return (
     <div className="container max-w-8xl mx-auto px-5 pt-5 sm:pt-[30px]">
       <div className="flex flex-row items-center justify-between gap-5 pb-2.5 border-b border-[#D9D9D9]">
         <h1 className="font-extrabold text-primary2">Search</h1>
-        <AppInput
-          type="text"
-          variant="outlined"
-          renderPrefixInput={<Search24Icon />}
-          placeholder="Search for Title"
-          className=""
-          classNameRoot="max-w-[500px] w-full bg-tertiary/8"
-        />
+        <AppInputSearch onSearch={handleSearch} />
       </div>
       <Skeleton
         loading={isLoading}
@@ -58,39 +80,25 @@ const Search = () => {
           </div>
         }
       >
-        {contentRecentlyReads?.length === 0 ? (
+        {listResult.length === 0 ? (
           <SearchEmpty className="mt-[30px]" />
         ) : (
           <div className="mt-[30px]">
             <div className="text-huge font-bold text-primary2 mb-2.5">
-              2 Results for <span className="text-primary">Line</span>
+              {meta.total} Results for{" "}
+              <span className="text-primary">{query}</span>
             </div>
             <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
-              {contentRecentlyReads.map((e) => (
-                <ItemCardSelect
-                  key={e.content.id}
-                  id={e.content.id}
-                  title={e.content.title}
-                  imageUrl={e.content.imagePc}
-                  totalEpisode={e.content.countEpisode}
-                  readPageEpisode={e.content.countUserContent}
-                  checked={
-                    selected.findIndex((i) => i.contentId === e.content.id) > -1
-                  }
-                  onChange={(state) =>
-                    !state
-                      ? setSelected(
-                          selected.filter((i) => i.contentId !== e.content.id)
-                        )
-                      : setSelected([
-                          ...selected,
-                          {
-                            contentId: e.content.id,
-                            episodeId: e.episode.id,
-                          },
-                        ])
-                  }
-                />
+              {listResult.map((content) => (
+                <Link href={`/episode/${content.id}`} passHref key={content.id}>
+                  <ItemCard
+                    id={content.id}
+                    imageUrl={content.imagePc}
+                    title={content.title}
+                    totalEpisode={content.episodeCount}
+                    readPageEpisode={getReadTime(content.id)}
+                  />
+                </Link>
               ))}
             </div>
           </div>

@@ -27,11 +27,12 @@ const DayOfWeekFilter = ({
           key={day.value}
           onClick={() => onClick?.(day.value)}
           className={classNames(
-            "min-h-[51px] h-full pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer",
+            "min-h-[51px] h-full pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer dark:text-white",
             "transition-all duration-75 ease-in-out",
             "border-b-[3px] border-transparent",
             {
-              "font-bold! border-primary2!": selectedDay === day.value,
+              "font-bold! border-primary2! dark:border-white!":
+                selectedDay === day.value,
             }
           )}
         >

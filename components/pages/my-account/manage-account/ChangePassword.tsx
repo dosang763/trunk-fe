@@ -45,37 +45,40 @@ const ChangePassword = () => {
       <form onSubmit={handleSubmit(submit)}>
         <div className="flex flex-col gap-2.5 flex-1">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <div className="text-base text-primary2 font-medium w-[200px]">
+            <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
               Current Password
             </div>
             <AppInput
               variant="outlined"
               placeholder="Current Password"
               classNameRoot="max-w-[400px] w-full"
+              classNameInput="dark:text-white dark:bg-primary2"
               {...register("oldPassword")}
               error={errors.oldPassword?.message}
             />
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <div className="text-base text-primary2 font-medium w-[200px]">
+            <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
               New Password
             </div>
             <AppInput
               variant="outlined"
               placeholder="New Password"
               classNameRoot="max-w-[400px] w-full"
+              classNameInput="dark:text-white dark:bg-primary2"
               {...register("newPassword")}
               error={errors.newPassword?.message}
             />
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <div className="text-base text-primary2 font-medium w-[200px]">
+            <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
               Confirm Password
             </div>
             <AppInput
               variant="outlined"
               placeholder="Confirm Password"
               classNameRoot="max-w-[400px] w-full"
+              classNameInput="dark:text-white dark:bg-primary2"
               {...register("confirmPassword")}
               error={errors.confirmPassword?.message}
             />

@@ -46,7 +46,7 @@ const Gender = () => {
         </div>
         <div className="border-t-0 sm:border-t border-secondary">
           <AppCheckbox
-            className="mt-5"
+            className="mt-5 dark:text-white"
             size="l"
             checked={profile?.agreeUseInfomation || false}
             onChange={(e) => onHandleSubmitAgree(e.target.checked)}
@@ -54,7 +54,7 @@ const Gender = () => {
             (optional) Agree to the Collection and Use of Personal Information
             More
           </AppCheckbox>
-          <div className="mt-4 text-tiny leading-[130%] text-secondary/60 font-medium">
+          <div className="mt-4 text-tiny leading-[130%] text-secondary/60 font-medium dark:text-neutral-gray8/60">
             Submission of this information is voluntary and will solely be used
             for personalization purposes.
           </div>

@@ -169,7 +169,7 @@ const AppPagination = ({
           return (
             <button
               key={`${item.page}-${index}`}
-              className="text-base font-bold w-8 aspect-square rounded-xs"
+              className="text-base font-bold w-8 aspect-square rounded-xs dark:text-white"
             >
               •••
             </button>
@@ -181,10 +181,12 @@ const AppPagination = ({
               onClick={item.onClick}
               disabled={item.disabled}
               className={classNames(
-                "text-base font-bold w-10 aspect-square rounded-md border border-secondary/30 cursor-pointer",
+                "text-[14px] font-normal w-10 aspect-square rounded-md border border-secondary/30 cursor-pointer",
                 {
-                  "text-white bg-primary2 border-transparent": item.selected,
-                  "text-primary2": !item.selected,
+                  "text-white bg-primary2 border-transparent dark:text-primary2 dark:bg-white dark:border-primary2":
+                    item.selected,
+                  "text-primary2 dark:text-white dark:border-neutral-gray8/30 dark:bg-primary2":
+                    !item.selected,
                 }
               )}
             >
@@ -195,7 +197,7 @@ const AppPagination = ({
           return (
             <button
               key={`${item.page}-${index}`}
-              style={{ color: item.disabled ? "gray" : "black" }}
+              style={{ opacity: item.disabled ? 0.5 : 1 }}
               onClick={item.onClick}
               disabled={item.disabled}
               className={classNames(
@@ -213,7 +215,11 @@ const AppPagination = ({
               )} */}
               {(item.type === "previous" || item.type === "next") && (
                 <ChevronRightIcon
-                  className={item.type === "next" ? "" : "rotate-180"}
+                  className={
+                    item.type === "next"
+                      ? "dark:text-white"
+                      : "rotate-180 dark:text-white"
+                  }
                 />
               )}
             </button>

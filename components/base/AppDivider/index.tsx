@@ -32,8 +32,8 @@ const AppDivider = ({
         {children && (
           <div
             className={classNames(
-              "relative z-10 bg-white px-3 py-1.5",
-              "text-sm leading-[20px] font-medium text-secondary/60",
+              "relative z-10 bg-white px-3 py-1.5 dark:bg-primary2",
+              "text-sm leading-[20px] font-medium text-secondary/60 dark:text-neutral-gray8/60",
               classNameContent
             )}
           >

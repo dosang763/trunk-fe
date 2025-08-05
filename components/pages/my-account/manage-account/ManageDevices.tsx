@@ -48,10 +48,10 @@ const ManageDevices = () => {
     <SectionGrid title="Manage Devices">
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col gap-[5px]">
-          <div className="text-base font-medium text-primary2">
+          <div className="text-base font-medium text-primary2 dark:text-white">
             {total} Signed in Devices
           </div>
-          <div className="text-tiny leading-[130%] text-secondary/60 font-medium">
+          <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-neutral-gray8/60">
             All of your active sessions are listed below. End any sessions you
             don’t recognize or trust.
           </div>
@@ -94,12 +94,12 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
   const locale = "Seoul, South Korea";
   const renderDevice = () => {
     return isCurrent ? (
-      <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap">
+      <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">
         Current
       </div>
     ) : (
       <div
-        className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap"
+        className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap "
         onClick={logoutDevice?.bind(null, uuid)}
       >
         Log out
@@ -107,25 +107,41 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     );
   };
   return (
-    <div className="flex flex-row justify-between items-start gap-5 px-5 py-4 border border-secondary/18 rounded-lg">
+    <div className="flex flex-row justify-between items-start gap-5 px-5 py-4 border border-secondary/18 rounded-lg dark:border-neutral-gray8/16">
       <span className="block md:hidden">
-        {platform === "pc" ? <ComputerIcon /> : <Iphone01Icon />}
+        {platform === "pc" ? (
+          <ComputerIcon className="text-primary2 dark:text-white" />
+        ) : (
+          <Iphone01Icon className="text-primary2 dark:text-white" />
+        )}
       </span>
       <div className="flex flex-col md:flex-row justify-between items-center gap-2.5 w-full">
         <div className="flex flex-row items-center gap-2.5 w-full">
           <span className="hidden md:block">
-            {platform === "pc" ? <ComputerIcon /> : <Iphone01Icon />}
+            {platform === "pc" ? (
+              <ComputerIcon className="text-primary2 dark:text-white" />
+            ) : (
+              <Iphone01Icon className="text-primary2 dark:text-white" />
+            )}
           </span>
           <div className="flex flex-col">
-            <div className="text-sm font-bold text-primary2">{os}</div>
-            <div className="text-sm leading-5 text-secondary/60">{browser}</div>
+            <div className="text-sm font-bold text-primary2 dark:text-white">
+              {os}
+            </div>
+            <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
+              {browser}
+            </div>
           </div>
         </div>
         <div className="flex flex-col w-full">
-          <div className="text-sm leading-5 text-primary2">{locale}</div>
-          <div className="text-sm leading-5 text-secondary/60">{ipAddress}</div>
+          <div className="text-sm leading-5 text-primary2 dark:text-white">
+            {locale}
+          </div>
+          <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
+            {ipAddress}
+          </div>
         </div>
-        <div className="text-sm leading-5 text-primary2 w-full">
+        <div className="text-sm leading-5 text-primary2 w-full dark:text-white">
           {formatDate(date, "MMM D, YYYY h:mm A")}
         </div>
         {renderDevice()}

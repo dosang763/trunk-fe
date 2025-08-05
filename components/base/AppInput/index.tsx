@@ -84,7 +84,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
     contained:
       "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border-transparent focus:border-transparent",
     outlined:
-      "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
+      "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:placeholder:text-neutral-gray8/60 dark:border-neutral-gray8/30",
     text: "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent",
   };
 
@@ -94,7 +94,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
         <label
           htmlFor={`${name}${genId}`}
           className={classNames(
-            "text-btn-sm font-semibold text-primary2 mb-2 leading-5 normal-case -tracking-wide",
+            "text-btn-sm font-semibold text-primary2 mb-2 leading-5 normal-case -tracking-wide dark:text-white",
             classNameLabel
           )}
         >

@@ -17,8 +17,8 @@ const MyAccount = ({ tab }: MyAccountProps) => {
     setIsDeleteAccount(false);
   }, [setIsDeleteAccount, tabSelected]);
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4">
-      <div className="border-b border-secondary/18 bg-white">
+    <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4 dark:bg-primary2">
+      <div className="border-b border-secondary/18 bg-white dark:bg-primary2">
         <AppTab
           withLink
           listTab={tabList}

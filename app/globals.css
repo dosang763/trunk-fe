@@ -247,18 +247,23 @@ a {
 }
 
 /* Swiper Pagination Styles */
-.swiper-pagination-bullet {
+.swiper-pagination-custom .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
-  background: var(--color-tertiary) !important;
+  background: rgba(120, 120, 128, 0.2) !important;
   opacity: 1;
   border-radius: 50%;
   margin: 0 4px;
   transition: all 0.3s ease;
   cursor: pointer;
 }
+@media (prefers-color-scheme: dark) {
+  .swiper-pagination-custom .swiper-pagination-bullet {
+    background: rgba(120, 120, 128, 0.36) !important;
+  }
+}
 
-.swiper-pagination-bullet-active {
+.swiper-pagination-custom .swiper-pagination-bullet-active {
   background: var(--color-primary) !important;
   transform: scale(1.2);
 }

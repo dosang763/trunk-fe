@@ -12,9 +12,10 @@ const DayFilter = ({ selectedDay, onSelectDay }: DayFilterProps) => {
         <div
           key={index}
           className={classNames(
-            "border border-secondary/18 text-primary2 text-sm font-bold rounded-[10px] py-2.5 px-[5.5px] md:px-3.5 max-sm:w-full text-center cursor-pointer",
+            "border border-secondary/18 dark:border-neutral-gray8/16 text-primary2 text-sm font-bold dark:text-white rounded-[10px] py-2.5 px-[5.5px] md:px-3.5 max-sm:w-full text-center cursor-pointer",
             {
-              "active bg-primary2 text-white": day.value === selectedDay,
+              "active bg-primary2 dark:bg-white dark:text-black! text-white":
+                day.value === selectedDay,
             }
           )}
           onClick={onSelectDay?.bind(null, day.value)}

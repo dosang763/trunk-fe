@@ -1,16 +1,33 @@
 import AppInput from "@/components/base/AppInput";
-import AppButton from "@/components/base/AppButton";
+import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 import { useState } from "react";
+import { AuthService } from "@/stores/auth/AuthService";
+import { toastError } from "@/components/base/Toast";
 
 interface StepEnterPasswordProps {
   onHandleSubmit?: (password: string) => void;
 }
 const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = () => {
-    if (password.trim()) {
-      onHandleSubmit?.(password);
+  const handleSubmit = async () => {
+    if (!password.trim()) return;
+
+    setIsLoading(true);
+    try {
+      const response = await AuthService.checkPassword({ password });
+
+      if (response.data.data.isValid) {
+        onHandleSubmit?.(password);
+      } else {
+        toastError(response.data.data.message);
+      }
+    } catch (error: any) {
+      toastError(error.response?.data?.data?.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -25,15 +42,17 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          disabled={isLoading}
         />
-        <AppButton
+        <AppButtonLoading
           className="w-full mt-2.5"
           type="submit"
           onClick={handleSubmit}
-          disabled={!password.trim()}
+          disabled={!password.trim() || isLoading}
+          loading={isLoading}
         >
-          Delete Account
-        </AppButton>
+          Continue
+        </AppButtonLoading>
       </div>
     </div>
   );

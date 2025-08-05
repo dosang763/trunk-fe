@@ -1,5 +1,6 @@
 import { AxiosRequestConfig } from "axios";
 import {
+  IReqCheckPassword,
   IReqDeleteAccount,
   IReqLogin,
   IReqLogoutDevice,
@@ -8,6 +9,7 @@ import {
   IReqResetPasswordToken,
   IReqUpdateProfile,
   IReqUserProfile,
+  IResCheckPassword,
   IResLogin,
   IResRefreshToken,
   IResRegister,
@@ -17,7 +19,7 @@ import {
   TResUserInfo,
 } from "@/stores/auth/AuthService.type";
 import axiosInstance from "@/services/AxiosSetup";
-import { TRequestPage } from "@/services/type";
+import { IResponseData, TRequestPage } from "@/services/type";
 
 export const AuthService = {
   login: (data: IReqLogin, config?: AxiosRequestConfig) => {
@@ -101,5 +103,13 @@ export const AuthService = {
       data: body,
       ...config,
     });
+  },
+
+  checkPassword: (data: IReqCheckPassword, config?: AxiosRequestConfig) => {
+    return axiosInstance.post<IResponseData<IResCheckPassword>>(
+      "/user/check-password",
+      data,
+      config
+    );
   },
 };

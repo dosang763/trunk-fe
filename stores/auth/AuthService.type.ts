@@ -185,3 +185,12 @@ export interface IReqDeleteAccount {
   captchaToken?: string;
   confirmText?: string;
 }
+
+export interface IReqCheckPassword {
+  password: string;
+}
+
+export interface IResCheckPassword {
+  isValid: boolean;
+  message: string;
+}

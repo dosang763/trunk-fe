@@ -23,7 +23,7 @@ export default function Footer(
         props.className
       )}
     >
-      <div className="container max-w-[1240px] mx-auto px-4 pt-[60px] pb-[100px] lg:px-5">
+      <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon />
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">

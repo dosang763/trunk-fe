@@ -1,8 +1,6 @@
 "use client";
 
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import NextSlideIcon from "@/public/icons/next-slide.svg";
-import PrevSlideIcon from "@/public/icons/prev-slide.svg";
+import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 
 import Image from "next/image";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
@@ -12,19 +10,23 @@ interface SlideBannerProps {
   images: string[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
-  const [isUnderSm] = useWindowResizeMobile(640);
   return (
-    <div className="relative" onClick={(e) => e.currentTarget.click()}>
+    <div
+      className="relative mt-[30px]"
+      onClick={(e) => e.currentTarget.click()}
+    >
       <Swiper
-        slidesPerView={isUnderSm ? 1 : 2}
-        spaceBetween={3}
-        centeredSlides={!isUnderSm}
-        autoplay={{
-          delay: 3000,
-          pauseOnMouseEnter: true,
-          waitForTransition: true,
-          disableOnInteraction: true,
-        }}
+        // slidesPerView={isUnderSm ? 1 : 2}
+        // centeredSlides={!isUnderSm}
+        spaceBetween={10}
+        slidesPerView={"auto"}
+        centeredSlides
+        // autoplay={{
+        //   delay: 3000,
+        //   pauseOnMouseEnter: true,
+        //   waitForTransition: true,
+        //   disableOnInteraction: true,
+        // }}
         loop={!!(images.length > 4)}
         navigation={{
           nextEl: ".swiper-button-next-custom",
@@ -35,11 +37,11 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           el: ".swiper-pagination-custom",
         }}
         modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper h-[185px] xs:h-[400px] z-[0]!"
+        className="mySwiper h-[185px] sm:h-[230px] min-md:h-[400px] z-[0]!"
       >
         {images.map((i, index) => (
           <SwiperSlide key={index} className="flex!">
-            <div className="relative w-full h-full text-center mx-auto flex justify-center items-center">
+            <div className="relative w-full h-full text-center mx-auto flex justify-center items-center swiper-image">
               <Image
                 src={i}
                 alt=""
@@ -53,16 +55,14 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         ))}
       </Swiper>
       <div className="swiper-pagination-custom h-6 mt-5 flex justify-center items-center" />
-      {!isUnderSm && (
-        <>
-          <div className="swiper-button-next-custom z-[1] absolute right-[20%] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
-            <NextSlideIcon />
-          </div>
-          <div className="swiper-button-prev-custom z-[1] absolute left-[calc(20%+40px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
-            <PrevSlideIcon />
-          </div>
-        </>
-      )}
+      <>
+        <div className="swiper-button-next-custom hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
+          <ChevronRight18Icon />
+        </div>
+        <div className="swiper-button-prev-custom hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
+          <ChevronRight18Icon className="rotate-180" />
+        </div>
+      </>
     </div>
   );
 };

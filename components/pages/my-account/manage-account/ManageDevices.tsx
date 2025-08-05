@@ -6,8 +6,8 @@ import Iphone01Icon from "@/public/icons/iphone-01.svg";
 import SectionGrid from "../components/SectionGrid";
 import AppPagination from "@/components/common/AppPagination";
 import { useCallback, useLayoutEffect, useState } from "react";
-import { IDevice } from "@/services/auth/AuthService.type";
-import { AuthService } from "@/services/auth/AuthService";
+import { IDevice } from "@/stores/auth/AuthService.type";
+import { AuthService } from "@/stores/auth/AuthService";
 import { formatDate } from "@/utils/formatDate";
 import useManageAccount from "../hooks/useManageAccount";
 

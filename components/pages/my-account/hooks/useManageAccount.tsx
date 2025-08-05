@@ -1,8 +1,8 @@
-import { AuthService } from "@/services/auth/AuthService";
+import { AuthService } from "@/stores/auth/AuthService";
 import {
   IReqLogoutDevice,
   IReqUpdateProfile,
-} from "@/services/auth/AuthService.type";
+} from "@/stores/auth/AuthService.type";
 import { accountActions } from "@/stores/account/accountSlice";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";

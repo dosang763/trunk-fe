@@ -1,5 +1,5 @@
 import { STATUS } from "@/constants/enum";
-import { IData, IDataWithPage, IResponseData } from "../type";
+import { IData, IDataWithPage, IResponseData } from "@/services/type";
 
 export interface IReqLogin {
   email: string;
@@ -177,4 +177,20 @@ export interface IReqLogoutDevice {
 export interface IReqResetPasswordToken {
   token: string;
   password: string;
+}
+
+export interface IReqDeleteAccount {
+  currentPassword: string;
+  reason?: string;
+  captchaToken?: string;
+  confirmText?: string;
+}
+
+export interface IReqCheckPassword {
+  password: string;
+}
+
+export interface IResCheckPassword {
+  isValid: boolean;
+  message: string;
 }

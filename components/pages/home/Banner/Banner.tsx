@@ -20,7 +20,7 @@ const Banner = () => {
 
   if (banner.length === 0) return null;
   return (
-    <div className="container max-w-6xl1 mx-auto px-5">
+    <div className="container max-w-6xl1 mx-auto px-0 lg:px-5">
       <SlideBanner images={banner} />
     </div>
   );

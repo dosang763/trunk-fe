@@ -68,7 +68,7 @@ const ItemCard = ({
           {description}
         </div>
       </div>
-      <div className="mt-3 py-1 px-2.5 bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-[10px]">
+      <div className="mt-3 py-1 px-2.5 text-sm md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
         {readPageEpisode === 0
           ? totalEpisode
           : `${readPageEpisode}/${totalEpisode}`}

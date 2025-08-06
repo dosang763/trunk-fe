@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const AppWelcomeBackLogin = () => {
   const { queue, openModal } = useModal();
   const { loginInfo } = useAuth();
-  const [isShow] = useState(loginInfo.showSignBackInModal);
+  const [isShow] = useState(loginInfo?.showSignBackInModal || false);
   useEffect(() => {
     if (isShow && queue.length === 0) {
       openModal({
@@ -14,7 +14,7 @@ const AppWelcomeBackLogin = () => {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openModal, isShow]);
+  }, []);
 
   return <></>;
 };

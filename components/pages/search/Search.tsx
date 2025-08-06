@@ -2,7 +2,7 @@
 
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import SearchEmpty from "./SearchEmpty";
 import { TContentSearchData } from "@/services/content/types/Content.type";
 import { ContentService } from "@/services/content/ContentService";
@@ -11,7 +11,7 @@ import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import Link from "next/link";
-
+import { Metadata } from "next";
 const Search = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const [query, setQuery] = useState<string>("");

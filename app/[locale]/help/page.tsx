@@ -1,5 +1,12 @@
 import Help from "@/components/pages/help/Help";
 import UserLayout from "@/layouts";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Trunk - Help",
+  };
+}
 
 const Page = async ({
   searchParams,

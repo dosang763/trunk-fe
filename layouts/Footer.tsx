@@ -19,7 +19,7 @@ export default function Footer(
     <footer
       {...props}
       className={classNames(
-        "border-t border-neutral-gray3/25 mt-[55px] md:mt-[60px]",
+        "border-t border-neutral-gray3/25  bg-white  dark:bg-primary2",
         props.className
       )}
     >
@@ -33,7 +33,10 @@ export default function Footer(
                   key={i.title}
                   className="relative not-first:px-[15px] first:pr-[15px]"
                 >
-                  <div key={i.title} className="font-medium text-base">
+                  <div
+                    key={i.title}
+                    className="font-medium text-base dark:text-white"
+                  >
                     {i.title}
                   </div>
                   {/* <div className="w-[1px] h-[80%] not-first:px-[15px] first:pr-[15px] border-r border-red" /> */}
@@ -51,7 +54,7 @@ export default function Footer(
             <SwitchLocale />
           </div>
         </div>
-        <div className="text-sm leading-5 font-medium text-secondary/60 flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t border-neutral-gray3/25">
+        <div className="text-sm leading-5 font-medium text-secondary/60 dark:text-neutral-gray8/60 flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t border-neutral-gray3/25">
           <div>©2025 TRUNK9. All Rights Reserved.</div>
           <div className="flex flex-row items-center gap-3.5">
             <div className="bg-tertiary/20 rounded-[10px] w-9 h-9 flex items-center justify-center">

@@ -1,7 +1,7 @@
 import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../../services/AxiosSetup";
 import {
-  FormQuestionAnswer,
+  FormQuestionAnswerParams,
   TQuestionAnswerMarkReadParams,
   TQuestionAnswerParams,
   TQuestionAnswerResponse,
@@ -17,7 +17,7 @@ export const QuestionAnswerService = {
       params,
     });
   },
-  createQA: (body: FormQuestionAnswer, config?: AxiosRequestConfig) => {
+  createQA: (body: FormQuestionAnswerParams, config?: AxiosRequestConfig) => {
     return axiosInstance.post<boolean>("/qa", body, config);
   },
   markReadQA: (

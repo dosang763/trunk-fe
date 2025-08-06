@@ -5,10 +5,12 @@ import CloseIcon from "@/public/icons/close.svg";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { UploadFileService } from "@/services/file/UploadService";
+import React from "react";
 
 export type TFilePitch = {
-  file: File;
+  file?: File;
   url: string;
+  name?: string;
   isSuccess?: boolean;
   isLoading?: boolean;
 };
@@ -17,14 +19,15 @@ const AppUploadFileSection = ({
   label,
   error,
   required,
+  value,
   onChange,
 }: {
   id: string;
   label?: string;
-  value?: string[];
   error?: string;
   required?: boolean;
-  onChange?: (url: { url: string; name: string }[]) => void;
+  value?: TFilePitch[];
+  onChange?: (url: TFilePitch[]) => void;
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isUpload, setIsUpload] = useState(false);
@@ -73,7 +76,6 @@ const AppUploadFileSection = ({
       };
     });
   }, []);
-
   const onChangeFile = useCallback(
     async (newFiles: FileList) => {
       try {
@@ -82,7 +84,7 @@ const AppUploadFileSection = ({
         );
         setFilesPitch((prev) => [
           ...prev,
-          ...files.map((file) => ({ file, url: "" })),
+          ...files.map((file) => ({ file, url: "", name: file.name })),
         ]);
         setImageError(null);
       } catch (error) {
@@ -107,7 +109,6 @@ const AppUploadFileSection = ({
     },
     [validateImage]
   );
-
   const onHandleDeleteFile = useCallback((file: TFilePitch) => {
     setFilesPitch((prev) => prev.filter((f) => f.url !== file.url));
   }, []);
@@ -119,11 +120,14 @@ const AppUploadFileSection = ({
       });
       setFilesPitch(newArr);
       onChange?.(
-        newArr.map((file) => ({ url: file.url, name: file.file.name }))
+        newArr.map((file) => ({ url: file.url, name: file.file?.name || "" }))
       );
     },
     [filesPitch, onChange]
   );
+  useEffect(() => {
+    setFilesPitch(value || []);
+  }, [value]);
 
   return (
     <div>
@@ -235,7 +239,7 @@ const UploadFile = ({
       setIsUpload(true);
       const formData = new FormData();
       listFileNotUploaded.forEach((file) => {
-        formData.append("files", file.file);
+        if (file.file) formData.append("files", file.file);
       });
       try {
         // await new Promise((resolve, reject) => {
@@ -277,7 +281,7 @@ const UploadFile = ({
   return (
     <div className="flex flex-wrap items-center flex-row gap-[5px] pt-[8px]">
       {filesPitch.map((file: TFilePitch, index) => (
-        <>
+        <React.Fragment key={index}>
           {file.url ? (
             <div
               key={index}
@@ -288,7 +292,7 @@ const UploadFile = ({
               onClick={(e) => e.stopPropagation()}
             >
               <div>
-                {file.file.name}
+                {file.name}
                 {/* {!isLoading && (
                   <span className="text-primary">
                     {!!file.isSuccess ? "" : "(Failed)"}
@@ -307,7 +311,7 @@ const UploadFile = ({
               <div className="w-[15px] h-[15px] animate-spin rounded-full border-4 border-white border-t-4 border-t-red-500"></div>
             </div>
           )}
-        </>
+        </React.Fragment>
       ))}
     </div>
   );

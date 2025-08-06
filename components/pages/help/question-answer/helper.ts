@@ -8,7 +8,14 @@ export const schema = () =>
     description: yup.string().required("Description is required").trim(),
     files: yup
       .array()
-      .of(yup.string().required("File URL is required"))
+      .of(
+        yup
+          .object()
+          .shape({
+            url: yup.string().required("File URL is required"),
+          })
+          .required("File URL is required")
+      )
       // .min(1, "At least one file is required")
       .required(),
   });

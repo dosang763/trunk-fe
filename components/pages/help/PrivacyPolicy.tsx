@@ -15,9 +15,9 @@ const PrivacyPolicy = () => {
         <>Loading...</>
       ) : privacy.content ? (
         <div className="bg-tertiary/8 rounded-[8px] border border-secondary/18 px-10 pt-5 pb-[60px]">
-          <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right">
+          {/* <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right">
             2 years ago, Updated
-          </div>
+          </div> */}
           <div
             className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60! mt-[30px] whitespace-pre-line"
             dangerouslySetInnerHTML={{ __html: privacy.content }}

@@ -69,6 +69,8 @@ const AppSelectBox = ({
     if (value) {
       const valueIndex = options.find((option) => option.value === value);
       if (valueIndex) setSelected(valueIndex);
+    } else {
+      setSelected(null);
     }
   }, [options, value]);
   // Close when clicking outside

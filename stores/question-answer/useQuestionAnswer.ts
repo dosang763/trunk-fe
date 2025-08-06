@@ -5,7 +5,7 @@ import {
   questionAnswerAsyncActions,
 } from "./questionAnswerSlice";
 import {
-  FormQuestionAnswer,
+  FormQuestionAnswerParams,
   TQuestionAnswerMarkReadParams,
   TQuestionAnswerParams,
 } from "./QuestionAnswerService.type";
@@ -30,7 +30,7 @@ const useQuestionAnswer = () => {
     },
     [dispatch]
   );
-  const createQA = useCallback(async (params: FormQuestionAnswer) => {
+  const createQA = useCallback(async (params: FormQuestionAnswerParams) => {
     try {
       setIsLoading(true);
       const res = await QuestionAnswerService.createQA(params);

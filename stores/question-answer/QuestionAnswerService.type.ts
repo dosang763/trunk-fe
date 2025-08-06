@@ -1,3 +1,4 @@
+import { TFilePitch } from "@/components/common/upload-file/AppUploadFileSection";
 import { IResponseData } from "../../services/type";
 
 export interface IQuestionAnswer {
@@ -14,6 +15,12 @@ export interface IQuestionAnswer {
   res: unknown[];
 }
 export interface FormQuestionAnswer {
+  customerServiceCategoryId: number;
+  title: string;
+  description: string;
+  files: TFilePitch[];
+}
+export interface FormQuestionAnswerParams {
   customerServiceCategoryId: number;
   title: string;
   description: string;

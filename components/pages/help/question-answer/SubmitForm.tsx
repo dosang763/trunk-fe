@@ -3,13 +3,18 @@
 import AppInput from "@/components/base/AppInput";
 import AppInputTextArea from "@/components/base/AppInput/AppInputTextArea";
 import AppSelectBox from "@/components/base/AppSelectBox";
-import AppUploadFileSection from "@/components/common/upload-file/AppUploadFileSection";
+import AppUploadFileSection, {
+  TFilePitch,
+} from "@/components/common/upload-file/AppUploadFileSection";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
 import { schema } from "./helper";
 import useFaq from "@/stores/faq/useFaq";
 import { useCallback, useEffect } from "react";
-import { FormQuestionAnswer } from "@/stores/question-answer/QuestionAnswerService.type";
+import {
+  FormQuestionAnswer,
+  FormQuestionAnswerParams,
+} from "@/stores/question-answer/QuestionAnswerService.type";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 
@@ -28,7 +33,11 @@ const SubmitForm = () => {
 
   const onHandleSubmit = useCallback(
     async (data: FormQuestionAnswer) => {
-      const isSuccess = await createQA(data);
+      const body: FormQuestionAnswerParams = {
+        ...data,
+        files: data.files.map((i) => i.url),
+      };
+      const isSuccess = await createQA(body);
       if (isSuccess) {
         reset();
       }
@@ -95,11 +104,12 @@ const SubmitForm = () => {
           <Controller
             name="files"
             control={control}
-            render={({ field: { onChange }, fieldState: { error } }) => (
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
               <AppUploadFileSection
                 id="banner-upload"
                 label="Attachments(optional)"
-                onChange={(urls) => onChange(urls.map((i) => i.url))}
+                value={value as TFilePitch[]}
+                onChange={(urls) => onChange(urls)}
                 error={error?.message}
               />
             )}

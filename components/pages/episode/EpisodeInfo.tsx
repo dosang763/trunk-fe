@@ -101,7 +101,7 @@ const EpisodeInfo = () => {
     <div className="shrink-0 w-full lg:w-[375px]">
       <div
         className={
-          "relative w-full h-full lg:rounded-[15px] border border-black/6"
+          "relative w-full h-full lg:rounded-[15px] lg:border border-black/6"
         }
       >
         <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit]">

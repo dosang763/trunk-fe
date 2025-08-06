@@ -44,7 +44,10 @@ const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
   };
 
   return (
-    <AppModal container={container} className="w-[500px] pt-12 pb-14 lg:px-10">
+    <AppModal
+      container={container}
+      className="w-[500px] px-5 xs:px-[30px] py-[30px] xs:py-10"
+    >
       <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">

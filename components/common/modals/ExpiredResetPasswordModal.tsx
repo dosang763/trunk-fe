@@ -21,7 +21,7 @@ const ExpiredResetPasswordModal = ({
   return (
     <AppModal
       container={container}
-      className="w-[405px] pt-12 pb-14 lg:p-[30px]"
+      className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex flex-col text-center w-full">
         <div className="mx-auto p-2.5 bg-primary1 rounded-lg">

@@ -29,7 +29,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           showSignBackInModal: false,
         });
       }}
-      className="w-[405px] pt-10 pb-10 lg:px-[30px]"
+      className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex text-center w-full">
         <div className="w-full">

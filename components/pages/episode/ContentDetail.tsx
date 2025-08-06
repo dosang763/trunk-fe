@@ -35,7 +35,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   return (
     <>
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
-      <div className="container max-w-6xl1 mx-auto px-5 lg:pt-[30px] lg:pb-10 md:pb-[60px]">
+      <div className="container max-w-6xl1 mx-auto lg:px-5 lg:pt-[30px] lg:pb-10 md:pb-[60px]">
         <div className="flex flex-col items-center lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <EpisodeInfo />
           <EpisodeList />

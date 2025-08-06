@@ -18,9 +18,8 @@ const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
   };
   return (
     <AppModal
-      bCloseBtn={false}
       container={container}
-      className="w-[405px] pt-12 pb-14 lg:p-[30px]"
+      className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex flex-col items-center text-center w-full">
         <IconSmileyHappyIcon />

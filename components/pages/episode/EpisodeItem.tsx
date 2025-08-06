@@ -1,4 +1,5 @@
 import LockWhite24Icon from "@/public/icons/lock-white24.svg";
+import classNames from "classnames";
 
 import Image from "next/image";
 
@@ -10,6 +11,8 @@ interface EpisodeItemProps {
   paidType: string;
   locked?: boolean;
   isUp?: boolean;
+  className?: string;
+  isRead?: boolean;
   onClick?: () => void;
 }
 
@@ -21,12 +24,20 @@ const EpisodeItem = ({
   paidType = "FREE",
   locked,
   isUp,
+  className,
+  isRead,
   onClick,
 }: EpisodeItemProps) => {
   return (
     <div
       key={id}
-      className="border-t border-secondary/14 dark:border-neutral-gray8/16 py-2 px-2.5 lg:px-0 flex flex-row hover:bg-tertiary/8 dark:hover:bg-tertiary/24 cursor-pointer"
+      className={classNames(
+        "border-t border-secondary/14 dark:border-neutral-gray8/16 py-2 px-2.5 lg:px-0 flex flex-row cursor-pointer",
+        {
+          "bg-tertiary/8 dark:bg-tertiary/24": isRead,
+        },
+        className
+      )}
       onClick={onClick}
     >
       <div className="max-w-[90px] lg:max-w-[160px] h-[70px] lg:h-[125px] w-full relative rounded-base overflow-hidden">

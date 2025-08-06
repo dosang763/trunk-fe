@@ -8,7 +8,6 @@ import EpisodeItem from "./EpisodeItem";
 import { useMemo, useState } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
-import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
 import { capitalizeFirstLetter } from "@/utils";
 import useContent from "@/hooks/useContent";
 import React from "react";
@@ -33,17 +32,19 @@ const EpisodeList = () => {
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");
   };
-  const getPaidType = (episode: EpisodeInfo, fallback: string = "FREE") => {
-    if (
-      contentWatchedViewByContentId &&
-      contentWatchedViewByContentId.lastReadEpisode?.episodeId === episode.id
-    ) {
+  const isRecentlyReadEpisode = (id: number) => {
+    if (!contentWatchedViewByContentId) return false;
+    return contentWatchedViewByContentId.lastReadEpisode?.episodeId === id;
+  };
+  const isReadEpisode = (id: number) => {
+    if (!contentWatchedViewByContentId) return false;
+    return contentWatchedViewByContentId.idsEpisodeRead?.includes(id);
+  };
+  const getPaidType = (id: number, fallback: string = "FREE") => {
+    if (isRecentlyReadEpisode(id)) {
       return "Recently Read";
     }
-    if (
-      contentDetail?.content.id &&
-      contentWatchedViewByContentId?.idsEpisodeRead?.includes(episode.id)
-    ) {
+    if (isReadEpisode(id)) {
       return "Read";
     } else {
       return fallback;
@@ -53,7 +54,7 @@ const EpisodeList = () => {
     <div className="h-full w-full pt-[16px] lg:pt-0">
       <div className="flex justify-between px-5 lg:px-0 py-3.5 border-t-2 border-primary2">
         <div className="text-lg font-bold dark:text-white">
-          {episodeLength} episodes
+          {episodeLength} Episodes
         </div>
         <div
           className="flex items-center gap-2 cursor-pointer py-[7px]"
@@ -65,7 +66,7 @@ const EpisodeList = () => {
             })}
           />
           <div className="text-btn-sm font-medium text-primary2 select-none dark:text-white">
-            Sort Order
+            Sort
           </div>
         </div>
       </div>
@@ -86,12 +87,19 @@ const EpisodeList = () => {
               }`}
               title={episode.title}
               paidType={getPaidType(
-                episode,
+                episode.id,
                 capitalizeFirstLetter(episode.paymentType)
               )}
               locked={
                 episode.paymentType === PAYMENT_TYPE.PAID && !isHasSubscription
               }
+              isRead={
+                isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
+              }
+              className={classNames({
+                "last:border-b": direction !== "DESC",
+                "first:border-b": direction === "DESC",
+              })}
               onClick={() => goViewEpisode(episode)}
             />
           </React.Fragment>

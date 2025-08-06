@@ -3,7 +3,7 @@
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import NoticeSection from "@/components/common/NoticeSection";
 import Skeleton from "@/components/common/Skeleton";
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import LibraryEmpty from "./LibraryEmpty";
 
 import ItemCardSelect from "@/components/common/ItemCardSelect";
@@ -69,10 +69,6 @@ const MyLibrary = () => {
   useLayoutEffect(() => {
     fetchContent();
   }, [fetchContent]);
-
-  useLayoutEffect(() => {
-    document.title = "Trunk - My Library";
-  }, []);
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">

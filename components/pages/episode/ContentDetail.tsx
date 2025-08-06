@@ -33,11 +33,6 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
     };
   }, [dispatch, id]);
 
-  useLayoutEffect(() => {
-    const comicTitle = contentDetail?.content?.title;
-    document.title = comicTitle || "Trunk";
-  }, [contentDetail?.content?.title]);
-
   return (
     <>
       <AppLoading open={isLoading} className="backdrop-brightness-50" />

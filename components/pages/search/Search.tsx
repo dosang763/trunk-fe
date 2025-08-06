@@ -11,7 +11,7 @@ import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import Link from "next/link";
-
+import { Metadata } from "next";
 const Search = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const [query, setQuery] = useState<string>("");
@@ -23,10 +23,6 @@ const Search = () => {
     totalPages: 0,
   });
   const [isLoading, setIsLoading] = useState(false);
-
-  useLayoutEffect(() => {
-    document.title = "Trunk - Search";
-  }, []);
 
   const reset = useCallback(() => {
     setQuery("");

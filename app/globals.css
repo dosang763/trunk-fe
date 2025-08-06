@@ -176,7 +176,6 @@ a {
   body {
     color: var(--color-neutral);
     font-size: var(--text-base);
-    background-color: var(--background);
   }
 
   a {

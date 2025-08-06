@@ -4,7 +4,7 @@ import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import ManageAccount from "./manage-account/ManageAccount";
 import ManageSubscription from "./manage-subscription/ManageSubscription";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect } from "react";
 import useManageAccount from "./hooks/useManageAccount";
 interface MyAccountProps {
   tab: string;
@@ -16,14 +16,6 @@ const MyAccount = ({ tab }: MyAccountProps) => {
   useEffect(() => {
     setIsDeleteAccount(false);
   }, [setIsDeleteAccount, tabSelected]);
-
-  useLayoutEffect(() => {
-    const tabLabels: { [key: string]: string } = {
-      [tabList[0].value]: "Manage Account",
-      [tabList[1].value]: "Manage Subscription",
-    };
-    document.title = `Trunk - ${tabLabels[tabSelected]}`;
-  }, [tabSelected]);
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4 dark:bg-primary2">

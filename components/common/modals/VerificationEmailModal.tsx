@@ -31,7 +31,7 @@ const VerificationEmailModal = ({
     <AppModal
       onCloseHandler={onCloseHandler}
       container={container}
-      className="w-[500px] pt-12 pb-14 lg:px-16"
+      className="w-[500px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex text-center w-full">
         <div className="">

@@ -115,7 +115,7 @@ const EpisodeDetailImages = ({
                         priority
                         width={100}
                         height={78}
-                        className="w-full h-full object-fill"
+                        className="w-full h-full object-cover"
                       />
                     </Skeleton>
                   </div>

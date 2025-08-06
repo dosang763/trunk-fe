@@ -13,7 +13,7 @@ import {
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();
@@ -39,6 +39,10 @@ const PopularSection = () => {
       dispatch(contentActions.resetcontentClassification());
     };
   }, [dispatch, genreFilter]);
+
+  useEffect(() => {
+    document.title = "Trunk - Popular";
+  }, []);
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">

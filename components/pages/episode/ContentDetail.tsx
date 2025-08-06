@@ -4,7 +4,7 @@ import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useState } from "react";
 import EpisodeList from "./EpisodeList";
 import AppLoading from "@/components/common/AppLoading";
@@ -15,6 +15,7 @@ interface ComicDetailProps {
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
+  const { contentDetail } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(true);
 
   useLayoutEffect(() => {
@@ -31,6 +32,11 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
       dispatch(contentActions.resetContentDetail());
     };
   }, [dispatch, id]);
+
+  useLayoutEffect(() => {
+    const comicTitle = contentDetail?.content?.title;
+    document.title = comicTitle || "Trunk";
+  }, [contentDetail?.content?.title]);
 
   return (
     <>

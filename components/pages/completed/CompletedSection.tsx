@@ -13,7 +13,7 @@ import {
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 const CompletedSection = () => {
   const dispatch = useAppDispatch();
@@ -41,6 +41,10 @@ const CompletedSection = () => {
       dispatch(contentActions.resetcontentClassification());
     };
   }, [dispatch, genreFilter]);
+
+  useEffect(() => {
+    document.title = "Trunk - Completed";
+  }, []);
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">

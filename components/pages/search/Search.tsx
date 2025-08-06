@@ -2,7 +2,7 @@
 
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import SearchEmpty from "./SearchEmpty";
 import { TContentSearchData } from "@/services/content/types/Content.type";
 import { ContentService } from "@/services/content/ContentService";
@@ -23,6 +23,10 @@ const Search = () => {
     totalPages: 0,
   });
   const [isLoading, setIsLoading] = useState(false);
+
+  useLayoutEffect(() => {
+    document.title = "Trunk - Search";
+  }, []);
 
   const reset = useCallback(() => {
     setQuery("");

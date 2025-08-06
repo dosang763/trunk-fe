@@ -19,11 +19,11 @@ export default function Footer(
     <footer
       {...props}
       className={classNames(
-        "border-t border-neutral-gray3/25 mt-[55px] md:mt-[60px]",
+        "border-t border-neutral-gray3/25 mt-[55px] md:mt-[60px] bg-white  dark:bg-primary2",
         props.className
       )}
     >
-      <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
+      <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px] bg-white  dark:bg-primary2">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon />
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">

@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import FAQ from "./FAQ";
 import QuestionAnswer from "./question-answer/QuestionAnswer";
 import AppSelectBox from "@/components/base/AppSelectBox";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import TermOfService from "./TermOfService";
 import PrivacyPolicy from "./PrivacyPolicy";
 import CookiePolicy from "./CookiePolicy";
@@ -26,6 +26,18 @@ const Help = ({ tab }: HelpProps) => {
   const onHandleChange = (value: string | number) => {
     router.push(`${pathname}?tab=${value}`);
   };
+
+  useLayoutEffect(() => {
+    const tabLabels: { [key: string]: string } = {
+      [tabList[0].value]: "Notifications",
+      [tabList[1].value]: "FAQ",
+      [tabList[2].value]: "Question Answer",
+      [tabList[3].value]: "Term of Service",
+      [tabList[4].value]: "Privacy Policy",
+      [tabList[5].value]: "Cookie Policy",
+    };
+    document.title = `Trunk - ${tabLabels[tabSelected]}`;
+  }, [tabSelected]);
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-white">

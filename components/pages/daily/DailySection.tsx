@@ -56,6 +56,22 @@ const DailySection = () => {
     return now.isBefore(releaseDate);
   };
 
+  useLayoutEffect(() => {
+    const dayLabels: { [key: string]: string } = {
+      [EDAYS.date_mon]: "Monday",
+      [EDAYS.date_tue]: "Tuesday",
+      [EDAYS.date_wed]: "Wednesday",
+      [EDAYS.date_thu]: "Thursday",
+      [EDAYS.date_fri]: "Friday",
+      [EDAYS.date_sat]: "Saturday",
+      [EDAYS.date_sun]: "Sunday",
+      "": "All Days",
+    };
+
+    const selectedDayLabel = dayLabels[dataFilter.dayFilter] || "Daily";
+    document.title = `Trunk - ${selectedDayLabel}`;
+  }, [dataFilter.dayFilter]);
+
   return (
     <>
       <div className="border-b border-secondary/18 dark:border-neutral-gray8/16">

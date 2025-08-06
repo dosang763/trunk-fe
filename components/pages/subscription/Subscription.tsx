@@ -29,6 +29,10 @@ const Subscription = () => {
     getAllSubscription();
   }, [getAllSubscription]);
 
+  useLayoutEffect(() => {
+    document.title = "Trunk - Subscription";
+  }, []);
+
   return (
     <div className="min-h-screen bg-primary2 text-white">
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">

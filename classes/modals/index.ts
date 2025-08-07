@@ -42,6 +42,9 @@ import WelcomeBackLoginModal, {
 import AdultVerificationModal, {
   IAdultVerificationModalProps,
 } from "@/components/common/modals/AdultVerificationModal";
+import CookieSettingsModal, {
+  ICookieSettingsModalProps,
+} from "@/components/common/modals/CookieSettingsModal";
 
 export const MODALS = [
   "popup/login",
@@ -58,6 +61,7 @@ export const MODALS = [
   "popup/alert-login-comics",
   "popup/welcome-back-login",
   "popup/adult-verification",
+  "popup/cookie-settings",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -246,6 +250,14 @@ class Modal implements IModal {
             propsState: this._propsState as {
               onConfirmHandler?: () => void;
             },
+          }
+        );
+      }
+      case "popup/cookie-settings": {
+        return React.createElement<ICookieSettingsModalProps>(
+          CookieSettingsModal,
+          {
+            container,
           }
         );
       }

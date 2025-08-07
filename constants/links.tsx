@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { TModal } from "@/classes/modals";
+
 export interface NavLink {
   pathname: string;
   label: string;
@@ -29,6 +31,8 @@ export interface ILink {
 export interface IFooterLink {
   title: string;
   href: string;
+  type: "modal" | "link";
+  typeModal?: TModal;
 }
 
 export const HEADER_NAV_LINKS: NavLink[] = [
@@ -54,23 +58,29 @@ export const HEADER_NAV_LINKS: NavLink[] = [
 export const FOOTER_LINKS: IFooterLink[] = [
   {
     title: "Help",
-    href: "#",
+    href: "/help",
+    type: "link",
   },
   {
     title: "Terms",
-    href: "#",
+    href: "/help?tab=terms",
+    type: "link",
   },
   {
     title: "Privacy",
-    href: "#",
+    href: "/help?tab=privacy",
+    type: "link",
   },
   {
     title: "Cookie Policy",
-    href: "#",
+    href: "/help?tab=cookie",
+    type: "link",
   },
   {
     title: "Cookie Settings",
     href: "#",
+    type: "modal",
+    typeModal: "popup/cookie-settings",
   },
 ];
 

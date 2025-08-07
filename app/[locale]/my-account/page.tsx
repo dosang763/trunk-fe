@@ -1,17 +1,15 @@
 import MyAccount from "@/components/pages/my-account/MyAccount";
 import UserLayout from "@/layouts";
 import { Metadata } from "next";
-import { ResolvingMetadata } from "next";
 
 type Props = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ tab: string }>;
 };
 
-export async function generateMetadata(
-  { params, searchParams }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
   const { tab } = await searchParams;
 
   let title = "Trunk - My Account";

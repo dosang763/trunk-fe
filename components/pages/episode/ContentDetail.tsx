@@ -4,7 +4,7 @@ import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppDispatch } from "@/stores/hook";
 import { useLayoutEffect, useState } from "react";
 import EpisodeList from "./EpisodeList";
 import AppLoading from "@/components/common/AppLoading";

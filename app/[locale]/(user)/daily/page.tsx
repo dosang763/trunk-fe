@@ -5,9 +5,9 @@ import { DAYList } from "@/constants/const";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { dayFilter?: string };
+  searchParams: Promise<{ dayFilter?: string }>;
 }): Promise<Metadata> {
-  const dayFilter = searchParams.dayFilter;
+  const { dayFilter } = await searchParams;
 
   // Find the day label from the filter value
   const selectedDay = DAYList.find((day) => day.value === dayFilter);

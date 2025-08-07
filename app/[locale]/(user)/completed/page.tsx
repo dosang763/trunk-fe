@@ -1,4 +1,11 @@
 import CompletedSection from "@/components/pages/completed/CompletedSection";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Trunk - Completed",
+  };
+}
 
 const Page = () => {
   return <CompletedSection />;

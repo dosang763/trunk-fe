@@ -28,34 +28,7 @@ export default function Footer(
           <LogoIcon />
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
-<<<<<<< Updated upstream
-            <div className="flex flex-row max-md:flex-wrap max-md:justify-around max-md:gap-5">
-              {FOOTER_LINKS.map((i, index) => (
-                <div
-                  key={i.title}
-                  className="relative not-first:px-[15px] first:pr-[15px]"
-                >
-                  <div
-                    key={i.title}
-                    className="font-medium text-base dark:text-white"
-                  >
-                    {i.title}
-                  </div>
-                  {/* <div className="w-[1px] h-[80%] not-first:px-[15px] first:pr-[15px] border-r border-red" /> */}
-                  <div
-                    className={classNames(
-                      "absolute right-0 top-1/2 -translate-y-1/2 hidden h-[60%] min-h-[1em] w-px self-stretch border-t-0 bg-neutral-gray3/25 lg:block",
-                      {
-                        "hidden!": index === FOOTER_LINKS.length - 1,
-                      }
-                    )}
-                  />
-                </div>
-              ))}
-            </div>
-=======
             <FooterLink />
->>>>>>> Stashed changes
             <SwitchLocale />
           </div>
         </div>

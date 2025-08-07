@@ -1,6 +1,6 @@
 import ContentDetail from "@/components/pages/episode/ContentDetail";
+import { ContentService } from "@/services/content/ContentService";
 import { Metadata } from "next";
-import { useAppSelector } from "@/stores/hook";
 
 export async function generateMetadata({
   params,
@@ -8,9 +8,12 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const { contentDetail } = useAppSelector((state) => state.content);
+  const res = await ContentService.getContentDetail({
+    id: Number(id),
+  });
+  const content = res.data.data.content;
   return {
-    title: `Trunk - ${contentDetail?.content?.title}`,
+    title: `Trunk - ${content?.title}`,
   };
 }
 

@@ -15,7 +15,6 @@ interface ComicDetailProps {
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
-  const { contentDetail } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(true);
 
   useLayoutEffect(() => {

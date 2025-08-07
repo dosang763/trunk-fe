@@ -19,7 +19,7 @@ const FooterLink = () => {
             <Link passHref href={i.href}>
               <div
                 key={i.title}
-                className="font-medium text-base cursor-pointer"
+                className="font-medium text-base cursor-pointer "
               >
                 {i.title}
               </div>

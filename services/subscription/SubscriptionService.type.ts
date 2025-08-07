@@ -1,4 +1,4 @@
-import { ISubscriptionProfile } from "../auth/AuthService.type";
+import { ISubscriptionProfile } from "@/stores/auth/AuthService.type";
 import { IData, IDataWithPage, IResponseData } from "../type";
 
 export interface ISubscriptionPlan {

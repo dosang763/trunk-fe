@@ -161,7 +161,7 @@ const AccordionItem = ({
             {content}
           </div>
         </div>
-        {replies && replies.length && (
+        {replies && replies.length ? (
           <>
             {replies.map((item) => (
               <div
@@ -175,7 +175,7 @@ const AccordionItem = ({
               </div>
             ))}
           </>
-        )}
+        ) : null}
       </div>
     </div>
   );

@@ -12,8 +12,35 @@ export interface IQuestionAnswer {
   createdAt: string;
   updatedAt: string;
   deletedAt: null;
-  res: unknown[];
+  res: IRes[];
 }
+export interface IRes {
+  id: number;
+  ticketId: number;
+  adminId: number;
+  response: string;
+  attachments: unknown[];
+  status: string;
+  responseCompletedTime: string;
+  isInternal: boolean;
+  createdAt: string;
+  updatedAt: string;
+  admin: IAdmin;
+}
+
+export interface IAdmin {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  email: string;
+  username: string;
+  role: string;
+  status: string;
+  forgotPasswordToken: string;
+  forgotPasswordTokenExpiresAt: string;
+}
+
 export interface FormQuestionAnswer {
   customerServiceCategoryId: number;
   title: string;

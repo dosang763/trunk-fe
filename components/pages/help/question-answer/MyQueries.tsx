@@ -28,6 +28,11 @@ const MyQueries = () => {
         content: i.description,
         status: i.responseCheckTime ? QAA_TYPE.COMPLETION : QAA_TYPE.WAITING,
         time: getTimeAgo(i.createdAt),
+        replies: i.res.map((i) => ({
+          id: i.id,
+          content: i.response,
+          time: getTimeAgo(i.createdAt),
+        })),
       }))}
       onClickItem={handleClickItem}
     />

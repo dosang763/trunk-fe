@@ -36,7 +36,7 @@ const SubmitForm = () => {
     async (data: FormQuestionAnswer) => {
       const body: FormQuestionAnswerParams = {
         ...data,
-        files: data.files.map((i) => i.url),
+        files: data.files.filter((i) => i.isSuccess).map((i) => i.url),
       };
       const isSuccess = await createQA(body);
       if (isSuccess) {

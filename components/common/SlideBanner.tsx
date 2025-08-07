@@ -12,7 +12,7 @@ interface SlideBannerProps {
 const SlideBanner = ({ images }: SlideBannerProps) => {
   return (
     <div
-      className="relative pt-[30px] dark:bg-primary2"
+      className="relative pt-[30px]"
       onClick={(e) => e.currentTarget.click()}
     >
       <Swiper

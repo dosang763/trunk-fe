@@ -2,10 +2,20 @@ import AppAccordion from "@/components/base/AppAccordion";
 import { QAA_TYPE } from "@/constants/enum";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import { getTimeAgo } from "@/utils/utils";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 const MyQueries = () => {
-  const { qaList, fetchQuestionAnswerList } = useQuestionAnswer();
+  const { qaList, fetchQuestionAnswerList, markReadQA } = useQuestionAnswer();
+
+  const handleClickItem = useCallback(
+    (id: number, expanded?: boolean) => {
+      console.log("a", id, expanded);
+      if (expanded) {
+        markReadQA({ id });
+      }
+    },
+    [markReadQA]
+  );
 
   useEffect(() => {
     fetchQuestionAnswerList();
@@ -19,6 +29,7 @@ const MyQueries = () => {
         status: i.responseCheckTime ? QAA_TYPE.COMPLETION : QAA_TYPE.WAITING,
         time: getTimeAgo(i.createdAt),
       }))}
+      onClickItem={handleClickItem}
     />
   );
 };

@@ -4,11 +4,11 @@ import useModal from "@/hooks/useModal";
 import { useEffect, useState } from "react";
 
 const AppWelcomeBackLogin = () => {
-  const { queue, openModal } = useModal();
+  const { openModal } = useModal();
   const { loginInfo } = useAuth();
   const [isShow] = useState(loginInfo?.showSignBackInModal || false);
   useEffect(() => {
-    if (isShow && queue.length === 0) {
+    if (isShow) {
       openModal({
         type: "popup/welcome-back-login",
       });

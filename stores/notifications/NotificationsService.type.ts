@@ -19,6 +19,25 @@ export interface INotificationSystem {
   updatedAt: string;
   deletedAt: null;
 }
+export interface INotificationUserData {
+  status: string;
+  message: string;
+  data: INotificationUser[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+export interface INotificationUser {
+  id: number;
+  name: string;
+  title: string;
+  status: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+}
 
 export type TNotificationSystemParams = TRequestPage;
 export type TNotificationSystemDetailParams = {
@@ -27,6 +46,17 @@ export type TNotificationSystemDetailParams = {
 export type TNotificationSystemResponse =
   IResponseData<INotificationSystemData>;
 export type TNotificationSystemDetailResponse = IResponseData<{
+  status: string;
+  message: string;
+  data: INotificationSystem;
+}>;
+
+export type TNotificationUserParams = TRequestPage;
+export type TNotificationUserDetailParams = {
+  id: number;
+};
+export type TNotificationUserResponse = IResponseData<INotificationUserData>;
+export type TNotificationUserDetailResponse = IResponseData<{
   status: string;
   message: string;
   data: INotificationSystem;

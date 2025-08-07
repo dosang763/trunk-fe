@@ -45,6 +45,10 @@ import AdultVerificationModal, {
 import CookieSettingsModal, {
   ICookieSettingsModalProps,
 } from "@/components/common/modals/CookieSettingsModal";
+import NotificationIndividualModal, {
+  INotificationIndividualProps,
+  TNotificationIndividualState,
+} from "@/components/common/modals/NotificationIndividualModal";
 
 export const MODALS = [
   "popup/login",
@@ -62,6 +66,7 @@ export const MODALS = [
   "popup/welcome-back-login",
   "popup/adult-verification",
   "popup/cookie-settings",
+  "popup/notification-individual",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -258,6 +263,15 @@ class Modal implements IModal {
           CookieSettingsModal,
           {
             container,
+          }
+        );
+      }
+      case "popup/notification-individual": {
+        return React.createElement<INotificationIndividualProps>(
+          NotificationIndividualModal,
+          {
+            container,
+            propsState: this._propsState as TNotificationIndividualState,
           }
         );
       }

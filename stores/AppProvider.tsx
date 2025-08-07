@@ -12,6 +12,7 @@ import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
 import AppTheme from "./AppTheme";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
+import AppCookieSettings from "./AppCookieSettings";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -54,6 +55,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       {children}
       <AppResetPassword />
       <AppWelcomeBackLogin />
+      <AppCookieSettings />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

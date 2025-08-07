@@ -15,6 +15,7 @@ import account from "./account/accountSlice";
 import subscription from "./subscription/subscriptionSlice";
 import notification from "./notifications/notificationsSlice";
 import questionAnswer from "./question-answer/questionAnswerSlice";
+import cookieSettings from "./cookie-settings/cookieSettingsSlice";
 import {
   persistReducer,
   persistStore,
@@ -37,12 +38,13 @@ const rootReducer = combineReducers({
   subscription,
   notification,
   questionAnswer,
+  cookieSettings,
 });
 
 const persisrConfig = {
   key: "root",
   storage,
-  whitelist: ["auth", "contentWatched"], // only navigation will be persisted
+  whitelist: ["auth", "contentWatched", "cookieSettings"], // only navigation will be persisted
 };
 
 const persistedReducer = persistReducer(persisrConfig, rootReducer);

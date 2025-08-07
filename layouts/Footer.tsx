@@ -9,8 +9,8 @@ import TelegramWhiteIcon from "@/public/icons/telegram-white.svg";
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import classNames from "classnames";
 import React from "react";
-import { FOOTER_LINKS } from "@/constants/links";
 import SwitchLocale from "./SwitchLocale";
+import FooterLink from "./FooterLink";
 
 export default function Footer(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
@@ -26,7 +26,9 @@ export default function Footer(
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon />
+
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
+<<<<<<< Updated upstream
             <div className="flex flex-row max-md:flex-wrap max-md:justify-around max-md:gap-5">
               {FOOTER_LINKS.map((i, index) => (
                 <div
@@ -51,6 +53,9 @@ export default function Footer(
                 </div>
               ))}
             </div>
+=======
+            <FooterLink />
+>>>>>>> Stashed changes
             <SwitchLocale />
           </div>
         </div>

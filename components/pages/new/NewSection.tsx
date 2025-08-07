@@ -38,6 +38,7 @@ const NewSection = () => {
       dispatch(contentActions.resetcontentClassification());
     };
   }, [dispatch]);
+
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
       <NoticeSection

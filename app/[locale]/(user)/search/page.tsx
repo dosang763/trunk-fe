@@ -1,4 +1,11 @@
 import Search from "@/components/pages/search/Search";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Trunk - Search",
+  };
+}
 
 const Page = () => {
   return <Search />;

@@ -31,6 +31,7 @@ const defaultValues: FormData = {
 };
 
 export interface ILoginFormProps {
+  email?: string;
   hiddenSocial?: boolean;
   className?: string;
 }
@@ -44,7 +45,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     clearErrors,
     handleSubmit,
   } = useForm<FormData>({
-    defaultValues,
+    defaultValues: {
+      ...defaultValues,
+      email: props.email || defaultValues.email,
+    },
     reValidateMode: "onSubmit",
   });
   const emailValue = useWatch({ control, name: "email" });

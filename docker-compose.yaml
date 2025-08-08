@@ -4,6 +4,8 @@ services:
   trunk-webapp:
     working_dir: /app
     build:
+      args:
+        - BUILD_ENV=dev
       context: .
       dockerfile: Dockerfile
     ports:
@@ -11,3 +13,5 @@ services:
     environment:
       NODE_ENV: production
     restart: unless-stopped
+    env_file:
+      - .env.dev

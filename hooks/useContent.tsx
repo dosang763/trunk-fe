@@ -1,5 +1,6 @@
 import { PAYMENT_TYPE } from "@/constants/enum";
 import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
+import { contentActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useRouter } from "next/navigation";
@@ -76,6 +77,9 @@ const useContent = () => {
       goViewEpisode(episodeNext);
     }
   };
+  const resetEpisodeList = useCallback(() => {
+    dispatch(contentActions.resetEpisodeList());
+  }, [dispatch]);
 
   return {
     ...contentState,
@@ -83,6 +87,7 @@ const useContent = () => {
     onHandleBackList,
     onHandlePrev,
     onHandleNext,
+    resetEpisodeList,
   };
 };
 

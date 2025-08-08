@@ -9,6 +9,7 @@ import { useLayoutEffect, useState } from "react";
 import EpisodeList from "./EpisodeList";
 import AppLoading from "@/components/common/AppLoading";
 import EpisodeInfo from "./EpisodeInfo";
+import useContent from "@/hooks/useContent";
 
 interface ComicDetailProps {
   id: string;
@@ -16,6 +17,7 @@ interface ComicDetailProps {
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(true);
+  const { resetEpisodeList } = useContent();
 
   useLayoutEffect(() => {
     (async () => {
@@ -29,8 +31,9 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
 
     return () => {
       dispatch(contentActions.resetContentDetail());
+      resetEpisodeList();
     };
-  }, [dispatch, id]);
+  }, [dispatch, id, resetEpisodeList]);
 
   return (
     <>

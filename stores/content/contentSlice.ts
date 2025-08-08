@@ -89,6 +89,9 @@ const _resetEpisodeDetail: CaseReducer<TAuthState> = (state) => {
 const _resetContentDetail: CaseReducer<TAuthState> = (state) => {
   state.contentDetail = undefined;
 };
+const _resetEpisodeList: CaseReducer<TAuthState> = (state) => {
+  state.episodes = [];
+};
 const _resetcontentClassification: CaseReducer<TAuthState> = (state) => {
   state.contentClassification = [];
 };
@@ -213,6 +216,7 @@ const contentSlice = createSlice({
     setIsReadEpisode: _setIsReadEpisode,
     resetEpisodeDetail: _resetEpisodeDetail,
     resetContentDetail: _resetContentDetail,
+    resetEpisodeList: _resetEpisodeList,
     resetcontentClassification: _resetcontentClassification,
   },
   extraReducers: (builder) => {

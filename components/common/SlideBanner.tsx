@@ -3,11 +3,12 @@
 import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 interface SlideBannerProps {
-  images: string[];
+  images: { imageUrl: string; id: number }[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
   return (
@@ -41,16 +42,22 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
       >
         {images.map((i, index) => (
           <SwiperSlide key={index} className="flex!">
-            <div className="relative w-full h-full text-center mx-auto flex justify-center items-center swiper-image">
-              <Image
-                src={i}
-                alt=""
-                fill
-                priority
-                unoptimized
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <Link
+              passHref
+              href={`/episode/${i.id}`}
+              className="w-full h-full relative"
+            >
+              <div className="relative w-full h-full text-center mx-auto flex justify-center items-center swiper-image">
+                <Image
+                  src={i.imageUrl}
+                  alt=""
+                  fill
+                  priority
+                  unoptimized
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>

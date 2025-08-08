@@ -6,11 +6,14 @@ import { ContentService } from "@/services/content/ContentService";
 import { useEffect, useState } from "react";
 
 const Banner = () => {
-  const [banner, setBanner] = useState<string[]>([]);
+  const [banner, setBanner] = useState<{ imageUrl: string; id: number }[]>([]);
   useEffect(() => {
     ContentService.getContentBanner({ type: DISPLAY_TYPE.MAIN_BANNER }).then(
       (res) => {
-        const data = res.data.data.displays.map((i) => i.content.imagePc);
+        const data = res.data.data.displays.map((i) => ({
+          imageUrl: i.content.imagePc,
+          id: i.content.id,
+        }));
         if (data.length > 0) {
           setBanner(data);
         }

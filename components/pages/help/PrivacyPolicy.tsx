@@ -1,5 +1,6 @@
 import { LEGAL_TYPE } from "@/constants/enum";
 import useLegal from "@/stores/legal/useLegal";
+import { getTimeAgo } from "@/utils/utils";
 import { useEffect } from "react";
 
 const PrivacyPolicy = () => {
@@ -8,6 +9,13 @@ const PrivacyPolicy = () => {
   useEffect(() => {
     fetchLegalList({ type: LEGAL_TYPE.PRIVACY_POLICY });
   }, [fetchLegalList]);
+
+  // Check if the document was updated (updatedAt is different from createdAt)
+  const isUpdated =
+    privacy.updatedAt &&
+    privacy.createdAt &&
+    privacy.updatedAt !== privacy.createdAt;
+
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
       <h1 className="font-extrabold text-primary2">Privacy Policy</h1>
@@ -15,9 +23,10 @@ const PrivacyPolicy = () => {
         <>Loading...</>
       ) : privacy.content ? (
         <div className="bg-tertiary/8 rounded-[8px] border border-secondary/18 px-10 pt-5 pb-[60px]">
-          {/* <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right">
-            2 years ago, Updated
-          </div> */}
+          <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right">
+            {privacy.createdAt && getTimeAgo(privacy.createdAt)}
+            {isUpdated && ", Updated"}
+          </div>
           <div
             className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60! mt-[30px] whitespace-pre-line"
             dangerouslySetInnerHTML={{ __html: privacy.content }}

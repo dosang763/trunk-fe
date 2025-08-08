@@ -13,6 +13,7 @@ import useAuth from "@/hooks/useAuth";
 import AppTheme from "./AppTheme";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import AppCookieSettings from "./AppCookieSettings";
+import AppNotificationIndividual from "./AppNotificationIndividual";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -56,6 +57,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppResetPassword />
       <AppWelcomeBackLogin />
       <AppCookieSettings />
+      <AppNotificationIndividual />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

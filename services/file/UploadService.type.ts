@@ -26,6 +26,7 @@ export interface IUpload {
   filePath: string;
   thumbnailPath: string;
   publicUrl: string;
+  fileName?: string;
 }
 
 export type IUploadSupportAttachmentResponse =

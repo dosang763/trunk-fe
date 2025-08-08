@@ -7,14 +7,20 @@ export async function generateMetadata({
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
-  const res = await ContentService.getContentDetail({
-    id: Number(id),
-  });
-  const content = res.data.data.content;
-  return {
-    title: `Trunk - ${content?.title}`,
-  };
+  try {
+    const { id } = await params;
+    const res = await ContentService.getContentDetail({
+      id: Number(id),
+    });
+    const content = res.data.data.content;
+    return {
+      title: `Trunk - ${content?.title}`,
+    };
+  } catch {
+    return {
+      title: `Trunk - 404`,
+    };
+  }
 }
 
 export default async function Page({

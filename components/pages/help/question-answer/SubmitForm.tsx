@@ -17,6 +17,7 @@ import {
 } from "@/stores/question-answer/QuestionAnswerService.type";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
+import { toastError, toastSuccess } from "@/components/base/Toast";
 
 const SubmitForm = () => {
   const { categoryList, fetchCategoryList } = useFaq();
@@ -35,11 +36,14 @@ const SubmitForm = () => {
     async (data: FormQuestionAnswer) => {
       const body: FormQuestionAnswerParams = {
         ...data,
-        files: data.files.map((i) => i.url),
+        files: data.files.filter((i) => i.isSuccess).map((i) => i.url),
       };
       const isSuccess = await createQA(body);
       if (isSuccess) {
         reset();
+        toastSuccess("Question created successfully!");
+      } else {
+        toastError("Failed to create the question. Please try again later.");
       }
     },
     [createQA, reset]

@@ -19,8 +19,11 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
     shift();
     openModal({
       type: "popup/login",
+      propsState: {
+        email: loginInfo?.email,
+      },
     });
-  }, [openModal, shift]);
+  }, [loginInfo?.email, openModal, shift]);
   return (
     <AppModal
       container={container}

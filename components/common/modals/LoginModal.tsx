@@ -17,12 +17,14 @@ const rockSalt = Rock_Salt({
 export interface ILoginModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
   propsState: {
+    email?: string;
     onConfirmHandler?: () => void;
     onCloseHandler?: () => void;
   };
 }
 
-const LoginModal = ({ container }: ILoginModalProps) => {
+const LoginModal = ({ container, propsState }: ILoginModalProps) => {
+  const { email } = propsState || {};
   const [isLoading] = useState(false);
   const { sanction } = useAppSelector((state) => state.accessibility);
   const dispatch = useAppDispatch();
@@ -75,7 +77,7 @@ const LoginModal = ({ container }: ILoginModalProps) => {
           </div>
         ) : (
           <div className="flex-1 flex-col justify-center items-center grow shrink min-h-[716px]">
-            <LoginForm />
+            <LoginForm email={email} />
             {/* {Number(accessPage.accessPage) ? (
               <LoginForm />
             ) : (

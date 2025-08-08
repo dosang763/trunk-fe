@@ -5,6 +5,10 @@ import {
   TNotificationSystemDetailResponse,
   TNotificationSystemParams,
   TNotificationSystemResponse,
+  TNotificationUserDetailParams,
+  TNotificationUserDetailResponse,
+  TNotificationUserParams,
+  TNotificationUserResponse,
 } from "./NotificationsService.type";
 
 export const NotificationsService = {
@@ -31,23 +35,24 @@ export const NotificationsService = {
       }
     );
   },
-  //   registerSubscription: (
-  //     data: TRegisterSubscriptionParams,
-  //     config?: AxiosRequestConfig
-  //   ) => {
-  //     return axiosInstance.post<TSubscriptionResponse>(
-  //       "/payment/create-payment-intent",
-  //       data,
-  //       config
-  //     );
-  //   },
-  //   getPaymentHistory: (params: TRequestPage, config?: AxiosRequestConfig) => {
-  //     return axiosInstance.get<THistorySubscriptionResponse>(
-  //       "/user/payment-history",
-  //       {
-  //         ...config,
-  //         params,
-  //       }
-  //     );
-  //   },
+  getNotificationsUserList: (
+    params: TNotificationUserParams,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TNotificationUserResponse>("/notifications/user", {
+      ...config,
+      params,
+    });
+  },
+  getNotificationsUserDetail: (
+    { id }: TNotificationUserDetailParams,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.get<TNotificationUserDetailResponse>(
+      `/notifications/user/${id}`,
+      {
+        ...config,
+      }
+    );
+  },
 };

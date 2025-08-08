@@ -11,10 +11,16 @@ interface AppTabProps {
   className?: string;
   withLink?: boolean;
   setTab?: React.Dispatch<React.SetStateAction<string>>;
+  allowChangeTab?: (tab: string) => boolean;
 }
-const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
-  console.log(tab);
-
+const AppTab = ({
+  tab,
+  listTab,
+  setTab,
+  className,
+  withLink,
+  allowChangeTab,
+}: AppTabProps) => {
   return (
     <div
       className={classNames(
@@ -27,6 +33,13 @@ const AppTab = ({ tab, listTab, setTab, className, withLink }: AppTabProps) => {
           <Link
             key={t.value}
             href={`?tab=${t.value}`}
+            onClick={(e) => {
+              if (allowChangeTab && !allowChangeTab(t.value)) {
+                e.preventDefault();
+              } else {
+                setTab?.(t.value);
+              }
+            }}
             className={classNames(
               "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide dark:text-white",
               "transition-all duration-75 ease-in-out",

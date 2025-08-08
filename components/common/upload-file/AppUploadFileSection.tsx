@@ -13,6 +13,7 @@ export type TFilePitch = {
   name?: string;
   isSuccess?: boolean;
   isLoading?: boolean;
+  fileName?: string;
 };
 const AppUploadFileSection = ({
   id,
@@ -114,13 +115,26 @@ const AppUploadFileSection = ({
   }, []);
   const onUploadCompleted = useCallback(
     (listPath: TFilePitch[]) => {
-      const newArr = filesPitch.map((fw) => {
+      debugger;
+      const newArr = [...filesPitch].map((fw) => {
         const file = listPath.find((file) => file.file === fw.file);
-        return file ? { ...fw, url: file.url } : { ...fw };
+        return file
+          ? {
+              ...fw,
+              url: file.url,
+              isSuccess: file.isSuccess,
+              name: file.name,
+              file: file.file,
+            }
+          : { ...fw };
       });
       setFilesPitch(newArr);
       onChange?.(
-        newArr.map((file) => ({ url: file.url, name: file.file?.name || "" }))
+        newArr.map((file) => ({
+          url: file.url,
+          name: file.name,
+          isSuccess: file.isSuccess,
+        }))
       );
     },
     [filesPitch, onChange]
@@ -261,8 +275,10 @@ const UploadFile = ({
           const cloneArr = response.data.data.uploads.map(
             (ele, index: number) => {
               return {
-                url: ele.success ? ele.publicUrl : "",
+                url: ele.success ? ele.publicUrl : ele.fileName || "",
                 file: listFileNotUploaded[index].file,
+                isSuccess: ele.success,
+                name: ele.fileName || listFileNotUploaded[index].file?.name,
               };
             }
           );
@@ -278,6 +294,9 @@ const UploadFile = ({
   useEffect(() => {
     handleUploadFile();
   }, [filesPitch, handleUploadFile]);
+
+  console.log(filesPitch);
+
   return (
     <div className="flex flex-wrap items-center flex-row gap-[5px] pt-[8px]">
       {filesPitch.map((file: TFilePitch, index) => (
@@ -293,11 +312,9 @@ const UploadFile = ({
             >
               <div>
                 {file.name}
-                {/* {!isLoading && (
-                  <span className="text-primary">
-                    {!!file.isSuccess ? "" : "(Failed)"}
-                  </span>
-                )} */}
+                <span className="text-primary">
+                  {!!file.isSuccess ? "" : "(Failed)"}
+                </span>
               </div>
               <div
                 onClick={() => onHandleDeleteFile?.(file)}

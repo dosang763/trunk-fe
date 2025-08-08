@@ -11,6 +11,8 @@ import { useLayoutEffect, useMemo } from "react";
 import TermOfService from "./TermOfService";
 import PrivacyPolicy from "./PrivacyPolicy";
 import CookiePolicy from "./CookiePolicy";
+import useAuth from "@/hooks/useAuth";
+import useModal from "@/hooks/useModal";
 
 interface HelpProps {
   tab: string;
@@ -19,6 +21,8 @@ interface HelpProps {
 const Help = ({ tab }: HelpProps) => {
   const router = useRouter();
   const pathname = usePathname();
+  const { token, isAuth } = useAuth();
+  const { openModal } = useModal();
 
   const tabSelected = useMemo(() => {
     return tabList.find((i) => i.value === tab)?.value || tabList[0].value;
@@ -46,6 +50,19 @@ const Help = ({ tab }: HelpProps) => {
           withLink
           listTab={tabList}
           tab={tabSelected}
+          allowChangeTab={(tab) => {
+            console.log(tab);
+            if (
+              (tab === tabList[1].value || tab === tabList[2].value) &&
+              (!isAuth || !token)
+            ) {
+              openModal({
+                type: "popup/login",
+              });
+              return false;
+            }
+            return true;
+          }}
           className="container max-w-6xl1 mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0 hidden lg:flex"
         />
       </div>

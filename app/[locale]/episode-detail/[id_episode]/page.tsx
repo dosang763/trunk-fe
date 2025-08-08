@@ -7,16 +7,21 @@ type SearchParams = Promise<{ id: string }>;
 export async function generateMetadata(props: {
   searchParams: SearchParams;
 }): Promise<Metadata> {
-  const { id: idContent } = await props.searchParams;
-  const res = await ContentService.getContentDetail({
-    id: Number(idContent),
-  });
-  const content = res.data.data.content;
-  const episode = content.episodes.find((i) => i.id === Number(idContent));
-  console.log(content.title, episode?.title, "episode");
-  return {
-    title: `${content.title} | Episode ${episode?.title} - Trunk`,
-  };
+  try {
+    const { id: idContent } = await props.searchParams;
+    const res = await ContentService.getContentDetail({
+      id: Number(idContent),
+    });
+    const content = res.data.data.content;
+    const episode = content.episodes.find((i) => i.id === Number(idContent));
+    return {
+      title: `${content.title} | Episode ${episode?.title} - Trunk`,
+    };
+  } catch {
+    return {
+      title: `Trunk - 404`,
+    };
+  }
 }
 
 export default async function Page(props: {

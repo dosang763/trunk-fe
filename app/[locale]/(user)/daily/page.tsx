@@ -11,7 +11,7 @@ export async function generateMetadata({
 
   // Find the day label from the filter value
   const selectedDay = DAYList.find((day) => day.value === dayFilter);
-  const dayLabel = selectedDay ? ` - ${selectedDay.label}` : "";
+  const dayLabel = selectedDay ? `  ${selectedDay.label}` : "";
 
   return {
     title: dayFilter ? `Trunk - Daily > ${dayLabel}` : "Trunk - Daily",

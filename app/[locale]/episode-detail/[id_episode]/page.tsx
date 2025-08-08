@@ -13,8 +13,9 @@ export async function generateMetadata(props: {
   });
   const content = res.data.data.content;
   const episode = content.episodes.find((i) => i.id === Number(idContent));
+  console.log(content.title, episode?.title, "episode");
   return {
-    title: `${content.title} | Episode ${episode?.title}`,
+    title: `${content.title} | Episode ${episode?.title} - Trunk`,
   };
 }
 

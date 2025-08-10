@@ -111,7 +111,7 @@ const SubmitForm = () => {
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <AppUploadFileSection
                 id="banner-upload"
-                label="Attachments(optional)"
+                label="Attachments (optional)"
                 value={value as TFilePitch[]}
                 onChange={(urls) => onChange(urls)}
                 error={error?.message}

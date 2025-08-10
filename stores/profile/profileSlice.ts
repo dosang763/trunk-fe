@@ -1,6 +1,6 @@
 import { CaseReducer, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
-import { DAYList } from "@/constants/const";
+import { DAYS } from "@/constants/const";
 import {
   IContentContent,
   IReqDailyCalendar,
@@ -33,7 +33,7 @@ export type TProfileState = {
 const initialState: TProfileState = {
   dailyCalendar: undefined,
   dailyCalendarPreview: undefined,
-  dayFilter: DAYList[new Date().getDay() - 1].value,
+  dayFilter: DAYS[new Date().getDay()],
   contentClassification: undefined,
   contentCompletedPreview: [],
   contentGenreList: [],

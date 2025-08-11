@@ -194,3 +194,9 @@ export interface IResCheckPassword {
   isValid: boolean;
   message: string;
 }
+export interface IReqTrackingAccessPage {
+  language: string;
+}
+export type IResTrackingAccessPage = IResponseData<{
+  success: true;
+}>;

@@ -33,6 +33,7 @@ const MyQueries = () => {
           content: i.response,
           time: getTimeAgo(i.createdAt),
         })),
+        files: i.files.map((file) => file),
       }))}
       onClickItem={handleClickItem}
     />

@@ -18,6 +18,7 @@ export interface IAccordionItem {
   status?: QAA_TYPE;
   time?: string;
   replies?: IReply[];
+  files?: string[];
 }
 interface AppAccordionProps {
   trick?: TRICK_ACCORDION;
@@ -55,6 +56,7 @@ const AppAccordion = ({
             status={item.status}
             time={item.time}
             replies={item.replies}
+            files={item.files}
             open={
               trick === "multi"
                 ? itemExpan.includes(item.id)
@@ -80,6 +82,7 @@ interface AccordionItemProps {
   open: boolean;
   status?: QAA_TYPE;
   replies?: IReply[];
+  files?: string[];
   onToggle: (open: boolean) => void;
 }
 const AccordionItem = ({
@@ -89,6 +92,7 @@ const AccordionItem = ({
   content = "Content",
   status,
   replies,
+  files,
   onToggle,
 }: AccordionItemProps) => {
   const [height, setHeight] = useState("0px");
@@ -124,14 +128,26 @@ const AccordionItem = ({
       >
         <div className="flex flex-row items-center gap-[30px]">
           <span className="text-primary font-bold text-huge">Q</span>
-          <span className="flex flex-col items-start gap-[5px]">
+          <div className="flex flex-col items-start gap-[5px]">
             <span className="font-medium text-base text-primary2">{title}</span>
+            {files && files.length > 0 && (
+              <div className="flex flex-row items-center gap-[10px]">
+                {files.map((file) => (
+                  <img
+                    key={file}
+                    src={file}
+                    alt="file"
+                    className="w-[50px] h-[50px]"
+                  />
+                ))}
+              </div>
+            )}
             {time && (
               <span className="text-tiny leading-[130%] font-medium text-secondary/60">
                 {time}
               </span>
             )}
-          </span>
+          </div>
         </div>
         <span className="flex flex-row items-center gap-[30px]">
           {renderStatus(status)}

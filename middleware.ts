@@ -33,6 +33,6 @@ export const config = {
   matcher: [
     "/",
     "/(kr/en)/:path*",
-    "/((?!api|_next|static|images|icons|favicon.ico).*)",
+    "/((?!api|_next|static|images|icons|favicon.ico|manifest.json|logos|manifest.webmanifest|apple-icon.png|apple-touch-icon.png).*)",
   ],
 };

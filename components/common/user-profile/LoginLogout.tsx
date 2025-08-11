@@ -86,7 +86,7 @@ const LoginLogout = () => {
             <AppButton
               variant="plain"
               color="secondary"
-              className="font-bold text-base leading-[22px] text-primary2 dark:bg-transparent dark:text-white"
+              className="font-bold text-base leading-[22px] text-primary2 dark:bg-transparent dark:text-white hover:text-primary2 dark:hover:text-white"
               onClick={handleLogout}
             >
               Logout

@@ -26,8 +26,8 @@ export default function Footer(
     >
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
-          <LogoIcon className="hidden lg:block" />
-          <LogoMobileIcon className="block lg:hidden" />
+          <LogoIcon className="hidden lg:block dark:text-white" />
+          <LogoMobileIcon className="block lg:hidden dark:text-white" />
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
             <FooterLink />

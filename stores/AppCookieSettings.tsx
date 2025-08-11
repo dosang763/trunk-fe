@@ -27,7 +27,7 @@ const AppCookieSettings = () => {
   return (
     <div
       className={classNames(
-        "sticky z-50 left-5 bottom-5 w-[405px] bg-[#2C2C2C] border border-neutral-gray8/16 rounded-lg p-[30px] text-white",
+        "fixed z-50 left-5 bottom-5 w-[405px] bg-[#2C2C2C] border border-neutral-gray8/16 rounded-lg p-[30px] text-white",
         {
           hidden: !isFirstVisit,
         }

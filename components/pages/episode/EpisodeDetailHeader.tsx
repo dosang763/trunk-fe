@@ -1,4 +1,4 @@
-import SiteBasicIcon from "@/public/icons/logo-trunk.svg";
+import SiteBasicIcon from "@/public/logos/logo-smiletoon-gray.svg";
 import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 
 import useContent from "@/hooks/useContent";

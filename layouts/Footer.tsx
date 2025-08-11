@@ -1,4 +1,5 @@
-import LogoIcon from "@/public/icons/Logo-trunk-footer.svg";
+import LogoIcon from "@/public/logos/logo-footer-smiletoon.svg";
+import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon-mobile.svg";
 import InstagramWhiteIcon from "@/public/icons/Instagram.svg";
 import GoogleWhiteIcon from "@/public/icons/google-white.svg";
 import AppleWhiteIcon from "@/public/icons/apple-white.svg";
@@ -25,7 +26,8 @@ export default function Footer(
     >
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
-          <LogoIcon />
+          <LogoIcon className="hidden lg:block" />
+          <LogoMobileIcon className="block lg:hidden" />
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
             <FooterLink />

@@ -9,7 +9,7 @@ export default function MiddleHeader() {
   return (
     <div className={classNames("flex gap-10 flex-row items-center")}>
       <Link href="/" passHref className="relative cursor-pointer">
-        <LogoSmiletoon className="text-[#F44336]" />
+        <LogoSmiletoon />
       </Link>
 
       <div className="hidden lg:flex flex-row items-center gap-4 3lg:gap-[30px] text-white font-medium">

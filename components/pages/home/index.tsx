@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import BestCompletedSeries from "./best-completed-series/BestCompletedSeries";
 import DailyCalendar from "./daily-calendar/DailyCalendar";
 import NewRelease from "./new-release/NewRelease";

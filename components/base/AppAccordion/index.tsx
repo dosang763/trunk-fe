@@ -2,7 +2,7 @@
 
 import LabelReply40Icon from "@/public/icons/label-reply40.svg";
 import ChevronDown24Icon from "@/public/icons/chevron-down24.svg";
-
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
@@ -133,11 +133,13 @@ const AccordionItem = ({
             {files && files.length > 0 && (
               <div className="flex flex-row items-center gap-[10px]">
                 {files.map((file) => (
-                  <img
+                  <Image
                     key={file}
                     src={file}
                     alt="file"
                     className="w-[50px] h-[50px]"
+                    width={50}
+                    height={50}
                   />
                 ))}
               </div>

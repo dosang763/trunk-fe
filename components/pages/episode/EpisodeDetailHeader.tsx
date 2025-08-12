@@ -1,4 +1,4 @@
-import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
+import SiteBasicIcon from "@/public/logos/logo-smiletoon-gray.svg";
 import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 
 import useContent from "@/hooks/useContent";
@@ -24,7 +24,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
       <div className="flex container max-w-6xl1 mx-auto px-5 items-center">
         <Link href="/" passHref>
           <div className="relative hidden lg:block">
-            <LogoSmiletoon />
+            <SiteBasicIcon className="text-white" />
           </div>
         </Link>
         <div className="flex flex-row items-center lg:ml-[30px] gap-5 lg:gap-0">

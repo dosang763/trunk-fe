@@ -13,10 +13,6 @@ import Banner from "./Banner/Banner";
 import GenreHomeList from "./genre-list/GenreHomeList";
 
 const Home = () => {
-  useEffect(() => {
-    document.title = "Trunk";
-  }, []);
-
   return (
     <div className="bg-white dark:bg-primary2">
       <Banner />

@@ -162,7 +162,7 @@ const EpisodeDetailImages = ({
                 "text-white": !isBGWhite,
               })}
             >
-              This TRUNK webtoon is protected by copyright law.
+              This SmileToon webtoon is protected by copyright law.
             </div>
             <div
               className={classNames(

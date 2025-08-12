@@ -22,7 +22,7 @@ const montserrat = Montserrat({
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Trunk",
+    title: "SmileToon",
   };
 }
 

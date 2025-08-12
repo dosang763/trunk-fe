@@ -69,7 +69,7 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
           <li className="flex items-start gap-2 text-base">
             <span className="text-secondary/60 text-[24px]">•</span>Once
             deletion is complete, your personal information will be permanently
-            erased, and Trunk will not be able to recover it.
+            erased, and SmileToon will not be able to recover it.
           </li>
           <li className="flex items-start gap-2 text-base whitespace-pre-line">
             <span className="text-secondary/60 text-[24px]">•</span>You will

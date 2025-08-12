@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Trunk - My Library",
+    title: "SmileToon - My Library",
   };
 }
 

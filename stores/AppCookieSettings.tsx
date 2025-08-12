@@ -46,7 +46,7 @@ const AppCookieSettings = () => {
           <CloseIcon className="fill-Label-Secondary dark:text-neutral-gray8/60" />
         </div>
         <div className="font-extrabold text-tiny text-white">
-          Welcome to TRUNK!
+          Welcome to SmileToon!
         </div>
         <div className="font-medium text-tiny leading-[130%] text-neutral-gray8/60 mt-[5px]">
           This site uses cookies to personalize your webtoon viewing experience,

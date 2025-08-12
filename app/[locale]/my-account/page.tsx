@@ -12,19 +12,19 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const { tab } = await searchParams;
 
-  let title = "Trunk - My Account";
+  let title = "SmileToon - My Account";
 
   if (tab) {
     switch (tab) {
       case "account":
-        title = "Trunk - Manage Account";
+        title = "SmileToon - Manage Account";
         break;
       case "subscription":
-        title = "Trunk - Manage Subscription";
+        title = "SmileToon - Manage Subscription";
         break;
 
       default:
-        title = "Trunk - My Account";
+        title = "SmileToon - My Account";
     }
   }
 

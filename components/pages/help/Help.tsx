@@ -40,7 +40,7 @@ const Help = ({ tab }: HelpProps) => {
       [tabList[4].value]: "Privacy Policy",
       [tabList[5].value]: "Cookie Policy",
     };
-    document.title = `Trunk - ${tabLabels[tabSelected]}`;
+    document.title = `SmileToon - ${tabLabels[tabSelected]}`;
   }, [tabSelected]);
 
   return (

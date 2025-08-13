@@ -32,6 +32,7 @@ const MyQueries = () => {
           id: i.id,
           content: i.response,
           time: getTimeAgo(i.createdAt),
+          attachments: i.attachments as string[],
         })),
         files: i.files.map((file) => file),
       }))}

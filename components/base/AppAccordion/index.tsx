@@ -10,6 +10,7 @@ import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
 export interface IReply {
   id: number;
   content: string;
+  attachments: string[];
 }
 export interface IAccordionItem {
   id: number;
@@ -130,20 +131,7 @@ const AccordionItem = ({
           <span className="text-primary font-bold text-huge">Q</span>
           <div className="flex flex-col items-start gap-[5px]">
             <span className="font-medium text-base text-primary2">{title}</span>
-            {files && files.length > 0 && (
-              <div className="flex flex-row items-center gap-[10px]">
-                {files.map((file) => (
-                  <Image
-                    key={file}
-                    src={file}
-                    alt="file"
-                    className="w-[50px] h-[50px]"
-                    width={50}
-                    height={50}
-                  />
-                ))}
-              </div>
-            )}
+
             {time && (
               <span className="text-tiny leading-[130%] font-medium text-secondary/60">
                 {time}
@@ -175,8 +163,24 @@ const AccordionItem = ({
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
             A
           </div>
-          <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
-            {content}
+          <div className="flex flex-col items-start gap-[5px]">
+            <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
+              {content}
+            </div>
+            {files && files.length > 0 && (
+              <div className="flex flex-row items-center gap-[10px]">
+                {files.map((file) => (
+                  <Image
+                    key={file}
+                    src={file}
+                    alt="file"
+                    className="w-[50px] h-[50px]"
+                    width={50}
+                    height={50}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
         {replies && replies.length ? (
@@ -187,8 +191,24 @@ const AccordionItem = ({
                 className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18"
               >
                 <LabelReply40Icon className="shrink-0" />
-                <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
-                  {item.content}
+                <div className="flex flex-col items-start gap-[5px]">
+                  <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
+                    {item.content}
+                  </div>
+                  {item.attachments && item.attachments.length > 0 && (
+                    <div className="flex flex-row items-center gap-[10px]">
+                      {item.attachments.map((attachment) => (
+                        <Image
+                          key={attachment}
+                          src={attachment}
+                          alt="attachment"
+                          className="w-[50px] h-[50px]"
+                          width={50}
+                          height={50}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

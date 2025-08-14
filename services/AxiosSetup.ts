@@ -40,8 +40,12 @@ axiosInstance.interceptors.request.use(
     const authHeader = `Bearer ${token}`;
     if (token) config.headers[`Authorization`] = authHeader;
 
+    const cookies = document.cookie;
+    const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
+    const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
+    config.headers["language"] = localeCookieValue;
 
     return config;
   },

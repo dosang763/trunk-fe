@@ -39,11 +39,11 @@ const AdultVerificationModal = ({
             Ready to unlock the full experience?
           </h2>
           <div className="mt-[5px] text-base font-medium text-secondary/60">
-            To explore everything from top to bottom, just confirm you're 18 or
-            older.
+            {`To explore everything from top to bottom, just confirm you're 18 or
+            older.`}
           </div>
           <div className="mt-5 text-huge font-bold text-primary">
-            I'm over the age of 18
+            {`I'm over the age of 18`}
           </div>
         </div>
       </div>

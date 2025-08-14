@@ -1,30 +1,38 @@
 "use client";
 
+import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
-import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 import classNames from "classnames";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 export const ThemeSwitcher = ({
   className,
 }: React.BaseHTMLAttributes<HTMLDivElement>): React.ReactElement => {
   const { openModal, shift } = useModal();
-  const [checked, setChecked] = React.useState(false);
+  const [isAdultVerified, setIsAdultVerified] = useState(false);
   const { isAuth } = useAuth();
   const { profile } = useManageAccount();
   const { onHandleSubmit } = useManageAccount();
 
+  const adultVerificationStatus = profile?.isAdultVerified;
+
   useEffect(() => {
-    if ((profile as any)?.isAdultVerified !== undefined) {
-      setChecked((profile as any).isAdultVerified);
+    if (adultVerificationStatus !== undefined) {
+      setIsAdultVerified(adultVerificationStatus);
     }
-  }, [(profile as any)?.isAdultVerified]);
+  }, [adultVerificationStatus]);
+
+  useEffect(() => {
+    if (!isAuth) {
+      setIsAdultVerified(false);
+    }
+  }, [isAuth]);
 
   const onHandleChange = useCallback(
     async (checked: boolean) => {
       if (!checked) {
-        setChecked(false);
+        setIsAdultVerified(false);
         try {
           await onHandleSubmit({ isAdultVerified: false });
         } catch (error) {
@@ -41,7 +49,7 @@ export const ThemeSwitcher = ({
           type: "popup/adult-verification",
           propsState: {
             onConfirmHandler: () => {
-              setChecked(true);
+              setIsAdultVerified(true);
               shift();
             },
           },
@@ -61,7 +69,7 @@ export const ThemeSwitcher = ({
       <input
         type="checkbox"
         className="sr-only peer"
-        checked={(profile as any)?.isAdultVerified || false}
+        checked={isAdultVerified}
         onChange={(e) => onHandleChange(e.target.checked)}
       />
       <div

@@ -3,7 +3,6 @@ import Logotype from "@/public/icons/Logotype.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
-import useModal from "@/hooks/useModal";
 
 export interface IAdultVerificationModalProps {
   container: HTMLElement;
@@ -22,7 +21,6 @@ const AdultVerificationModal = ({
   const handleConfirm = async () => {
     try {
       await onHandleSubmit({ isAdultVerified: true });
-      // Call the original onConfirmHandler if provided
       onConfirmHandler?.();
     } catch (error) {
       console.error("Failed to update adult verification status:", error);

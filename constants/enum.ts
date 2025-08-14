@@ -107,4 +107,5 @@ export enum QAA_TYPE {
 export enum LEGAL_TYPE {
   TERM_OF_USE = "terms_of_use",
   PRIVACY_POLICY = "privacy_policy",
+  COOKIE_POLICY = "cookie_policy",
 }

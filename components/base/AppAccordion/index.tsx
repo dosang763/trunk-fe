@@ -2,7 +2,7 @@
 
 import LabelReply40Icon from "@/public/icons/label-reply40.svg";
 import ChevronDown24Icon from "@/public/icons/chevron-down24.svg";
-
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
@@ -10,6 +10,7 @@ import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
 export interface IReply {
   id: number;
   content: string;
+  attachments: string[];
 }
 export interface IAccordionItem {
   id: number;
@@ -18,6 +19,7 @@ export interface IAccordionItem {
   status?: QAA_TYPE;
   time?: string;
   replies?: IReply[];
+  files?: string[];
 }
 interface AppAccordionProps {
   trick?: TRICK_ACCORDION;
@@ -55,6 +57,7 @@ const AppAccordion = ({
             status={item.status}
             time={item.time}
             replies={item.replies}
+            files={item.files}
             open={
               trick === "multi"
                 ? itemExpan.includes(item.id)
@@ -80,6 +83,7 @@ interface AccordionItemProps {
   open: boolean;
   status?: QAA_TYPE;
   replies?: IReply[];
+  files?: string[];
   onToggle: (open: boolean) => void;
 }
 const AccordionItem = ({
@@ -89,6 +93,7 @@ const AccordionItem = ({
   content = "Content",
   status,
   replies,
+  files,
   onToggle,
 }: AccordionItemProps) => {
   const [height, setHeight] = useState("0px");
@@ -124,14 +129,15 @@ const AccordionItem = ({
       >
         <div className="flex flex-row items-center gap-[30px]">
           <span className="text-primary font-bold text-huge">Q</span>
-          <span className="flex flex-col items-start gap-[5px]">
+          <div className="flex flex-col items-start gap-[5px]">
             <span className="font-medium text-base text-primary2">{title}</span>
+
             {time && (
               <span className="text-tiny leading-[130%] font-medium text-secondary/60">
                 {time}
               </span>
             )}
-          </span>
+          </div>
         </div>
         <span className="flex flex-row items-center gap-[30px]">
           {renderStatus(status)}
@@ -157,8 +163,24 @@ const AccordionItem = ({
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
             A
           </div>
-          <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
-            {content}
+          <div className="flex flex-col items-start gap-[5px]">
+            <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
+              {content}
+            </div>
+            {files && files.length > 0 && (
+              <div className="flex flex-row items-center gap-[10px]">
+                {files.map((file) => (
+                  <Image
+                    key={file}
+                    src={file}
+                    alt="file"
+                    className="w-[50px] h-[50px]"
+                    width={50}
+                    height={50}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
         {replies && replies.length ? (
@@ -169,8 +191,24 @@ const AccordionItem = ({
                 className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18"
               >
                 <LabelReply40Icon className="shrink-0" />
-                <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
-                  {item.content}
+                <div className="flex flex-col items-start gap-[5px]">
+                  <div className="text-base font-medium text-secondary/60 whitespace-pre-line">
+                    {item.content}
+                  </div>
+                  {item.attachments && item.attachments.length > 0 && (
+                    <div className="flex flex-row items-center gap-[10px]">
+                      {item.attachments.map((attachment) => (
+                        <Image
+                          key={attachment}
+                          src={attachment}
+                          alt="attachment"
+                          className="w-[50px] h-[50px]"
+                          width={50}
+                          height={50}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

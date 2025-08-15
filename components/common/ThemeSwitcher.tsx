@@ -1,33 +1,62 @@
 "use client";
 
+import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
+import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import classNames from "classnames";
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 export const ThemeSwitcher = ({
   className,
 }: React.BaseHTMLAttributes<HTMLDivElement>): React.ReactElement => {
   const { openModal, shift } = useModal();
-  const [checked, setChecked] = React.useState(false);
+  const [isAdultVerified, setIsAdultVerified] = useState(false);
+  const { isAuth } = useAuth();
+  const { profile } = useManageAccount();
+  const { onHandleSubmit } = useManageAccount();
+
+  const adultVerificationStatus = profile?.isAdultVerified;
+
+  useEffect(() => {
+    if (adultVerificationStatus !== undefined) {
+      setIsAdultVerified(adultVerificationStatus);
+    }
+  }, [adultVerificationStatus]);
+
+  useEffect(() => {
+    if (!isAuth) {
+      setIsAdultVerified(false);
+    }
+  }, [isAuth]);
 
   const onHandleChange = useCallback(
-    (checked: boolean) => {
-      console.log(checked);
+    async (checked: boolean) => {
       if (!checked) {
-        setChecked(false);
+        setIsAdultVerified(false);
+        try {
+          await onHandleSubmit({ isAdultVerified: false });
+        } catch (error) {
+          console.error("Failed to update adult verification status:", error);
+        }
       } else {
+        if (!isAuth) {
+          openModal({
+            type: "popup/login",
+          });
+          return;
+        }
         openModal({
           type: "popup/adult-verification",
           propsState: {
             onConfirmHandler: () => {
-              setChecked(true);
+              setIsAdultVerified(true);
               shift();
             },
           },
         });
       }
     },
-    [openModal, shift]
+    [openModal, shift, isAuth, onHandleSubmit]
   );
 
   return (
@@ -40,7 +69,7 @@ export const ThemeSwitcher = ({
       <input
         type="checkbox"
         className="sr-only peer"
-        checked={checked}
+        checked={isAdultVerified}
         onChange={(e) => onHandleChange(e.target.checked)}
       />
       <div

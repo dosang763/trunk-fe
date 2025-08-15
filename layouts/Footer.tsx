@@ -1,4 +1,5 @@
-import LogoIcon from "@/public/icons/Logo-trunk-footer.svg";
+import LogoIcon from "@/public/logos/logo-footer-smiletoon.svg";
+import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon-mobile.svg";
 import InstagramWhiteIcon from "@/public/icons/Instagram.svg";
 import GoogleWhiteIcon from "@/public/icons/google-white.svg";
 import AppleWhiteIcon from "@/public/icons/apple-white.svg";
@@ -25,7 +26,8 @@ export default function Footer(
     >
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
-          <LogoIcon />
+          <LogoIcon className="hidden lg:block dark:text-white" />
+          <LogoMobileIcon className="block lg:hidden dark:text-white" />
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
             <FooterLink />
@@ -33,7 +35,7 @@ export default function Footer(
           </div>
         </div>
         <div className="text-sm leading-5 font-medium text-secondary/60 dark:text-neutral-gray8/60 flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t border-neutral-gray3/25">
-          <div>©2025 TRUNK9. All Rights Reserved.</div>
+          <div>©2025 SMILETOON. All Rights Reserved.</div>
           <div className="flex flex-row items-center gap-3.5">
             <div className="bg-tertiary/20 rounded-[10px] w-9 h-9 flex items-center justify-center">
               <InstagramWhiteIcon />

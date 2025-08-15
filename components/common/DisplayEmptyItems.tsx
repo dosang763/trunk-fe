@@ -1,7 +1,9 @@
 "use client";
 
 import LogoTrunkIcon from "@/public/icons/logo-trunk.svg";
+import LogoTrunkDarkIcon from "@/public/icons/logo-footer-dark.svg";
 import classNames from "classnames";
+import { useTheme } from "@/hooks/useTheme";
 
 interface IDisplayEmptyItemsProps {
   lengthItem: number;
@@ -12,6 +14,8 @@ const DisplayEmptyItems = ({
   lengthItem,
   className,
 }: IDisplayEmptyItemsProps) => {
+  const { isDarkMode } = useTheme();
+  console.log(isDarkMode, "isDarkMode");
   return Array.from({ length: lengthItem }, (_, index) => index).map((e) => (
     <div
       key={e + 100}
@@ -20,7 +24,7 @@ const DisplayEmptyItems = ({
         className
       )}
     >
-      <LogoTrunkIcon className="text-neutral-gray5/12" />
+      {isDarkMode ? <LogoTrunkDarkIcon /> : <LogoTrunkIcon />}
     </div>
   ));
 };

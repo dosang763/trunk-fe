@@ -7,7 +7,7 @@ const CookiePolicy = () => {
   const { legalList, isLoading, fetchLegalList } = useLegal();
   const cookie = legalList?.[0] || {};
   useEffect(() => {
-    fetchLegalList({ type: LEGAL_TYPE.PRIVACY_POLICY });
+    fetchLegalList({ type: LEGAL_TYPE.COOKIE_POLICY });
   }, [fetchLegalList]);
 
   // Check if the document was updated (updatedAt is different from createdAt)

@@ -8,7 +8,15 @@ export const KEY_STORAGE = {
   SESSION: "session",
 } as const;
 
-export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+export const DAYS = [
+  EDAYS.date_sun,
+  EDAYS.date_mon,
+  EDAYS.date_tue,
+  EDAYS.date_wed,
+  EDAYS.date_thu,
+  EDAYS.date_fri,
+  EDAYS.date_sat,
+];
 
 export const DAYList: { value: EDAYS; label: string }[] = [
   { value: EDAYS.date_mon, label: "Mon" },

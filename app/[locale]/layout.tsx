@@ -22,7 +22,7 @@ const montserrat = Montserrat({
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Trunk",
+    title: "SmileToon",
   };
 }
 
@@ -35,7 +35,6 @@ export default async function RootLayout({
 }>) {
   const messages = await getMessages();
   const { locale } = await params;
-
   return (
     <html lang={locale}>
       <body className={montserrat.className}>

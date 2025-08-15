@@ -1,4 +1,4 @@
-import LogoTrunk from "@/public/icons/logo-trunk.svg";
+import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
 
 import AppLink from "@/components/base/AppLink";
 import { HEADER_NAV_LINKS } from "@/constants/links";
@@ -7,11 +7,9 @@ import Link from "next/link";
 
 export default function MiddleHeader() {
   return (
-    <div className={classNames("flex gap-[24px] flex-row items-center")}>
-      <Link href="/" passHref>
-        <div className="w-[120px] h-[18px] relative cursor-pointer">
-          <LogoTrunk className="text-[#F44336]" />
-        </div>
+    <div className={classNames("flex gap-10 flex-row items-center")}>
+      <Link href="/" passHref className="relative cursor-pointer">
+        <LogoSmiletoon />
       </Link>
 
       <div className="hidden lg:flex flex-row items-center gap-4 3lg:gap-[30px] text-white font-medium">

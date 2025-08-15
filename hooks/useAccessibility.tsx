@@ -13,7 +13,7 @@ const useAccessibility = () => {
   const localeI18n = useLocale();
   const dispatch = useAppDispatch();
   const accessibilityState = useAppSelector((state) => state.accessibility);
-  console.log(accessibilityState);
+  // console.log(accessibilityState);
 
   const languageName = languageList.find((i) => i.value === localeI18n)?.label;
   const languageCurrency = languageList

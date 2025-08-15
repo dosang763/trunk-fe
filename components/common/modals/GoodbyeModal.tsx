@@ -23,7 +23,7 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
             Goodbye for Now
           </h2>
           <div className="text-base font-medium text-secondary/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
-            Thank you for using TRUNK9. We hope to see you again soon!
+            Thank you for using SmileToon. We hope to see you again soon!
           </div>
           <AppButton
             onClick={onConfirmHandler}

@@ -15,11 +15,11 @@ export async function generateMetadata(props: {
     const content = res.data.data.content;
     const episode = content.episodes.find((i) => i.id === Number(idContent));
     return {
-      title: `${content.title} | Episode ${episode?.title} - Trunk`,
+      title: `${content.title} | Episode ${episode?.title} - SmileToon`,
     };
   } catch {
     return {
-      title: `Trunk - 404`,
+      title: `SmileToon - 404`,
     };
   }
 }

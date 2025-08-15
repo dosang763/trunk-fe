@@ -2,6 +2,7 @@ import Logotype from "@/public/icons/Logotype.svg";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
+import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 
 export interface IAdultVerificationModalProps {
   container: HTMLElement;
@@ -15,6 +16,17 @@ const AdultVerificationModal = ({
   propsState,
 }: IAdultVerificationModalProps) => {
   const { onConfirmHandler } = propsState || {};
+  const { onHandleSubmit } = useManageAccount();
+
+  const handleConfirm = async () => {
+    try {
+      await onHandleSubmit({ isAdultVerified: true });
+      onConfirmHandler?.();
+    } catch (error) {
+      console.error("Failed to update adult verification status:", error);
+    }
+  };
+
   return (
     <AppModal
       container={container}
@@ -27,11 +39,11 @@ const AdultVerificationModal = ({
             Ready to unlock the full experience?
           </h2>
           <div className="mt-[5px] text-base font-medium text-secondary/60">
-            To explore everything from top to bottom, just confirm you’re 18 or
-            older.
+            {`To explore everything from top to bottom, just confirm you're 18 or
+            older.`}
           </div>
           <div className="mt-5 text-huge font-bold text-primary">
-            I’m over the age of 18
+            {`I'm over the age of 18`}
           </div>
         </div>
       </div>
@@ -40,7 +52,7 @@ const AdultVerificationModal = ({
         color="primary"
         size="m"
         className="mx-auto w-full mt-14"
-        onClick={onConfirmHandler}
+        onClick={handleConfirm}
       >
         Get In
       </AppButton>

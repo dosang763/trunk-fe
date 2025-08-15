@@ -14,6 +14,7 @@ import AppTheme from "./AppTheme";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import AppCookieSettings from "./AppCookieSettings";
 import AppNotificationIndividual from "./AppNotificationIndividual";
+import AppTrackingAccessPage from "./AppTrackingAccessPage";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -58,6 +59,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppWelcomeBackLogin />
       <AppCookieSettings />
       <AppNotificationIndividual />
+      <AppTrackingAccessPage />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

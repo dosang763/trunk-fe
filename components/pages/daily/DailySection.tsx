@@ -84,20 +84,21 @@ const DailySection = () => {
           }
         >
           <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
-            {list?.length &&
-              list.map((e, i) => (
-                <Link href={`/episode/${e.id}`} passHref key={i} className="">
-                  <ItemCard
-                    id={i}
-                    title={e.title}
-                    imageUrl={e.imagePc}
-                    totalEpisode={e.episodeCount}
-                    readPageEpisode={getReadTime(e.id)}
-                    isNew={isNewRelease(e)}
-                    isPopular={getStatus(SETTING_KEY.POPULAR, e)}
-                  />
-                </Link>
-              ))}
+            {list?.length
+              ? list.map((e, i) => (
+                  <Link href={`/episode/${e.id}`} passHref key={i} className="">
+                    <ItemCard
+                      id={i}
+                      title={e.title}
+                      imageUrl={e.imagePc}
+                      totalEpisode={e.episodeCount}
+                      readPageEpisode={getReadTime(e.id)}
+                      isNew={isNewRelease(e)}
+                      isPopular={getStatus(SETTING_KEY.POPULAR, e)}
+                    />
+                  </Link>
+                ))
+              : null}
           </div>
         </Skeleton>
       </div>

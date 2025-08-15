@@ -14,11 +14,11 @@ export async function generateMetadata({
     });
     const content = res.data.data.content;
     return {
-      title: `Trunk - ${content?.title}`,
+      title: `SmileToon - ${content?.title}`,
     };
   } catch {
     return {
-      title: `Trunk - 404`,
+      title: `SmileToon - 404`,
     };
   }
 }

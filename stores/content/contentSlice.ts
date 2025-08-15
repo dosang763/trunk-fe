@@ -5,7 +5,7 @@ import {
   PayloadAction,
 } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
-import { DAYList } from "@/constants/const";
+import { DAYS } from "@/constants/const";
 import {
   IContentContent,
   IReqContentClassification,
@@ -52,7 +52,7 @@ export type TAuthState = {
 const initialState: TAuthState = {
   dailyCalendar: undefined,
   dailyCalendarPreview: undefined,
-  dayFilter: DAYList[new Date().getDay() - 1].value,
+  dayFilter: DAYS[new Date().getDay()],
   contentClassification: undefined,
   contentCompletedPreview: [],
   contentGenreList: [],

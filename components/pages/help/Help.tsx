@@ -40,12 +40,12 @@ const Help = ({ tab }: HelpProps) => {
       [tabList[4].value]: "Privacy Policy",
       [tabList[5].value]: "Cookie Policy",
     };
-    document.title = `Trunk - ${tabLabels[tabSelected]}`;
+    document.title = `SmileToon - ${tabLabels[tabSelected]}`;
   }, [tabSelected]);
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-white">
-      <div className="border-b border-secondary/18 bg-white">
+    <div className="min-h-[calc(100vh-64px)] bg-white dark:bg-primary2">
+      <div className="border-b border-secondary/18 bg-white dark:bg-primary2">
         <AppTab
           withLink
           listTab={tabList}

@@ -14,7 +14,7 @@ export async function generateMetadata({
   const dayLabel = selectedDay ? `  ${selectedDay.label}` : "";
 
   return {
-    title: dayFilter ? `Trunk - Daily > ${dayLabel}` : "Trunk - Daily",
+    title: dayFilter ? `SmileToon - Daily > ${dayLabel}` : "SmileToon - Daily",
   };
 }
 

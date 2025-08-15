@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import BestCompletedSeries from "./best-completed-series/BestCompletedSeries";
 import DailyCalendar from "./daily-calendar/DailyCalendar";
 import NewRelease from "./new-release/NewRelease";
@@ -13,10 +12,6 @@ import Banner from "./Banner/Banner";
 import GenreHomeList from "./genre-list/GenreHomeList";
 
 const Home = () => {
-  useEffect(() => {
-    document.title = "Trunk";
-  }, []);
-
   return (
     <div className="bg-white dark:bg-primary2">
       <Banner />

@@ -1,18 +1,18 @@
 "use client";
 
 import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
-import LogoTrunkIcon from "@/public/icons/logo-trunk.svg";
 
 import AppButton from "@/components/base/AppButton";
+import Skeleton from "@/components/common/Skeleton";
+import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
+import LogoIcon from "@/public/logos/logo-detail-episode.svg";
+import { IContentDetail } from "@/services/content/types/ContentDetail.type";
+import { IEpisode } from "@/services/content/types/Episode.type";
+import { sortedImageUrl } from "@/utils/utils";
 import classNames from "classnames";
 import Image from "next/image";
-import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
-import { IEpisode } from "@/services/content/types/Episode.type";
-import { IContentDetail } from "@/services/content/types/ContentDetail.type";
-import React, { useMemo } from "react";
-import Skeleton from "@/components/common/Skeleton";
 import { useRouter } from "next/navigation";
-import { sortedImageUrl } from "@/utils/utils";
+import React, { useMemo } from "react";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -162,11 +162,11 @@ const EpisodeDetailImages = ({
                 "text-white": !isBGWhite,
               })}
             >
-              This TRUNK webtoon is protected by copyright law.
+              This SmileToon webtoon is protected by copyright law.
             </div>
             <div
               className={classNames(
-                `text-sm leading-5 font-medium mb-5 mt-2.5 text-center`,
+                `text-sm leading-5 font-medium mb-[30px] mt-2.5 text-center`,
                 {
                   "text-secondary/60": isBGWhite,
                   "text-neutral-gray8/60": !isBGWhite,
@@ -177,7 +177,12 @@ const EpisodeDetailImages = ({
               prohibited and may result in legal consequences under the
               applicable copyright and intellectual property laws.
             </div>
-            <LogoTrunkIcon className="mt-2.5" />
+            <LogoIcon
+              className={classNames(
+                "w-[100px] h-[51px]",
+                isBGWhite ? "text-black " : "text-white "
+              )}
+            />
           </div>
         </div>
       </div>

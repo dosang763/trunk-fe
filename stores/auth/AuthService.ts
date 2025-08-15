@@ -7,6 +7,7 @@ import {
   IReqRegister,
   IReqResetPassword,
   IReqResetPasswordToken,
+  IReqTrackingAccessPage,
   IReqUpdateProfile,
   IReqUserProfile,
   IResCheckPassword,
@@ -14,6 +15,7 @@ import {
   IResRefreshToken,
   IResRegister,
   IResResetPassword,
+  IResTrackingAccessPage,
   TResDevices,
   TResProfile,
   TResUserInfo,
@@ -108,6 +110,16 @@ export const AuthService = {
   checkPassword: (data: IReqCheckPassword, config?: AxiosRequestConfig) => {
     return axiosInstance.post<IResponseData<IResCheckPassword>>(
       "/user/check-password",
+      data,
+      config
+    );
+  },
+  trackingAccessPage: (
+    data: IReqTrackingAccessPage,
+    config?: AxiosRequestConfig
+  ) => {
+    return axiosInstance.post<IResponseData<IResTrackingAccessPage>>(
+      "/user/access-page",
       data,
       config
     );

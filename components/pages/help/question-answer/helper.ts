@@ -1,4 +1,4 @@
-import { QAA_TYPE } from "@/constants/enum";
+import { QAA_STATUS } from "@/constants/enum";
 import * as yup from "yup";
 
 export const schema = () =>
@@ -31,14 +31,14 @@ export const dataMock = [
     id: 1,
     title: "Title",
     content: "Content",
-    status: QAA_TYPE.WAITING,
+    status: QAA_STATUS.WAITING,
     time: "2023-05-01",
   },
   {
     id: 2,
     title: "Title",
     content: text,
-    status: QAA_TYPE.COMPLETION,
+    status: QAA_STATUS.COMPLETE,
     time: "2023-05-01",
     replies: [
       {

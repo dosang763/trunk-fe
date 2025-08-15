@@ -100,8 +100,8 @@ export enum DELETE_STEP {
   ENTER_PASSWORD,
   CONFIRM,
 }
-export enum QAA_TYPE {
-  COMPLETION = "completion",
+export enum QAA_STATUS {
+  COMPLETE = "complete",
   WAITING = "waiting",
 }
 export enum LEGAL_TYPE {

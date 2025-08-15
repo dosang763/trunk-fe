@@ -1,5 +1,6 @@
 import { TFilePitch } from "@/components/common/upload-file/AppUploadFileSection";
 import { IResponseData } from "../../services/type";
+import { QAA_STATUS } from "@/constants/enum";
 
 export interface IQuestionAnswer {
   id: number;
@@ -12,6 +13,7 @@ export interface IQuestionAnswer {
   createdAt: string;
   updatedAt: string;
   deletedAt: null;
+  status: QAA_STATUS;
   res: IRes[];
 }
 export interface IRes {

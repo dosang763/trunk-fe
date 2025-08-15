@@ -5,7 +5,7 @@ import ChevronDown24Icon from "@/public/icons/chevron-down24.svg";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
-import { QAA_TYPE, TRICK_ACCORDION } from "@/constants/enum";
+import { QAA_STATUS, TRICK_ACCORDION } from "@/constants/enum";
 
 export interface IReply {
   id: number;
@@ -16,7 +16,7 @@ export interface IAccordionItem {
   id: number;
   title: string;
   content: React.ReactNode;
-  status?: QAA_TYPE;
+  status?: QAA_STATUS;
   time?: string;
   replies?: IReply[];
   files?: string[];
@@ -81,7 +81,7 @@ interface AccordionItemProps {
   time?: string;
   content?: React.ReactNode;
   open: boolean;
-  status?: QAA_TYPE;
+  status?: QAA_STATUS;
   replies?: IReply[];
   files?: string[];
   onToggle: (open: boolean) => void;
@@ -109,13 +109,13 @@ const AccordionItem = ({
     }
   }, [open, contentRef]);
 
-  const renderStatus = useCallback((status?: QAA_TYPE) => {
+  const renderStatus = useCallback((status?: QAA_STATUS) => {
     switch (status) {
-      case QAA_TYPE.COMPLETION:
+      case QAA_STATUS.COMPLETE:
         return (
           <span className="text-primary text-sm font-bold">Completion</span>
         );
-      case QAA_TYPE.WAITING:
+      case QAA_STATUS.WAITING:
         return <span className="text-blue text-sm font-bold">Waiting</span>;
       default:
         return null;

@@ -1,5 +1,4 @@
 import AppAccordion from "@/components/base/AppAccordion";
-import { QAA_STATUS } from "@/constants/enum";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import { getTimeAgo } from "@/utils/utils";
 import { useCallback, useEffect } from "react";

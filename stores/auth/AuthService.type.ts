@@ -88,6 +88,7 @@ export interface IProfile {
   gender: null;
   agreeUseInfomation: null;
   agreeUseInfomationAt: null;
+  isAdultVerified: boolean;
   isMatureContent: boolean;
   sessions: Session[];
   subscriptions: ISubscriptionProfile[];
@@ -150,6 +151,7 @@ export interface IReqUpdateProfile {
   agreeUseInfomation: boolean;
   oldPassword: string;
   newPassword: string;
+  isAdultVerified: boolean;
 }
 
 export interface IDevice {

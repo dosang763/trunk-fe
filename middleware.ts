@@ -18,12 +18,10 @@ export async function middleware(req: NextRequest) {
 
 async function authMiddleware(req: NextRequest, res: NextResponse) {
   const locale = req.cookies.get("NEXT_LOCALE")?.value || routing.defaultLocale;
-
   // Ensure that the incoming `locale` is valid
   if (!hasLocale(routing.locales, locale)) {
     return new NextResponse(null, { status: 404 });
   }
-
   return res;
 }
 
@@ -32,7 +30,7 @@ export default i18nMiddleware;
 export const config = {
   matcher: [
     "/",
-    "/(kr/en)/:path*",
-    "/((?!api|_next|static|images|icons|favicon.ico|manifest.json|logos|manifest.webmanifest|apple-icon.png|apple-touch-icon.png).*)",
+    // "/(kr/en/vi)/:path*",
+    "/((?!api|_next|static|images|icons|favicon.ico|manifest.json|logos|manifest.webmanifest|apple-icon.png|apple-touch-icon.png|.*\\..*).*)",
   ],
 };

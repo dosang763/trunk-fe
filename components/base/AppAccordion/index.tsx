@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { QAA_STATUS, TRICK_ACCORDION } from "@/constants/enum";
+import { useTranslations } from "next-intl";
 
 export interface IReply {
   id: number;
@@ -98,7 +99,7 @@ const AccordionItem = ({
 }: AccordionItemProps) => {
   const [height, setHeight] = useState("0px");
   const contentRef = useRef<HTMLDivElement>(null);
-
+  const t = useTranslations("common");
   useEffect(() => {
     if (contentRef.current) {
       if (open) {
@@ -113,10 +114,14 @@ const AccordionItem = ({
     switch (status) {
       case QAA_STATUS.COMPLETE:
         return (
-          <span className="text-primary text-sm font-bold">Completion</span>
+          <span className="text-primary text-sm font-bold">
+            {t("qa.completion")}
+          </span>
         );
       case QAA_STATUS.WAITING:
-        return <span className="text-blue text-sm font-bold">Waiting</span>;
+        return (
+          <span className="text-blue text-sm font-bold">{t("qa.waiting")}</span>
+        );
       default:
         return null;
     }
@@ -128,7 +133,9 @@ const AccordionItem = ({
         className="w-full flex justify-between items-center p-5 cursor-pointer"
       >
         <div className="flex flex-row items-center gap-[30px]">
-          <span className="text-primary font-bold text-huge">Q</span>
+          <span className="text-primary font-bold text-huge">
+            {t("notifications.q")}
+          </span>
           <div className="flex flex-col items-start gap-[5px]">
             <span className="font-medium text-base text-primary2">{title}</span>
 
@@ -161,7 +168,7 @@ const AccordionItem = ({
       >
         <div className="p-10 flex flex-row items-start gap-[15px]">
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
-            A
+            {t("notifications.a")}
           </div>
           <div className="flex flex-col items-start gap-[5px]">
             <div className="text-base font-medium text-secondary/60 whitespace-pre-line">

@@ -3,13 +3,14 @@
 import AppButton from "@/components/base/AppButton";
 import SectionGrid from "../components/SectionGrid";
 import useAuth from "@/hooks/useAuth";
+import { useTranslations } from "next-intl";
 
 const MyPlan = () => {
+  const t = useTranslations("common");
   const { mySubscriptionPlan } = useAuth();
-
   const onHandleCancelPlan = () => {};
   return (
-    <SectionGrid title="My Plan">
+    <SectionGrid title={t("manage-subscription.my-plan")}>
       <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-[526px] w-full h-[90px]">
         <div className="flex flex-col justify-center gap-1 items-center flex-1">
           <span className="text-lg text-primary2 font-bold dark:text-white">
@@ -21,10 +22,11 @@ const MyPlan = () => {
         </div>
         <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 flex-1">
           <span className="py-0.5 px-2.5 bg-primary text-white rounded-base">
-            {mySubscriptionPlan?.discountPrice || 0}% OFF
+            {mySubscriptionPlan?.discountPrice || 0}%{" "}
+            {t("manage-subscription.off")}
           </span>
           <span className="text-primary text-sm font-bold dark:text-white">
-            $ {mySubscriptionPlan?.price || 0}/month
+            $ {mySubscriptionPlan?.price || 0}/{t("manage-subscription.month")}
           </span>
         </div>
       </div>
@@ -35,7 +37,7 @@ const MyPlan = () => {
         color="tertiary"
         onClick={onHandleCancelPlan}
       >
-        Cancel Plan
+        {t("manage-subscription.cancel-plan")}
       </AppButton>
     </SectionGrid>
   );

@@ -1,11 +1,13 @@
 import { DAYList } from "@/constants/const";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 
 interface DayFilterProps {
   selectedDay?: string;
   onSelectDay?: (day: string) => void;
 }
 const DayFilter = ({ selectedDay, onSelectDay }: DayFilterProps) => {
+  const t = useTranslations("common");
   return (
     <div className="flex flex-row gap-1.5 max-sm:w-full">
       {DAYList.map((day, index) => (
@@ -20,7 +22,7 @@ const DayFilter = ({ selectedDay, onSelectDay }: DayFilterProps) => {
           )}
           onClick={onSelectDay?.bind(null, day.value)}
         >
-          {day.label}
+          {t(`${day.label.toLowerCase()}`)}
         </div>
       ))}
     </div>

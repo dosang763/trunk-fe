@@ -13,12 +13,14 @@ import PrivacyPolicy from "./PrivacyPolicy";
 import CookiePolicy from "./CookiePolicy";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 interface HelpProps {
   tab: string;
 }
 
 const Help = ({ tab }: HelpProps) => {
+  const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const { token, isAuth } = useAuth();
@@ -48,7 +50,10 @@ const Help = ({ tab }: HelpProps) => {
       <div className="border-b border-secondary/18 bg-white dark:bg-primary2">
         <AppTab
           withLink
-          listTab={tabList}
+          listTab={tabList.map((i) => ({
+            ...i,
+            label: t(`help.${i.value}`),
+          }))}
           tab={tabSelected}
           allowChangeTab={(tab) => {
             console.log(tab);

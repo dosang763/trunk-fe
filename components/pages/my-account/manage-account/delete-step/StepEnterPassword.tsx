@@ -3,11 +3,13 @@ import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 import { useState } from "react";
 import { AuthService } from "@/stores/auth/AuthService";
 import { toastError } from "@/components/base/Toast";
+import { useTranslations } from "next-intl";
 
 interface StepEnterPasswordProps {
   onHandleSubmit?: (password: string) => void;
 }
 const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
+  const t = useTranslations("common");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,12 +35,14 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
 
   return (
     <div className="flex flex-col md:flex-row items-start gap-2.5 flex-1">
-      <div className="text-base font-medium w-[200px]">Current Password</div>
+      <div className="text-base font-medium w-[200px]">
+        {t("manage-account.current-password")}
+      </div>
       <div className="max-w-[400px] w-full">
         <AppInput
           classNameRoot="w-full"
           variant="outlined"
-          placeholder="Current Password"
+          placeholder={t("manage-account.current-password")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -51,7 +55,7 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
           disabled={!password.trim() || isLoading}
           loading={isLoading}
         >
-          Continue
+          {t("manage-account.continue")}
         </AppButtonLoading>
       </div>
     </div>

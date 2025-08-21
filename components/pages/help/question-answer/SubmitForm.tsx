@@ -18,10 +18,12 @@ import {
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 import { toastError, toastSuccess } from "@/components/base/Toast";
+import { useTranslations } from "next-intl";
 
 const SubmitForm = () => {
   const { categoryList, fetchCategoryList } = useFaq();
   const { isLoading, createQA } = useQuestionAnswer();
+  const t = useTranslations("common");
   const { control, reset, handleSubmit } = useForm<FormQuestionAnswer>({
     defaultValues: {
       customerServiceCategoryId: undefined,
@@ -41,9 +43,9 @@ const SubmitForm = () => {
       const isSuccess = await createQA(body);
       if (isSuccess) {
         reset();
-        toastSuccess("Question created successfully!");
+        toastSuccess(t("qa.question-success"));
       } else {
-        toastError("Failed to create the question. Please try again later.");
+        toastError(t("qa.question-error"));
       }
     },
     [createQA, reset]
@@ -61,7 +63,7 @@ const SubmitForm = () => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <AppSelectBox
-                label="How can we help?"
+                label={t("qa.question")}
                 options={categoryList.map((i) => ({
                   value: i.id,
                   label: i.title,
@@ -78,10 +80,10 @@ const SubmitForm = () => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <AppInput
-                label="Subject"
+                label={t("qa.subject")}
                 required
                 variant="outlined"
-                placeholder="Please enter a title"
+                placeholder={t("qa.please-enter-a-title")}
                 className="w-full"
                 classNameInput="py-3 leading-6"
                 {...field}
@@ -95,10 +97,10 @@ const SubmitForm = () => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <AppInputTextArea
-                label="Please enter your question"
+                label={t("qa.please-enter-your-question")}
                 required
-                placeholder="Please enter your question"
-                hintMessage="In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages."
+                placeholder={t("qa.please-enter-your-question")}
+                hintMessage={t("qa.hint-message")}
                 {...field}
                 error={error?.message}
                 value={field.value?.toString() || ""}
@@ -111,7 +113,7 @@ const SubmitForm = () => {
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <AppUploadFileSection
                 id="banner-upload"
-                label="Attachments (optional)"
+                label={t("qa.attachments-optional")}
                 value={value as TFilePitch[]}
                 onChange={(urls) => onChange(urls)}
                 error={error?.message}
@@ -119,7 +121,7 @@ const SubmitForm = () => {
             )}
           />
           <AppButtonLoading loading={isLoading} type="submit">
-            Submit
+            {t("button.submit")}
           </AppButtonLoading>
         </div>
       </form>

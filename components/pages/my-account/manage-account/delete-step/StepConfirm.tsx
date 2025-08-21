@@ -10,12 +10,14 @@ import { useRouter } from "next/navigation";
 import useManageAccount from "../../hooks/useManageAccount";
 import { AuthService } from "@/stores/auth/AuthService";
 import { toastError } from "@/components/base/Toast";
+import { useTranslations } from "next-intl";
 
 interface StepConfirmProps {
   password: string;
 }
 
 const StepConfirm = ({ password }: StepConfirmProps) => {
+  const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { setIsDeleteAccount } = useManageAccount();
@@ -50,36 +52,34 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
     <div className="flex flex-col items-start gap-2.5 flex-1">
       <div className="flex flex-col gap-2.5">
         <div className="text-base leading-[22px] text-primary2 font-bold">
-          Are you sure you want to delete your account?
+          {t("manage-account.are-you-sure")}
         </div>
         <div className="text-base font-medium text-primary2">
-          Deleting your account will result in the following:
+          {t("manage-account.delete-account-note-1")}
         </div>
       </div>
       <div className="mt-5 text-secondary/60">
         <ul className="list-disc list-inside">
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>All active
-            subscriptions will be canceled.
+            <span className="text-secondary/60 text-[24px]">•</span>
+            {t("manage-account.delete-account-note-2")}
           </li>
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>Please note
-            that refunds are not available.
+            <span className="text-secondary/60 text-[24px]">•</span>
+            {t("manage-account.delete-account-note-3")}
           </li>
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>Once
-            deletion is complete, your personal information will be permanently
-            erased, and SmileToon will not be able to recover it.
+            <span className="text-secondary/60 text-[24px]">•</span>
+            {t("manage-account.delete-account-note-4")}
           </li>
           <li className="flex items-start gap-2 text-base whitespace-pre-line">
-            <span className="text-secondary/60 text-[24px]">•</span>You will
-            lose access to all webtoons, including any unlocked episodes.{"\n"}
-            Once deleted, your access cannot be restored.
+            <span className="text-secondary/60 text-[24px]">•</span>
+            {t("manage-account.delete-account-note-5")}
           </li>
         </ul>
       </div>
       <AppRadio className="mt-[40px]" onChange={() => setChecked(true)}>
-        I understand and want to delete my account
+        {t("manage-account.delete-check")}
       </AppRadio>
       <div className="flex flex-col md:flex-row gap-2.5 items-start w-full mt-5">
         <AppButton
@@ -87,7 +87,7 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
           className="max-w-[300px] w-full"
           onClick={setIsDeleteAccount.bind(null, false)}
         >
-          Keep My Account
+          {t("manage-account.keep-account")}
         </AppButton>
         <div className="max-w-[300px] w-full">
           <AppButton
@@ -97,11 +97,11 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
             className="max-w-[300px] w-full"
             onClick={onHandleDelete}
           >
-            Delete My Account
+            {t("manage-account.button-delete-account")}
           </AppButton>
           {checked && (
             <div className="text-primary text-center mt-[5px]">
-              This action is irreversible
+              {t("manage-account.delete-account-note-6")}
             </div>
           )}
         </div>

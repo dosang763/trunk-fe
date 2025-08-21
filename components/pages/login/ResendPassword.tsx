@@ -3,12 +3,14 @@
 import EmailIcon from "@/public/icons/email.svg";
 
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 type Props = {
   email?: string;
   setStep?: (step: number) => void;
 };
 
 const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
+  const t = useTranslations("common");
   return (
     <>
       <div
@@ -25,31 +27,30 @@ const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
             <h2 className="font-bold">Check your email! </h2>
           </div>
           <div className="title-sm text-primary2 font-medium mt-[30px]">
-            We just sent a link to reset your password to
+            {t("resend-password.note")}
             <div className="text-huge leading-[150%] text-blue font-semibold">
               {email}
             </div>
           </div>
           <div className="title-sm leading-[20px] text-secondary/60 mt-[15px]">
-            Sometimes it might land in your spam folder, so make sure to check
-            there too!
+            {t("resend-password.check-spam")}
           </div>
           <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[50px]">
-            Didn’t get the email?{" "}
+            {t("resend-password.did-not-get-email")}{" "}
             <span
               className="text-blue cursor-pointer underline"
               onClick={() => setStep?.(0)}
             >
-              Resend Link
+              {t("resend-password.resend-link")}
             </span>
           </div>
           <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[5px]">
-            Wrong email address?{" "}
+            {t("resend-password.wrong-email-address")}{" "}
             <span
               className="text-blue cursor-pointer underline"
               onClick={() => setStep?.(0)}
             >
-              Change Email Address
+              {t("resend-password.change-email-address")}
             </span>
           </div>
         </div>

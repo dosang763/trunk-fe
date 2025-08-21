@@ -7,6 +7,7 @@ import AppButton from "@/components/base/AppButton";
 import classNames from "classnames";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
 import useSubscription from "@/hooks/useSubscription";
+import { useTranslations } from "next-intl";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -27,6 +28,7 @@ const SubscriptionItem = ({
   className,
   ...rest
 }: ISubscriptionItemProps) => {
+  const t = useTranslations("common");
   const { isLoading, subscriptionPlanId, registerSubscription } =
     useSubscription();
   const isCurrent = subscriptionPlanId === rest.id;
@@ -49,7 +51,7 @@ const SubscriptionItem = ({
         <h2 className="font-bold">{name}</h2>
         {isPopular && (
           <div className="px-2.5 py-[5px] text-[13px] font-bold leading-full bg-bagde-popular border border-primary2 rounded-sm text-black">
-            Popular
+            {t("subscription.popular")}
           </div>
         )}
       </div>
@@ -67,10 +69,12 @@ const SubscriptionItem = ({
               ${price}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
-              Billed every{" "}
-              {`${period} ${periodType === "D" ? "day" : "month"}${
-                period > 1 ? "s" : ""
-              }`}
+              {t("subscription.billed-every")}{" "}
+              {`${period} ${
+                periodType === "D"
+                  ? t("subscription.day")
+                  : t("subscription.month")
+              }${period > 1 ? t("subscription.s") : ""}`}
             </div>
           </div>
           {isSaleOff && (
@@ -114,7 +118,7 @@ const SubscriptionItem = ({
           disabled={isCurrent || isLoading}
           onClick={onHandleClick}
         >
-          Select Plan
+          {t("subscription.select-plan")}
         </AppButton>
         <div className="mt-[30px]">
           <ul className="list-disc list-inside text-sm leading-5">

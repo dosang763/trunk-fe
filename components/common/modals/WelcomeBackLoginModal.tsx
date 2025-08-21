@@ -7,12 +7,14 @@ import Link from "next/link";
 import useAuth from "@/hooks/useAuth";
 import { useCallback } from "react";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
 }
 
 const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
+  const t = useTranslations("common");
   const { openModal, shift } = useModal();
   const { loginInfo, setLoginInfo } = useAuth();
   const onHandleLoginAgain = useCallback(() => {
@@ -37,10 +39,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
       <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            Sign back in!
+            {t("welcome-back-login-modal.title")}
           </h2>
           <div className="mt-[30px] text-base font-medium text-primary2">
-            You last signed in using this method.
+            {t("welcome-back-login-modal.note")}
           </div>
           <AppButton
             variant="contained"
@@ -54,20 +56,20 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           </AppButton>
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">
             <div className="text-sm font-bold text-secondary/60">
-              Log in with a different account
+              {t("welcome-back-login-modal.log-in-with-different-account")}
             </div>
             <SocialLogin />
           </div>
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60">
-            By creating an account, I agree to the{" "}
+            {t("log-in.log-in-note")}{" "}
             <Link href="#" className="underline">
-              Terms of Service
+              {t("log-in.terms")}
             </Link>{" "}
-            and{" "}
+            {t("log-in.and")}{" "}
             <Link href="#" className="underline">
-              Privacy Policy
+              {t("log-in.privacy")}
             </Link>
-            . of DUNK24
+            . {t("log-in.of-smiletoon")}
           </div>
         </div>
       </div>

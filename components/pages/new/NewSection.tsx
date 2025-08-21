@@ -13,9 +13,11 @@ import { SETTING_KEY } from "@/constants/enum";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { useTranslations } from "next-intl";
 
 const NewSection = () => {
   const dispatch = useAppDispatch();
+  const t = useTranslations("common");
   const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const { getReadTime } = UseRecentlyContentRead();
@@ -42,8 +44,8 @@ const NewSection = () => {
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
       <NoticeSection
-        title="New"
-        description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+        title={t("new.new-title")}
+        description={t("daily.daily-calendar-description")}
         className="hidden sm:flex mb-[30px]"
       />
       <Skeleton

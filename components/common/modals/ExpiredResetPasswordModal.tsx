@@ -4,6 +4,7 @@ import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 export interface IExpiredResetPasswordModalProps {
   container: HTMLElement;
@@ -12,6 +13,7 @@ export interface IExpiredResetPasswordModalProps {
 const ExpiredResetPasswordModal = ({
   container,
 }: IExpiredResetPasswordModalProps) => {
+  const t = useTranslations("common");
   const router = useRouter();
   const { shift } = useModal();
   const onConfirmHandler = () => {
@@ -29,10 +31,10 @@ const ExpiredResetPasswordModal = ({
         </div>
         <div className="w-full mt-5">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            The password reset link is no longer available.
+            {t("create-new-password.expired-reset-password-modal.title")}
           </h2>
           <div className="text-base font-medium text-secondary/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
-            Please go back and retry resetting password.
+            {t("create-new-password.expired-reset-password-modal.note")}
           </div>
           <AppButton
             onClick={onConfirmHandler}
@@ -41,7 +43,7 @@ const ExpiredResetPasswordModal = ({
             size="m"
             className="mx-auto w-full"
           >
-            Back to Main page
+            {t("create-new-password.back-to-main-page")}
           </AppButton>
         </div>
       </div>

@@ -4,6 +4,7 @@ import DisplayCardList from "@/components/common/DisplayCardList"; // IDataCardI
 import DisplayCardListWrapper from "../../../common/DisplayCardListWrapper";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
+import { useTranslations } from "next-intl";
 
 const RealTimeRankings = () => {
   // const mockData: IDataCardItem[] = [
@@ -18,10 +19,11 @@ const RealTimeRankings = () => {
   //     imageUrl: "https://example.com/images/rain-pc.jpg",
   //   },
   // ];
+  const t = useTranslations("common");
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
       <DisplayCardListWrapper
-        title="Real Time Rankings"
+        title={t("home.real_time_rank")}
         onClickButtonRight={() => {}}
       >
         <Skeleton

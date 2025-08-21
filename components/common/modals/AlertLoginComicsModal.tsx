@@ -3,12 +3,14 @@ import IconSmileyHappyIcon from "@/public/icons/Icon-smiley-happy.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface IAlertLoginComicsModalProps {
   container: HTMLElement;
 }
 
 const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
+  const t = useTranslations("common");
   const { openModal, shift } = useModal();
   const onConfirmHandler = () => {
     shift();
@@ -25,10 +27,10 @@ const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
         <IconSmileyHappyIcon />
         <div className="w-full mt-5">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            Log in now and enjoy free comics
+            {t("episode.log-in-now-and-enjoy-free-comics")}
           </h2>
           <div className="text-base font-medium text-secondary/60 mt-2.5 flex flex-col gap-4">
-            New stories are added every day—your next favorite is waiting!
+            {t("episode.episode-info-note")}
           </div>
           <AppButton
             onClick={onConfirmHandler}
@@ -36,7 +38,7 @@ const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
             color="primary"
             className="mx-auto mt-[50px] w-full"
           >
-            OK
+            {t("button.ok")}
           </AppButton>
         </div>
       </div>

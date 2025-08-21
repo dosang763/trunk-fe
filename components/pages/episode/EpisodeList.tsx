@@ -12,8 +12,10 @@ import { capitalizeFirstLetter } from "@/utils";
 import useContent from "@/hooks/useContent";
 import React from "react";
 import useAuth from "@/hooks/useAuth";
+import { useTranslations } from "next-intl";
 
 const EpisodeList = () => {
+  const t = useTranslations("common");
   const { isHasSubscription } = useAuth();
   const { goViewEpisode } = useContent();
   const { contentDetail, episodes: list } = useContent();
@@ -42,10 +44,10 @@ const EpisodeList = () => {
   };
   const getPaidType = (id: number, fallback: string = "FREE") => {
     if (isRecentlyReadEpisode(id)) {
-      return "Recently Read";
+      return t("episode.recently-read");
     }
     if (isReadEpisode(id)) {
-      return "Read";
+      return t("episode.read");
     } else {
       return fallback;
     }
@@ -54,7 +56,7 @@ const EpisodeList = () => {
     <div className="h-full w-full pt-[16px] lg:pt-0">
       <div className="flex justify-between px-5 lg:px-0 py-3.5 border-t-2 border-primary2">
         <div className="text-lg font-bold dark:text-white">
-          {episodeLength} Episodes
+          {episodeLength} {t("episode.episodes")}
         </div>
         <div
           className="flex items-center gap-2 cursor-pointer py-[7px]"
@@ -66,7 +68,7 @@ const EpisodeList = () => {
             })}
           />
           <div className="text-btn-sm font-medium text-primary2 select-none dark:text-white">
-            Sort
+            {t("episode.sort")}
           </div>
         </div>
       </div>

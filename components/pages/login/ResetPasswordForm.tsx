@@ -10,6 +10,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./helper";
 import useModal from "@/hooks/useModal";
 import { AuthService } from "@/stores/auth/AuthService";
+import { useTranslations } from "next-intl";
 
 type FormData = {
   newPassword: string;
@@ -30,6 +31,7 @@ const ResetPasswordForm = ({
   className,
   token,
 }: IResetPasswordFormProps): React.ReactElement => {
+  const t = useTranslations("common");
   const { shift, openModal } = useModal();
   const {
     control,
@@ -82,19 +84,19 @@ const ResetPasswordForm = ({
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
           <div className="flex flex-col gap-1">
             <div className="text-lg font-bold text-primary2">
-              Creat New Password
+              {t("create-new-password.title")}
             </div>
             <span className="text-sm leading-5 text-secondary/60">
-              Omkar, please choose a new password that you haven’t used before.
+              {t("create-new-password.note")}
             </span>
           </div>
           <div className="flex flex-col justify-start items-stretch">
             <AppInput
-              label="New Password"
+              label={t("create-new-password.new-password")}
               variant="outlined"
-              placeholder="Enter Password"
+              placeholder={t("create-new-password.enter-password")}
               {...register("newPassword", {
-                required: "This field is required",
+                required: t("validation.required"),
               })}
               onChange={(e) => {
                 const value = e.target.value;
@@ -106,18 +108,17 @@ const ResetPasswordForm = ({
               error={errors.newPassword?.message}
               hintMessage={
                 <span className="text-tiny text-blue mt-2">
-                  Min. 8 characters including letters, numbers and more than 1
-                  special character(e.g. !@#$)
+                  {t("validation.min-8-characters")}
                 </span>
               }
             />
             <AppInput
-              label="Password"
+              label={t("log-in.password-label")}
               variant="outlined"
-              placeholder="Re-enter Password"
+              placeholder={t("create-new-password.re-enter-password")}
               classNameRoot="mt-5"
               {...register("confirmPassword", {
-                required: "This field is required",
+                required: t("validation.required"),
               })}
               onChange={(e) => {
                 const value = e.target.value;
@@ -139,7 +140,7 @@ const ResetPasswordForm = ({
               type="submit"
               disabled={isLoading}
             >
-              Reset Password
+              {t("create-new-password.reset-password")}
             </AppButton>
           </div>
         </div>

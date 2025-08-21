@@ -1,6 +1,7 @@
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import AppRadio from "@/components/base/AppRadio";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export interface IFilterOption {
@@ -26,6 +27,7 @@ const FilterOptionByModal = ({
   container,
   propsState,
 }: IFilterOptionByModalProps) => {
+  const t = useTranslations("common");
   const {
     list,
     title,
@@ -35,7 +37,7 @@ const FilterOptionByModal = ({
     onConfirmHandler,
   } = propsState || {
     list: [],
-    title: "Sort By",
+    title: t("sort-by"),
     checked: "",
     defaultChecked: "",
   };
@@ -76,7 +78,7 @@ const FilterOptionByModal = ({
               color="tertiary"
               size="m"
             >
-              Cancel
+              {t("button.cancel")}
             </AppButton>
             <AppButton
               onClick={onConfirmHandler?.bind(null, checkedStash)}
@@ -85,7 +87,7 @@ const FilterOptionByModal = ({
               size="m"
               className="flex-1"
             >
-              Apply
+              {t("button.apply")}
             </AppButton>
           </div>
         </div>

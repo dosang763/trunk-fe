@@ -13,6 +13,7 @@ import { SORT_BY } from "@/constants/enum";
 import { sortByList } from "./helper";
 import { useMemo } from "react";
 import { contentActions } from "@/stores/content/contentSlice";
+import { useTranslations } from "next-intl";
 
 interface FilterLibraryProps {
   isChecked?: boolean;
@@ -38,7 +39,7 @@ const FilterLibrary = ({
 }: FilterLibraryProps) => {
   const dispatch = useAppDispatch();
   const { sortBy } = useAppSelector((state) => state.content);
-
+  const t = useTranslations("common");
   const sortName = useMemo(
     () => sortByList.find((i) => i.value === sortBy)?.label,
     [sortBy]
@@ -49,7 +50,7 @@ const FilterLibrary = ({
       modalSliceActions.addToQueue({
         type: "popup/filter-option-by",
         propsState: {
-          title: "Sort By",
+          title: t("sort-by"),
           list: sortByList,
           checked: sortBy,
           onCloseHandler: () => {
@@ -97,7 +98,7 @@ const FilterLibrary = ({
               className="w-[124px] transition-none"
               onClick={onHandleCancel}
             >
-              Cancel
+              {t("button.cancel")}
             </AppButton>
             <AppButton
               variant="contained"

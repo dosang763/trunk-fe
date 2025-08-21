@@ -13,6 +13,7 @@ import { authAsyncActions } from "@/stores/auth/authSlice";
 import AppInputPassword from "@/components/base/AppInputPassword";
 import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
+import { useTranslations } from "next-intl";
 
 type FormData = {
   email: string;
@@ -27,6 +28,8 @@ const defaultValues: FormData = {
 };
 
 export const RegisterForm = (): React.ReactElement => {
+  const t = useTranslations("common");
+
   const dispatch = useAppDispatch();
   const {
     control,
@@ -88,23 +91,23 @@ export const RegisterForm = (): React.ReactElement => {
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
           <div className="text-huge font-bold text-center dark:text-white">
-            Register with your SNS
+            {t("sign-up.title")}
           </div>
           <SocialLogin />
 
           <div className="flex flex-col justify-start items-stretch">
-            <AppDivider>Sing Up with email</AppDivider>
+            <AppDivider>{t("sign-up.sign-up-with-email")}</AppDivider>
             <AppInput
-              label="Email"
+              label={t("log-in.email-label")}
               variant="outlined"
-              placeholder="Enter your E-mail"
+              placeholder={t("log-in.email-placeholder")}
               required
               {...register("email", {
-                required: "This field is required",
+                required: t("validation.required"),
                 pattern: {
                   value:
                     /^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/,
-                  message: "Please enter a correct email address",
+                  message: t("validation.email-incorrect"),
                 },
               })}
               onChange={(e) => {
@@ -118,13 +121,13 @@ export const RegisterForm = (): React.ReactElement => {
               classNameRoot="mt-[10px]"
             />
             <AppInputPassword
-              label="Password"
+              label={t("log-in.password-label")}
               variant="outlined"
-              placeholder="Password"
+              placeholder={t("log-in.password-placeholder")}
               required
               className="mt-[8px]"
               {...register("password", {
-                required: "This field is required",
+                required: t("validation.required"),
               })}
               onChange={(e) => {
                 const value = e.target.value;
@@ -138,15 +141,15 @@ export const RegisterForm = (): React.ReactElement => {
               classNameLabel="mb-[0px]"
             />
             <AppInputPassword
-              label="Confirm Password"
+              label={t("manage-account.confirm-password")}
               variant="outlined"
-              placeholder="Password"
+              placeholder={t("log-in.password-placeholder")}
               required
               className="mt-[8px]"
               {...register("rePassword", {
-                required: "This field is required",
+                required: t("validation.required"),
                 validate: (value) =>
-                  value === passwordValue || "Passwords do not match",
+                  value === passwordValue || t("validation.password-not-match"),
               })}
               onChange={(e) => {
                 const value = e.target.value;
@@ -171,16 +174,16 @@ export const RegisterForm = (): React.ReactElement => {
               type="submit"
               disabled={isLoading}
             >
-              Create Account
+              {t("sign-up.create-account")}
             </AppButton>
             <div className="flex justify-center mt-5 mb-[15px]">
               <div className="text-secondary/60 font-bold text-sm leading-[130%] dark:text-neutral-gray8/60">
-                Are you a Member?
+                {t("sign-up.are-you-member")}
                 <div
                   className="ml-1 inline-block cursor-pointer select-none text-sm text-blue font-bold underline"
                   onClick={handleOpenLoginModal}
                 >
-                  Log In Now
+                  {t("log-in.log-in-now")}
                 </div>
               </div>
             </div>

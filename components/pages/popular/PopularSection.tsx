@@ -12,11 +12,13 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useState } from "react";
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();
+  const t = useTranslations("common");
   const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
@@ -43,8 +45,8 @@ const PopularSection = () => {
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
-        title="Popular"
-        description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+        title={t("popular.popular-title")}
+        description={t("daily.daily-calendar-description")}
         className="hidden sm:flex"
       />
       <GenreFilter

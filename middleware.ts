@@ -6,6 +6,13 @@ import { hasLocale } from "next-intl";
 const i18nMiddleware = createMiddleware(routing);
 
 export async function middleware(req: NextRequest) {
+  const url = req.nextUrl.clone();
+  const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
+  const basePathname = segments.join("/");
+  if (!hasLocale(routing.locales, localeUrl)) {
+    url.pathname = `/${routing.defaultLocale}/${basePathname}`;
+    return Response.redirect(url);
+  }
   const res = i18nMiddleware(req);
 
   if (res && !res.ok) {
@@ -17,11 +24,13 @@ export async function middleware(req: NextRequest) {
 }
 
 async function authMiddleware(req: NextRequest, res: NextResponse) {
-  const locale = req.cookies.get("NEXT_LOCALE")?.value || routing.defaultLocale;
+  // const locale = req.cookies.get("NEXT_LOCALE")?.value || routing.defaultLocale;
+  // const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
+  // const basePathname = `/${segments.join("/")}`;
   // Ensure that the incoming `locale` is valid
-  if (!hasLocale(routing.locales, locale)) {
-    return new NextResponse(null, { status: 404 });
-  }
+  // if (!hasLocale(routing.locales, locale)) {
+  //   return new NextResponse(null, { status: 404 });
+  // }
   return res;
 }
 

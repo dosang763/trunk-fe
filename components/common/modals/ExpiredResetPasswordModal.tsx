@@ -3,7 +3,7 @@ import Key24Icon from "@/public/icons/key24.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 
 export interface IExpiredResetPasswordModalProps {
   container: HTMLElement;

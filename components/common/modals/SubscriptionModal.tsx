@@ -4,7 +4,7 @@ import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect } from "react";
 import Skeleton from "../Skeleton";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";

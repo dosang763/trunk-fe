@@ -12,7 +12,7 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
 
 const CompletedSection = () => {

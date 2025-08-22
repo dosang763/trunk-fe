@@ -3,7 +3,7 @@ import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
 import AppLink from "@/components/base/AppLink";
 import { HEADER_NAV_LINKS } from "@/constants/links";
 import classNames from "classnames";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function MiddleHeader() {
   return (

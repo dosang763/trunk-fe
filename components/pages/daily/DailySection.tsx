@@ -6,7 +6,7 @@ import NoticeSection from "../../common/NoticeSection";
 import { EDAYS, SETTING_KEY } from "@/constants/enum";
 import useQueryUpdater from "@/hooks/useQueryUpdater";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { contentAsyncActions } from "@/stores/content/contentSlice";

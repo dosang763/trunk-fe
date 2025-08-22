@@ -6,7 +6,7 @@ import GoogleIcon from "@/public/icons/google.svg";
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 
 const Account = () => {

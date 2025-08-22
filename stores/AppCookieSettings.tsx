@@ -6,7 +6,7 @@ import AppButton from "@/components/base/AppButton";
 import classNames from "classnames";
 import useCookieSettings from "./cookie-settings/useCookieSettings";
 import { useCallback } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 const AppCookieSettings = () => {
   const {

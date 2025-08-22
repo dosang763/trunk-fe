@@ -10,7 +10,7 @@ import AppInputSearch from "@/components/base/AppInput/AppInputSearch";
 import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 const Search = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const [query, setQuery] = useState<string>("");

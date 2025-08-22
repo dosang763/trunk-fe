@@ -3,7 +3,7 @@
 import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 

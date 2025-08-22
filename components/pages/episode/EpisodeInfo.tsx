@@ -8,7 +8,7 @@ import Image from "next/image";
 import classNames from "classnames";
 import { useMemo } from "react";
 import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
 import { toastError } from "@/components/base/Toast";
 import { modalSliceActions } from "@/stores/modal/modalSlice";

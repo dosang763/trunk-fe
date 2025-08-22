@@ -109,3 +109,17 @@ export enum LEGAL_TYPE {
   PRIVACY_POLICY = "privacy_policy",
   COOKIE_POLICY = "cookie_policy",
 }
+export enum Locale {
+  EN = "en", // English
+  ZH_CN = "zh-CN", // 中文(简体)
+  ZH_TW = "zh-TW", // 中文(繁體)
+  ES_LA = "es-419", // Español(LA) - Latin America
+  ES_ES = "es-ES", // Español(ES) - Spain
+  IT = "it", // Italiano
+  PT = "pt", // Português
+  DE = "de", // Deutsch
+  FR = "fr", // Français
+  JA = "ja", // 日本語
+  TH = "th", // ภาษาไทย
+  KO = "ko", // 한국어
+}

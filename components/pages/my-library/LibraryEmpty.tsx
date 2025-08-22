@@ -1,7 +1,7 @@
 import AppButton from "@/components/base/AppButton";
 import classNames from "classnames";
 import TopBingedSeries from "./TopBingedSeries";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 
 interface LibraryEmptyProps {
   className?: string;

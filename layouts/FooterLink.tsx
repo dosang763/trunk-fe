@@ -3,7 +3,7 @@
 import { FOOTER_LINKS } from "@/constants/links";
 import useModal from "@/hooks/useModal";
 import classNames from "classnames";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 const FooterLink = () => {
   const { openModal } = useModal();

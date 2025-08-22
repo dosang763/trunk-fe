@@ -3,7 +3,7 @@
 import classNames from "classnames";
 import ItemCard, { ItemCardProps } from "./ItemCard";
 import AppCheckbox from "../base/AppCheckbox";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 type ItemCardSelectProps = ItemCardProps & {
   isEdit?: boolean;

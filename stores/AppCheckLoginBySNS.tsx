@@ -39,17 +39,9 @@ const AppCheckLoginBySNS = () => {
   );
 
   useEffect(() => {
-    const message = searchParams.get("message");
     const access_token = searchParams.get("token");
     const social = searchParams.get("social");
-
-    if (!social || message) {
-      setTimeout(() => {
-        window.close();
-      });
-      return;
-    }
-    if (!access_token) return;
+    if (!access_token || !social) return;
 
     handleSetAuth(access_token);
   }, [handleSetAuth, searchParams]);

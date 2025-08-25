@@ -4,7 +4,6 @@ import FacebookLoginIcon from "@/public/icons/facebook.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
 
 interface Props {
   title?: string;
@@ -15,7 +14,7 @@ const SocialLogin = ({ title, isSyncSNS }: Props) => {
   // const {
   //   myProfile: { userProfile },
   // } = useAppSelector((state) => state.profile);
-  const dispatch = useAppDispatch();
+
   const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
   const listLoginSNS = [
     {

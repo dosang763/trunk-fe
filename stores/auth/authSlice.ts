@@ -81,6 +81,7 @@ const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
   action
 ) => {
   state.token = action.payload;
+  state.isAuth = !!action.payload;
 };
 const _setRefreshToken: CaseReducer<
   TAuthState,

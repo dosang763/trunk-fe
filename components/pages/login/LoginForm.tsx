@@ -21,7 +21,6 @@ import {
 import { IContent } from "@/services/content/types/Content.type";
 import { useTranslations } from "next-intl";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-import { useRouter, useSearchParams } from "next/navigation";
 
 type FormData = {
   email: string;
@@ -41,9 +40,6 @@ export interface ILoginFormProps {
 
 const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const t = useTranslations("common");
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
   const dispatch = useAppDispatch();
   const {
     control,
@@ -63,7 +59,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
   const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
-  const channelLogin = new BroadcastChannel("login_success");
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
@@ -105,7 +100,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       setIsLoading(false);
     }
   };
-
   const handleOpenSignUpModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     dispatch(
@@ -114,7 +108,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       })
     );
   };
-
   const handleOpenForgotPasswordModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     dispatch(
@@ -123,39 +116,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       })
     );
   };
-
   useEffect(() => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
-
-  const handleSetAuth = useCallback(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.isAuth, "true");
-    dispatch(authActions.setToken("true"));
-
-    setTimeout(() => {
-      channelLogin.postMessage("Login success!");
-      window.close();
-    });
-  }, []);
-
-  useEffect(() => {
-    const token = searchParams.get("token");
-    const error = searchParams.get("error");
-    const message = searchParams.get("message");
-
-    if (error && message) {
-      localStorage.setItem(LOCAL_STORAGE_KEYS.error, JSON.stringify(error));
-      localStorage.setItem(LOCAL_STORAGE_KEYS.message, JSON.stringify(message));
-      setTimeout(() => {
-        window.close();
-      });
-      return;
-    }
-    if (token) {
-      handleSetAuth();
-      return;
-    }
-  }, [searchParams]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

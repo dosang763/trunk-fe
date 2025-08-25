@@ -31,32 +31,6 @@ export const DAYList: { value: EDAYS; label: string }[] = [
 export const TIMER_SKELETON = 200;
 
 export const defaultLocale = routing.defaultLocale;
-export const languageList: (IFilterOption & {
-  currency: string;
-})[] = [
-  {
-    id: 1,
-    label: "English",
-    value: "en",
-    name: "language",
-    currency: "USD",
-  },
-  {
-    id: 2,
-    label: "Korean",
-    value: "kr",
-    name: "language",
-    currency: "KRW",
-  },
-  {
-    id: 3,
-    label: "日本語",
-    value: "日本語",
-    name: "language",
-    currency: "USD",
-  },
-];
-
 export const ContentRecentlyWatched = [
   {
     id: 2,

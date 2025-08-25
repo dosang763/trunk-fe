@@ -3,6 +3,7 @@ import Search24Icon from "@/public/icons/search24.svg";
 import AppInput from ".";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import useDebounce from "@/hooks/useDebounce";
+import { useTranslations } from "next-intl";
 
 interface IAppInputSearchProps {
   debounceDelay?: number;
@@ -17,7 +18,7 @@ const AppInputSearch = ({
   const [query, setQuery] = useState<string>("");
   const debouncedQuery = useDebounce(query, debounceDelay);
   const isFirstRun = useRef(!searchOnMount);
-
+  const t = useTranslations("common");
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     const trimmedValue = newValue.trimStart();
@@ -36,7 +37,7 @@ const AppInputSearch = ({
       type="text"
       variant="outlined"
       renderPrefixInput={<Search24Icon />}
-      placeholder="Search for Title"
+      placeholder={t("search.search-placeholder")}
       className=""
       classNameRoot="max-w-[500px] w-full bg-tertiary/8"
       onChange={handleInputChange}

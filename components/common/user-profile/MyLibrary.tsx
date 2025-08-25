@@ -1,6 +1,6 @@
 import LibraryIcon from "@/public/icons/icon-library.svg";
 import MenuItem, { MenuItemProps } from "./MenuItem";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
 

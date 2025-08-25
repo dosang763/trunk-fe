@@ -12,9 +12,9 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();

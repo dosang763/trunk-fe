@@ -5,7 +5,7 @@
 // import InstagramLogo from "@repo/assets/icons/InstagramLogo.svg";
 // import Close3Icon from "@repo/assets/icons/Close3.svg";
 
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useState } from "react";
 import SwitchLocale from "./SwitchLocaleOld";
 import { useTranslations } from "next-intl";

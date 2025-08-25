@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import NoticeSection from "../../common/NoticeSection";
 import ItemCard from "@/components/common/ItemCard";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";

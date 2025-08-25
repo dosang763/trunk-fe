@@ -3,7 +3,7 @@ import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
 interface EpisodeDetailHeaderProps {

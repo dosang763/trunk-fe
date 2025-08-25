@@ -2,7 +2,7 @@ import ChevronRight18 from "@/public/icons/chevron-right18.svg";
 
 import DisplayEmptyItems from "../../../common/DisplayEmptyItems";
 import DisplayItem, { IDataRecentlyItem } from "./DisplayItem";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 interface IComicsListHome {
   title: string;

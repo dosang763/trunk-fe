@@ -69,6 +69,7 @@ const SubmitForm = () => {
                   label: i.title,
                 }))}
                 className="w-full"
+                placeHolder={t("qa.select-category")}
                 error={error?.message}
                 value={value}
                 onChange={onChange}

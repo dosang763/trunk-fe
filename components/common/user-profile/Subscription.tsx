@@ -6,7 +6,7 @@ import useAuth from "@/hooks/useAuth";
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
 const Subscription = () => {

@@ -11,7 +11,7 @@ import { IEpisode } from "@/services/content/types/Episode.type";
 import { sortedImageUrl } from "@/utils/utils";
 import classNames from "classnames";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import React, { useMemo } from "react";
 import { useTranslations } from "next-intl";
 

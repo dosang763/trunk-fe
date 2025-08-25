@@ -10,7 +10,7 @@ import AppInputSearch from "@/components/base/AppInput/AppInputSearch";
 import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
 const Search = () => {

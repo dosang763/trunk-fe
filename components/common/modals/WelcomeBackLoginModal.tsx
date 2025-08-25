@@ -3,7 +3,7 @@ import EmailIcon from "@/public/icons/email.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import SocialLogin from "@/components/pages/login/SocialLogin";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import useAuth from "@/hooks/useAuth";
 import { useCallback } from "react";
 import useModal from "@/hooks/useModal";

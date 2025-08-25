@@ -1,9 +1,9 @@
 import { PAYMENT_TYPE } from "@/constants/enum";
+import { useRouter } from "@/i18n/routing";
 import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
 import { contentActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
 const useContent = () => {

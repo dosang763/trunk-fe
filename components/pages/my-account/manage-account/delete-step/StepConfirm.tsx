@@ -6,7 +6,7 @@ import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { authActions } from "@/stores/auth/authSlice";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import useManageAccount from "../../hooks/useManageAccount";
 import { AuthService } from "@/stores/auth/AuthService";
 import { toastError } from "@/components/base/Toast";

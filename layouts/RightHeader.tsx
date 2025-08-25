@@ -4,7 +4,7 @@ import Star1Icon from "@/public/icons/star-1.svg";
 import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import AppButton from "@/components/base/AppButton";
 import LoginLogout from "@/components/common/user-profile/LoginLogout";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function RightHeader() {
   return (

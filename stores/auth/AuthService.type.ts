@@ -4,6 +4,7 @@ import { IData, IDataWithPage, IResponseData } from "@/services/type";
 export interface IReqLogin {
   email: string;
   password: string;
+  ref?: string;
 }
 
 export interface IReqRegister {

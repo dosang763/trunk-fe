@@ -33,12 +33,19 @@ const useAuth = () => {
     },
     [dispatch, loginInfo]
   );
+  const setToken = useCallback(
+    (token: string) => {
+      dispatch(authActions.setToken(token));
+    },
+    [dispatch]
+  );
   return {
     ...authState,
     mySubscriptionPlan,
     getProfile,
     getPeriodSubscription,
     setLoginInfo,
+    setToken,
   };
 };
 

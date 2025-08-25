@@ -5,12 +5,12 @@ import AppCheckbox from "@/components/base/AppCheckbox";
 import AppInput from "@/components/base/AppInput";
 import AppInputPassword from "@/components/base/AppInputPassword";
 import classNames from "classnames";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { TermsAgreement } from "./TermsAgreement";
 import SocialLogin from "./SocialLogin";
 import AppDivider from "@/components/base/AppDivider";
 import { useForm, useWatch } from "react-hook-form";
-import { authAsyncActions } from "@/stores/auth/authSlice";
+import { authActions, authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { IErrorResponse } from "@/services/type";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
@@ -20,6 +20,7 @@ import {
 } from "@/stores/content/contentWatchedSlice";
 import { IContent } from "@/services/content/types/Content.type";
 import { useTranslations } from "next-intl";
+import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 
 type FormData = {
   email: string;
@@ -39,7 +40,6 @@ export interface ILoginFormProps {
 
 const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const t = useTranslations("common");
-
   const dispatch = useAppDispatch();
   const {
     control,
@@ -58,6 +58,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
@@ -76,7 +77,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const actionSubmit = async (data: FormData) => {
     try {
       setIsLoading(true);
-      await dispatch(authAsyncActions.login(data)).unwrap();
+      const loginData = {
+        ...data,
+        ...(refStorage && { ref: refStorage }),
+      };
+      await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
       dispatch(authAsyncActions.getUserInfo({ email: data.email }));
       //Update contentWatched
@@ -95,7 +100,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       setIsLoading(false);
     }
   };
-
   const handleOpenSignUpModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     dispatch(
@@ -104,7 +108,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       })
     );
   };
-
   const handleOpenForgotPasswordModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     dispatch(
@@ -113,7 +116,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       })
     );
   };
-
   useEffect(() => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);

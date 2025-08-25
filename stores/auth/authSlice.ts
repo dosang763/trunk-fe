@@ -81,6 +81,7 @@ const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
   action
 ) => {
   state.token = action.payload;
+  state.isAuth = !!action.payload;
 };
 const _setRefreshToken: CaseReducer<
   TAuthState,
@@ -263,6 +264,33 @@ const updateProfile = createAsyncThunk(
   }
 );
 
+const loginWithGoogle = createAsyncThunk(
+  "auth/loginWithGoogle",
+  async (options: { token: string; email?: string }, { rejectWithValue }) => {
+    try {
+      const { token, email } = options;
+
+      // Set token vào axios headers
+      axiosInstance.defaults.headers.common[
+        "Authorization"
+      ] = `Bearer ${token}`;
+
+      // Lưu token vào storage (chỉ access token, không có refresh token)
+      accessTokenStorage.set(token);
+
+      // Set cookie
+      await setCookieToServer(KEY_STORAGE.SESSION, token);
+
+      return { access_token: token, email };
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -305,6 +333,27 @@ const authSlice = createSlice({
         state.token = undefined;
         state.refreshToken = undefined;
       });
+
+    builder
+      .addCase(loginWithGoogle.pending, () => {})
+      .addCase(loginWithGoogle.fulfilled, (state, action) => {
+        const { access_token, email } = action.payload || {};
+        state.token = access_token;
+        state.refreshToken = undefined; // Google login không có refresh token
+        state.isAuth = !!access_token;
+
+        state.loginInfo = {
+          method: "email",
+          email: email || "",
+          showSignBackInModal: false,
+        };
+      })
+      .addCase(loginWithGoogle.rejected, (state) => {
+        state.token = undefined;
+        state.refreshToken = undefined;
+        state.isAuth = false;
+      });
+
     builder
       .addCase(register.pending, () => {})
       .addCase(register.fulfilled, () => {
@@ -337,6 +386,7 @@ const { reducer, actions } = authSlice;
 export const authActions = actions;
 export const authAsyncActions = {
   login,
+  loginWithGoogle,
   register,
   resendForgotPassword,
   getUserInfo,

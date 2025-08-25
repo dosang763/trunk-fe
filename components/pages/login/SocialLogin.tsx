@@ -3,18 +3,19 @@ import AppleLoginIcon from "@/public/icons/apple.svg";
 import FacebookLoginIcon from "@/public/icons/facebook.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
+import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 
 interface Props {
   title?: string;
   isSyncSNS?: boolean;
 }
 
-const SocialLogin = ({ title }: Props) => {
+const SocialLogin = ({ title, isSyncSNS }: Props) => {
   // const {
   //   myProfile: { userProfile },
   // } = useAppSelector((state) => state.profile);
-  // const dispatch = useAppDispatch();
-  // const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
+
+  const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
   const listLoginSNS = [
     {
       url: "/google",
@@ -54,28 +55,21 @@ const SocialLogin = ({ title }: Props) => {
     // },
   ];
 
-  const handleLoginWithSNS = useCallback((url: string) => {
-    console.log(url);
-    // is Closing
-    // const left = window.innerWidth / 2 - 250;
-    // const top = window.innerHeight / 2 - 250;
-    // if (!isSyncSNS)
-    //   window.open(
-    //     `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${refStorage ? refStorage : ""}`,
-    //     "",
-    //     `width=500,height=500,top=${top},left=${left}`
-    //   );
-    // else {
-    //   window.open(
-    //     `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${
-    //       refStorage ? refStorage : ""
-    //     }&uuid=${userProfile?.userToomics?.relationUuid}`,
-    //     "",
-    //     `width=500,height=500,top=${top},left=${left}`
-    //   );
-    //   dispatch(modalSliceActions.shiftFromQueue());
-    // }
-  }, []);
+  const handleLoginWithSNS = useCallback(
+    (url: string) => {
+      const left = window.innerWidth / 2 - 250;
+      const top = window.innerHeight / 2 - 250;
+
+      window.open(
+        `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${
+          refStorage ? refStorage : ""
+        }`,
+        "",
+        `width=500,height=500,top=${top},left=${left}`
+      );
+    },
+    [refStorage]
+  );
 
   return (
     <div>

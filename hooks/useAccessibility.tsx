@@ -1,4 +1,3 @@
-import { languageList } from "@/constants/const";
 import { ThemeMode } from "@/constants/enum";
 import { usePathname } from "@/i18n/routing";
 import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
@@ -7,6 +6,8 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { themeLocalStorage } from "@/stores/storageManager";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect } from "react";
+import locales from "@/locales.json";
+import { IFilterOption } from "@/components/common/modals/FilterOptionByModal";
 
 const useAccessibility = () => {
   const pathname = usePathname();
@@ -16,9 +17,9 @@ const useAccessibility = () => {
   const t = useTranslations("common");
   // console.log(accessibilityState);
 
-  const languageName = languageList.find((i) => i.value === localeI18n)?.label;
-  const languageCurrency = languageList
-    .find((i) => i.value === localeI18n)
+  const languageName = locales.find((i) => i.code === localeI18n)?.label;
+  const languageCurrency = locales
+    .find((i) => i.code === localeI18n)
     ?.currency?.toUpperCase();
 
   // Function to get browser's color scheme preference
@@ -59,7 +60,11 @@ const useAccessibility = () => {
         type: "popup/filter-option-by",
         propsState: {
           title: t("sort-by"),
-          list: languageList,
+          list: locales.map((i, index) => ({
+            id: index,
+            value: i.code,
+            label: i.label,
+          })) as IFilterOption[],
           checked: localeI18n,
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());

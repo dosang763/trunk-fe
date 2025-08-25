@@ -6,7 +6,7 @@ const AppTrackingAccessPage = () => {
   useEffect(() => {
     const tracking = async () => {
       await AuthService.trackingAccessPage({
-        language: "en",
+        language: "EN",
       });
     };
     tracking();

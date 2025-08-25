@@ -9,12 +9,13 @@ import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 const NewRelease = () => {
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
   const { getReadTime } = UseRecentlyContentRead();
-
+  const t = useTranslations("common");
   const content = useMemo(
     () => contentClassification?.[0]?.contents || [],
     [contentClassification]
@@ -32,7 +33,7 @@ const NewRelease = () => {
 
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
-      <DisplayCardListWrapper title="A new release is here! Check it out!">
+      <DisplayCardListWrapper title={t("home.new_release")}>
         <Skeleton
           loading={false}
           items={

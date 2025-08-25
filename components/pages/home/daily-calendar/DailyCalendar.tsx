@@ -14,6 +14,7 @@ import {
 import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { useTranslations } from "next-intl";
 
 const DailyCalendar = () => {
   const dispatch = useAppDispatch();
@@ -21,6 +22,7 @@ const DailyCalendar = () => {
     (state) => state.content
   );
   const { getReadTime } = UseRecentlyContentRead();
+  const t = useTranslations("common");
   const contents = useMemo<IDataCardItem[]>(
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
@@ -48,7 +50,7 @@ const DailyCalendar = () => {
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
       <DisplayCardListWrapper
-        title="Daily Calendar"
+        title={t("home.daily_calendar")}
         renderButtonRight={() => (
           <DayFilter
             selectedDay={dayFilter}

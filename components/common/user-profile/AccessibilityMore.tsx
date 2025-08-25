@@ -7,6 +7,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
 import useAccessibility from "@/hooks/useAccessibility";
 import { ThemeMode } from "@/constants/enum";
+import { useTranslations } from "next-intl";
 
 const themeList: IFilterOption[] = [
   {
@@ -30,10 +31,11 @@ const themeList: IFilterOption[] = [
 ];
 
 const AccessibilityMore = () => {
+  const t = useTranslations("common");
+
   const dispatch = useAppDispatch();
   const { setIsExpandQuickPanel, setThemeMode } = useAccessibility();
   const accessibilityState = useAppSelector((state) => state.accessibility);
-
   const onHandleClickTheme = () => {
     setIsExpandQuickPanel();
     dispatch(
@@ -41,7 +43,10 @@ const AccessibilityMore = () => {
         type: "popup/filter-option-by",
         propsState: {
           title: "Theme",
-          list: themeList,
+          list: themeList.map((s) => ({
+            ...s,
+            label: t(`theme.${s.value}`),
+          })),
           defaultChecked: accessibilityState.theme,
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());
@@ -59,11 +64,11 @@ const AccessibilityMore = () => {
   return (
     <div className="flex flex-col gap-2.5 mb-5">
       <MenuItem
-        title="Notifications"
+        title={t("my-profile.notification")}
         icon={<Bell24Icon className="dark:text-white" />}
       />
       <MenuItem
-        title="Theme"
+        title={t("my-profile.theme")}
         icon={<Moon24Icon className="dark:text-white" />}
         onHandleClick={onHandleClickTheme}
       />

@@ -8,9 +8,11 @@ import { SETTING_KEY } from "@/constants/enum";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 const BestCompletedSeries = () => {
   const dispatch = useAppDispatch();
+  const t = useTranslations("common");
   const { contentCompletedPreview } = useAppSelector((state) => state.content);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ const BestCompletedSeries = () => {
 
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
-      <DisplayCardListWrapper title="Best Completed Series">
+      <DisplayCardListWrapper title={t("home.best_completed_series")}>
         <Skeleton
           loading={false}
           items={

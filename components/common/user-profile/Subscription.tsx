@@ -7,8 +7,10 @@ import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
 import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 const Subscription = () => {
+  const t = useTranslations("common");
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
   const { setIsExpandQuickPanel } = useAccessibility();
@@ -29,7 +31,7 @@ const Subscription = () => {
         {mySubscriptionPlan ? (
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <span className="text-sm leading-5 font-medium dark:text-white">
-              My Subscription:
+              {t("my-profile.my-subscription")}:
             </span>
             <span
               className="text-base leading-[22px] font-bold cursor-pointer dark:text-white"
@@ -41,10 +43,10 @@ const Subscription = () => {
         ) : (
           <div>
             <div className="text-base leading-[22px] font-bold dark:text-white">
-              No subscription in use.
+              {t("my-profile.no-subscribe")}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
-              Activate subscription
+              {t("my-profile.no-subscribe-note")}
             </div>
           </div>
         )}
@@ -62,11 +64,11 @@ const Subscription = () => {
             height={PickYourPlan.height}
           />
           <div className="font-medium text-tiny leading-[110%]">
-            Subscribe now to binge to your heart’s content.
+            {t("my-profile.pick-plan-note")}
           </div>
         </div>
         <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
-          SUBSCRIBE
+          {t("menu-header.subscribe")}
         </AppButton>
       </div>
     </div>

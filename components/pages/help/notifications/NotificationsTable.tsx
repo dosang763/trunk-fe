@@ -1,12 +1,14 @@
 import AppPagination from "@/components/common/AppPagination";
 import useNotifications from "@/stores/notifications/useNotifications";
 import { getTimeAgo } from "@/utils/utils";
+import { useTranslations } from "next-intl";
 
 const NotificationsTable = ({
   setIsViewDetail,
 }: {
   setIsViewDetail: React.Dispatch<React.SetStateAction<number | undefined>>;
 }) => {
+  const t = useTranslations("common");
   const {
     notificationSystemList,
     notificationSystemFilter,
@@ -24,7 +26,7 @@ const NotificationsTable = ({
           >
             <div className="flex-1 font-medium text-base">{i.title}</div>
             <div className="text-tiny leading-[130%] text-secondary/60 font-medium">
-              {getTimeAgo(i.updatedAt)}, Updated
+              {getTimeAgo(i.updatedAt)}, {t("notifications.updated-at")}
             </div>
           </div>
         ))}

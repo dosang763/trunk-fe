@@ -13,9 +13,11 @@ import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
 import useSubscription from "@/hooks/useSubscription";
 import classNames from "classnames";
 import { useLayoutEffect } from "react";
+import { useTranslations } from "next-intl";
 
 const Subscription = () => {
   const { subscriptionPlansData, getAllSubscription } = useSubscription();
+  const t = useTranslations("common");
   const list = subscriptionPlansData
     .sort((a, b) => a.durationDays - b.durationDays)
     .map((i) => ({
@@ -65,7 +67,7 @@ const Subscription = () => {
               className="hidden md:block"
             />
             <h2 className="max-sm:text-lg font-bold text-center">
-              Subscribe now to binge to your heart’s content.
+              {t("subscription.note")}
             </h2>
           </div>
         </div>
@@ -79,10 +81,10 @@ const Subscription = () => {
             )}
           >
             <div className="text-[24px] sm:text-[40px] leading-[28px] sm:leading-[34px] font-extrabold">
-              VIP Subscription
+              {t("subscription.title")}
             </div>
             <span className="text-tiny leading-[130%] sm:text-sm sm:leading-5 font-medium text-neutral-gray8/60">
-              Read faster. Unlock more. Boost your story time.
+              {t("subscription.note1")}
             </span>
           </div>
           <div
@@ -106,37 +108,28 @@ const Subscription = () => {
             <div className="bg-tertiary/8 text-white/40 p-[30px] rounded-[20px]">
               <ul className="list-disc list-inside">
                 <li className="flex items-start gap-2 text-sm leading-5">
-                  <span className="text-white/40">•</span>The payment
-                  transaction date may vary by up to one day from the billing
-                  date, depending on your device’s time zone settings.
-                </li>
-                <li className="flex items-start gap-2 text-sm leading-5">
-                  <span className="text-white/40">•</span>If your payment cannot
-                  be processed, your ‘Booster Pass’ may be temporarily placed on
-                  hold. Please check and update your payment information if
-                  needed.
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note2")}
                 </li>
                 <li className="flex items-start gap-2 text-sm leading-5">
                   <span className="text-white/40">•</span>
-                  While on hold, the system will continue to attempt payment for
-                  up to 7 days. If the payment is still unsuccessful after 7
-                  days, your subscription will be cancelled.
+                  {t("subscription.note3")}
                 </li>
-                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
-                  <span className="text-white/40">•</span>If you request a
-                  cancellation on the billing date, it will take effect from the
-                  next billing cycle, and no further charges will be made.
-                </li>
-                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
-                  <span className="text-white/40">•</span>If your ‘Booster Pass’
-                  is currently in the cancellation process, you can click
-                  ‘Resume’ before the next billing cycle begins to keep your
-                  membership active.
+                <li className="flex items-start gap-2 text-sm leading-5">
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note4")}
                 </li>
                 <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
                   <span className="text-white/40">•</span>
-                  Please note that purchased coins can only be used in the
-                  English (US) version of the platform.
+                  {t("subscription.note5")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note6")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note7")}
                 </li>
               </ul>
             </div>

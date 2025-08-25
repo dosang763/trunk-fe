@@ -14,14 +14,16 @@ import {
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const CompletedSection = () => {
+  const t = useTranslations("common");
+
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
   const { getReadTime } = UseRecentlyContentRead();
-
   const content = useMemo(
     () => contentClassification?.[0]?.contents || [],
     [contentClassification]
@@ -45,8 +47,8 @@ const CompletedSection = () => {
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
-        title="Completed"
-        description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+        title={t("completed.completed-title")}
+        description={t("daily.daily-calendar-description")}
         className="hidden sm:flex"
       />
       <GenreFilter

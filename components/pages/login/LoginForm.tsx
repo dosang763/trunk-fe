@@ -19,6 +19,7 @@ import {
   IContentWatched,
 } from "@/stores/content/contentWatchedSlice";
 import { IContent } from "@/services/content/types/Content.type";
+import { useTranslations } from "next-intl";
 
 type FormData = {
   email: string;
@@ -37,6 +38,8 @@ export interface ILoginFormProps {
 }
 
 const LoginForm = (props: ILoginFormProps): React.ReactElement => {
+  const t = useTranslations("common");
+
   const dispatch = useAppDispatch();
   const {
     control,
@@ -125,21 +128,21 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
           <div className="text-huge font-bold text-center dark:text-white">
-            Log In
+            {t("log-in.log-in")}
           </div>
 
           <SocialLogin />
           <div className="flex flex-col justify-start items-stretch">
-            <AppDivider>Log in with your email</AppDivider>
+            <AppDivider>{t("log-in.login-with-email")}</AppDivider>
             <AppInput
-              label="Email"
+              label={t("log-in.email-label")}
               variant="outlined"
-              placeholder="Enter your Email"
+              placeholder={t("log-in.email-placeholder")}
               required
               autoFocus
               autoComplete="email"
               {...register("email", {
-                required: "This field is required",
+                required: t("validation.required"),
                 pattern: {
                   value:
                     /^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/,
@@ -156,14 +159,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               error={errors.email?.message}
             />
             <AppInputPassword
-              label="Password"
+              label={t("log-in.password-label")}
               variant="outlined"
-              placeholder="Password"
+              placeholder={t("log-in.password-placeholder")}
               required
               autoComplete="password"
               classNameRoot="mt-5"
               {...register("password", {
-                required: "This field is required",
+                required: t("validation.required"),
               })}
               onChange={(e) => {
                 const value = e.target.value;
@@ -176,7 +179,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             />
 
             <AppCheckbox className="mt-5 dark:text-white" size="l">
-              Keep me logged in
+              {t("log-in.keep-me-logged-in")}
             </AppCheckbox>
 
             {errorSignIn && (
@@ -191,23 +194,23 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               type="submit"
               disabled={isLoading}
             >
-              Log in now
+              {t("log-in.log-in-now")}
             </AppButton>
             <div className="flex justify-between mt-5 mb-[15px]">
               <div className="text-secondary/60 dark:text-neutral-gray8/60 text-sm leading-5 ">
-                Not a member yet?
+                {t("log-in.not-remember")}
                 <div
                   className="ml-1 inline-block cursor-pointer select-none text-sm text-blue font-bold underline"
                   onClick={handleOpenSignUpModal}
                 >
-                  Sign Up
+                  {t("log-in.sign-up")}
                 </div>
               </div>
               <div
                 className="cursor-pointer select-none text-tiny text-blue font-bold underline"
                 onClick={handleOpenForgotPasswordModal}
               >
-                Forgot Password?
+                {t("log-in.forgot-password")}
               </div>
             </div>
             <TermsAgreement />

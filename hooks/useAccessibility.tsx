@@ -5,7 +5,7 @@ import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice"
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { themeLocalStorage } from "@/stores/storageManager";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect } from "react";
 
 const useAccessibility = () => {
@@ -13,6 +13,7 @@ const useAccessibility = () => {
   const localeI18n = useLocale();
   const dispatch = useAppDispatch();
   const accessibilityState = useAppSelector((state) => state.accessibility);
+  const t = useTranslations("common");
   // console.log(accessibilityState);
 
   const languageName = languageList.find((i) => i.value === localeI18n)?.label;
@@ -57,7 +58,7 @@ const useAccessibility = () => {
       modalSliceActions.addToQueue({
         type: "popup/filter-option-by",
         propsState: {
-          title: "Sort By",
+          title: t("sort-by"),
           list: languageList,
           checked: localeI18n,
           onCloseHandler: () => {

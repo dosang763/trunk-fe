@@ -7,12 +7,14 @@ import { useState } from "react";
 import AppToggle from "@/components/base/AppToggle";
 import useCookieSettings from "@/stores/cookie-settings/useCookieSettings";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface ICookieSettingsModalProps {
   container: HTMLElement;
 }
 
 const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
+  const t = useTranslations("common");
   const { shift } = useModal();
   const {
     isAnalyticalCookies,
@@ -51,7 +53,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
     >
       <div className="flex flex-col text-center w-full">
         <h2 className="leading-[130%] font-bold dark:text-white">
-          Cookie Settings
+          {t("cookie-settings-modal.title")}
         </h2>
         <div className="flex flex-col items-start gap-2.5 mt-[15px]">
           <div className="w-full py-2.5 border-b border-secondary/18">
@@ -68,12 +70,12 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
                     )}
                   />
                   <span className="font-medium text-base text-primary2">
-                    Necessary Cookies
+                    {t("cookie-settings-modal.necessary-cookies")}
                   </span>
                 </span>
               </div>
               <span className="text-primary font-bold text-sm">
-                Always Active
+                {t("cookie-settings-modal.always-active")}
               </span>
             </button>
             <div
@@ -90,12 +92,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
               )}
             >
               <div className="text-tiny  leading-[130%] text-left font-medium text-secondary/60 whitespace-pre-line mt-[5px]">
-                Necessary cookies are required to operate our site or allow you
-                to access the content and services requested. This type of
-                cookie cannot be disabled, as this would compromise the
-                functioning of our site or the use of its contents and services.
-                If you do not wish to install this type of cookie on your
-                device, you are advised not to use our site.
+                {t("cookie-settings-modal.necessary-cookies-note")}
               </div>
             </div>
           </div>
@@ -113,7 +110,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
                     )}
                   />
                   <span className="font-medium text-base text-primary2">
-                    Analytical cookies
+                    {t("cookie-settings-modal.analytical-cookies")}
                   </span>
                 </span>
               </div>
@@ -136,10 +133,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
               )}
             >
               <div className="text-tiny  leading-[130%] text-left font-medium text-secondary/60 whitespace-pre-line mt-[5px]">
-                Analytical cookies are used to understand how visitors interact
-                with the website. These cookies help provide information on
-                metrics the number of visitors, bounce rate, traffic, source,
-                etc.
+                {t("cookie-settings-modal.analytical-cookies-note")}
               </div>
             </div>
           </div>
@@ -157,7 +151,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
                     )}
                   />
                   <span className="font-medium text-base text-primary2">
-                    Functional cookies
+                    {t("cookie-settings-modal.functional-cookies")}
                   </span>
                 </span>
               </div>
@@ -180,9 +174,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
               )}
             >
               <div className="text-tiny  leading-[130%] text-left font-medium text-secondary/60 whitespace-pre-line mt-[5px]">
-                Functional cookies help to perform certain functionalities like
-                sharing the content of the website on social media platforms,
-                collect feedback, and other third-party features.
+                {t("cookie-settings-modal.functional-cookies-note")}
               </div>
             </div>
           </div>
@@ -195,7 +187,7 @@ const CookieSettingsModal = ({ container }: ICookieSettingsModalProps) => {
         className="mx-auto w-full mt-14"
         onClick={onHandleSubmit}
       >
-        Confirm My Choices
+        {t("cookie-settings-modal.confirm-my-choices")}
       </AppButton>
     </AppModal>
   );

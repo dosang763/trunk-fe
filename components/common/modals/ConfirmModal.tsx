@@ -1,5 +1,6 @@
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
+import { useTranslations } from "next-intl";
 
 export interface IConfirmModalProps {
   container: HTMLElement;
@@ -14,11 +15,12 @@ export interface IConfirmModalProps {
 }
 
 const ConfirmModal = ({ container, propsState }: IConfirmModalProps) => {
+  const t = useTranslations("common");
   const {
     title = "Title...",
     description = "...",
-    cancelText = "Cancel",
-    confirmText = "Confirm",
+    cancelText = t("button.cancel"),
+    confirmText = t("button.confirm"),
     onCloseHandler,
     onConfirmHandler,
   } = propsState || {};

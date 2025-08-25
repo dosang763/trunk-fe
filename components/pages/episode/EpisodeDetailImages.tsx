@@ -13,6 +13,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
 import React, { useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -26,6 +27,7 @@ const EpisodeDetailImages = ({
   setIsHiddenHeaderFooter,
 }: EpisodeDetailImagesProps) => {
   const router = useRouter();
+  const t = useTranslations("common");
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
 
   console.log(episodeDetail);
@@ -137,7 +139,7 @@ const EpisodeDetailImages = ({
                         "text-primary2/60": isBGWhite,
                       })}
                     >
-                      Episode{" "}
+                      {t("episode.episode")}{" "}
                       {episodeNext?.episodeNumber || episodeNext?.episodeString}
                     </div>
                   </div>
@@ -162,7 +164,7 @@ const EpisodeDetailImages = ({
                 "text-white": !isBGWhite,
               })}
             >
-              This SmileToon webtoon is protected by copyright law.
+              {t("episode.webtoon-protected-by-copyright-law")}
             </div>
             <div
               className={classNames(
@@ -173,9 +175,7 @@ const EpisodeDetailImages = ({
                 }
               )}
             >
-              Any unauthorized use, reproduction, or distribution is strictly
-              prohibited and may result in legal consequences under the
-              applicable copyright and intellectual property laws.
+              {t("episode.note-1")}
             </div>
             <LogoIcon
               className={classNames(

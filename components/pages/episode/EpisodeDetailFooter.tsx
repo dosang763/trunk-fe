@@ -4,6 +4,7 @@ import MenuListIcon from "@/public/icons/menu-list.svg";
 import AppButton from "@/components/base/AppButton";
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 
 interface EpisodeDetailFooterProps {
   isHiddenHeaderFooter: boolean;
@@ -12,7 +13,7 @@ const EpisodeDetailFooter = ({
   isHiddenHeaderFooter,
 }: EpisodeDetailFooterProps) => {
   const { onHandleBackList, onHandleNext, onHandlePrev } = useContent();
-
+  const t = useTranslations("common");
   return (
     <div
       className={classNames(
@@ -28,7 +29,7 @@ const EpisodeDetailFooter = ({
         onClick={onHandlePrev}
       >
         <NextSliderIcon className="rotate-180" />
-        <span className="hidden lg:block">Previous</span>
+        <span className="hidden lg:block">{t("episode.previous")}</span>
       </AppButton>
       <div
         className={classNames(
@@ -41,7 +42,7 @@ const EpisodeDetailFooter = ({
         onClick={onHandleBackList}
       >
         <MenuListIcon />
-        <span className="hidden lg:block">List</span>
+        <span className="hidden lg:block">{t("episode.list")}</span>
       </AppButton>
       <div
         className={classNames(
@@ -53,7 +54,7 @@ const EpisodeDetailFooter = ({
         className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
         onClick={onHandleNext}
       >
-        <span className="hidden lg:block">Next</span>
+        <span className="hidden lg:block">{t("episode.next")}</span>
         <NextSliderIcon />
       </AppButton>
     </div>

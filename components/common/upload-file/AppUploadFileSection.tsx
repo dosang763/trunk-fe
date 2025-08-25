@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { UploadFileService } from "@/services/file/UploadService";
 import React from "react";
+import { useTranslations } from "next-intl";
 
 export type TFilePitch = {
   file?: File;
@@ -30,6 +31,7 @@ const AppUploadFileSection = ({
   value?: TFilePitch[];
   onChange?: (url: TFilePitch[]) => void;
 }) => {
+  const t = useTranslations("common");
   const [isDragging, setIsDragging] = useState(false);
   const [isUpload, setIsUpload] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -202,8 +204,8 @@ const AppUploadFileSection = ({
           <div className="flex flex-col justify-center items-center py-[15px] px-12">
             <div className="text-btn-sm font-semibold text-secondary/30">
               {isDragging
-                ? "Release to upload your image!"
-                : "Add file or drop files here"}
+                ? t("release-to-upload-your-image")
+                : t("add-file-or-drop-files-here")}
             </div>
           </div>
         </div>

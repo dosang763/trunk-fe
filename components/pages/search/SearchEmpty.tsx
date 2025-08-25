@@ -2,11 +2,13 @@ import Search36Icon from "@/public/icons/search36.svg";
 
 import classNames from "classnames";
 import TopBingedSeries from "./TopBingedSeries";
+import { useTranslations } from "next-intl";
 
 interface SearchEmptyProps {
   className?: string;
 }
 const SearchEmpty = ({ className }: SearchEmptyProps) => {
+  const t = useTranslations("common");
   return (
     <>
       <div
@@ -18,12 +20,10 @@ const SearchEmpty = ({ className }: SearchEmptyProps) => {
         <div className="py-[50px] text-center">
           <Search36Icon className="mx-auto mb-5!" />
           <div className="text-huge font-bold text-primary2 dark:text-white">
-            Sorry, no titles found
+            {t("search.search-note")}
           </div>
-          <div className="text-sm leading-5 font-medium mt-[5px] text-secondary/60 dark:text-neutral-gray8/6">
-            We couldn’t find any matches.
-            <br />
-            try searching for another title.
+          <div className="whitespace-pre-line text-sm leading-5 font-medium mt-[5px] text-secondary/60 dark:text-neutral-gray8/6">
+            {t("search.search-note-2")}
           </div>
         </div>
       </div>

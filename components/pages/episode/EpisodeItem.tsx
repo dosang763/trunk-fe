@@ -2,6 +2,7 @@ import LockWhite24Icon from "@/public/icons/lock-white24.svg";
 import classNames from "classnames";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface EpisodeItemProps {
   id: number;
@@ -28,6 +29,7 @@ const EpisodeItem = ({
   isRead,
   onClick,
 }: EpisodeItemProps) => {
+  const t = useTranslations("common");
   return (
     <div
       key={id}
@@ -64,14 +66,18 @@ const EpisodeItem = ({
             {title}
             {isUp && (
               <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">
-                Up
+                {t("completed.up")}
               </span>
             )}
           </div>
         </div>
         {paidType && (
           <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white">
-            {paidType}
+            {paidType === "FREE"
+              ? t("episode.free")
+              : paidType === "PAID"
+              ? t("episode.paid")
+              : paidType}
           </div>
         )}
       </div>

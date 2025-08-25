@@ -1,5 +1,6 @@
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
+import { useTranslations } from "next-intl";
 
 export interface IGoodbyeModalProps {
   container: HTMLElement;
@@ -11,6 +12,7 @@ export interface IGoodbyeModalProps {
 
 const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
   const { onCloseHandler, onConfirmHandler } = propsState || {};
+  const t = useTranslations("common");
   return (
     <AppModal
       onCloseHandler={onCloseHandler}
@@ -20,10 +22,10 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
       <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            Goodbye for Now
+            {t("manage-account.goodbye-modal.title")}
           </h2>
           <div className="text-base font-medium text-secondary/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
-            Thank you for using SmileToon. We hope to see you again soon!
+            {t("manage-account.goodbye-modal.note")}
           </div>
           <AppButton
             onClick={onConfirmHandler}
@@ -32,7 +34,7 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
             size="m"
             className="mx-auto w-full"
           >
-            OK
+            {t("button.ok")}
           </AppButton>
         </div>
       </div>

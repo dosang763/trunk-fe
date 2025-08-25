@@ -3,6 +3,7 @@ import Key24Icon from "@/public/icons/key24.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface IResetPasswordSuccessModalProps {
   container: HTMLElement;
@@ -10,6 +11,7 @@ export interface IResetPasswordSuccessModalProps {
 const ResetPasswordSuccessModal = ({
   container,
 }: IResetPasswordSuccessModalProps) => {
+  const t = useTranslations("common");
   const { openModal, shift } = useModal();
   const onCloseHandler = () => {
     shift();
@@ -31,10 +33,10 @@ const ResetPasswordSuccessModal = ({
         </div>
         <div className="w-full mt-5">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            Your password has been reset
+            {t("create-new-password.reset-password-success")}
           </h2>
           <div className="mt-2.5 text-base leading-[22px] text-secondary/60 font-medium">
-            Let’s get you logged in with the new one.
+            {t("create-new-password.reset-password-success-note")}
           </div>
           <div className="flex flex-row mt-[50px] text-base leading-[22px] font-[600] gap-2.5">
             <AppButton
@@ -43,7 +45,7 @@ const ResetPasswordSuccessModal = ({
               color="tertiary"
               size="m"
             >
-              Cancel
+              {t("button.cancel")}
             </AppButton>
             <AppButton
               onClick={onConfirmHandler}
@@ -52,7 +54,7 @@ const ResetPasswordSuccessModal = ({
               size="m"
               className="flex-1"
             >
-              Log in
+              {t("forgot-password.log-in")}
             </AppButton>
           </div>
         </div>

@@ -14,8 +14,10 @@ import { toastError } from "@/components/base/Toast";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import LogoPlaceholder from "@/components/common/LogoPlaceholder";
 import Skeleton from "@/components/common/Skeleton";
+import { useTranslations } from "next-intl";
 
 const EpisodeInfo = () => {
+  const t = useTranslations("common");
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentDetail } = useAppSelector((state) => state.content);
@@ -158,8 +160,8 @@ const EpisodeInfo = () => {
         >
           <div>
             {contentWatchedLastByContentId
-              ? "Continue Reading"
-              : "First Episode"}
+              ? t("episode.continue-reading")
+              : t("episode.first-episode")}
           </div>
           <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
           {/* {comic?.recentlyReadEpisodeId

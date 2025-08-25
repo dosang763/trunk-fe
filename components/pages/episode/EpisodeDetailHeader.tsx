@@ -4,6 +4,7 @@ import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";
 import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 interface EpisodeDetailHeaderProps {
   isHiddenHeader: boolean;
@@ -11,6 +12,7 @@ interface EpisodeDetailHeaderProps {
 const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
   const { contentDetail, episodeDetail, onHandleBackList } = useContent();
   const content = contentDetail?.content;
+  const t = useTranslations("common");
 
   return (
     <div
@@ -42,7 +44,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
               )}
             />
             <div className="text-neutral-gray8/60 font-bold lg:font-normal">
-              Episode{" "}
+              {t("episode.episode")}{" "}
               {episodeDetail?.episodeNumber ?? episodeDetail?.episodeString}
             </div>
           </div>

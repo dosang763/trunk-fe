@@ -3,6 +3,7 @@
 import { DAYList } from "@/constants/const";
 import { EDAYS } from "@/constants/enum";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 
 interface DayOfWeekFilterProps {
   selectedDay?: string;
@@ -15,6 +16,7 @@ const DayOfWeekFilter = ({
   onClick,
   className,
 }: DayOfWeekFilterProps) => {
+  const t = useTranslations("common");
   return (
     <div
       className={classNames(
@@ -22,7 +24,7 @@ const DayOfWeekFilter = ({
         className
       )}
     >
-      {[{ value: "", label: "All" }, ...DAYList].map((day) => (
+      {[{ value: "", label: "all" }, ...DAYList].map((day) => (
         <div
           key={day.value}
           onClick={() => onClick?.(day.value)}
@@ -36,7 +38,7 @@ const DayOfWeekFilter = ({
             }
           )}
         >
-          {day.label}
+          {t(`${day.label.toLowerCase()}`)}
         </div>
       ))}
     </div>

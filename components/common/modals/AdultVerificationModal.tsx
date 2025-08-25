@@ -3,6 +3,7 @@ import Logotype from "@/public/icons/Logotype.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
+import { useTranslations } from "next-intl";
 
 export interface IAdultVerificationModalProps {
   container: HTMLElement;
@@ -17,7 +18,7 @@ const AdultVerificationModal = ({
 }: IAdultVerificationModalProps) => {
   const { onConfirmHandler } = propsState || {};
   const { onHandleSubmit } = useManageAccount();
-
+  const t = useTranslations("common");
   const handleConfirm = async () => {
     try {
       await onHandleSubmit({ isAdultVerified: true });
@@ -36,14 +37,13 @@ const AdultVerificationModal = ({
         <Logotype className="mx-auto" />
         <div className="w-full mt-[30px]">
           <h2 className="leading-[130%] font-bold dark:text-white">
-            Ready to unlock the full experience?
+            {t("adult-verification-modal.title")}
           </h2>
           <div className="mt-[5px] text-base font-medium text-secondary/60">
-            {`To explore everything from top to bottom, just confirm you're 18 or
-            older.`}
+            {t("adult-verification-modal.note")}
           </div>
           <div className="mt-5 text-huge font-bold text-primary">
-            {`I'm over the age of 18`}
+            {t("adult-verification-modal.button")}
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@ const AdultVerificationModal = ({
         className="mx-auto w-full mt-14"
         onClick={handleConfirm}
       >
-        Get In
+        {t("adult-verification-modal.button")}
       </AppButton>
     </AppModal>
   );

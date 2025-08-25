@@ -11,7 +11,10 @@ import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
+
 const Search = () => {
+  const t = useTranslations("common");
   const { getReadTime } = UseRecentlyContentRead();
   const [query, setQuery] = useState<string>("");
   const [listResult, setListResult] = useState<TContentSearchData[]>([]);
@@ -68,7 +71,9 @@ const Search = () => {
   return (
     <div className="container max-w-8xl mx-auto px-5 pt-5 sm:pt-[30px]">
       <div className="flex flex-row items-center justify-between gap-5 pb-2.5 border-b border-[#D9D9D9]">
-        <h1 className="font-extrabold text-primary2">Search</h1>
+        <h1 className="font-extrabold text-primary2">
+          {t("search.search-placeholder")}
+        </h1>
         <AppInputSearch onSearch={handleSearch} />
       </div>
       <Skeleton
@@ -84,8 +89,10 @@ const Search = () => {
         ) : (
           <div className="mt-[30px]">
             <div className="text-huge font-bold text-primary2 mb-2.5">
-              {meta.total} Results for{" "}
-              <span className="text-primary">{query}</span>
+              {t("search.number-of-results", {
+                number: meta.total || 0,
+                query: query,
+              })}
             </div>
             <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
               {listResult.map((content) => (

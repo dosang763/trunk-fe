@@ -6,8 +6,10 @@ import { IHistorySubscription } from "@/services/subscription/SubscriptionServic
 import { formatDate } from "@/utils/formatDate";
 import dayjs from "dayjs";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 const PaymentHistoryTable = () => {
+  const t = useTranslations("common");
   const {
     historySubscriptions,
     page,
@@ -22,7 +24,7 @@ const PaymentHistoryTable = () => {
 
   const columns: Array<IColumn<IHistorySubscription>> = [
     {
-      title: "Status",
+      title: t("manage-subscription.status"),
       key: "status",
       rowProps: {
         className: "min-w-[249px] max-w-[249px] truncate ",
@@ -38,14 +40,16 @@ const PaymentHistoryTable = () => {
         );
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            <span className="text-primary font-medium">Active</span>
+            <span className="text-primary font-medium">
+              {t("manage-subscription.active")}
+            </span>
             <span className="text-secondary/60">{`${startDate} ~ ${endDate}`}</span>
           </div>
         );
       },
     },
     {
-      title: "Details",
+      title: t("manage-subscription.details"),
       key: "id",
       rowProps: {
         className: "min-w-[249px] max-w-[249px] truncate",

@@ -15,9 +15,11 @@ import dayjs from "dayjs";
 import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { useTranslations } from "next-intl";
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
+  const t = useTranslations("common");
   const { dailyCalendar } = useAppSelector((state) => state.content);
   const updateQuery = useQueryUpdater();
   const searchParams = useSearchParams();
@@ -68,8 +70,8 @@ const DailySection = () => {
       </div>
       <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
         <NoticeSection
-          title="Daily Calendar"
-          description="You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+          title={t("daily.daily-calendar")}
+          description={t("daily.daily-calendar-description")}
           className="hidden sm:flex mb-[30px]"
         />
         <Skeleton

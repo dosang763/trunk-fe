@@ -8,6 +8,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./helper";
 import useManageAccount from "../hooks/useManageAccount";
 import { toastError, toastSuccess } from "@/components/base/Toast";
+import { useTranslations } from "next-intl";
 
 interface FormDataPassword {
   oldPassword: string;
@@ -26,7 +27,7 @@ const ChangePassword = () => {
     resolver: yupResolver(schema),
     reValidateMode: "onChange",
   });
-
+  const t = useTranslations("common");
   const submit = (data: FormDataPassword) => {
     onHandleSubmit({
       oldPassword: data.oldPassword,
@@ -34,23 +35,23 @@ const ChangePassword = () => {
     })
       .then(() => {
         reset();
-        toastSuccess("Change password successfully");
+        toastSuccess(t("manage-account.toast-change-password-success"));
       })
       .catch(() => {
-        toastError("Password is incorrect");
+        toastError(t("manage-account.toast-change-password-error"));
       });
   };
   return (
-    <SectionGrid title="Change Password">
+    <SectionGrid title={t("manage-account.change-password")}>
       <form onSubmit={handleSubmit(submit)}>
         <div className="flex flex-col gap-2.5 flex-1">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
-              Current Password
+              {t("manage-account.current-password")}
             </div>
             <AppInput
               variant="outlined"
-              placeholder="Current Password"
+              placeholder={t("manage-account.current-password")}
               classNameRoot="max-w-[400px] w-full"
               classNameInput="dark:text-white dark:bg-primary2"
               {...register("oldPassword")}
@@ -59,11 +60,11 @@ const ChangePassword = () => {
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
-              New Password
+              {t("manage-account.new-password")}
             </div>
             <AppInput
               variant="outlined"
-              placeholder="New Password"
+              placeholder={t("manage-account.new-password")}
               classNameRoot="max-w-[400px] w-full"
               classNameInput="dark:text-white dark:bg-primary2"
               {...register("newPassword")}
@@ -72,11 +73,11 @@ const ChangePassword = () => {
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <div className="text-base text-primary2 font-medium w-[200px] dark:text-white">
-              Confirm Password
+              {t("manage-account.confirm-password")}
             </div>
             <AppInput
               variant="outlined"
-              placeholder="Confirm Password"
+              placeholder={t("manage-account.confirm-password")}
               classNameRoot="max-w-[400px] w-full"
               classNameInput="dark:text-white dark:bg-primary2"
               {...register("confirmPassword")}
@@ -86,7 +87,7 @@ const ChangePassword = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <div className="text-base text-primary2 font-medium min-w-[200px] w-[200px]"></div>
             <AppButton className="max-w-[400px] w-full" type="submit">
-              Update Password
+              {t("manage-account.update-password")}
             </AppButton>
           </div>
         </div>

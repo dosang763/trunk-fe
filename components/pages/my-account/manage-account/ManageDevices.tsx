@@ -10,8 +10,10 @@ import { IDevice } from "@/stores/auth/AuthService.type";
 import { AuthService } from "@/stores/auth/AuthService";
 import { formatDate } from "@/utils/formatDate";
 import useManageAccount from "../hooks/useManageAccount";
+import { useTranslations } from "next-intl";
 
 const ManageDevices = () => {
+  const t = useTranslations("common");
   const { logoutDevice } = useManageAccount();
   const [devices, setDevices] = useState<IDevice[]>([]);
   const [page, setPage] = useState(1);
@@ -45,15 +47,16 @@ const ManageDevices = () => {
   }, [fetchDevices, limit, page]);
 
   return (
-    <SectionGrid title="Manage Devices">
+    <SectionGrid title={t("manage-account.manage-devices")}>
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col gap-[5px]">
           <div className="text-base font-medium text-primary2 dark:text-white">
-            {total} Signed in Devices
+            {t("manage-account.number-signin-device", {
+              number: total,
+            })}
           </div>
           <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-neutral-gray8/60">
-            All of your active sessions are listed below. End any sessions you
-            don’t recognize or trust.
+            {t("manage-account.number-signin-device-note")}
           </div>
         </div>
         <div className="flex flex-col gap-2.5">
@@ -82,6 +85,7 @@ interface DeviceItemProps extends IDevice {
   logoutDevice?: (uuid: string) => void;
 }
 const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
+  const t = useTranslations("common");
   const {
     browser,
     os,
@@ -95,14 +99,14 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
   const renderDevice = () => {
     return isCurrent ? (
       <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">
-        Current
+        {t("manage-account.current")}
       </div>
     ) : (
       <div
         className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap "
         onClick={logoutDevice?.bind(null, uuid)}
       >
-        Log out
+        {t("log-out.log-out")}
       </div>
     );
   };

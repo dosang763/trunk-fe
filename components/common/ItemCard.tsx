@@ -3,6 +3,7 @@
 import classNames from "classnames";
 import Image from "next/image";
 import { IDataCardItem } from "./DisplayCardList";
+import { useTranslations } from "next-intl";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
@@ -19,6 +20,7 @@ const ItemCard = ({
   readPageEpisode = 0,
   className,
 }: ItemCardProps) => {
+  const t = useTranslations("common");
   return (
     <div
       className={classNames(
@@ -40,23 +42,27 @@ const ItemCard = ({
           <div className="absolute bottom-0 flex flex-row left-1/2 -translate-x-1/2">
             {isNew && isPopular ? (
               <>
-                <BagdeBottom className="rounded-tl-xl">New</BagdeBottom>
+                <BagdeBottom className="rounded-tl-xl">
+                  {t("new.new-title")}
+                </BagdeBottom>
                 <BagdeBottom className="rounded-tr-xl bg-primary/80! text-white">
-                  Popular
+                  {t("popular.popular-title")}
                 </BagdeBottom>
               </>
             ) : isNew ? (
-              <BagdeBottom className="rounded-t-xl">New</BagdeBottom>
+              <BagdeBottom className="rounded-t-xl">
+                {t("new.new-title")}
+              </BagdeBottom>
             ) : (
               <BagdeBottom className="rounded-t-xl bg-primary/80! text-white">
-                Popular
+                {t("popular.popular-title")}
               </BagdeBottom>
             )}
           </div>
         )}
         {isUp && (
           <div className="absolute right-2.5 top-2.5 w-10 h-[30px] text-xs font-black text-white bg-primary rounded-base flex justify-center items-center">
-            UP
+            {t("completed.up")}
           </div>
         )}
       </div>

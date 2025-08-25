@@ -21,14 +21,15 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { usePathname, useRouter } from "next/navigation";
 import useAccessibility from "@/hooks/useAccessibility";
+import { useTranslations } from "next-intl";
 
 const LoginLogout = () => {
+  const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const { isAuth } = useAppSelector((state) => state.auth);
   const { isExpandQuickPanel, setIsExpandQuickPanel } = useAccessibility();
-
   const containerRef = useRef<HTMLDivElement>(null);
   const container2Ref = useRef<HTMLDivElement>(null);
 
@@ -38,9 +39,9 @@ const LoginLogout = () => {
       modalSliceActions.addToQueue({
         type: "popup/confirm",
         propsState: {
-          title: "Logout",
-          description: "Are you sure you want to log out?",
-          confirmText: "Logout",
+          title: t("log-out.log-out"),
+          description: t("log-out.log-out-note"),
+          confirmText: t("log-out.log-out"),
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
@@ -89,7 +90,7 @@ const LoginLogout = () => {
               className="font-bold text-base leading-[22px] text-primary2 dark:bg-transparent dark:text-white hover:text-primary2 dark:hover:text-white"
               onClick={handleLogout}
             >
-              Logout
+              {t("my-profile.logout")}
             </AppButton>
           </>
         )}

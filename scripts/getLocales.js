@@ -2,11 +2,12 @@
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios"); // or any other HTTP client
+require("dotenv").config();
 
 async function fetchLocales() {
   try {
     const response = await axios.get(
-      "https://dev-api.smiletoon.com/setting/language-setting"
+      `${process.env.NEXT_PUBLIC_API_URL}/setting/language-setting`
     ); // Replace with your actual API
     const locales = response.data.data; // Assuming your API returns an array of locale strings
     const localesCode = response.data.data.map((i) => i.code);

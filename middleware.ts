@@ -9,8 +9,8 @@ const i18nMiddleware = createMiddleware(routing);
 
 export async function middleware(req: NextRequest) {
   // const url = req.nextUrl.clone();
-  const [, localeUrl, ..._segments] = req.nextUrl.pathname.split("/");
-  // const basePathname = segments.join("/");
+  const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
+  const basePathname = segments.join("/");
   // // if (!hasLocale(routing.locales, localeUrl)) {
   // //   url.pathname = `/${routing.defaultLocale}/${basePathname}`;
   // //   return Response.redirect(url);
@@ -36,7 +36,7 @@ export async function middleware(req: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
   if (localeUrl && !supportedLangs.includes(localeUrl)) {
-    return NextResponse.redirect(new URL("/en", req.url));
+    return NextResponse.redirect(new URL(`/en/${basePathname}`, req.url));
   }
 
   // url.pathname = `/${routing.defaultLocale}/${basePathname}`;

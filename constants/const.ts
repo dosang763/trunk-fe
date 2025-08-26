@@ -6,6 +6,7 @@ export const KEY_STORAGE = {
   ACCESS_TOKEN: "access_token",
   REFRESH_TOKEN: "refresh_token",
   SESSION: "session",
+  LOCALE: "NEXT_LOCALE",
 } as const;
 
 export const DAYS = [

@@ -250,6 +250,24 @@ const getProfile = createAsyncThunk(
     }
   }
 );
+const getProfileWithLang = createAsyncThunk(
+  "auth/getProfileWithLang",
+  async (lang: string, { rejectWithValue }) => {
+    try {
+      const response = await AuthService.getProfile({
+        headers: {
+          "x-client-lang": lang,
+        },
+      });
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 const updateProfile = createAsyncThunk(
   "auth/updateProfile",
   async (body: IReqUpdateProfile, { rejectWithValue }) => {
@@ -378,6 +396,15 @@ const authSlice = createSlice({
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
       });
+    builder
+      .addCase(getProfileWithLang.fulfilled, (state, action) => {
+        state.profile = action.payload;
+        state.subscriptions = action.payload.subscriptions;
+        state.isHasSubscription = action.payload.subscriptions?.length > 0;
+      })
+      .addCase(getProfileWithLang.rejected, (state) => {
+        state.profile = undefined;
+      });
   },
 });
 
@@ -391,6 +418,7 @@ export const authAsyncActions = {
   resendForgotPassword,
   getUserInfo,
   getProfile,
+  getProfileWithLang,
   updateProfile,
   // forgotPassword,
   // resetPassword,

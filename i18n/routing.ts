@@ -8,7 +8,7 @@ export const routing = defineRouting({
     ...locales.map((i) => i.code.toLowerCase()).filter((i) => i !== "en"),
   ],
   defaultLocale: "en",
-  localePrefix: "always", //as-needed
+  localePrefix: "never", //as-needed
   localeDetection: true,
 });
 

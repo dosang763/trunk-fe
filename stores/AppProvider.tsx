@@ -16,31 +16,62 @@ import AppCookieSettings from "./AppCookieSettings";
 import AppNotificationIndividual from "./AppNotificationIndividual";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
+import { useLocale } from "next-intl";
+import { routing, useRouter } from "@/i18n/routing";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const modalState = useModal();
-  const { getProfile } = useAuth();
+  const { getProfileWithLang, token } = useAuth();
+  const currentLocale = useLocale();
+  const router = useRouter();
   const { isLoading, languageDisplayList, getLanguageSupportList } =
     useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(false);
 
-  useEffect(() => {
-    setIsAppReady(true);
-  }, [setIsAppReady]);
+  const fistLoadLocaleApp = async () => {
+    if (token) {
+      const apiRequest = new Request(
+        `${process.env.NEXT_PUBLIC_API_URL}/user/profile`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const apiResponse = await fetch(apiRequest);
+      const apiData = await apiResponse.json();
+      return apiData.data.language;
+    }
+  };
+  const checkLocaleUser = async () => {
+    let userLang = await fistLoadLocaleApp();
+    const listResult = await getLanguageSupportList();
+
+    const list = listResult?.map((i: any) => i.key.toLowerCase());
+    if (!list.includes(userLang)) {
+      userLang = routing.defaultLocale;
+    }
+
+    if (userLang && currentLocale !== userLang) {
+      console.log(userLang, currentLocale);
+      router.replace(`/${userLang}${window.location.pathname}`, {
+        locale: userLang,
+      });
+    } else {
+      await getProfileWithLang(userLang);
+      setIsAppReady(true);
+    }
+  };
 
   useEffect(() => {
-    getProfile();
-  }, [getProfile]);
-
-  useEffect(() => {
-    getLanguageSupportList();
-  }, [getLanguageSupportList]);
-
-  console.log(languageDisplayList);
+    checkLocaleUser();
+  }, []);
 
   // Render static version during SSR and hydration
   if (!isAppReady) return null;

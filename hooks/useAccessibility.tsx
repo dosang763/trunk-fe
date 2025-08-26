@@ -10,6 +10,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { themeLocalStorage } from "@/stores/storageManager";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect } from "react";
+import useAuth from "./useAuth";
 
 const useAccessibility = () => {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ const useAccessibility = () => {
   const dispatch = useAppDispatch();
   const accessibilityState = useAppSelector((state) => state.accessibility);
   const { languageDisplayList } = accessibilityState;
+  const { updateLang } = useAuth();
   const t = useTranslations("common");
 
   const languageName = languageDisplayList.find(
@@ -73,9 +75,10 @@ const useAccessibility = () => {
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
-          onConfirmHandler: (value: string) => {
+          onConfirmHandler: async (value: string) => {
             dispatch(modalSliceActions.shiftFromQueue());
             if (localeI18n === value) return;
+            await updateLang(value); //update language in profile
             window.location.href = `/${value}/${pathname}${window.location.search}`;
           },
         },
@@ -103,12 +106,12 @@ const useAccessibility = () => {
     }
   }, [setThemeMode]);
   const getLanguageSupportList = useCallback(async () => {
-    dispatch(
+    return dispatch(
       accessibilityAsyncActions.getlanguageSupportList({
         group: SettingGroup.LANGUAGE,
         status: STATUS.ACTIVE,
       })
-    );
+    ).unwrap();
   }, [dispatch]);
 
   // Listen for browser theme changes when system theme is selected

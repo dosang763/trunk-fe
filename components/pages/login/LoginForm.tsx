@@ -83,6 +83,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
+
       dispatch(authAsyncActions.getUserInfo({ email: data.email }));
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());
@@ -92,7 +93,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             contentIds: contentWatched,
           })
         );
-      //   window.location.reload();
+      window.location.reload();
     } catch (error) {
       console.log(error);
       setErrorSignIn((error as IErrorResponse).message);

@@ -9,6 +9,8 @@ import _ from "lodash";
 import { store } from "@/stores/store";
 import { authActions } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { setCookieToServer } from "@/stores/actions";
+import { KEY_STORAGE } from "@/constants/const";
 let storeInstance: typeof store;
 
 export const injectStore = (_store: typeof store) => {
@@ -40,13 +42,12 @@ axiosInstance.interceptors.request.use(
     const authHeader = `Bearer ${token}`;
     if (token) config.headers[`Authorization`] = authHeader;
 
-    const cookies = document.cookie;
-    const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
-    const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
+    // const cookies = document.cookie;
+    // const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
+    // const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
+    // config.headers["x-client-lang"] = localeCookieValue;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
-    config.headers["accept-language"] = localeCookieValue;
-
     return config;
   },
   (error) => Promise.reject(error)
@@ -68,6 +69,7 @@ axiosInstance.interceptors.response.use(
         const [newAccessToken, newRefreshToken] = await refreshingFn;
         accessTokenStorage.set(newAccessToken);
         refreshTokenStorage.set(newRefreshToken);
+        setCookieToServer(KEY_STORAGE.SESSION, newAccessToken);
 
         if (newAccessToken) {
           originalConfig.headers.set(

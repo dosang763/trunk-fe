@@ -15,7 +15,6 @@ import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
-import useAccessibility from "@/hooks/useAccessibility";
 
 type FormData = {
   email: string;

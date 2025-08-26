@@ -4,6 +4,7 @@ import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
 import { useRouter } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 export interface IExpiredResetPasswordModalProps {
   container: HTMLElement;

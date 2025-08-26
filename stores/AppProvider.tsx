@@ -27,39 +27,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const { getProfileWithLang, token } = useAuth();
   const currentLocale = useLocale();
   const router = useRouter();
-  const { isLoading, languageDisplayList, getLanguageSupportList } =
-    useAccessibility();
+  const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(false);
 
   const fistLoadLocaleApp = async () => {
-    if (token) {
-      const apiRequest = new Request(
-        `${process.env.NEXT_PUBLIC_API_URL}/user/profile`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-      const apiResponse = await fetch(apiRequest);
-      const apiData = await apiResponse.json();
-      return apiData.data.language;
-    }
+    const apiRequest = new Request(
+      `${process.env.NEXT_PUBLIC_API_URL}/user/profile`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    const apiResponse = await fetch(apiRequest);
+    const apiData = await apiResponse.json();
+    return apiData.data.language;
   };
   const checkLocaleUser = async () => {
-    let userLang = await fistLoadLocaleApp();
     const listResult = await getLanguageSupportList();
-
+    let userLang = await fistLoadLocaleApp();
     const list = listResult?.map((i: any) => i.key.toLowerCase());
-    if (!list.includes(userLang)) {
+    if (userLang && !list.includes(userLang)) {
       userLang = routing.defaultLocale;
     }
 
     if (userLang && currentLocale !== userLang) {
-      console.log(userLang, currentLocale);
       router.replace(`/${userLang}${window.location.pathname}`, {
         locale: userLang,
       });
@@ -70,8 +65,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    checkLocaleUser();
-  }, []);
+    getLanguageSupportList();
+    if (token) {
+      checkLocaleUser();
+    } else {
+      setIsAppReady(true);
+    }
+  }, [token]);
 
   // Render static version during SSR and hydration
   if (!isAppReady) return null;

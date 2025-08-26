@@ -13,7 +13,7 @@ import { SettingGroup, STATUS } from "./constants/enum";
 const i18nMiddleware = createMiddleware(routing);
 
 export async function middleware(req: NextRequest) {
-  const url = req.nextUrl.clone();
+  // const url = req.nextUrl.clone();
   // const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
   // const basePathname = segments.join("/");
   // if (!hasLocale(routing.locales, localeUrl)) {

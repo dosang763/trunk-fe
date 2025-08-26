@@ -7,10 +7,9 @@ import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 
 interface Props {
   title?: string;
-  isSyncSNS?: boolean;
 }
 
-const SocialLogin = ({ title, isSyncSNS }: Props) => {
+const SocialLogin = ({ title }: Props) => {
   // const {
   //   myProfile: { userProfile },
   // } = useAppSelector((state) => state.profile);

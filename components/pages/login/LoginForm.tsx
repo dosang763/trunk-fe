@@ -21,6 +21,9 @@ import {
 import { IContent } from "@/services/content/types/Content.type";
 import { useTranslations } from "next-intl";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+import { setCookieToServer } from "@/stores/actions";
+import { KEY_STORAGE } from "@/constants/const";
+import { usePathname } from "@/i18n/routing";
 
 type FormData = {
   email: string;
@@ -59,6 +62,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
   const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
+  const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
@@ -93,7 +97,13 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             contentIds: contentWatched,
           })
         );
-      window.location.reload();
+
+      const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
+      const userLang = profileRes?.language?.toLowerCase();
+      await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
+      const [, ...segments] = pathname.split("/");
+      window.location.href = `/${userLang}/${segments.join("/")}`;
+      // window.location.reload();
     } catch (error) {
       console.log(error);
       setErrorSignIn((error as IErrorResponse).message);

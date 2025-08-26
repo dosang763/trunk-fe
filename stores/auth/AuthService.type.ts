@@ -93,6 +93,7 @@ export interface IProfile {
   isMatureContent: boolean;
   sessions: Session[];
   subscriptions: ISubscriptionProfile[];
+  language: string;
 }
 
 export interface ISubscriptionProfile {

@@ -1,10 +1,25 @@
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { ThemeMode } from "@/constants/enum";
-import { CaseReducer, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { SettingService } from "@/services/setting/SettingService";
+import { IReqSetting } from "@/services/setting/SettingService.type";
+import {
+  CaseReducer,
+  createAsyncThunk,
+  createSlice,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
 
 const THEMES = ["dark", "light", "system"] as const;
 export function isTheme(type: string): type is ThemeMode {
   return THEMES.includes(type as ThemeMode);
+}
+
+export interface Ilanguage {
+  id: number;
+  code: string;
+  label: string;
+  currency: string;
 }
 
 export type TAccessibilityState = {
@@ -17,6 +32,7 @@ export type TAccessibilityState = {
   isLoading?: boolean;
 
   isExpandQuickPanel: boolean;
+  languageDisplayList: Ilanguage[];
 };
 
 const initialState: TAccessibilityState = {
@@ -28,6 +44,7 @@ const initialState: TAccessibilityState = {
   theme: ThemeMode.LIGHT,
 
   isExpandQuickPanel: false,
+  languageDisplayList: [],
 };
 
 const _toggleMenu: CaseReducer<
@@ -103,6 +120,26 @@ const _setIsExpandQuickPanel: CaseReducer<
 > = (state, action) => {
   state.isExpandQuickPanel = action.payload ?? !state.isExpandQuickPanel;
 };
+const _setlanguageDisplayList: CaseReducer<
+  TAccessibilityState,
+  PayloadAction<Ilanguage[]>
+> = (state, action) => {
+  state.languageDisplayList = action.payload;
+};
+const getlanguageSupportList = createAsyncThunk(
+  "accessibility/getListSupportlist",
+  async (params: IReqSetting, { rejectWithValue }) => {
+    try {
+      const response = await SettingService.getSettings(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 
 const accessibilitySlice = createSlice({
   name: "accessibility",
@@ -120,9 +157,28 @@ const accessibilitySlice = createSlice({
     setLoading: _setLoading,
 
     setIsExpandQuickPanel: _setIsExpandQuickPanel,
+    setlanguageDisplayList: _setlanguageDisplayList,
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getlanguageSupportList.pending, () => {})
+      .addCase(getlanguageSupportList.fulfilled, (state, action) => {
+        state.languageDisplayList =
+          action.payload?.map((i) => ({
+            id: i.id,
+            code: i.key.toLowerCase(),
+            label: i.value,
+            currency:
+              i.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
+          })) || [];
+      })
+      .addCase(getlanguageSupportList.rejected, (state) => {});
   },
 });
 const { actions, reducer } = accessibilitySlice;
 export const accessibilityActions = actions;
+export const accessibilityAsyncActions = {
+  getlanguageSupportList,
+};
 
 export default reducer;

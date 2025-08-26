@@ -13,9 +13,6 @@ import GenreHomeList from "./genre-list/GenreHomeList";
 import { useSearchParams } from "next/navigation";
 
 const Home = () => {
-  const searchParams = useSearchParams();
-  const token = searchParams.get("token");
-  console.log("token", token);
   return (
     <div className="bg-white dark:bg-primary2">
       <Banner />

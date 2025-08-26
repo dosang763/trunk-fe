@@ -3,8 +3,11 @@ import { createNavigation } from "next-intl/navigation";
 import locales from "../locales.json";
 
 export const routing = defineRouting({
-  locales: ["EN", ...locales.map((i) => i.code).filter((i) => i !== "EN")],
-  defaultLocale: "EN",
+  locales: [
+    "en",
+    ...locales.map((i) => i.code.toLowerCase()).filter((i) => i !== "en"),
+  ],
+  defaultLocale: "en",
   localePrefix: "always", //as-needed
   localeDetection: true,
 });

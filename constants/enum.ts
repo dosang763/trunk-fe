@@ -22,6 +22,7 @@ export enum SettingGroup {
   LINK_TREE_WHITEPAPER = "link_tree_whitepaper",
   CONTENT_CLASSIFICATION = "content_classification",
   CONTENT_DATE = "content_date",
+  LANGUAGE = "language",
 }
 
 export enum STATUS {

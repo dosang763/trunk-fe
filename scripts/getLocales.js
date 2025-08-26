@@ -1,4 +1,3 @@
-// scripts/getLocales.js
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios"); // or any other HTTP client
@@ -7,10 +6,16 @@ require("dotenv").config();
 async function fetchLocales() {
   try {
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_API_URL}/setting/language-setting`
+      `${process.env.NEXT_PUBLIC_API_URL}/setting?group=language`
     ); // Replace with your actual API
-    const locales = response.data.data; // Assuming your API returns an array of locale strings
-    const localesCode = response.data.data.map((i) => i.code);
+    const data = response?.data?.data || [];
+    const locales = data.map((dt) => ({
+      code: dt.key,
+      label: dt.value,
+      currency:
+        dt.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
+    })); // Assuming your API returns an array of locale strings
+    const localesCode = locales.map((i) => i.code.toLowerCase());
     const configPath = path.resolve(__dirname, "../locales.json");
     // const configPathCode = path.resolve(__dirname, "../localesCode.json");
 

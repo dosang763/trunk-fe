@@ -1,24 +1,28 @@
-import { ThemeMode } from "@/constants/enum";
+import { IFilterOption } from "@/components/common/modals/FilterOptionByModal";
+import { SettingGroup, STATUS, ThemeMode } from "@/constants/enum";
 import { usePathname } from "@/i18n/routing";
-import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
+import {
+  accessibilityActions,
+  accessibilityAsyncActions,
+} from "@/stores/accessibility/accessibilitySlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { themeLocalStorage } from "@/stores/storageManager";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect } from "react";
-import locales from "@/locales.json";
-import { IFilterOption } from "@/components/common/modals/FilterOptionByModal";
 
 const useAccessibility = () => {
   const pathname = usePathname();
   const localeI18n = useLocale();
   const dispatch = useAppDispatch();
   const accessibilityState = useAppSelector((state) => state.accessibility);
+  const { languageDisplayList } = accessibilityState;
   const t = useTranslations("common");
-  // console.log(accessibilityState);
 
-  const languageName = locales.find((i) => i.code === localeI18n)?.label;
-  const languageCurrency = locales
+  const languageName = languageDisplayList.find(
+    (i) => i.code === localeI18n
+  )?.label;
+  const languageCurrency = languageDisplayList
     .find((i) => i.code === localeI18n)
     ?.currency?.toUpperCase();
 
@@ -60,8 +64,8 @@ const useAccessibility = () => {
         type: "popup/filter-option-by",
         propsState: {
           title: t("sort-by"),
-          list: locales.map((i, index) => ({
-            id: index,
+          list: languageDisplayList.map((i, index) => ({
+            id: i.id,
             value: i.code,
             label: i.label,
           })) as IFilterOption[],
@@ -77,7 +81,7 @@ const useAccessibility = () => {
         },
       })
     );
-  }, [dispatch, localeI18n, pathname]);
+  }, [dispatch, localeI18n, pathname, languageDisplayList]);
 
   const setThemeMode = useCallback(
     (theme: ThemeMode) => {
@@ -98,6 +102,14 @@ const useAccessibility = () => {
       setThemeMode(ThemeMode.LIGHT);
     }
   }, [setThemeMode]);
+  const getLanguageSupportList = useCallback(async () => {
+    dispatch(
+      accessibilityAsyncActions.getlanguageSupportList({
+        group: SettingGroup.LANGUAGE,
+        status: STATUS.ACTIVE,
+      })
+    );
+  }, [dispatch]);
 
   // Listen for browser theme changes when system theme is selected
   useEffect(() => {
@@ -133,6 +145,7 @@ const useAccessibility = () => {
     openModalLocale,
     setThemeMode,
     toggleThemeMode,
+    getLanguageSupportList,
   };
 };
 

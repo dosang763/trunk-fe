@@ -1,74 +1,12 @@
 [
   {
-    "code": "DE",
-    "label": "German",
-    "locale": "de-DE",
-    "currency": "EUR"
-  },
-  {
     "code": "EN",
     "label": "English",
-    "locale": "en-US",
-    "currency": "USD"
-  },
-  {
-    "code": "ES_ES",
-    "label": "Spanish (Spain)",
-    "locale": "es-ES",
-    "currency": "EUR"
-  },
-  {
-    "code": "ES_LA",
-    "label": "Spanish (Latin America)",
-    "locale": "es-419",
-    "currency": "MXN"
-  },
-  {
-    "code": "FR",
-    "label": "French",
-    "locale": "fr-FR",
-    "currency": "EUR"
-  },
-  {
-    "code": "IT",
-    "label": "Italian",
-    "locale": "it-IT",
-    "currency": "EUR"
-  },
-  {
-    "code": "JA",
-    "label": "Japanese",
-    "locale": "ja-JP",
-    "currency": "JPY"
+    "currency": "usd"
   },
   {
     "code": "KO",
     "label": "Korean",
-    "locale": "ko-KR",
-    "currency": "KRW"
-  },
-  {
-    "code": "PT",
-    "label": "Portuguese",
-    "locale": "pt-BR",
-    "currency": "BRL"
-  },
-  {
-    "code": "TH",
-    "label": "Thai",
-    "locale": "th-TH",
-    "currency": "THB"
-  },
-  {
-    "code": "ZH_CN",
-    "label": "Chinese (Simplified)",
-    "locale": "zh-CN",
-    "currency": "CNY"
-  },
-  {
-    "code": "ZH_TW",
-    "label": "Chinese (Traditional)",
-    "locale": "zh-TW",
-    "currency": "TWD"
+    "currency": "krw"
   }
 ]

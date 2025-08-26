@@ -13,21 +13,26 @@ import { authAsyncActions } from "@/stores/auth/authSlice";
 import AppInputPassword from "@/components/base/AppInputPassword";
 import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
+import useAccessibility from "@/hooks/useAccessibility";
 
 type FormData = {
   email: string;
   password: string;
   rePassword: string;
+  language: string;
 };
 
 const defaultValues: FormData = {
   email: "",
   password: "",
   rePassword: "",
+  language: routing.defaultLocale,
 };
 
 export const RegisterForm = (): React.ReactElement => {
+  const localeI18n = useLocale();
   const t = useTranslations("common");
 
   const dispatch = useAppDispatch();
@@ -50,8 +55,9 @@ export const RegisterForm = (): React.ReactElement => {
 
   const actionSubmit = async (data: FormData) => {
     try {
+      const body = { ...data, language: localeI18n } as FormData;
       setIsLoading(true);
-      await dispatch(authAsyncActions.register(data)).unwrap();
+      await dispatch(authAsyncActions.register(body)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
       // dispatch(
       //   modalSliceActions.addToQueue({

@@ -45,7 +45,7 @@ axiosInstance.interceptors.request.use(
     const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
-    config.headers["language"] = localeCookieValue;
+    config.headers["accept-language"] = localeCookieValue;
 
     return config;
   },

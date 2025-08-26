@@ -2,16 +2,53 @@ import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { hasLocale } from "next-intl";
+import axios from "axios";
+import { IResponseData } from "./services/type";
+import { ISettingData } from "./services/setting/SettingService.type";
+import { AuthService } from "./stores/auth/AuthService";
+import { KEY_STORAGE } from "./constants/const";
 
 const i18nMiddleware = createMiddleware(routing);
 
 export async function middleware(req: NextRequest) {
-  const url = req.nextUrl.clone();
-  const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
-  const basePathname = segments.join("/");
-  if (!hasLocale(routing.locales, localeUrl)) {
-    url.pathname = `/${routing.defaultLocale}/${basePathname}`;
-    return Response.redirect(url);
+  // const url = req.nextUrl.clone();
+  // const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
+  // const basePathname = segments.join("/");
+  // if (!hasLocale(routing.locales, localeUrl)) {
+  //   url.pathname = `/${routing.defaultLocale}/${basePathname}`;
+  //   return Response.redirect(url);
+  // }
+  //check cookie token and get profile
+  const sessionToken = req.cookies.get(KEY_STORAGE.SESSION);
+  if (sessionToken) {
+    try {
+      // Construct a new Request with the cookie for the API call
+      const apiRequest = new Request(
+        `${process.env.NEXT_PUBLIC_API_URL}/user/profile`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${sessionToken.value}`, // Pass the cookie
+          },
+        }
+      );
+
+      const apiResponse = await fetch(apiRequest);
+      const apiData = await apiResponse.json();
+
+      if (!apiResponse.ok || !apiData.isValid) {
+        console.log(apiData.data.language, apiData.data.language === "en");
+
+        // return NextResponse.redirect(new URL('/login', request.url));
+      }
+    } catch (error) {
+      console.error("API call error in middleware:", error);
+      // return NextResponse.redirect(new URL('/error', request.url)); // Handle API call errors
+    }
+  } else {
+    // Handle case where sessionToken is not present, e.g., redirect to login
+    // return NextResponse.redirect(new URL('/login', request.url));
   }
   const res = i18nMiddleware(req);
 

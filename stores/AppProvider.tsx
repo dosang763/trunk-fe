@@ -23,7 +23,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const modalState = useModal();
   const { getProfile } = useAuth();
-  const { isLoading } = useAccessibility();
+  const { isLoading, languageDisplayList, getLanguageSupportList } =
+    useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(false);
 
@@ -34,6 +35,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     getProfile();
   }, [getProfile]);
+
+  useEffect(() => {
+    getLanguageSupportList();
+  }, [getLanguageSupportList]);
+
+  console.log(languageDisplayList);
 
   // Render static version during SSR and hydration
   if (!isAppReady) return null;

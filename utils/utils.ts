@@ -60,3 +60,20 @@ export function getTimeAgo(dateString: string): string {
     return `${diffInYears} year${diffInYears > 1 ? "s" : ""}`;
   }
 }
+
+export function getLocaleFromUrl(
+  pathname: string,
+  locales: string[],
+  defaultLocale: string = "en"
+) {
+  if (!pathname || pathname === "/") return defaultLocale;
+
+  const segments = pathname.split("/").filter(Boolean);
+  // ví dụ: "/en/new" => ["en", "new"]
+
+  if (segments.length > 0 && locales.includes(segments[0])) {
+    return segments[0]; // nếu có locale ở đầu url
+  }
+
+  return defaultLocale; // fallback nếu không có locale
+}

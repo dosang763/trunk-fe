@@ -1,7 +1,7 @@
 "use client";
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
-import GoogleIcon from "@/public/icons/google.svg";
+// import GoogleIcon from "@/public/icons/google.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -101,21 +101,12 @@ const LoginLogout = () => {
   return (
     <>
       <div ref={containerRef} className="relative">
-        {isAuth ? (
-          <div
-            className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-            onClick={() => setIsExpandQuickPanel()}
-          >
-            <GoogleIcon />
-          </div>
-        ) : (
-          <div
-            className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
-            onClick={() => setIsExpandQuickPanel()}
-          >
-            <UserProfile1Icon />
-          </div>
-        )}
+        <div
+          className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
+          onClick={() => setIsExpandQuickPanel()}
+        >
+          <UserProfile1Icon />
+        </div>
 
         {isExpandQuickPanel && (
           <div

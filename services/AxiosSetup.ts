@@ -48,11 +48,9 @@ axiosInstance.interceptors.request.use(
     // config.headers["x-client-lang"] = localeCookieValue;
 
     // Add referral code to header if exists
-    if (typeof window !== "undefined") {
-      const refValue = await getCookie(KEY_STORAGE.REF);
-      if (refValue && refValue.value !== "default_ref") {
-        config.headers["x-referral-code"] = refValue.value;
-      }
+    const refValue = await getCookie(KEY_STORAGE.REF);
+    if (refValue) {
+      config.headers["x-referral-code"] = refValue.value;
     }
 
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;

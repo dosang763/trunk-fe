@@ -21,26 +21,39 @@ export async function middleware(req: NextRequest) {
 async function authMiddleware(req: NextRequest, res: NextResponse) {
   const [, localeUrl, ...segments] = req.nextUrl.pathname.split("/");
   const basePathname = segments.join("/");
-  const apiLanguageList = new Request(
-    `${process.env.NEXT_PUBLIC_API_URL}/setting?group=${SettingGroup.LANGUAGE}&status=${STATUS.ACTIVE}`,
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
+  let supportedLangs: string[] = [];
+
+  try {
+    const apiLanguageList = new Request(
+      `${process.env.NEXT_PUBLIC_API_URL}/setting?group=${SettingGroup.LANGUAGE}&status=${STATUS.ACTIVE}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    const apiResponseLangList = await fetch(apiLanguageList);
+    if (apiResponseLangList.ok) {
+      console.log("aaaaaaaaaaaaaaaaaaa");
+      const apiDatalangList = await apiResponseLangList.json();
+      supportedLangs = (apiDatalangList || []).data.map((i: any) =>
+        i.key.toLowerCase()
+      );
     }
-  );
-  const apiResponseLangList = await fetch(apiLanguageList);
-  const apiDatalangList = await apiResponseLangList.json();
-  const supportedLangs = (apiDatalangList || []).data.map((i: any) =>
-    i.key.toLowerCase()
-  );
+  } catch (err) {
+    console.log(err);
+  }
+
   // if (
   //   localeUrl &&
   //   !localesGlobal.map((i) => i.code.toLowerCase()).includes(localeUrl)
   // ) {
   //   return new NextResponse(null, { status: 404 });
   // }
+  if (supportedLangs.length === 0) {
+    supportedLangs = localesGlobal.map((i) => i.code.toLowerCase());
+  }
   if (
     localeUrl &&
     localesGlobal.map((i) => i.code.toLowerCase()).includes(localeUrl) &&

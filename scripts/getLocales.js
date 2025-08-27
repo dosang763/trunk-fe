@@ -37,7 +37,7 @@ async function fetchLocales() {
     });
   } catch (error) {
     console.error("Error fetching locales:", error);
-    process.exit(1); // Exit with an error code if fetching fails
+    // process.exit(1); // Exit with an error code if fetching fails
   }
 }
 

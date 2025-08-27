@@ -1,5 +1,6 @@
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { ThemeMode } from "@/constants/enum";
+import { routing } from "@/i18n/routing";
 import { SettingService } from "@/services/setting/SettingService";
 import { IReqSetting } from "@/services/setting/SettingService.type";
 import {
@@ -44,7 +45,14 @@ const initialState: TAccessibilityState = {
   theme: ThemeMode.LIGHT,
 
   isExpandQuickPanel: false,
-  languageDisplayList: [],
+  languageDisplayList: [
+    {
+      id: -1,
+      code: routing.defaultLocale,
+      label: "English",
+      currency: "usd",
+    },
+  ],
 };
 
 const _toggleMenu: CaseReducer<

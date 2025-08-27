@@ -10,6 +10,8 @@ export interface IReqLogin {
 export interface IReqRegister {
   email: string;
   password: string;
+  ref?: string;
+  language?: string;
 }
 
 export interface IResLoginData {

@@ -15,12 +15,15 @@ import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { getCookie } from "@/stores/actions";
+import { KEY_STORAGE } from "@/constants/const";
 
 type FormData = {
   email: string;
   password: string;
   rePassword: string;
   language: string;
+  ref: string;
 };
 
 const defaultValues: FormData = {
@@ -28,6 +31,7 @@ const defaultValues: FormData = {
   password: "",
   rePassword: "",
   language: routing.defaultLocale,
+  ref: "",
 };
 
 export const RegisterForm = (): React.ReactElement => {
@@ -54,7 +58,15 @@ export const RegisterForm = (): React.ReactElement => {
 
   const actionSubmit = async (data: FormData) => {
     try {
-      const body = { ...data, language: localeI18n } as FormData;
+      const refCookie = await getCookie(KEY_STORAGE.REF);
+      const refValue = refCookie?.value || "";
+
+      const body = {
+        ...data,
+        language: localeI18n,
+        ref: refValue,
+      } as FormData;
+
       setIsLoading(true);
       await dispatch(authAsyncActions.register(body)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());

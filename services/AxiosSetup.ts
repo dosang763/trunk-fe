@@ -88,7 +88,7 @@ axiosInstance.interceptors.response.use(
 
           // Ensure referral code is set in retry request
           if (typeof window !== "undefined") {
-            const refValue = awagetCookie(KEY_STORAGE.REF);
+            const refValue = await getCookie(KEY_STORAGE.REF);
             if (refValue && refValue.value !== "default_ref") {
               originalConfig.headers.set("x-referral-code", refValue.value);
             }

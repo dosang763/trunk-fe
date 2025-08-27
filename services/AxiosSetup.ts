@@ -37,7 +37,7 @@ const axiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.request.use(
-  (config) => {
+  async (config) => {
     const token = accessTokenStorage.get();
     const authHeader = `Bearer ${token}`;
     if (token) config.headers[`Authorization`] = authHeader;
@@ -49,9 +49,9 @@ axiosInstance.interceptors.request.use(
 
     // Add referral code to header if exists
     if (typeof window !== "undefined") {
-      const refValue = localStorage.getItem(KEY_STORAGE.REF);
-      if (refValue && refValue !== "default_ref") {
-        config.headers["x-referral-code"] = refValue;
+      const refValue = await getCookie(KEY_STORAGE.REF);
+      if (refValue && refValue.value !== "default_ref") {
+        config.headers["x-referral-code"] = refValue.value;
       }
     }
 
@@ -86,13 +86,13 @@ axiosInstance.interceptors.response.use(
             `Bearer ${newAccessToken}`
           );
 
-          // Ensure referral code is set in retry request
-          if (typeof window !== "undefined") {
-            const refValue = await getCookie(KEY_STORAGE.REF);
-            if (refValue && refValue.value !== "default_ref") {
-              originalConfig.headers.set("x-referral-code", refValue.value);
-            }
-          }
+          // // Ensure referral code is set in retry request
+          // if (typeof window !== "undefined") {
+          //   const refValue = await getCookie(KEY_STORAGE.REF);
+          //   if (refValue && refValue.value !== "default_ref") {
+          //     originalConfig.headers.set("x-referral-code", refValue.value);
+          //   }
+          // }
 
           // retry original request
           try {

@@ -21,7 +21,7 @@ import { KEY_STORAGE } from "@/constants/const";
 type FormData = {
   email: string;
   password: string;
-  rePassword: string;
+  confirmPassword: string;
   language: string;
   ref: string;
 };
@@ -29,7 +29,7 @@ type FormData = {
 const defaultValues: FormData = {
   email: "",
   password: "",
-  rePassword: "",
+  confirmPassword: "",
   language: routing.defaultLocale,
   ref: "",
 };
@@ -51,7 +51,7 @@ export const RegisterForm = (): React.ReactElement => {
   });
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
-  const rePasswordValue = useWatch({ control, name: "rePassword" });
+  const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
@@ -103,7 +103,7 @@ export const RegisterForm = (): React.ReactElement => {
 
   useEffect(() => {
     setErrorSignIn("");
-  }, [emailValue, passwordValue, rePasswordValue]);
+  }, [emailValue, passwordValue, confirmPasswordValue]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
@@ -169,7 +169,7 @@ export const RegisterForm = (): React.ReactElement => {
               placeholder={t("log-in.password-placeholder")}
               required
               className="mt-[8px]"
-              {...register("rePassword", {
+              {...register("confirmPassword", {
                 required: t("validation.required"),
                 validate: (value) =>
                   value === passwordValue || t("validation.password-not-match"),
@@ -177,11 +177,11 @@ export const RegisterForm = (): React.ReactElement => {
               onChange={(e) => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
-                  clearErrors("rePassword");
+                  clearErrors("confirmPassword");
                 }
-                register("rePassword").onChange(e);
+                register("confirmPassword").onChange(e);
               }}
-              error={errors.rePassword?.message}
+              error={errors.confirmPassword?.message}
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />

@@ -15,7 +15,7 @@ import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { getCookie } from "@/stores/actions";
+import { getCookie, setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 
 type FormData = {
@@ -69,6 +69,12 @@ export const RegisterForm = (): React.ReactElement => {
 
       setIsLoading(true);
       await dispatch(authAsyncActions.register(body)).unwrap();
+
+      // Save ref to localStorage for future use
+      if (refValue) {
+        await setCookieToServer(KEY_STORAGE.REF, refValue);
+      }
+
       dispatch(modalSliceActions.shiftFromQueue());
       // dispatch(
       //   modalSliceActions.addToQueue({

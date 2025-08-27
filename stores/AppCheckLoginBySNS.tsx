@@ -21,12 +21,25 @@ const AppCheckLoginBySNS = () => {
       accessTokenStorage.set(token);
       setToken(token);
       await setCookieToServer(KEY_STORAGE.SESSION, token);
+
+      // Save ref to localStorage if exists in URL
+      const refFromUrl = searchParams.get("ref");
+      if (refFromUrl && refFromUrl !== "default_ref") {
+        await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
+      }
+
       shift();
     }
   });
 
   const handleSetAuth = useCallback(
     async (access_token: string) => {
+      // Save ref to localStorage if exists in URL
+      const refFromUrl = searchParams.get("ref");
+      if (refFromUrl && refFromUrl !== "default_ref") {
+        localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
+      }
+
       setTimeout(() => {
         postMessage({
           message: "Login success!",
@@ -35,7 +48,7 @@ const AppCheckLoginBySNS = () => {
         window.close();
       });
     },
-    [postMessage]
+    [postMessage, searchParams]
   );
 
   useEffect(() => {

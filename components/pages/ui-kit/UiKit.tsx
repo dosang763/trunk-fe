@@ -127,7 +127,7 @@ const UiKit = () => {
         required
       />
       <h1 className="mt-7">I18n:</h1>
-      <div>{t("hello_world")}</div>
+      <div>{t("hello_world", {})}</div>
       <h1 className="mt-7">Modal:</h1>
       <div>
         <div>123</div>

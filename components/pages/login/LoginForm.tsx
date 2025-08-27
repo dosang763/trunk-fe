@@ -24,8 +24,6 @@ import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { usePathname } from "@/i18n/routing";
-import { getLocaleFromUrl } from "@/utils/utils";
-import localesGlobal from "@/locales.json";
 
 type FormData = {
   email: string;

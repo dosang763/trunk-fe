@@ -2,6 +2,7 @@ import { AuthService } from "@/stores/auth/AuthService";
 import {
   IProfile,
   IReqLogin,
+  IReqRegister,
   IReqResetPassword,
   IReqUpdateProfile,
   IReqUserProfile,
@@ -194,7 +195,7 @@ const login = createAsyncThunk(
 
 const register = createAsyncThunk(
   "auth/register",
-  async (options: IReqLogin, { rejectWithValue }) => {
+  async (options: IReqRegister, { rejectWithValue }) => {
     try {
       const response = await AuthService.register(options);
       return response.data;

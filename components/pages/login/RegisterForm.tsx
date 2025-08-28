@@ -15,19 +15,23 @@ import AppButton from "@/components/base/AppButton";
 import { IErrorResponse } from "@/services/type";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { getCookie, setCookieToServer } from "@/stores/actions";
+import { KEY_STORAGE } from "@/constants/const";
 
 type FormData = {
   email: string;
   password: string;
-  rePassword: string;
+  confirmPassword: string;
   language: string;
+  ref: string;
 };
 
 const defaultValues: FormData = {
   email: "",
   password: "",
-  rePassword: "",
+  confirmPassword: "",
   language: routing.defaultLocale,
+  ref: "",
 };
 
 export const RegisterForm = (): React.ReactElement => {
@@ -47,16 +51,30 @@ export const RegisterForm = (): React.ReactElement => {
   });
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
-  const rePasswordValue = useWatch({ control, name: "rePassword" });
+  const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
 
   const actionSubmit = async (data: FormData) => {
     try {
-      const body = { ...data, language: localeI18n } as FormData;
+      const refCookie = await getCookie(KEY_STORAGE.REF);
+      const refValue = refCookie?.value || "";
+
+      const body = {
+        ...data,
+        language: localeI18n,
+        ref: refValue,
+      } as FormData;
+
       setIsLoading(true);
       await dispatch(authAsyncActions.register(body)).unwrap();
+
+      // Save ref to localStorage for future use
+      if (refValue) {
+        await setCookieToServer(KEY_STORAGE.REF, refValue);
+      }
+
       dispatch(modalSliceActions.shiftFromQueue());
       // dispatch(
       //   modalSliceActions.addToQueue({
@@ -85,7 +103,7 @@ export const RegisterForm = (): React.ReactElement => {
 
   useEffect(() => {
     setErrorSignIn("");
-  }, [emailValue, passwordValue, rePasswordValue]);
+  }, [emailValue, passwordValue, confirmPasswordValue]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
@@ -151,7 +169,7 @@ export const RegisterForm = (): React.ReactElement => {
               placeholder={t("log-in.password-placeholder")}
               required
               className="mt-[8px]"
-              {...register("rePassword", {
+              {...register("confirmPassword", {
                 required: t("validation.required"),
                 validate: (value) =>
                   value === passwordValue || t("validation.password-not-match"),
@@ -159,11 +177,11 @@ export const RegisterForm = (): React.ReactElement => {
               onChange={(e) => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
-                  clearErrors("rePassword");
+                  clearErrors("confirmPassword");
                 }
-                register("rePassword").onChange(e);
+                register("confirmPassword").onChange(e);
               }}
-              error={errors.rePassword?.message}
+              error={errors.confirmPassword?.message}
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />

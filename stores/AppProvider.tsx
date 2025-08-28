@@ -1,26 +1,30 @@
 "use client";
 
-import { useModalQueue } from "@/hooks/useModalQueue";
-import React, { useEffect, useState } from "react";
-import { ToastContainer } from "react-toastify";
 import AppLoading from "@/components/common/AppLoading";
-import { injectStore } from "@/services/AxiosSetup";
-import { store } from "./store";
-import AppResetPassword from "./AppResetPassword";
-import useModal from "@/hooks/useModal";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
-import AppTheme from "./AppTheme";
-import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
+import useModal from "@/hooks/useModal";
+import { useModalQueue } from "@/hooks/useModalQueue";
+import { injectStore } from "@/services/AxiosSetup";
+import { KEY_STORAGE } from "@/constants/const";
+import { getCookie, setCookieToServer } from "./actions";
+import { useSearchParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { ToastContainer } from "react-toastify";
+import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
 import AppCookieSettings from "./AppCookieSettings";
 import AppNotificationIndividual from "./AppNotificationIndividual";
+import AppResetPassword from "./AppResetPassword";
+import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
-import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
+import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
+import { store } from "./store";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const searchParams = useSearchParams();
   const modalState = useModal();
   const { getProfile } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
@@ -77,6 +81,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     getLanguageSupportList();
     getProfile();
   }, [getProfile, getLanguageSupportList]);
+
+  useEffect(() => {
+    const handleRef = async () => {
+      const ref = searchParams.get("ref");
+      const defaultRef = "default_ref";
+
+      const currentRef = (await getCookie(KEY_STORAGE.REF))?.value || "";
+
+      let refToSet = defaultRef;
+
+      if (ref) {
+        refToSet = ref;
+      }
+
+      if (refToSet !== currentRef) {
+        localStorage.setItem(KEY_STORAGE.REF, refToSet);
+
+        await setCookieToServer(KEY_STORAGE.REF, refToSet);
+      }
+    };
+
+    handleRef();
+  }, [searchParams]);
 
   // Render static version during SSR and hydration
   if (!isAppReady) return null;

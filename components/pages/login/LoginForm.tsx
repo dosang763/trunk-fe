@@ -21,7 +21,7 @@ import {
 import { IContent } from "@/services/content/types/Content.type";
 import { useTranslations } from "next-intl";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-import { setCookieToServer } from "@/stores/actions";
+import { getCookie, setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { usePathname } from "@/i18n/routing";
 
@@ -61,7 +61,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
-  const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
   const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
@@ -80,10 +79,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
   const actionSubmit = async (data: FormData) => {
     try {
+      const refStorage = await getCookie(KEY_STORAGE.REF);
       setIsLoading(true);
       const loginData = {
         ...data,
-        ...(refStorage && { ref: refStorage }),
+        ...(refStorage && { ref: refStorage.value }),
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
@@ -101,6 +101,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
       const userLang = profileRes?.language?.toLowerCase();
       await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
+      if (refStorage) {
+        await setCookieToServer(KEY_STORAGE.REF, refStorage.value);
+      }
       const [, ...segments] = pathname.split("/");
       window.location.href = `/${userLang}/${segments.join("/")}`;
       // window.location.reload();

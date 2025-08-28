@@ -1,12 +1,12 @@
-import { IFilterOption } from "@/components/common/modals/FilterOptionByModal";
-import { EDAYS } from "./enum";
 import { routing } from "@/i18n/routing";
+import { EDAYS } from "./enum";
 
 export const KEY_STORAGE = {
   ACCESS_TOKEN: "access_token",
   REFRESH_TOKEN: "refresh_token",
   SESSION: "session",
   LOCALE: "NEXT_LOCALE",
+  REF: "ref",
 } as const;
 
 export const DAYS = [

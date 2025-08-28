@@ -9,7 +9,7 @@ import _ from "lodash";
 import { store } from "@/stores/store";
 import { authActions } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { setCookieToServer } from "@/stores/actions";
+import { getCookie, setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 let storeInstance: typeof store;
 
@@ -37,7 +37,7 @@ const axiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.request.use(
-  (config) => {
+  async (config) => {
     const token = accessTokenStorage.get();
     const authHeader = `Bearer ${token}`;
     if (token) config.headers[`Authorization`] = authHeader;
@@ -46,6 +46,13 @@ axiosInstance.interceptors.request.use(
     // const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
     // const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
     // config.headers["x-client-lang"] = localeCookieValue;
+
+    // Add referral code to header if exists
+    const refValue = await getCookie(KEY_STORAGE.REF);
+    if (refValue) {
+      config.headers["x-referral-code"] = refValue.value;
+    }
+
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
     return config;
@@ -76,6 +83,15 @@ axiosInstance.interceptors.response.use(
             "authorization",
             `Bearer ${newAccessToken}`
           );
+
+          // // Ensure referral code is set in retry request
+          // if (typeof window !== "undefined") {
+          //   const refValue = await getCookie(KEY_STORAGE.REF);
+          //   if (refValue && refValue.value !== "default_ref") {
+          //     originalConfig.headers.set("x-referral-code", refValue.value);
+          //   }
+          // }
+
           // retry original request
           try {
             return await axios.request(originalConfig);

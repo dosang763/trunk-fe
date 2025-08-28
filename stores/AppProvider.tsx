@@ -37,14 +37,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const authState = useAppSelector((state) => state.auth);
 
   const dispatch = useAppDispatch();
-  const { isAuth, profile, loginInfo } = authState;
+  const { profile } = authState;
 
   useEffect(() => {
     setIsAppReady(true);
   }, []);
 
   useEffect(() => {
-    if (profile && lang && profile.language !== lang && authState.isAuth) {
+    if (
+      profile &&
+      lang &&
+      profile.language.toLocaleLowerCase() !== lang.toLocaleString() &&
+      authState.isAuth
+    ) {
       dispatch(authAsyncActions.getProfileWithLang(lang));
     }
   }, [profile, lang]);

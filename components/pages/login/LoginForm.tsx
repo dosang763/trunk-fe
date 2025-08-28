@@ -98,14 +98,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           })
         );
 
-      const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
-      const userLang = profileRes?.language?.toLowerCase();
-      await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
+      // const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
+      // const userLang = profileRes?.language?.toLowerCase();
+      // await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
       if (refStorage) {
         await setCookieToServer(KEY_STORAGE.REF, refStorage.value);
       }
-      const [, ...segments] = pathname.split("/");
-      window.location.href = `/${userLang}/${segments.join("/")}`;
+      // const [, ...segments] = pathname.split("/");
+      // window.location.href = `/${userLang}/${segments.join("/")}`;
       // window.location.reload();
     } catch (error) {
       console.log(error);

@@ -89,10 +89,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
       const currentRef = (await getCookie(KEY_STORAGE.REF))?.value || "";
 
-      let refToSet = defaultRef;
+      let refToSet;
 
       if (ref) {
+        // If there is a ref on the URL, get it from the URL
         refToSet = ref;
+      } else if (currentRef) {
+        // If there is no ref on the URL but it is in the cookie, get it from the cookie
+        refToSet = currentRef;
+      } else {
+        // If neither URL nor cookie exists, take default
+        refToSet = defaultRef;
       }
 
       if (refToSet !== currentRef) {

@@ -2,28 +2,27 @@
 
 import AppButton from "@/components/base/AppButton";
 import AppCheckbox from "@/components/base/AppCheckbox";
+import AppDivider from "@/components/base/AppDivider";
 import AppInput from "@/components/base/AppInput";
 import AppInputPassword from "@/components/base/AppInputPassword";
-import classNames from "classnames";
-import React, { useEffect, useState } from "react";
-import { TermsAgreement } from "./TermsAgreement";
-import SocialLogin from "./SocialLogin";
-import AppDivider from "@/components/base/AppDivider";
-import { useForm, useWatch } from "react-hook-form";
-import { authAsyncActions } from "@/stores/auth/authSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { KEY_STORAGE } from "@/constants/const";
+import { usePathname } from "@/i18n/routing";
+import { IContent } from "@/services/content/types/Content.type";
 import { IErrorResponse } from "@/services/type";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { getCookie, setCookieToServer } from "@/stores/actions";
+import { authAsyncActions } from "@/stores/auth/authSlice";
 import {
   contentWatchedAsyncActions,
   IContentWatched,
 } from "@/stores/content/contentWatchedSlice";
-import { IContent } from "@/services/content/types/Content.type";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-import { getCookie, setCookieToServer } from "@/stores/actions";
-import { KEY_STORAGE } from "@/constants/const";
-import { usePathname } from "@/i18n/routing";
+import React, { useEffect, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import SocialLogin from "./SocialLogin";
+import { TermsAgreement } from "./TermsAgreement";
 
 type FormData = {
   email: string;

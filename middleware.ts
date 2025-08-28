@@ -4,7 +4,6 @@ import { routing } from "./i18n/routing";
 // import { hasLocale } from "next-intl";
 import { SettingGroup, STATUS } from "./constants/enum";
 import localesGlobal from "./locales.json";
-import { setCookieToServer } from "./stores/actions";
 
 const i18nMiddleware = createMiddleware(routing);
 
@@ -35,7 +34,6 @@ async function authMiddleware(req: NextRequest, res: NextResponse) {
     );
     const apiResponseLangList = await fetch(apiLanguageList);
     if (apiResponseLangList.ok) {
-      console.log("aaaaaaaaaaaaaaaaaaa");
       const apiDatalangList = await apiResponseLangList.json();
       supportedLangs = (apiDatalangList || []).data.map((i: any) =>
         i.key.toLowerCase()

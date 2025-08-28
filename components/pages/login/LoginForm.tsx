@@ -20,7 +20,7 @@ import {
 } from "@/stores/content/contentWatchedSlice";
 import { IContent } from "@/services/content/types/Content.type";
 import { useTranslations } from "next-intl";
-import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+// import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { getCookie, setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { usePathname } from "@/i18n/routing";

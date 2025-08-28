@@ -23,6 +23,10 @@ import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
+// import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+// import { getCookie, setCookieToServer } from "@/stores/actions";
+// import { KEY_STORAGE } from "@/constants/const";
+// import { usePathname } from "@/i18n/routing";
 
 type FormData = {
   email: string;
@@ -97,14 +101,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           })
         );
 
-      const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
-      const userLang = profileRes?.language?.toLowerCase();
-      await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
+      // const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
+      // const userLang = profileRes?.language?.toLowerCase();
+      // await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
       if (refStorage) {
         await setCookieToServer(KEY_STORAGE.REF, refStorage.value);
       }
-      const [, ...segments] = pathname.split("/");
-      window.location.href = `/${userLang}/${segments.join("/")}`;
+      // const [, ...segments] = pathname.split("/");
+      // window.location.href = `/${userLang}/${segments.join("/")}`;
       // window.location.reload();
     } catch (error) {
       console.log(error);

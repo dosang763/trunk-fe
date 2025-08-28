@@ -10,7 +10,7 @@ import { useTranslations } from "next-intl";
 
 const AccountInfo = () => {
   const t = useTranslations("common");
-  const { user } = useAppSelector((state) => state.auth);
+  const { profile } = useAppSelector((state) => state.auth);
 
   const isSNS = false;
   return (
@@ -33,7 +33,7 @@ const AccountInfo = () => {
 
           <AppInput
             disabled
-            value={user?.email}
+            value={profile?.email}
             classNameRoot="max-w-[400px] w-full"
           />
         </div>

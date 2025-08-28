@@ -253,7 +253,7 @@ const getProfile = createAsyncThunk(
 );
 const getProfileWithLang = createAsyncThunk(
   "auth/getProfileWithLang",
-  async (lang: string, { rejectWithValue }) => {
+  async (lang: string | string[], { rejectWithValue }) => {
     try {
       const response = await AuthService.getProfile({
         headers: {

@@ -2,12 +2,12 @@
 
 import MusicPointIcon from "@/public/icons/music-point.svg";
 
-import classNames from "classnames";
-import AppButton from "../base/AppButton";
-import { useLayoutEffect, useState } from "react";
 import { ContentService } from "@/services/content/ContentService";
-import Skeleton from "./Skeleton";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+import { useLayoutEffect, useState } from "react";
+import AppButton from "../base/AppButton";
+import Skeleton from "./Skeleton";
 
 interface GenreFilterProps {
   selected?: number;

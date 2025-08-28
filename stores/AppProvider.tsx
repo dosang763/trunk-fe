@@ -1,16 +1,16 @@
 "use client";
 
 import AppLoading from "@/components/common/AppLoading";
+import { KEY_STORAGE } from "@/constants/const";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
-import { KEY_STORAGE } from "@/constants/const";
-import { getCookie, setCookieToServer } from "./actions";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
+import { getCookie, setCookieToServer } from "./actions";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
 import AppCookieSettings from "./AppCookieSettings";
 import AppNotificationIndividual from "./AppNotificationIndividual";
@@ -18,64 +18,36 @@ import AppResetPassword from "./AppResetPassword";
 import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
+import { authAsyncActions } from "./auth/authSlice";
+import { useAppDispatch, useAppSelector } from "./hook";
 import { store } from "./store";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const params = useParams();
+  const lang = params?.locale;
   const searchParams = useSearchParams();
   const modalState = useModal();
   const { getProfile } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
+  const authState = useAppSelector((state) => state.auth);
+
+  const dispatch = useAppDispatch();
+  const { isAuth, profile, loginInfo } = authState;
 
   useEffect(() => {
     setIsAppReady(true);
   }, []);
 
-  // const fistLoadLocaleApp = async () => {
-  //   const apiRequest = new Request(
-  //     `${process.env.NEXT_PUBLIC_API_URL}/user/profile`,
-  //     {
-  //       method: "GET",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //         Authorization: `Bearer ${token}`,
-  //       },
-  //     }
-  //   );
-  //   const apiResponse = await fetch(apiRequest);
-  //   const apiData = await apiResponse.json();
-  //   return apiData.data.language;
-  // };
-  // const checkLocaleUser = async () => {
-  //   const listResult = await getLanguageSupportList();
-  //   let userLang = await fistLoadLocaleApp();
-  //   const list = listResult?.map((i: any) => i.key.toLowerCase());
-  //   if (userLang && !list.includes(userLang)) {
-  //     userLang = routing.defaultLocale;
-  //   }
-
-  //   if (userLang && currentLocale !== userLang) {
-  //     router.replace(`/${userLang}${window.location.pathname}`, {
-  //       locale: userLang,
-  //     });
-  //   } else {
-  //     await getProfileWithLang(userLang);
-  //     setIsAppReady(true);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   getLanguageSupportList();
-  //   if (token) {
-  //     checkLocaleUser();
-  //   } else {
-  //     setIsAppReady(true);
-  //   }
-  // }, [token]);
+  useEffect(() => {
+    if (profile && lang && profile.language !== lang && authState.isAuth) {
+      dispatch(authAsyncActions.getProfileWithLang(lang));
+    }
+  }, [profile, lang]);
 
   useEffect(() => {
     getLanguageSupportList();

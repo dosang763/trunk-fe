@@ -51,11 +51,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       authState.isAuth
     ) {
       dispatch(authAsyncActions.getProfileWithLang(lang));
-    } else if (!lang && authState.isAuth && profile?.language) {
-      setCookieToServer(
-        KEY_STORAGE.LOCALE,
-        profile.language.toLocaleLowerCase()
-      );
+      setCookieToServer(KEY_STORAGE.LOCALE, lang.toLocaleString());
     }
   }, [profile, lang]);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
-// import GoogleIcon from "@/public/icons/google.svg";
+import GoogleIcon from "@/public/icons/google.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -22,16 +22,32 @@ import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { usePathname, useRouter } from "next/navigation";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
+import { JSX } from "react";
 
 const LoginLogout = () => {
   const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
-  const { isAuth } = useAppSelector((state) => state.auth);
   const { isExpandQuickPanel, setIsExpandQuickPanel } = useAccessibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const container2Ref = useRef<HTMLDivElement>(null);
+  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const socialIconMap: Record<string, JSX.Element> = {
+    email: <UserProfile1Icon />,
+    google: <GoogleIcon />,
+  };
+  const renderUserIcon = () => {
+    if (!isAuth) {
+      return <UserProfile1Icon />;
+    }
+
+    return profile?.loginWithSocial ? (
+      socialIconMap[profile.loginWithSocial] ?? <UserProfile1Icon />
+    ) : (
+      <UserProfile1Icon />
+    );
+  };
 
   const handleLogout = () => {
     setIsExpandQuickPanel(false);
@@ -105,7 +121,7 @@ const LoginLogout = () => {
           className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
           onClick={() => setIsExpandQuickPanel()}
         >
-          <UserProfile1Icon />
+          {renderUserIcon()}
         </div>
 
         {isExpandQuickPanel && (

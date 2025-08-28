@@ -97,6 +97,7 @@ export interface IProfile {
   sessions: Session[];
   subscriptions: ISubscriptionProfile[];
   language: string;
+  loginWithSocial: null;
 }
 
 export interface ISubscriptionProfile {

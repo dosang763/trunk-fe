@@ -2,6 +2,7 @@
 
 import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
 import GoogleIcon from "@/public/icons/google.svg";
+import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
 
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -9,21 +10,41 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
+import { JSX } from "react";
 
 const Account = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const { isAuth, user } = useAppSelector((state) => state.auth);
+  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const isLoginGoogle =
+    isAuth &&
+    profile?.loginWithSocial != null &&
+    profile?.loginWithSocial === "google";
   const { setIsExpandQuickPanel } = useAccessibility();
   const handleOpenLoginModal = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
   };
+  const socialIconMap: Record<string, JSX.Element> = {
+    email: <UserProfile1BlackIcon />,
+    google: <GoogleIcon />,
+  };
+  const renderUserIcon = () => {
+    if (!isAuth) {
+      return <SmileyHappyIcon />;
+    }
+
+    return profile?.loginWithSocial ? (
+      socialIconMap[profile.loginWithSocial] ?? <UserProfile1BlackIcon />
+    ) : (
+      <UserProfile1BlackIcon />
+    );
+  };
 
   return (
     <div className="flex flex-row items-center gap-3">
       <div className="border border-secondary/30 rounded-[10px] p-2.5">
-        {isAuth ? <GoogleIcon /> : <SmileyHappyIcon />}
+        {renderUserIcon()}
       </div>
       {isAuth ? (
         <div className="flex flex-col">
@@ -33,12 +54,14 @@ const Account = () => {
             onClick={() => setIsExpandQuickPanel()}
           >
             <div className="text-sm font-bold text-primary2 dark:text-white">
-              {user?.email}
+              {profile?.email}
             </div>
           </Link>
-          <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
-            {t("my-profile.google-account")}
-          </div>
+          {isLoginGoogle && (
+            <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
+              {t("my-profile.google-account")}
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex flex-col">

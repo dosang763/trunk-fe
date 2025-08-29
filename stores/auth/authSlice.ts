@@ -362,7 +362,7 @@ const authSlice = createSlice({
         state.isAuth = !!access_token;
 
         state.loginInfo = {
-          method: "email",
+          method: "other",
           email: email || "",
           showSignBackInModal: false,
         };

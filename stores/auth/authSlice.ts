@@ -402,7 +402,8 @@ const authSlice = createSlice({
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,
-            method: "other",
+            // Keep the existing method (don't override if already set)
+            method: state.loginInfo.method || "other",
           };
         }
       })
@@ -423,7 +424,8 @@ const authSlice = createSlice({
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,
-            method: "other",
+            // Keep the existing method (don't override if already set)
+            method: state.loginInfo.method || "other",
           };
         }
       })

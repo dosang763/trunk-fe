@@ -21,9 +21,18 @@ const AppCheckLoginBySNS = () => {
       token: string;
     };
     if (token) {
-      accessTokenStorage.set(token);
-      setToken(token);
-      await setCookieToServer(KEY_STORAGE.SESSION, token);
+      // Get social method from URL params
+      const socialMethod = searchParams.get("social");
+
+      // Use loginWithGoogle action instead of just setToken
+      if (socialMethod === "google") {
+        await dispatch(authAsyncActions.loginWithGoogle({ token }));
+      } else {
+        // Fallback to regular setToken for other social methods
+        accessTokenStorage.set(token);
+        setToken(token);
+        await setCookieToServer(KEY_STORAGE.SESSION, token);
+      }
 
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
@@ -37,9 +46,9 @@ const AppCheckLoginBySNS = () => {
           authAsyncActions.getProfile()
         ).unwrap();
         console.log("profileRes", profileRes);
-        if (profileRes?.email && profileRes.loginWithSocial === "google") {
+        if (profileRes?.email) {
           setLoginInfo({
-            method: "other", // Use the actual social login method from URL
+            method: socialMethod === "google" ? "google" : "other", // Use the actual social login method from URL
             email: profileRes.email,
             showSignBackInModal: false,
           });

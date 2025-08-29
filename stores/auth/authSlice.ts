@@ -43,7 +43,7 @@ import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 // };
 
 export type LoginInfo = {
-  method: "email" | "other";
+  method: "email" | "google" | "other";
   email: string;
   showSignBackInModal: boolean;
 };
@@ -362,7 +362,7 @@ const authSlice = createSlice({
         state.isAuth = !!access_token;
 
         state.loginInfo = {
-          method: "other",
+          method: "google",
           email: email || "",
           showSignBackInModal: false,
         };

@@ -28,7 +28,6 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
     });
   }, [loginInfo?.email, openModal, shift]);
 
-  console.log("loginInfo", loginInfo);
   return (
     <AppModal
       container={container}

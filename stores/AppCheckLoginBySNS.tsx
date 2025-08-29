@@ -36,15 +36,8 @@ const AppCheckLoginBySNS = () => {
         const profileRes = await dispatch(
           authAsyncActions.getProfile()
         ).unwrap();
-        console.log("profileRes", profileRes);
         if (profileRes?.email) {
           const socialMethod = profileRes.loginWithSocial || "other";
-          console.log(
-            "Setting loginInfo with method:",
-            socialMethod,
-            "email:",
-            profileRes.email
-          );
 
           setLoginInfo({
             method: socialMethod as "email" | "other",

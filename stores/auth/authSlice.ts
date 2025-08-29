@@ -358,11 +358,11 @@ const authSlice = createSlice({
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         const { access_token, email } = action.payload || {};
         state.token = access_token;
-        state.refreshToken = undefined; // Google login không có refresh token
+        state.refreshToken = undefined;
         state.isAuth = !!access_token;
 
         state.loginInfo = {
-          method: "email",
+          method: "other",
           email: email || "",
           showSignBackInModal: false,
         };

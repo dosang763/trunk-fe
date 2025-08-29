@@ -38,8 +38,16 @@ const AppCheckLoginBySNS = () => {
         ).unwrap();
         console.log("profileRes", profileRes);
         if (profileRes?.email) {
+          const socialMethod = profileRes.loginWithSocial || "other";
+          console.log(
+            "Setting loginInfo with method:",
+            socialMethod,
+            "email:",
+            profileRes.email
+          );
+
           setLoginInfo({
-            method: "other", // Use the actual social login method from URL
+            method: socialMethod as "email" | "other",
             email: profileRes.email,
             showSignBackInModal: false,
           });

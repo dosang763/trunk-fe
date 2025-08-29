@@ -131,7 +131,7 @@ const _logout: CaseReducer<
   return {
     ...initialState,
     loginInfo: {
-      method: "email",
+      method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
       showSignBackInModal: action.payload?.showSignBackInModal || false,
     },

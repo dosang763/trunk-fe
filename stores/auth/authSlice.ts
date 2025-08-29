@@ -128,13 +128,19 @@ const _logout: CaseReducer<
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
-  return {
-    ...initialState,
-    loginInfo: {
-      method: "email",
-      email: state.loginInfo?.email || "",
-      showSignBackInModal: action.payload?.showSignBackInModal || false,
-    },
+
+  // Reset state to initial values
+  state.token = undefined;
+  state.refreshToken = undefined;
+  state.isAuth = false;
+  state.user = undefined;
+  state.profile = undefined;
+  state.subscriptions = [];
+  state.isHasSubscription = false;
+  state.loginInfo = {
+    method: "email",
+    email: state.loginInfo?.email || "",
+    showSignBackInModal: action.payload?.showSignBackInModal || false,
   };
 };
 
@@ -308,30 +314,20 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(login.pending, () => {
-        console.log("Login pending...");
-      })
+      .addCase(login.pending, () => {})
       .addCase(login.fulfilled, (state, action) => {
-        console.log("Login fulfilled:", action.payload);
         const { access_token, refresh_token, email } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
         state.isAuth = !!access_token;
 
-        // Only set method to "email" if it hasn't been set yet (preserve social login method)
         state.loginInfo = {
-          method: state.loginInfo?.method || "email",
+          method: "email",
           email,
           showSignBackInModal: false,
         };
-        console.log("Updated state:", {
-          token: state.token,
-          isAuth: state.isAuth,
-          loginInfo: state.loginInfo,
-        });
       })
-      .addCase(login.rejected, (state, action) => {
-        console.log("Login rejected:", action.payload);
+      .addCase(login.rejected, (state) => {
         state.token = undefined;
         state.refreshToken = undefined;
       });
@@ -357,11 +353,8 @@ const authSlice = createSlice({
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
 
-        // Update email in loginInfo if profile has email and current loginInfo email is empty
-        if (
-          action.payload?.email &&
-          (!state.loginInfo?.email || state.loginInfo.email === "")
-        ) {
+        // Update email in loginInfo if profile has email
+        if (action.payload?.email) {
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,
@@ -379,11 +372,8 @@ const authSlice = createSlice({
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
 
-        // Update email in loginInfo if profile has email and current loginInfo email is empty
-        if (
-          action.payload?.email &&
-          (!state.loginInfo?.email || state.loginInfo.email === "")
-        ) {
+        // Update email in loginInfo if profile has email
+        if (action.payload?.email) {
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,

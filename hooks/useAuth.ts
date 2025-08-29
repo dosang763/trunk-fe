@@ -7,6 +7,7 @@ import {
 } from "@/stores/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useCallback } from "react";
+import { store } from "@/stores/store";
 
 const useAuth = () => {
   const dispatch = useAppDispatch();
@@ -49,9 +50,13 @@ const useAuth = () => {
   }, []);
   const setLoginInfo = useCallback(
     (data: Partial<LoginInfo> | null) => {
-      dispatch(authActions.setLoginInfo({ ...loginInfo, ...data }));
+      // Get current state from store to avoid stale closure issues
+      const currentState = store.getState().auth;
+      dispatch(
+        authActions.setLoginInfo({ ...currentState.loginInfo, ...data })
+      );
     },
-    [dispatch, loginInfo]
+    [dispatch]
   );
 
   const setToken = useCallback(

@@ -34,6 +34,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
       container={container}
       onCloseHandler={() => {
         setLoginInfo({
+          ...loginInfo,
           showSignBackInModal: false,
         });
       }}

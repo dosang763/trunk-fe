@@ -9,6 +9,7 @@ import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
 import { authAsyncActions } from "@/stores/auth/authSlice";
+import { authActions } from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -27,9 +28,12 @@ const AppCheckLoginBySNS = () => {
 
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
-      if (refFromUrl && refFromUrl !== "default_ref") {
+      if (refFromUrl) {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
       }
+
+      // Small delay to ensure token is set in state
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       // Get user profile to save email for welcome back modal
       try {
@@ -37,12 +41,28 @@ const AppCheckLoginBySNS = () => {
           authAsyncActions.getProfile()
         ).unwrap();
         console.log("profileRes", profileRes);
+
+        // Small delay to ensure profile is set in state
+        await new Promise((resolve) => setTimeout(resolve, 100));
+
         if (profileRes?.email) {
-          setLoginInfo({
-            method: "other", // Use the actual social login method from URL
-            email: profileRes.email,
-            showSignBackInModal: false,
-          });
+          const socialMethod = profileRes.loginWithSocial || "other";
+          console.log(
+            "Setting loginInfo with method:",
+            socialMethod,
+            "email:",
+            profileRes.email
+          );
+
+          dispatch(
+            authActions.setLoginInfo({
+              method: socialMethod as "email" | "google" | "other",
+              email: profileRes.email,
+              showSignBackInModal: false,
+            })
+          );
+
+          console.log("loginInfo set successfully");
         }
       } catch (error) {
         console.error("Failed to get profile after social login:", error);
@@ -56,7 +76,7 @@ const AppCheckLoginBySNS = () => {
     async (access_token: string) => {
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
-      if (refFromUrl && refFromUrl !== "default_ref") {
+      if (refFromUrl) {
         localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
       }
 

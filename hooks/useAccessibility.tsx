@@ -65,7 +65,7 @@ const useAccessibility = () => {
       modalSliceActions.addToQueue({
         type: "popup/filter-option-by",
         propsState: {
-          title: t("sort-by"),
+          title: t("language"),
           list: languageDisplayList.map((i, index) => ({
             id: i.id,
             value: i.code,

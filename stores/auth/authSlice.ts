@@ -128,19 +128,13 @@ const _logout: CaseReducer<
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
-
-  // Reset state to initial values
-  state.token = undefined;
-  state.refreshToken = undefined;
-  state.isAuth = false;
-  state.user = undefined;
-  state.profile = undefined;
-  state.subscriptions = [];
-  state.isHasSubscription = false;
-  state.loginInfo = {
-    method: "email",
-    email: state.loginInfo?.email || "",
-    showSignBackInModal: action.payload?.showSignBackInModal || false,
+  return {
+    ...initialState,
+    loginInfo: {
+      method: "email",
+      email: state.loginInfo?.email || "",
+      showSignBackInModal: action.payload?.showSignBackInModal || false,
+    },
   };
 };
 
@@ -353,13 +347,16 @@ const authSlice = createSlice({
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
 
-        // Update email in loginInfo if profile has email
+        // Update email in loginInfo if profile has email, but preserve existing method
         if (action.payload?.email) {
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,
-            // Keep the existing method (don't override if already set)
-            method: state.loginInfo.method || "email",
+            // Only set method to "email" if it's completely undefined (not set yet)
+            method:
+              state.loginInfo.method === undefined
+                ? "email"
+                : state.loginInfo.method,
           };
         }
       })
@@ -372,13 +369,16 @@ const authSlice = createSlice({
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
 
-        // Update email in loginInfo if profile has email
+        // Update email in loginInfo if profile has email, but preserve existing method
         if (action.payload?.email) {
           state.loginInfo = {
             ...state.loginInfo,
             email: action.payload.email,
-            // Keep the existing method (don't override if already set)
-            method: state.loginInfo.method || "email",
+            // Only set method to "email" if it's completely undefined (not set yet)
+            method:
+              state.loginInfo.method === undefined
+                ? "email"
+                : state.loginInfo.method,
           };
         }
       })

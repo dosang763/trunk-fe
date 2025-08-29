@@ -35,6 +35,16 @@ const AppCheckLoginBySNS = () => {
       // Small delay to ensure token is set in state
       await new Promise((resolve) => setTimeout(resolve, 100));
 
+      // Set loginInfo first with social method from URL
+      const socialMethod = searchParams.get("social") || "other";
+      dispatch(
+        authActions.setLoginInfo({
+          method: socialMethod as "email" | "google" | "other",
+          email: "", // Will be updated by getProfile
+          showSignBackInModal: false,
+        })
+      );
+
       // Get user profile to save email for welcome back modal
       try {
         const profileRes = await dispatch(
@@ -43,10 +53,9 @@ const AppCheckLoginBySNS = () => {
         console.log("profileRes", profileRes);
 
         // Small delay to ensure profile is set in state
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await new Promise((resolve) => setTimeout(resolve, 200));
 
         if (profileRes?.email) {
-          const socialMethod = profileRes.loginWithSocial || "other";
           console.log(
             "Setting loginInfo with method:",
             socialMethod,

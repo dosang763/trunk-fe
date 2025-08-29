@@ -283,33 +283,6 @@ const updateProfile = createAsyncThunk(
   }
 );
 
-const loginWithGoogle = createAsyncThunk(
-  "auth/loginWithGoogle",
-  async (options: { token: string; email?: string }, { rejectWithValue }) => {
-    try {
-      const { token, email } = options;
-
-      // Set token vào axios headers
-      axiosInstance.defaults.headers.common[
-        "Authorization"
-      ] = `Bearer ${token}`;
-
-      // Lưu token vào storage (chỉ access token, không có refresh token)
-      accessTokenStorage.set(token);
-
-      // Set cookie
-      await setCookieToServer(KEY_STORAGE.SESSION, token);
-
-      return { access_token: token, email };
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        return rejectWithValue(err.response?.data);
-      }
-      return rejectWithValue(err);
-    }
-  }
-);
-
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -342,8 +315,9 @@ const authSlice = createSlice({
         state.refreshToken = refresh_token;
         state.isAuth = !!access_token;
 
+        // Only set method to "email" if it hasn't been set yet (preserve social login method)
         state.loginInfo = {
-          method: "email",
+          method: state.loginInfo?.method || "email",
           email,
           showSignBackInModal: false,
         };
@@ -351,26 +325,6 @@ const authSlice = createSlice({
       .addCase(login.rejected, (state) => {
         state.token = undefined;
         state.refreshToken = undefined;
-      });
-
-    builder
-      .addCase(loginWithGoogle.pending, () => {})
-      .addCase(loginWithGoogle.fulfilled, (state, action) => {
-        const { access_token, email } = action.payload || {};
-        state.token = access_token;
-        state.refreshToken = undefined; // Google login không có refresh token
-        state.isAuth = !!access_token;
-
-        state.loginInfo = {
-          method: "google",
-          email: email || "",
-          showSignBackInModal: false,
-        };
-      })
-      .addCase(loginWithGoogle.rejected, (state) => {
-        state.token = undefined;
-        state.refreshToken = undefined;
-        state.isAuth = false;
       });
 
     builder
@@ -403,7 +357,7 @@ const authSlice = createSlice({
             ...state.loginInfo,
             email: action.payload.email,
             // Keep the existing method (don't override if already set)
-            method: state.loginInfo.method || "other",
+            method: state.loginInfo.method || "email",
           };
         }
       })
@@ -425,7 +379,7 @@ const authSlice = createSlice({
             ...state.loginInfo,
             email: action.payload.email,
             // Keep the existing method (don't override if already set)
-            method: state.loginInfo.method || "other",
+            method: state.loginInfo.method || "email",
           };
         }
       })
@@ -440,7 +394,6 @@ const { reducer, actions } = authSlice;
 export const authActions = actions;
 export const authAsyncActions = {
   login,
-  loginWithGoogle,
   register,
   resendForgotPassword,
   getUserInfo,

@@ -9,8 +9,9 @@ import _ from "lodash";
 import { store } from "@/stores/store";
 import { authActions } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { getCookie, setCookieToServer } from "@/stores/actions";
+import { setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
+
 let storeInstance: typeof store;
 
 export const injectStore = (_store: typeof store) => {
@@ -28,35 +29,46 @@ function isUnauthorizedError(error: AxiosError<unknown>) {
 
 const axiosInstance = axios.create({
   baseURL,
-  withCredentials: false, //chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
+  withCredentials: false, // chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
   headers: {
     "Content-Type": "application/json",
-    // "Access-Control-Allow-Origin": "*",
-    // "Access-Control-Allow-Credentials": "true",
   },
 });
 
 axiosInstance.interceptors.request.use(
   async (config) => {
     const token = accessTokenStorage.get();
-    const authHeader = `Bearer ${token}`;
-    if (token) config.headers[`Authorization`] = authHeader;
-
-    const cookies = document.cookie;
-    // const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
-    // const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
-    // config.headers["x-client-lang"] = localeCookieValue;
+    if (token) {
+      config.headers["Authorization"] = `Bearer ${token}`;
+    }
 
     // Add referral code to header if exists
-    const refCookieMatch = cookies.match(/(?:^|;)\s*ref=([^;]*)/);
-    const refValue = refCookieMatch ? refCookieMatch[1] : null;
-    // console.log("refValue", refValue);
+    // Priority: localStorage (newest) > URL params > cookies
+    let refValue = null;
+
+    // Check localStorage first (most up-to-date)
+    if (typeof window !== "undefined") {
+      const localRef = localStorage.getItem("ref");
+      if (localRef && localRef !== "default_ref") {
+        refValue = localRef;
+      }
+    }
+
+    // Fallback to cookies if localStorage doesn't have valid ref
+    if (!refValue) {
+      const cookies = document.cookie;
+      const refCookieMatch = cookies.match(/(?:^|;)\s*ref=([^;]*)/);
+      refValue = refCookieMatch ? refCookieMatch[1] : null;
+    }
+
     if (refValue && refValue !== "default_ref") {
       config.headers["x-referral-code"] = refValue;
     }
 
+    // Add timezone
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
+
     return config;
   },
   (error) => Promise.reject(error)
@@ -66,7 +78,7 @@ axiosInstance.interceptors.response.use(
   async (res) => res,
   async (error: AxiosError<unknown>) => {
     const originalConfig = _.clone(error?.config);
-    if (!originalConfig) return;
+    if (!originalConfig) return Promise.reject(error);
 
     if (isUnauthorizedError(error)) {
       try {
@@ -74,7 +86,6 @@ axiosInstance.interceptors.response.use(
           refreshingFn = refreshToken();
         }
 
-        // originalConfig.sent = true;
         const [newAccessToken, newRefreshToken] = await refreshingFn;
         accessTokenStorage.set(newAccessToken);
         refreshTokenStorage.set(newRefreshToken);
@@ -82,43 +93,26 @@ axiosInstance.interceptors.response.use(
 
         if (newAccessToken) {
           originalConfig.headers.set(
-            "authorization",
+            "Authorization",
             `Bearer ${newAccessToken}`
           );
 
-          // // Ensure referral code is set in retry request
-          // if (typeof window !== "undefined") {
-          //   const refValue = await getCookie(KEY_STORAGE.REF);
-          //   if (refValue && refValue.value !== "default_ref") {
-          //     originalConfig.headers.set("x-referral-code", refValue.value);
-          //   }
-          // }
-
-          // retry original request
-          try {
-            return await axios.request(originalConfig);
-          } catch (innerError) {
-            logout();
-            console.log("error inner", innerError);
-            if (isUnauthorizedError(innerError as AxiosError<unknown>)) {
-              throw innerError;
-            }
-            //  else {
-            //   handleError(error);
-            // }
-          }
+          // ✅ retry qua axiosInstance để chạy lại interceptor request
+          return await axiosInstance(originalConfig);
         }
-      } catch (error) {
-        console.log("error refesh", error);
+      } catch (refreshError) {
+        console.log("error refresh", refreshError);
         logout();
-        // redirect to /login and clear token
+        return Promise.reject(refreshError);
       } finally {
-        console.log("reset");
         refreshingFn = undefined;
       }
+
+      // Nếu refresh thất bại
       accessTokenStorage.delete();
       refreshTokenStorage.delete();
       logout();
+      return Promise.reject(error);
     }
 
     return Promise.reject(error);

@@ -8,7 +8,7 @@ import useModal from "@/hooks/useModal";
 import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
 import { useParams, useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { getCookie, setCookieToServer } from "./actions";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
@@ -60,34 +60,61 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     getProfile();
   }, [getProfile, getLanguageSupportList]);
 
+  const handleRef = useCallback(async () => {
+    const ref = searchParams.get("ref");
+    const defaultRef = "default_ref";
+
+    // Get current ref from localStorage (client-side)
+    const currentLocalRef =
+      typeof window !== "undefined" ? localStorage.getItem("ref") : null;
+
+    // Get current ref from server cookies (server-side)
+    let currentServerRef = "";
+    try {
+      const serverRef = await getCookie(KEY_STORAGE.REF);
+      currentServerRef = serverRef?.value || "";
+    } catch (error) {
+      console.log("Failed to get server cookie:", error);
+    }
+
+    let refToSet;
+
+    if (ref) {
+      // If there is a ref on the URL, always use it (highest priority)
+      refToSet = ref;
+    } else if (currentLocalRef && currentLocalRef !== "default_ref") {
+      // If no URL ref but localStorage has a valid ref, use it
+      refToSet = currentLocalRef;
+    } else if (currentServerRef && currentServerRef !== "default_ref") {
+      // If no localStorage ref but server cookie has a valid ref, use it
+      refToSet = currentServerRef;
+    } else {
+      // If neither exists, use default
+      refToSet = defaultRef;
+    }
+
+    // Always update localStorage and cookies when ref changes
+    // Update localStorage first for immediate use in axios interceptors
+    if (typeof window !== "undefined") {
+      localStorage.setItem("ref", refToSet);
+      console.log("Updated localStorage ref to:", refToSet);
+    }
+    // Then update server cookies
+    await setCookieToServer(KEY_STORAGE.REF, refToSet);
+  }, [searchParams]);
+
   useEffect(() => {
-    const handleRef = async () => {
-      const ref = searchParams.get("ref");
-      const defaultRef = "default_ref";
-
-      const currentRef = (await getCookie(KEY_STORAGE.REF))?.value || "";
-
-      let refToSet;
-
-      if (ref) {
-        // If there is a ref on the URL, get it from the URL
-        refToSet = ref;
-      } else if (currentRef) {
-        // If there is no ref on the URL but it is in the cookie, get it from the cookie
-        refToSet = currentRef;
-      } else {
-        // If neither URL nor cookie exists, take default
-        refToSet = defaultRef;
-      }
-
-      if (refToSet !== currentRef) {
-        localStorage.setItem(KEY_STORAGE.REF, refToSet);
-
-        await setCookieToServer(KEY_STORAGE.REF, refToSet);
-      }
-    };
-
     handleRef();
+  }, [handleRef]);
+
+  // Additional effect to immediately update localStorage when URL changes
+  useEffect(() => {
+    const ref = searchParams.get("ref");
+    if (ref && typeof window !== "undefined") {
+      // Immediately update localStorage for instant use in axios interceptors
+      localStorage.setItem("ref", ref);
+      console.log("Immediately updated localStorage ref to:", ref);
+    }
   }, [searchParams]);
 
   // Render static version during SSR and hydration

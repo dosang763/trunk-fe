@@ -151,6 +151,10 @@ export const RegisterForm = (): React.ReactElement => {
               className="mt-[8px]"
               {...register("password", {
                 required: t("validation.required"),
+                minLength: {
+                  value: 6,
+                  message: t("validation.password-length"),
+                },
               })}
               onChange={(e) => {
                 const value = e.target.value;

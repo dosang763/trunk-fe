@@ -97,7 +97,6 @@ axiosInstance.interceptors.response.use(
             `Bearer ${newAccessToken}`
           );
 
-          // ✅ retry qua axiosInstance để chạy lại interceptor request
           return await axiosInstance(originalConfig);
         }
       } catch (refreshError) {
@@ -105,6 +104,7 @@ axiosInstance.interceptors.response.use(
         logout();
         return Promise.reject(refreshError);
       } finally {
+        console.log("reset");
         refreshingFn = undefined;
       }
 

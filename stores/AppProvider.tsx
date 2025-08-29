@@ -21,6 +21,7 @@ import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import { authAsyncActions } from "./auth/authSlice";
 import { useAppDispatch, useAppSelector } from "./hook";
 import { store } from "./store";
+import AppRefHandler from "./AppRefHandler";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -60,67 +61,58 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     getProfile();
   }, [getProfile, getLanguageSupportList]);
 
-  const handleRef = useCallback(async () => {
-    const ref = searchParams.get("ref");
-    const defaultRef = "default_ref";
+  // const handleRef = useCallback(async () => {
+  //   const ref = searchParams.get("ref");
+  //   const defaultRef = "default_ref";
 
-    // Get current ref from localStorage (client-side)
-    const currentLocalRef =
-      typeof window !== "undefined" ? localStorage.getItem("ref") : null;
+  //   const currentLocalRef =
+  //     typeof window !== "undefined" ? localStorage.getItem("ref") : null;
 
-    // Get current ref from server cookies (server-side)
-    let currentServerRef = "";
-    try {
-      const serverRef = await getCookie(KEY_STORAGE.REF);
-      currentServerRef = serverRef?.value || "";
-    } catch (error) {
-      console.log("Failed to get server cookie:", error);
-    }
+  //   let currentServerRef = "";
+  //   try {
+  //     const serverRef = await getCookie(KEY_STORAGE.REF);
+  //     currentServerRef = serverRef?.value || "";
+  //   } catch (error) {
+  //     console.log("Failed to get server cookie:", error);
+  //   }
 
-    let refToSet;
+  //   let refToSet;
 
-    if (ref) {
-      // If there is a ref on the URL, always use it (highest priority)
-      refToSet = ref;
-    } else if (currentLocalRef && currentLocalRef !== "default_ref") {
-      // If no URL ref but localStorage has a valid ref, use it
-      refToSet = currentLocalRef;
-    } else if (currentServerRef && currentServerRef !== "default_ref") {
-      // If no localStorage ref but server cookie has a valid ref, use it
-      refToSet = currentServerRef;
-    } else {
-      // If neither exists, use default
-      refToSet = defaultRef;
-    }
+  //   if (ref) {
+  //     // If there is a ref on the URL, always use it (highest priority)
+  //     refToSet = ref;
+  //   } else if (currentLocalRef && currentLocalRef !== "default_ref") {
+  //     // If no URL ref but localStorage has a valid ref, use it
+  //     refToSet = currentLocalRef;
+  //   } else if (currentServerRef && currentServerRef !== "default_ref") {
+  //     // If no localStorage ref but server cookie has a valid ref, use it
+  //     refToSet = currentServerRef;
+  //   } else {
+  //     // If neither exists, use default
+  //     refToSet = defaultRef;
+  //   }
 
-    // Always update localStorage and cookies when ref changes
-    // Update localStorage first for immediate use in axios interceptors
-    if (typeof window !== "undefined") {
-      localStorage.setItem("ref", refToSet);
-      console.log("Updated localStorage ref to:", refToSet);
-    }
-    // Then update server cookies
-    await setCookieToServer(KEY_STORAGE.REF, refToSet);
-  }, [searchParams]);
+  //   if (typeof window !== "undefined") {
+  //     localStorage.setItem("ref", refToSet);
+  //     console.log("Updated localStorage ref to:", refToSet);
+  //   }
+  //   // Then update server cookies
+  //   await setCookieToServer(KEY_STORAGE.REF, refToSet);
+  // }, [searchParams]);
 
-  useEffect(() => {
-    handleRef();
-  }, [handleRef]);
+  // useEffect(() => {
+  //   handleRef();
+  // }, [handleRef]);
 
-  // Additional effect to immediately update localStorage when URL changes
-  useEffect(() => {
-    const ref = searchParams.get("ref");
-    if (ref && typeof window !== "undefined") {
-      // Immediately update localStorage for instant use in axios interceptors
-      localStorage.setItem("ref", ref);
-      console.log("Immediately updated localStorage ref to:", ref);
-    }
-  }, [searchParams]);
+  // useEffect(() => {
+  //   const ref = searchParams.get("ref");
+  //   if (ref && typeof window !== "undefined") {
+  //     localStorage.setItem("ref", ref);
+  //   }
+  // }, [searchParams]);
 
-  // Render static version during SSR and hydration
   if (!isAppReady) return null;
 
-  // Render interactive version after hydration
   return (
     <>
       <ToastContainer
@@ -144,6 +136,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppNotificationIndividual />
       <AppTrackingAccessPage />
       <AppCheckLoginBySNS />
+      <AppRefHandler />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

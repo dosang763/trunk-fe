@@ -9,7 +9,6 @@ import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
 import { authAsyncActions } from "@/stores/auth/authSlice";
-import { authActions } from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -32,46 +31,18 @@ const AppCheckLoginBySNS = () => {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
       }
 
-      // Small delay to ensure token is set in state
-      await new Promise((resolve) => setTimeout(resolve, 100));
-
-      // Set loginInfo first with social method from URL
-      const socialMethod = searchParams.get("social") || "other";
-      dispatch(
-        authActions.setLoginInfo({
-          method: socialMethod as "email" | "google" | "other",
-          email: "", // Will be updated by getProfile
-          showSignBackInModal: false,
-        })
-      );
-
       // Get user profile to save email for welcome back modal
       try {
         const profileRes = await dispatch(
           authAsyncActions.getProfile()
         ).unwrap();
         console.log("profileRes", profileRes);
-
-        // Small delay to ensure profile is set in state
-        await new Promise((resolve) => setTimeout(resolve, 200));
-
         if (profileRes?.email) {
-          console.log(
-            "Setting loginInfo with method:",
-            socialMethod,
-            "email:",
-            profileRes.email
-          );
-
-          dispatch(
-            authActions.setLoginInfo({
-              method: socialMethod as "email" | "google" | "other",
-              email: profileRes.email,
-              showSignBackInModal: false,
-            })
-          );
-
-          console.log("loginInfo set successfully");
+          setLoginInfo({
+            method: "other", // Use the actual social login method from URL
+            email: profileRes.email,
+            showSignBackInModal: false,
+          });
         }
       } catch (error) {
         console.error("Failed to get profile after social login:", error);

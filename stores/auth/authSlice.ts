@@ -43,7 +43,7 @@ import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 // };
 
 export type LoginInfo = {
-  method: "email" | "google" | "other";
+  method: "email" | "other";
   email: string;
   showSignBackInModal: boolean;
 };
@@ -283,6 +283,33 @@ const updateProfile = createAsyncThunk(
   }
 );
 
+const loginWithGoogle = createAsyncThunk(
+  "auth/loginWithGoogle",
+  async (options: { token: string; email?: string }, { rejectWithValue }) => {
+    try {
+      const { token, email } = options;
+
+      // Set token vào axios headers
+      axiosInstance.defaults.headers.common[
+        "Authorization"
+      ] = `Bearer ${token}`;
+
+      // Lưu token vào storage (chỉ access token, không có refresh token)
+      accessTokenStorage.set(token);
+
+      // Set cookie
+      await setCookieToServer(KEY_STORAGE.SESSION, token);
+
+      return { access_token: token, email };
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -327,6 +354,26 @@ const authSlice = createSlice({
       });
 
     builder
+      .addCase(loginWithGoogle.pending, () => {})
+      .addCase(loginWithGoogle.fulfilled, (state, action) => {
+        const { access_token, email } = action.payload || {};
+        state.token = access_token;
+        state.refreshToken = undefined; // Google login không có refresh token
+        state.isAuth = !!access_token;
+
+        state.loginInfo = {
+          method: "email",
+          email: email || "",
+          showSignBackInModal: false,
+        };
+      })
+      .addCase(loginWithGoogle.rejected, (state) => {
+        state.token = undefined;
+        state.refreshToken = undefined;
+        state.isAuth = false;
+      });
+
+    builder
       .addCase(register.pending, () => {})
       .addCase(register.fulfilled, () => {
         // state.user = action.payload;
@@ -346,19 +393,6 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
-
-        // Update email in loginInfo if profile has email, but preserve existing method
-        if (action.payload?.email) {
-          state.loginInfo = {
-            ...state.loginInfo,
-            email: action.payload.email,
-            // Only set method to "email" if it's completely undefined (not set yet)
-            method:
-              state.loginInfo.method === undefined
-                ? "email"
-                : state.loginInfo.method,
-          };
-        }
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
@@ -368,19 +402,6 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
-
-        // Update email in loginInfo if profile has email, but preserve existing method
-        if (action.payload?.email) {
-          state.loginInfo = {
-            ...state.loginInfo,
-            email: action.payload.email,
-            // Only set method to "email" if it's completely undefined (not set yet)
-            method:
-              state.loginInfo.method === undefined
-                ? "email"
-                : state.loginInfo.method,
-          };
-        }
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;
@@ -393,6 +414,7 @@ const { reducer, actions } = authSlice;
 export const authActions = actions;
 export const authAsyncActions = {
   login,
+  loginWithGoogle,
   register,
   resendForgotPassword,
   getUserInfo,

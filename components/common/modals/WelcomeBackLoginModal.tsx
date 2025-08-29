@@ -55,10 +55,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            {loginInfo?.method === "email" ? (
-              <EmailIcon className="mr-2 absolute left-5" />
-            ) : (
+            {loginInfo?.method !== "email" ? (
               <GoogleIcon className="mr-2 absolute left-5" />
+            ) : (
+              <EmailIcon className="mr-2 absolute left-5" />
             )}
             <span>{loginInfo?.email}</span>
           </AppButton>

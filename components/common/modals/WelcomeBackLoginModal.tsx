@@ -1,4 +1,5 @@
 import EmailIcon from "@/public/icons/email.svg";
+import GoogleIcon from "@/public/icons/icon-gg.svg";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
@@ -26,6 +27,8 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
       },
     });
   }, [loginInfo?.email, openModal, shift]);
+
+  console.log("loginInfo", loginInfo);
   return (
     <AppModal
       container={container}
@@ -51,7 +54,11 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            <EmailIcon className="mr-2 absolute left-5" />
+            {loginInfo?.method === "email" ? (
+              <EmailIcon className="mr-2 absolute left-5" />
+            ) : (
+              <GoogleIcon className="mr-2 absolute left-5" />
+            )}
             <span>{loginInfo?.email}</span>
           </AppButton>
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">

@@ -7,10 +7,13 @@ import useAuth from "@/hooks/useAuth";
 import { setCookieToServer } from "./actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
+import { useAppDispatch } from "@/stores/hook";
+import { authAsyncActions } from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
-  const { setToken } = useAuth();
+  const { setToken, setLoginInfo } = useAuth();
+  const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token } = (message || {}) as {
@@ -26,6 +29,22 @@ const AppCheckLoginBySNS = () => {
       const refFromUrl = searchParams.get("ref");
       if (refFromUrl && refFromUrl !== "default_ref") {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
+      }
+
+      // Get user profile to save email for welcome back modal
+      try {
+        const profileRes = await dispatch(
+          authAsyncActions.getProfile()
+        ).unwrap();
+        if (profileRes?.email) {
+          setLoginInfo({
+            method: "other",
+            email: profileRes.email,
+            showSignBackInModal: false,
+          });
+        }
+      } catch (error) {
+        console.error("Failed to get profile after social login:", error);
       }
 
       shift();

@@ -42,15 +42,17 @@ axiosInstance.interceptors.request.use(
     const authHeader = `Bearer ${token}`;
     if (token) config.headers[`Authorization`] = authHeader;
 
-    // const cookies = document.cookie;
+    const cookies = document.cookie;
     // const localeCookieMatch = cookies.match(/(?:^|;)\s*NEXT_LOCALE=([^;]*)/);
     // const localeCookieValue = localeCookieMatch ? localeCookieMatch[1] : null;
     // config.headers["x-client-lang"] = localeCookieValue;
 
     // Add referral code to header if exists
-    const refValue = await getCookie(KEY_STORAGE.REF);
-    if (refValue) {
-      config.headers["x-referral-code"] = refValue.value;
+    const refCookieMatch = cookies.match(/(?:^|;)\s*ref=([^;]*)/);
+    const refValue = refCookieMatch ? refCookieMatch[1] : null;
+    // console.log("refValue", refValue);
+    if (refValue && refValue !== "default_ref") {
+      config.headers["x-referral-code"] = refValue;
     }
 
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;

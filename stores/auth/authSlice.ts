@@ -308,8 +308,11 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(login.pending, () => {})
+      .addCase(login.pending, () => {
+        console.log("Login pending...");
+      })
       .addCase(login.fulfilled, (state, action) => {
+        console.log("Login fulfilled:", action.payload);
         const { access_token, refresh_token, email } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
@@ -321,8 +324,14 @@ const authSlice = createSlice({
           email,
           showSignBackInModal: false,
         };
+        console.log("Updated state:", {
+          token: state.token,
+          isAuth: state.isAuth,
+          loginInfo: state.loginInfo,
+        });
       })
-      .addCase(login.rejected, (state) => {
+      .addCase(login.rejected, (state, action) => {
+        console.log("Login rejected:", action.payload);
         state.token = undefined;
         state.refreshToken = undefined;
       });

@@ -393,6 +393,18 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
+
+        // Update email in loginInfo if profile has email and current loginInfo email is empty
+        if (
+          action.payload?.email &&
+          (!state.loginInfo?.email || state.loginInfo.email === "")
+        ) {
+          state.loginInfo = {
+            ...state.loginInfo,
+            email: action.payload.email,
+            method: "other",
+          };
+        }
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
@@ -402,6 +414,18 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
+
+        // Update email in loginInfo if profile has email and current loginInfo email is empty
+        if (
+          action.payload?.email &&
+          (!state.loginInfo?.email || state.loginInfo.email === "")
+        ) {
+          state.loginInfo = {
+            ...state.loginInfo,
+            email: action.payload.email,
+            method: "other",
+          };
+        }
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;

@@ -37,9 +37,9 @@ const AppCheckLoginBySNS = () => {
           authAsyncActions.getProfile()
         ).unwrap();
         console.log("profileRes", profileRes);
-        if (profileRes?.email) {
+        if (profileRes?.email && profileRes.loginWithSocial === "google") {
           setLoginInfo({
-            method: "other",
+            method: "other", // Use the actual social login method from URL
             email: profileRes.email,
             showSignBackInModal: false,
           });

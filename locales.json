@@ -8,5 +8,25 @@
     "code": "KO",
     "label": "Korean",
     "currency": "krw"
+  },
+  {
+    "code": "ES_LA",
+    "label": "Spanish (Latin America)",
+    "currency": "mxn"
+  },
+  {
+    "code": "JA",
+    "label": "Japanese",
+    "currency": "jpy"
+  },
+  {
+    "code": "ZH_CN",
+    "label": "Chinese (Simplified)",
+    "currency": "cny"
+  },
+  {
+    "code": "ZH_TW",
+    "label": "Chinese (Traditional)",
+    "currency": "twd"
   }
 ]

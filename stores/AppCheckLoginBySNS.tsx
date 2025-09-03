@@ -27,7 +27,7 @@ const AppCheckLoginBySNS = () => {
 
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
-      if (refFromUrl && refFromUrl !== "default_ref") {
+      if (refFromUrl) {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
       }
 
@@ -37,8 +37,10 @@ const AppCheckLoginBySNS = () => {
           authAsyncActions.getProfile()
         ).unwrap();
         if (profileRes?.email) {
+          const socialMethod = profileRes.loginWithSocial || "other";
+
           setLoginInfo({
-            method: "other",
+            method: socialMethod as "email" | "other",
             email: profileRes.email,
             showSignBackInModal: false,
           });
@@ -55,7 +57,7 @@ const AppCheckLoginBySNS = () => {
     async (access_token: string) => {
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
-      if (refFromUrl && refFromUrl !== "default_ref") {
+      if (refFromUrl) {
         localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
       }
 

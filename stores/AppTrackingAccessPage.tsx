@@ -2,9 +2,12 @@
 import { useEffect } from "react";
 import { AuthService } from "./auth/AuthService";
 import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/routing";
 
 const AppTrackingAccessPage = () => {
   const locale = useLocale();
+  const pathname = usePathname();
+
   useEffect(() => {
     const tracking = async () => {
       await AuthService.trackingAccessPage({
@@ -12,7 +15,7 @@ const AppTrackingAccessPage = () => {
       });
     };
     tracking();
-  }, []);
+  }, [pathname, locale]);
 
   return <></>;
 };

@@ -131,7 +131,7 @@ const _logout: CaseReducer<
   return {
     ...initialState,
     loginInfo: {
-      method: "email",
+      method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
       showSignBackInModal: action.payload?.showSignBackInModal || false,
     },
@@ -358,11 +358,11 @@ const authSlice = createSlice({
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         const { access_token, email } = action.payload || {};
         state.token = access_token;
-        state.refreshToken = undefined; // Google login không có refresh token
+        state.refreshToken = undefined;
         state.isAuth = !!access_token;
 
         state.loginInfo = {
-          method: "email",
+          method: "other",
           email: email || "",
           showSignBackInModal: false,
         };
@@ -393,18 +393,6 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
-
-        // Update email in loginInfo if profile has email and current loginInfo email is empty
-        if (
-          action.payload?.email &&
-          (!state.loginInfo?.email || state.loginInfo.email === "")
-        ) {
-          state.loginInfo = {
-            ...state.loginInfo,
-            email: action.payload.email,
-            method: "other",
-          };
-        }
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
@@ -414,18 +402,6 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
-
-        // Update email in loginInfo if profile has email and current loginInfo email is empty
-        if (
-          action.payload?.email &&
-          (!state.loginInfo?.email || state.loginInfo.email === "")
-        ) {
-          state.loginInfo = {
-            ...state.loginInfo,
-            email: action.payload.email,
-            method: "other",
-          };
-        }
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;

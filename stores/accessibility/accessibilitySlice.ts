@@ -21,6 +21,7 @@ export interface Ilanguage {
   code: string;
   label: string;
   currency: string;
+  locale: string;
 }
 
 export type TAccessibilityState = {
@@ -51,6 +52,7 @@ const initialState: TAccessibilityState = {
       code: routing.defaultLocale,
       label: "English",
       currency: "usd",
+      locale: "en-US",
     },
   ],
 };
@@ -176,6 +178,7 @@ const accessibilitySlice = createSlice({
             id: i.id,
             code: i.key.toLowerCase(),
             label: i.value,
+            locale: i.locale.toLowerCase(),
             currency:
               i.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
           })) || [];

@@ -12,6 +12,7 @@ export interface ISettingData {
   order: number;
   status: string;
   metadata: MetaSetting[];
+  locale: string;
 }
 
 export interface MetaSetting {

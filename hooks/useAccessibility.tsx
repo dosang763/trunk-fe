@@ -22,10 +22,10 @@ const useAccessibility = () => {
   const t = useTranslations("common");
 
   const languageName = languageDisplayList.find(
-    (i) => i.code === localeI18n
+    (i) => i.code.toLowerCase().replace(/_/g, "-") === localeI18n
   )?.label;
   const languageCurrency = languageDisplayList
-    .find((i) => i.code === localeI18n)
+    .find((i) => i.code.toLowerCase().replace(/_/g, "-") === localeI18n)
     ?.currency?.toUpperCase();
 
   // Function to get browser's color scheme preference
@@ -68,7 +68,7 @@ const useAccessibility = () => {
           title: t("sort-by"),
           list: languageDisplayList.map((i, index) => ({
             id: i.id,
-            value: i.code,
+            value: i.code.toLowerCase().replace(/_/g, "-"),
             label: i.label,
           })) as IFilterOption[],
           checked: localeI18n,

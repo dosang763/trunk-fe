@@ -15,7 +15,9 @@ async function fetchLocales() {
       currency:
         dt.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
     })); // Assuming your API returns an array of locale strings
-    const localesCode = locales.map((i) => i.code.toLowerCase());
+    const localesCode = locales.map((i) =>
+      i.code.toLowerCase().replace(/_/g, "-")
+    );
     const configPath = path.resolve(__dirname, "../locales.json");
     // const configPathCode = path.resolve(__dirname, "../localesCode.json");
 

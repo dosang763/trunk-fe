@@ -35,10 +35,13 @@ const DailySection = () => {
     }, [] as IContentContent[]);
 
     // Loại bỏ duplicate dựa trên id
-    const uniqueContents = allContents?.filter(
-      (content, index, self) =>
-        index === self.findIndex((c) => c.id === content.id)
-    );
+    const uniqueContents = allContents
+      ?.filter(
+        (content, index, self) =>
+          index === self.findIndex((c) => c.id === content.id)
+      )
+      // hot fix
+      .sort((a, b) => b.id - a.id);
 
     return uniqueContents;
   }, [dailyCalendar?.contents]);

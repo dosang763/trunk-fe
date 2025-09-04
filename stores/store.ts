@@ -4,7 +4,7 @@ import {
   combineReducers,
   configureStore,
 } from "@reduxjs/toolkit";
-import storage from "redux-persist/lib/storage"; // defaults to localStorage for web
+import storage from "@/utils/storage";
 import profile from "./profile/profileSlice";
 import modal from "./modal/modalSlice";
 import accessibility from "./accessibility/accessibilitySlice";
@@ -41,13 +41,13 @@ const rootReducer = combineReducers({
   cookieSettings,
 });
 
-const persisrConfig = {
+const persistConfig = {
   key: "root",
   storage,
   whitelist: ["auth", "contentWatched", "cookieSettings"], // only navigation will be persisted
 };
 
-const persistedReducer = persistReducer(persisrConfig, rootReducer);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>

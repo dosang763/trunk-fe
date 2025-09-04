@@ -17,7 +17,7 @@
     "menu-header": {
       "daily": "Daily",
       "new": "New",
-      "popular": "Popular",
+      "Popular": "Popular",
       "completed": "Completed",
       "subscribe": "Subscribe",
       "home": "Home",
@@ -25,7 +25,10 @@
       "notifications": "Notifications",
       "my-library": "My Library",
       "settings": "Settings",
-      "my-subscription": "My Subscription"
+      "my-subscription": "My Subscription",
+      "For you": "For You",
+      "Recents": "Recents",
+      "Home": "Home"
     },
     "menu-footer": {
       "help ": "About",
@@ -185,6 +188,8 @@
       "account-delete": "Account Delete",
       "continue": "Continue",
       "are-you-sure": "Are you sure you want to delete your account?",
+      "device-logout-title": "Device Logout",
+      "device-logout-desc": "Do you want to log out from this device?",
       "delete-account-note-1": "Deleting your account will result in the following:",
       "delete-account-note-2": "All active subscriptions will be canceled.",
       "delete-account-note-3": "Please note that refunds are not available.",

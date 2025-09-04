@@ -11,9 +11,16 @@ import { AuthService } from "@/stores/auth/AuthService";
 import { formatDate } from "@/utils/formatDate";
 import useManageAccount from "../hooks/useManageAccount";
 import { useTranslations } from "next-intl";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { authActions } from "@/stores/auth/authSlice";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { useRouter } from "next/navigation";
 
 const ManageDevices = () => {
   const t = useTranslations("common");
+  const dispatch = useAppDispatch();
+  const router = useRouter();
   const { logoutDevice } = useManageAccount();
   const [devices, setDevices] = useState<IDevice[]>([]);
   const [page, setPage] = useState(1);
@@ -35,11 +42,35 @@ const ManageDevices = () => {
 
   const handleLogoutDevice = useCallback(
     (uuid: string) => {
-      logoutDevice({ uuid }).then(() => {
-        fetchDevices();
-      });
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          propsState: {
+            title: t("manage-account.device-logout-title"),
+            description: t("manage-account.device-logout-desc"),
+            confirmText: t("log-out.log-out"),
+            onCloseHandler: () => {
+              dispatch(modalSliceActions.shiftFromQueue());
+            },
+            onConfirmHandler: async () => {
+              try {
+                await logoutDevice({ uuid });
+              } finally {
+                dispatch(
+                  authActions.logout({
+                    showSignBackInModal: true,
+                  })
+                );
+                dispatch(contentWatchedActions.resetContentWatched());
+                dispatch(modalSliceActions.shiftFromQueue());
+                router.push("/");
+              }
+            },
+          },
+        })
+      );
     },
-    [fetchDevices, logoutDevice]
+    [dispatch, logoutDevice, t, router]
   );
 
   useLayoutEffect(() => {

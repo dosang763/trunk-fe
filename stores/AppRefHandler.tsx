@@ -41,9 +41,9 @@ const AppRefHandler: React.FC = () => {
 
     if (typeof window !== "undefined") {
       localStorage.setItem("ref", refToSet);
+      await setCookieToServer(KEY_STORAGE.REF, refToSet);
     }
     // Then update server cookies
-    await setCookieToServer(KEY_STORAGE.REF, refToSet);
   }, [searchParams]);
 
   useEffect(() => {

@@ -30,9 +30,17 @@ const DailySection = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const list = useMemo(() => {
-    return dailyCalendar?.contents.reduce((prev, curr) => {
+    const allContents = dailyCalendar?.contents.reduce((prev, curr) => {
       return [...prev, ...curr.contents];
     }, [] as IContentContent[]);
+
+    // Loại bỏ duplicate dựa trên id
+    const uniqueContents = allContents?.filter(
+      (content, index, self) =>
+        index === self.findIndex((c) => c.id === content.id)
+    );
+
+    return uniqueContents;
   }, [dailyCalendar?.contents]);
 
   useLayoutEffect(() => {
@@ -60,20 +68,20 @@ const DailySection = () => {
 
   return (
     <>
-      <div className="border-b border-secondary/18 dark:border-neutral-gray8/16">
+      <div>
         <div className="container max-w-6xl1 mx-auto px-5 pt-5">
-          <DayOfWeekFilter
+          {/* <DayOfWeekFilter
             selectedDay={dataFilter.dayFilter}
             onClick={(dayFilter) => updateQuery({ dayFilter })}
-          />
+          /> */}
         </div>
       </div>
       <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
-        <NoticeSection
+        {/* <NoticeSection
           title={t("daily.daily-calendar")}
           description={t("daily.daily-calendar-description")}
           className="hidden sm:flex mb-[30px]"
-        />
+        /> */}
         <Skeleton
           loading={isLoading}
           items={

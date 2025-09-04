@@ -19,15 +19,15 @@ const DeleteAccount = ({ onHandleDelete }: DeleteAccountProps) => {
         </div>
       </div>
       <div className="flex flex-col lg:flex-row items-start lg:items-center gap-2.5 max-lg:w-full">
-        <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
+        {/* <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
           {t("manage-account.delete-account-note")}
-        </div>
+        </div> */}
         <div
-          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer whitespace-nowrap dark:text-white"
+          className="text-sm leading-[18px] font-medium text-primary2 inline-flex cursor-pointer whitespace-nowrap underline dark:text-neutral-gray8/60"
           onClick={onHandleDelete}
         >
-          <Trash18Icon />
-          {t("manage-account.delete-account")}
+          {/* <Trash18Icon /> */}
+          {t("manage-account.delete-account-note")}
         </div>
       </div>
     </div>

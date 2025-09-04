@@ -1,1 +1,344 @@
-{}
+{
+  "common": {
+    "all": "All",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun",
+    "hour": "hour",
+    "sort-by": "Sort by",
+    "language": "Choose Language",
+    "release-to-upload-your-image": "Release to upload your image!",
+    "add-file-or-drop-files-here": "Add file or drop files here",
+
+    "menu-header": {
+      "daily": "Daily",
+      "new": "New",
+      "popular": "Popular",
+      "completed": "Completed",
+      "subscribe": "Subscribe",
+      "home": "Home",
+      "search": "Search",
+      "notifications": "Notifications",
+      "my-library": "My Library",
+      "settings": "Settings",
+      "my-subscription": "My Subscription"
+    },
+    "menu-footer": {
+      "help ": "About",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookie-policy": "Cookie Policy",
+      "cookie-settings": "Cookie Settings",
+      "copyright": "©2025 SMILETOON. All Rights Reserved."
+    },
+    "my-profile": {
+      "no-account": "No Account",
+      "no-account-description": "Sign in to unlock more features",
+      "login": "Login",
+      "no-subscribe": "No subscription in use.",
+      "no-subscribe-note": "Activate subscription",
+      "pick-plan-note": "Subscribe now to binge to your heart’s content.",
+      "language": "Language",
+      "notification": "Notification",
+      "theme": "Theme",
+      "logout": "Logout",
+      "google-account": "Google Account",
+      "my-library": "My Library",
+      "gender": "Gender",
+      "setting": "Account Settings",
+      "my-subscription": "My Subscription"
+    },
+    "button": {
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "confirm": "Confirm",
+      "submit": "Submit",
+      "ok": "OK"
+    },
+    "log-in": {
+      "log-in": "Log In",
+      "login-with-email": "Log in with your email",
+      "email-label": "Email",
+      "password-label": "Password",
+      "email-placeholder": "Enter your email",
+      "password-placeholder": "Password",
+      "keep-me-logged-in": "Keep me logged in",
+      "log-in-now": "Log In Now",
+      "not-remember": "Not a member yet?",
+      "sign-up": "Sign up",
+      "forgot-password": "Forgot Password?",
+      "log-in-note": "By creating an account, I agree to the ",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "of-smiletoon": "of SmileToon",
+      "and": "and"
+    },
+    "log-out": {
+      "log-out": "Logout",
+      "log-out-note": "Are you sure you want to log out?"
+    },
+    "sign-up": {
+      "title": "Register with your SNS",
+      "sign-up-with-email": "Sign up with your email",
+      "create-account": "Create Account",
+      "are-you-member": "Are you a Member?"
+    },
+    "forgot-password": {
+      "title": "Forgot Password?",
+      "note": "No Worries, We’ll send you reset instructions.",
+      "reset-password": "Reset Password",
+      "go-back-to-login": "Go back to the",
+      "page": "page",
+      "log-in": "Log in"
+    },
+    "resend-password": {
+      "title": "Check your email!",
+      "note": "We just sent a link to reset your password to",
+      "email": "Email",
+      "check-spam": "Sometimes it might land in your spam folder, so make sure to check there too!",
+      "did-not-get-email": "Didn’t get the email?",
+      "resend-link": "Resend Link",
+      "wrong-email-address": "Wrong email address?",
+      "change-email-address": "Change Email Address"
+    },
+    "create-new-password": {
+      "title": "Create New Password",
+      "note": "Omkar, please choose a new password that you haven’t used before.",
+      "new-password": "New Password",
+      "enter-password": "Enter Password",
+      "re-enter-password": "Re-enter Password",
+      "reset-password": "Reset Password",
+      "reset-password-success": "Your password has been reset",
+      "reset-password-success-note": "Let’s get you logged in with the new one.",
+      "back-to-main-page": "Back to Main page",
+      "expired-reset-password-modal": {
+        "title": "The password reset link is no longer available.",
+        "note": "Please go back and retry resetting password."
+      }
+    },
+    "home": {
+      "recent_read": "Recently Read",
+      "real_time_rank": "Real Time Rankings",
+      "daily_rank": "Daily Rankings",
+      "daily_calendar": "Daily Calendar",
+      "new_release": "A new release is here! Check it out!",
+      "best_completed_series": "Best Completed Series",
+      "more_series": "😊😢 Drama > A deep and emotional journey through life’s joys and sorrows!",
+      "more_series_2": "💕 Romance > Heart-fluttering stories of love and destiny!"
+    },
+    "daily": {
+      "daily-calendar": "Daily Calendar",
+      "daily-calendar-description": "You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
+    },
+    "new": {
+      "new-title": "New"
+    },
+    "popular": {
+      "popular-title": "Popular"
+    },
+    "completed": {
+      "completed-title": "Completed",
+      "all": "All",
+      "up": "UP"
+    },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System Theme"
+    },
+    "manage-account": {
+      "account": "Manage Account",
+      "subscription": "Manage Subscription",
+      "connected-account": "Connected Account",
+      "email": "Email",
+      "google": "Google",
+      "change-password": "Change Password",
+      "current-password": "Current Password",
+      "new-password": "New Password",
+      "confirm-password": "Confirm Password",
+      "update-password": "Update Password",
+      "toast-change-password-success": "Change password successfully",
+      "toast-change-password-error": "Password is incorrect",
+      "mature-content": "Mature Content",
+      "show-mature-content": "Show mature content (I’m over 18)",
+      "show-mature-content-note": "Mature stories may contain explicit content and adult themes.\nWhen this enabled, mature stories may be shown on home and Search.",
+
+      "male": "Male",
+      "female": "Female",
+      "other": "I prefer not to say",
+      "check-option": "(optional) Agree to the Collection and Use of Personal Information More",
+      "check-option-note": "Submission of this information is voluntary and will solely be used for personalization purposes.",
+
+      "manage-devices": "Manage Devices",
+      "number-signin-device": "{number}  Signed in Devices",
+      "number-signin-device-note": "All of your active sessions are listed below. End any sessions you don’t recognize or trust.",
+      "current": "Current",
+      "unhappy": "Unhappy?",
+      "unhappy-note": "We’ll be sad to see you leave, but if you want to permanently delete your account and all its data, here’s the place.",
+
+      "delete-account": "Delete Account",
+      "delete-account-note": "Want to delete your account?",
+      "account-delete": "Account Delete",
+      "continue": "Continue",
+      "are-you-sure": "Are you sure you want to delete your account?",
+      "delete-account-note-1": "Deleting your account will result in the following:",
+      "delete-account-note-2": "All active subscriptions will be canceled.",
+      "delete-account-note-3": "Please note that refunds are not available.",
+      "delete-account-note-4": "Once deletion is complete, your personal information will be permanently erased, and SmileToon will not be able to recover it.",
+      "delete-account-note-5": "You will lose access to all webtoons, including any unlocked episodes.\nOnce deleted, your access cannot be restored.",
+      "delete-check": "I understand and want to delete my account",
+      "keep-account": "Keep My Account",
+      "button-delete-account": "Delete My Account",
+      "delete-account-note-6": "This action is irreversible",
+
+      "goodbye-modal": {
+        "title": "Goodbye for Now",
+        "note": "Thank you for using SmileToon. We hope to see you again soon!",
+        "ok": "OK"
+      }
+    },
+
+    "manage-subscription": {
+      "title": "Manage Subscription",
+      "no-data": "No Subscription in Use",
+      "no-data-note": "Activate Subscription",
+      "explore-plan": "Explore All Plans",
+      "my-plan": "My Plan",
+      "cancel-plan": "Cancel Plan",
+      "off": "OFF",
+      "month": "month",
+
+      "payment-history": "Payment History",
+      "active": "Active",
+      "details": "Details",
+      "status": "Status",
+      "amount": "Amount",
+      "date": "Date",
+      "payment-method": "Payment Method",
+      "payment-status": "Payment Status",
+      "payment-date": "Payment Date"
+    },
+    "search": {
+      "search-placeholder": "Search fot Title",
+      "search-note": "Sorry, no titles found",
+      "search-note-2": "We couldn’t find any matches.\ntry searching for another title.",
+      "top-binged-series": "Top Binged Series",
+      "number-of-results": "{number} Results for {query}"
+    },
+
+    "help": {
+      "notifications": "Notifications",
+      "faq": "FAQ",
+      "question-answer": "Question Answer",
+      "terms": "Term of Service",
+      "privacy": "Privacy Policy",
+      "cookie": "Cookie Policy"
+    },
+
+    "notifications": {
+      "title": "Notifications",
+      "list": "List",
+      "updated-at": "Updated",
+      "a": "A",
+      "q": "Q"
+    },
+
+    "qa": {
+      "title": "1:1 Q&A",
+      "submit": "Submit a Request",
+      "question": "How can we help?",
+      "submit-request": "Submit a Request",
+      "my-previous-queries": "My Previous Queries",
+      "question-success": "Question created successfully!",
+      "question-error": "Failed to create the question. Please try again later.",
+      "subject": "Subject",
+      "content": "Content",
+      "submit-button": "Submit",
+      "please-enter-a-title": "Please enter a title",
+      "please-enter-your-question": "Please enter your question",
+      "attachments-optional": "Attachments (optional)",
+      "hint-message": "In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages.",
+      "completion": "Completion",
+      "waiting": "Waiting"
+    },
+
+    "adult-verification-modal": {
+      "title": "Ready to unlock the full experience?",
+      "note": "To explore everything from top to bottom, just confirm you're 18 or older.",
+      "button": "Get In"
+    },
+
+    "subscription": {
+      "title": "VIP Subscription",
+      "popular": "Popular",
+      "billed-every": "Billed every",
+      "day": "day",
+      "month": "month",
+      "s": "s",
+      "select-plan": "Select Plan",
+      "note": "Subscribe now to binge to your heart’s content.",
+      "note1": "Read faster. Unlock more. Boost your story time.",
+      "note2": "The payment transaction date may vary by up to one day from the billing date, depending on your device’s time zone settings.",
+      "note3": "If your payment cannot be processed, your ‘Booster Pass’ may be temporarily placed on hold. Please check and update your payment information if needed.",
+      "note4": "While on hold, the system will continue to attempt payment for up to 7 days. If the payment is still unsuccessful after 7 days, your subscription will be cancelled.",
+      "note5": "If you request a cancellation on the billing date, it will take effect from the next billing cycle, and no further charges will be made.",
+      "note6": "If your ‘Booster Pass’ is currently in the cancellation process, you can click ‘Resume’ before the next billing cycle begins to keep your membership active.",
+      "note7": "Please note that purchased coins can only be used in the English (US) version of the platform."
+    },
+
+    "episode": {
+      "booster-pass": "Booster Pass",
+      "one-shot-one-thrill": "One shot, one thrill",
+      "no-waits-just-smooth-reading": "No waits. Just smooth reading",
+      "premium": "Premium",
+      "continue-reading": "Continue Reading",
+      "first-episode": "First Episode",
+      "log-in-now-and-enjoy-free-comics": "Log in now and enjoy free comics",
+      "episode-info-note": "New stories are added every day—your next favorite is waiting!",
+      "sort": "Sort",
+      "episodes": "Episodes",
+      "episode": "Episode",
+      "recently-read": "Recently Read",
+      "read": "Read",
+      "free": "Free",
+      "paid": "Paid",
+      "webtoon-protected-by-copyright-law": "This SmileToon webtoon is protected by copyright law.",
+      "note-1": "Any unauthorized use, reproduction, or distribution is strictly prohibited and may result in legal consequences under the applicable copyright and intellectual property laws.",
+      "list": "List",
+      "previous": "Previous",
+      "next": "Next"
+    },
+
+    "validation": {
+      "required": "This field is required",
+      "email-incorrect": "Please enter a valid email address.",
+      "email-incorrect-forgot-password": "Please enter a valid E-mail address.",
+      "password-not-match": "Oops! Your passwords don’t match. Please try again.",
+      "password-length": "Password must contain at least 6 characters.",
+      "min-8-characters": "Min. 8 characters including letters, numbers and more than 1 special character(e.g. !@#$)"
+    },
+
+    "welcome-back-login-modal": {
+      "title": "Sign back in!",
+      "note": "You last signed in using this method.",
+      "log-in-with-different-account": "Log in with a different account"
+    },
+
+    "cookie-settings-modal": {
+      "title": "Cookie Settings",
+      "note": "We use cookies to enhance your experience. By continuing to use our site, you agree to our Cookie Policy.",
+      "necessary-cookies": "Necessary Cookies",
+      "always-active": "Always Active",
+      "necessary-cookies-note": "Necessary cookies are required to operate our site or allow you to access the content and services requested. This type of cookie cannot be disabled, as this would compromise the functioning of our site or the use of its contents and services. If you do not wish to install this type of cookie on your device, you are advised not to use our site.",
+      "analytical-cookies": "Analytical Cookies",
+      "analytical-cookies-note": "Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics the number of visitors, bounce rate, traffic, source, etc.",
+      "functional-cookies": "Functional Cookies",
+      "functional-cookies-note": "Functional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedback, and other third-party features.",
+      "confirm-my-choices": "Confirm My Choices"
+    }
+  }
+}

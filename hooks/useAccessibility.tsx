@@ -28,6 +28,13 @@ const useAccessibility = () => {
     .find((i) => i.code.toLowerCase().replace(/_/g, "-") === localeI18n)
     ?.currency?.toUpperCase();
 
+  useEffect(() => {
+    if (!languageName && languageDisplayList.length > 1) {
+      updateLang("en");
+      window.location.href = `/${"en"}/${pathname}${window.location.search}`;
+    }
+  }, [languageName, languageDisplayList.length]);
+
   // Function to get browser's color scheme preference
   const getBrowserTheme = () => {
     if (typeof window !== "undefined" && window.matchMedia) {

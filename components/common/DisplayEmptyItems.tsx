@@ -15,7 +15,6 @@ const DisplayEmptyItems = ({
   className,
 }: IDisplayEmptyItemsProps) => {
   const { isDarkMode } = useTheme();
-  console.log(isDarkMode, "isDarkMode");
   return Array.from({ length: lengthItem }, (_, index) => index).map((e) => (
     <div
       key={e + 100}

@@ -9,6 +9,7 @@ import { AuthService } from "@/stores/auth/AuthService";
 import { MenuHeaderService } from "@/stores/menu/menuHeaderService";
 import { IMenuHeaderItem } from "@/stores/menu/menuHeaderService.type";
 import { usePathname } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 interface Props extends BaseHTMLAttributes<HTMLDivElement> {
   bAlwaysOnTop?: boolean;
   className?: string;
@@ -18,6 +19,7 @@ export default function Header({
   bAlwaysOnTop,
   className,
 }: Props): React.ReactElement {
+  const t = useTranslations("common");
   const [menu, setMenu] = useState<IMenuHeaderItem[]>([]);
   const pathname = usePathname();
   const getMenu = async () => {
@@ -51,7 +53,6 @@ export default function Header({
       </header>
       <div className="flex flex-row lg:hidden min-h-[50px] bg-secondary2 justify-around items-center gap-4 3lg:gap-[30px] text-white font-medium">
         {menu.map((nav, i) => {
-          // Convert key from snake_case to kebab-case for URL
           const urlPath =
             nav.key === "" ? "/" : `/${nav.key.replace(/_/g, "-")}`;
 
@@ -69,7 +70,7 @@ export default function Header({
                 isActive ? "text-primary" : "text-white"
               )}
             >
-              {nav.value}
+              {t(`menu-header.${nav.value}`)}
             </AppLink>
           );
         })}

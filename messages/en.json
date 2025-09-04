@@ -315,10 +315,9 @@
 
     "validation": {
       "required": "This field is required",
-      "email-incorrect": "Please enter a valid email address.",
+      "email-incorrect": "Please enter a correct email address",
       "email-incorrect-forgot-password": "Please enter a valid E-mail address.",
-      "password-not-match": "Oops! Your passwords don’t match. Please try again.",
-      "password-length": "Password must contain at least 6 characters.",
+      "password-not-match": "Passwords do not match",
       "min-8-characters": "Min. 8 characters including letters, numbers and more than 1 special character(e.g. !@#$)"
     },
 

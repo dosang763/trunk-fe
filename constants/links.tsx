@@ -37,23 +37,21 @@ export interface IFooterLink {
 
 export const HEADER_NAV_LINKS: NavLink[] = [
   {
-    pathname: "/",
-    label: "Home",
+    pathname: "/daily",
+    label: "Daily",
     exact: true,
+  },
+  {
+    pathname: "/new",
+    label: "New",
   },
   {
     pathname: "/popular",
     label: "Popular",
   },
   {
-    pathname: "/for-you",
-    label: "For You",
-    exact: true,
-  },
-
-  {
-    pathname: "/recents",
-    label: "Recents",
+    pathname: "/completed",
+    label: "Completed",
   },
 ];
 

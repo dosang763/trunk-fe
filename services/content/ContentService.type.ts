@@ -19,6 +19,7 @@ export type TReqContentBanner = {
 
 export type IReqDailyCalendar = Partial<TRequestPage> & {
   key: EDAYS | string;
+  limit?: number;
 };
 
 export interface IContentData extends IMetaPage {

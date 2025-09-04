@@ -5,11 +5,11 @@ import { HEADER_NAV_LINKS } from "@/constants/links";
 import classNames from "classnames";
 import { Link, usePathname } from "@/i18n/routing";
 import { IMenuHeaderItem } from "@/stores/menu/menuHeaderService.type";
+import { useTranslations } from "next-intl";
 
 export default function MiddleHeader({ menu }: { menu: IMenuHeaderItem[] }) {
   const pathname = usePathname();
-  console.log(pathname, "pathname");
-  console.log(menu, "menu");
+  const t = useTranslations("common");
   return (
     <div className={classNames("flex gap-10 flex-row items-center")}>
       <Link href="/" passHref className="relative cursor-pointer">
@@ -32,12 +32,11 @@ export default function MiddleHeader({ menu }: { menu: IMenuHeaderItem[] }) {
               key={i}
               to={urlPath}
               className={classNames(
-                "text-lg py-1.5",
+                "text-base py-1.5",
                 isActive ? "text-primary" : "text-white"
               )}
-              exact
             >
-              {nav.value}
+              {t(`menu-header.${nav.value}`)}
             </AppLink>
           );
         })}

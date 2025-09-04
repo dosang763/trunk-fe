@@ -53,7 +53,7 @@ const DailySection = () => {
         contentAsyncActions.getDailyCalendar({
           key: dataFilter.dayFilter,
           // hot fix
-          limit: 20,
+          limit: 1000,
         })
       ).finally(() => setIsLoading(false));
     })();

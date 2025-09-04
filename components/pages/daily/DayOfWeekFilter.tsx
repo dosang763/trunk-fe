@@ -24,7 +24,7 @@ const DayOfWeekFilter = ({
         className
       )}
     >
-      {[{ value: "", label: "all" }, ...DAYList].map((day) => (
+      {[{ value: "", label: "all" }].map((day) => (
         <div
           key={day.value}
           onClick={() => onClick?.(day.value)}

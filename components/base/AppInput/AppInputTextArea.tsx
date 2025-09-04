@@ -67,7 +67,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
           ref={ref}
           id={`textarea-${label}`}
           name={`textarea-${label}`}
-          value={value}
+          {...(value !== undefined ? { value } : {})}
           onChange={handleChange}
           placeholder={placeholder}
           disabled={disabled}

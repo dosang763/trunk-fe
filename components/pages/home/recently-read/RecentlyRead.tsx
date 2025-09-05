@@ -23,7 +23,7 @@ const RecentlyRead = () => {
   );
 
   return (
-    <div className="container max-w-7xl mx-auto px-5 mt-[30px]">
+    <div className="container max-w-7xl mx-auto px-5 pt-[30px]">
       <ComicsListHome
         list={list}
         title={t("home.recent_read")}

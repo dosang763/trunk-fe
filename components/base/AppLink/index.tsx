@@ -25,7 +25,6 @@ function AppLink({
   ...props
 }: AppLinkProps) {
   const isActive = useIsActiveLink({ to, exact });
-  console.log(isActive, "isActive");
 
   const linkClasses = classNames("transition-colors duration-200", className, {
     [activeClassName]: isActive,

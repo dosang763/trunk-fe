@@ -3,7 +3,7 @@
 import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
-
+import SmileyHappyDarkIcon from "@/public/icons/smile-happy-dark.svg";
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
@@ -11,6 +11,7 @@ import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
 import { JSX } from "react";
+import { useTheme } from "@/hooks/useTheme";
 
 const Account = () => {
   const t = useTranslations("common");
@@ -29,9 +30,10 @@ const Account = () => {
     email: <UserProfile1BlackIcon />,
     google: <GoogleIcon />,
   };
+  const { isDarkMode } = useTheme();
   const renderUserIcon = () => {
     if (!isAuth) {
-      return <SmileyHappyIcon />;
+      return isDarkMode ? <SmileyHappyDarkIcon /> : <SmileyHappyIcon />;
     }
 
     return profile?.loginWithSocial ? (
@@ -43,9 +45,7 @@ const Account = () => {
 
   return (
     <div className="flex flex-row items-center gap-3">
-      <div className="border border-secondary/30 rounded-[10px] p-2.5">
-        {renderUserIcon()}
-      </div>
+      <div>{renderUserIcon()}</div>
       {isAuth ? (
         <div className="flex flex-col">
           <Link

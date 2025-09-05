@@ -18,9 +18,7 @@ export function useIsActiveLink({
     () => pathname.split("?")[0]?.replace(/\/$/, "") || "",
     [pathname]
   );
-  console.log(normalizedPath, "normalizedPath");
   const normalizedTo = to.replace(/\/$/, "");
-  console.log(normalizedTo, "normalizedTo");
 
   const isActive = useMemo(() => {
     return exact

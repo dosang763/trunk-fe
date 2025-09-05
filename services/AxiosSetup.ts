@@ -49,19 +49,21 @@ axiosInstance.interceptors.request.use(
     // Check localStorage first (most up-to-date)
     if (typeof window !== "undefined") {
       const localRef = localStorage.getItem("ref");
-      if (localRef && localRef !== "default_ref") {
+      if (localRef) {
         refValue = localRef;
       }
     }
 
     // Fallback to cookies if localStorage doesn't have valid ref
     if (!refValue) {
-      const cookies = document.cookie;
-      const refCookieMatch = cookies.match(/(?:^|;)\s*ref=([^;]*)/);
-      refValue = refCookieMatch ? refCookieMatch[1] : null;
+      if (typeof document !== "undefined") {
+        const cookies = document.cookie;
+        const refCookieMatch = cookies.match(/(?:^|;)\s*ref=([^;]*)/);
+        refValue = refCookieMatch ? refCookieMatch[1] : null;
+      }
     }
 
-    if (refValue && refValue !== "default_ref") {
+    if (refValue) {
       config.headers["x-referral-code"] = refValue;
     }
 

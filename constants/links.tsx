@@ -71,17 +71,17 @@ export const FOOTER_LINKS: IFooterLink[] = [
     href: "/help?tab=privacy",
     type: "link",
   },
-  {
-    title: "Cookie Policy",
-    href: "/help?tab=cookie",
-    type: "link",
-  },
-  {
-    title: "Cookie Settings",
-    href: "#",
-    type: "modal",
-    typeModal: "popup/cookie-settings",
-  },
+  // {
+  //   title: "Cookie Policy",
+  //   href: "/help?tab=cookie",
+  //   type: "link",
+  // },
+  // {
+  //   title: "Cookie Settings",
+  //   href: "#",
+  //   type: "modal",
+  //   typeModal: "popup/cookie-settings",
+  // },
 ];
 
 // export const HEADER_NAV_LINKS_INFO = {

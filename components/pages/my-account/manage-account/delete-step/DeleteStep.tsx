@@ -5,9 +5,14 @@ import { useState } from "react";
 import StepEnterPassword from "./StepEnterPassword";
 import StepConfirm from "./StepConfirm";
 import SectionGrid from "../../components/SectionGrid";
+import { useAppSelector } from "@/stores/hook";
 
 const DeleteStep = () => {
-  const [step, setStep] = useState<DELETE_STEP>(DELETE_STEP.ENTER_PASSWORD);
+  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
+  const isSNS = loginMethod !== "email";
+  const [step, setStep] = useState<DELETE_STEP>(
+    isSNS ? DELETE_STEP.CONFIRM : DELETE_STEP.ENTER_PASSWORD
+  );
   const [password, setPassword] = useState<string>("");
 
   const handlePasswordSubmit = (passwordValue: string) => {

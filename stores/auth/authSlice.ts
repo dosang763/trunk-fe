@@ -42,8 +42,18 @@ import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 //   callback?: () => void;
 // };
 
+export enum EUserLoginMethod {
+  NORMAL = "email",
+  GOOGLE = "google",
+  FACEBOOK = "facebook",
+  TWITTER = "twitter",
+  LINE = "line",
+  YAHOO = "yahoo",
+  APPLE = "apple",
+}
+
 export type LoginInfo = {
-  method: "email" | "other";
+  method: EUserLoginMethod;
   email: string;
   showSignBackInModal: boolean;
 };
@@ -57,6 +67,7 @@ export type TAuthState = {
   subscriptions: ISubscriptionProfile[];
   isHasSubscription: boolean;
   loginInfo: LoginInfo;
+  social?: string;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -71,10 +82,11 @@ const initialState: TAuthState = {
   subscriptions: [],
   isHasSubscription: false,
   loginInfo: {
-    method: "email",
+    method: EUserLoginMethod.NORMAL,
     email: "",
     showSignBackInModal: false,
   },
+  social: undefined,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -128,6 +140,7 @@ const _logout: CaseReducer<
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
+  localStorage.removeItem(KEY_STORAGE.SOCIAL);
   return {
     ...initialState,
     loginInfo: {
@@ -285,9 +298,12 @@ const updateProfile = createAsyncThunk(
 
 const loginWithGoogle = createAsyncThunk(
   "auth/loginWithGoogle",
-  async (options: { token: string; email?: string }, { rejectWithValue }) => {
+  async (
+    options: { token: string; email?: string; social?: string },
+    { rejectWithValue }
+  ) => {
     try {
-      const { token, email } = options;
+      const { token, email, social } = options;
 
       // Set token vào axios headers
       axiosInstance.defaults.headers.common[
@@ -297,10 +313,15 @@ const loginWithGoogle = createAsyncThunk(
       // Lưu token vào storage (chỉ access token, không có refresh token)
       accessTokenStorage.set(token);
 
+      // Lưu thông tin social vào localStorage
+      if (social) {
+        localStorage.setItem(KEY_STORAGE.SOCIAL, social);
+      }
+
       // Set cookie
       await setCookieToServer(KEY_STORAGE.SESSION, token);
 
-      return { access_token: token, email };
+      return { access_token: token, email, social };
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -343,7 +364,7 @@ const authSlice = createSlice({
         state.isAuth = !!access_token;
 
         state.loginInfo = {
-          method: "email",
+          method: EUserLoginMethod.NORMAL,
           email,
           showSignBackInModal: false,
         };
@@ -356,13 +377,14 @@ const authSlice = createSlice({
     builder
       .addCase(loginWithGoogle.pending, () => {})
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
-        const { access_token, email } = action.payload || {};
+        const { access_token, email, social } = action.payload || {};
         state.token = access_token;
         state.refreshToken = undefined;
         state.isAuth = !!access_token;
+        state.social = social;
 
         state.loginInfo = {
-          method: "other",
+          method: EUserLoginMethod.GOOGLE,
           email: email || "",
           showSignBackInModal: false,
         };
@@ -371,6 +393,7 @@ const authSlice = createSlice({
         state.token = undefined;
         state.refreshToken = undefined;
         state.isAuth = false;
+        state.social = undefined;
       });
 
     builder

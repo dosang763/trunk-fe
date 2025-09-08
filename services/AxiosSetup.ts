@@ -22,17 +22,14 @@ let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
 
 // Function to generate or get window ID
 const getWindowId = (): string => {
-  if (typeof window === "undefined") {
-    return "server-side";
-  }
+  if (typeof window === "undefined") return "server-side";
 
-  let windowId = localStorage.getItem("window-id");
-  if (!windowId) {
-    // Generate a unique window ID using timestamp and random string
-    windowId = `win_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    localStorage.setItem("window-id", windowId);
+  if (!window.name) {
+    window.name = `win_${Date.now()}_${Math.random()
+      .toString(36)
+      .substr(2, 9)}`;
   }
-  return windowId;
+  return window.name;
 };
 
 function isUnauthorizedError(error: AxiosError<unknown>) {

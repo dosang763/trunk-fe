@@ -7,6 +7,7 @@ export const KEY_STORAGE = {
   SESSION: "session",
   LOCALE: "NEXT_LOCALE",
   REF: "ref",
+  SOCIAL: "social",
 } as const;
 
 export const DAYS = [

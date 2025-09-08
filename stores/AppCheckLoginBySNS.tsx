@@ -8,7 +8,7 @@ import { setCookieToServer } from "./actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
-import { authAsyncActions } from "@/stores/auth/authSlice";
+import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -40,7 +40,7 @@ const AppCheckLoginBySNS = () => {
           const socialMethod = profileRes.loginWithSocial || "other";
 
           setLoginInfo({
-            method: socialMethod as "email" | "other",
+            method: socialMethod as EUserLoginMethod,
             email: profileRes.email,
             showSignBackInModal: false,
           });
@@ -54,11 +54,15 @@ const AppCheckLoginBySNS = () => {
   });
 
   const handleSetAuth = useCallback(
-    async (access_token: string) => {
-      // Save ref to localStorage if exists in URL
+    async (access_token: string, social: string) => {
       const refFromUrl = searchParams.get("ref");
       if (refFromUrl) {
         localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
+      }
+
+      // Lưu thông tin social vào localStorage
+      if (social) {
+        localStorage.setItem(KEY_STORAGE.SOCIAL, social);
       }
 
       setTimeout(() => {
@@ -77,7 +81,7 @@ const AppCheckLoginBySNS = () => {
     const social = searchParams.get("social");
     if (!access_token || !social) return;
 
-    handleSetAuth(access_token);
+    handleSetAuth(access_token, social);
   }, [handleSetAuth, searchParams]);
   return <></>;
 };

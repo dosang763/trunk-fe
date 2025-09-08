@@ -20,6 +20,21 @@ export const injectStore = (_store: typeof store) => {
 
 let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
 
+// Function to generate or get window ID
+const getWindowId = (): string => {
+  if (typeof window === "undefined") {
+    return "server-side";
+  }
+
+  let windowId = localStorage.getItem("window-id");
+  if (!windowId) {
+    // Generate a unique window ID using timestamp and random string
+    windowId = `win_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    localStorage.setItem("window-id", windowId);
+  }
+  return windowId;
+};
+
 function isUnauthorizedError(error: AxiosError<unknown>) {
   return (
     error.response?.status === 401 &&
@@ -70,6 +85,10 @@ axiosInstance.interceptors.request.use(
     // Add timezone
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
+
+    // Add window ID to header
+    const windowId = getWindowId();
+    config.headers["x-window-id"] = windowId;
 
     return config;
   },

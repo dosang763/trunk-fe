@@ -23,6 +23,7 @@ import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
+import useAuth from "@/hooks/useAuth";
 // import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 // import { getCookie, setCookieToServer } from "@/stores/actions";
 // import { KEY_STORAGE } from "@/constants/const";
@@ -47,6 +48,7 @@ export interface ILoginFormProps {
 const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
+  const { setLoginInfo } = useAuth();
   const {
     control,
     formState: { errors },
@@ -90,6 +92,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
+
+      setLoginInfo({
+        showSignBackInModal: false,
+      });
 
       dispatch(authAsyncActions.getUserInfo({ email: data.email }));
       //Update contentWatched

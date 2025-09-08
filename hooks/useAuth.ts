@@ -22,7 +22,6 @@ const useAuth = () => {
     if (!authState.isAuth) return;
     dispatch(authAsyncActions.getProfile());
   }, [authState.isAuth, dispatch]);
-
   const getProfileWithLang = useCallback(
     async (lang: string) => {
       if (!authState.isAuth) return;

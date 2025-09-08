@@ -23,7 +23,6 @@ let refreshingFn: ReturnType<typeof refreshToken> | undefined = undefined;
 // Function to generate or get window ID
 const getWindowId = (): string => {
   if (typeof window === "undefined") return "server-side";
-
   if (!window.name) {
     window.name = `win_${Date.now()}_${Math.random()
       .toString(36)

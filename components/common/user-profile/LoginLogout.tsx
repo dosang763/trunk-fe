@@ -139,10 +139,13 @@ const LoginLogout = () => {
       </div>
       <div
         ref={container2Ref}
-        className={classNames("fixed top-0 left-0 w-full h-full bg-white", {
-          hidden: !isExpandQuickPanel,
-          "block sm:hidden": isExpandQuickPanel,
-        })}
+        className={classNames(
+          "fixed top-0 left-0 w-full h-full bg-white dark:bg-primary2",
+          {
+            hidden: !isExpandQuickPanel,
+            "block sm:hidden": isExpandQuickPanel,
+          }
+        )}
       >
         <div className="mt-[30px] mb-5 px-5 ml-auto">
           <div
@@ -154,7 +157,7 @@ const LoginLogout = () => {
             )}
             onClick={setIsExpandQuickPanel.bind(null, false)}
           >
-            <CloseIcon className="fill-Label-Secondary dark:fill-Dark-Label-Secondary" />
+            <CloseIcon className="text-secondary dark:text-neutral-gray8" />
           </div>
         </div>
         <div

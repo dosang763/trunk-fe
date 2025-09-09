@@ -7,7 +7,7 @@ import {
 import refreshToken from "./refreshToken";
 import _ from "lodash";
 import { store } from "@/stores/store";
-import { authActions } from "@/stores/auth/authSlice";
+import { authActions, LoginInfo } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
@@ -110,36 +110,44 @@ axiosInstance.interceptors.response.use(
 
         if (newAccessToken) {
           originalConfig.headers.set(
-            "Authorization",
+            "authorization",
             `Bearer ${newAccessToken}`
           );
-
-          return await axiosInstance(originalConfig);
+          // retry original request
+          try {
+            return await axios.request(originalConfig);
+          } catch (innerError) {
+            logout();
+            console.log("error inner", innerError);
+            if (isUnauthorizedError(innerError as AxiosError<unknown>)) {
+              throw innerError;
+            }
+            //  else {
+            //   handleError(error);
+            // }
+          }
         }
-      } catch (refreshError) {
-        console.log("error refresh", refreshError);
+      } catch (error) {
+        console.log("error refesh", error);
         logout();
-        return Promise.reject(refreshError);
+        // redirect to /login and clear token
       } finally {
         console.log("reset");
         refreshingFn = undefined;
       }
-
-      // Nếu refresh thất bại
       accessTokenStorage.delete();
       refreshTokenStorage.delete();
       logout();
-      return Promise.reject(error);
     }
 
     return Promise.reject(error);
   }
 );
 
-const logout = () => {
+const logout = (loginInfo?: Partial<LoginInfo>) => {
   storeInstance.dispatch(
     authActions.logout({
-      showSignBackInModal: true,
+      showSignBackInModal: loginInfo?.showSignBackInModal,
     })
   );
   storeInstance.dispatch(contentWatchedActions.resetContentWatched());

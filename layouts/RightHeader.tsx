@@ -12,7 +12,7 @@ export default function RightHeader() {
       <div className="flex flex-row gap-[10px] items-center">
         <ThemeSwitcher />
         <Link href="/search" passHref>
-          <div className="p-2.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer">
+          <div className="px-[9px] py-[8px] rounded-xl border border-[#EBEBF5]/30 cursor-pointer h-[36px] flex items-center justify-center">
             <Search1 />
           </div>
         </Link>

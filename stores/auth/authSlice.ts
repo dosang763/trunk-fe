@@ -296,41 +296,6 @@ const updateProfile = createAsyncThunk(
   }
 );
 
-const loginWithGoogle = createAsyncThunk(
-  "auth/loginWithGoogle",
-  async (
-    options: { token: string; email?: string; social?: string },
-    { rejectWithValue }
-  ) => {
-    try {
-      const { token, email, social } = options;
-
-      // Set token vào axios headers
-      axiosInstance.defaults.headers.common[
-        "Authorization"
-      ] = `Bearer ${token}`;
-
-      // Lưu token vào storage (chỉ access token, không có refresh token)
-      accessTokenStorage.set(token);
-
-      // Lưu thông tin social vào localStorage
-      if (social) {
-        localStorage.setItem(KEY_STORAGE.SOCIAL, social);
-      }
-
-      // Set cookie
-      await setCookieToServer(KEY_STORAGE.SESSION, token);
-
-      return { access_token: token, email, social };
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        return rejectWithValue(err.response?.data);
-      }
-      return rejectWithValue(err);
-    }
-  }
-);
-
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -375,28 +340,6 @@ const authSlice = createSlice({
       });
 
     builder
-      .addCase(loginWithGoogle.pending, () => {})
-      .addCase(loginWithGoogle.fulfilled, (state, action) => {
-        const { access_token, email, social } = action.payload || {};
-        state.token = access_token;
-        state.refreshToken = undefined;
-        state.isAuth = !!access_token;
-        state.social = social;
-
-        state.loginInfo = {
-          method: EUserLoginMethod.GOOGLE,
-          email: email || "",
-          showSignBackInModal: false,
-        };
-      })
-      .addCase(loginWithGoogle.rejected, (state) => {
-        state.token = undefined;
-        state.refreshToken = undefined;
-        state.isAuth = false;
-        state.social = undefined;
-      });
-
-    builder
       .addCase(register.pending, () => {})
       .addCase(register.fulfilled, () => {
         // state.user = action.payload;
@@ -437,7 +380,6 @@ const { reducer, actions } = authSlice;
 export const authActions = actions;
 export const authAsyncActions = {
   login,
-  loginWithGoogle,
   register,
   resendForgotPassword,
   getUserInfo,

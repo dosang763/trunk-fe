@@ -93,10 +93,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
 
-      setLoginInfo({
-        showSignBackInModal: false,
-      });
-
       dispatch(authAsyncActions.getUserInfo({ email: data.email }));
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());

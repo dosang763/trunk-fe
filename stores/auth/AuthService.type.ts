@@ -98,6 +98,72 @@ export interface IProfile {
   subscriptions: ISubscriptionProfile[];
   language: string;
   loginWithSocial: null;
+
+  initialRef: string;
+  countAdultVerified: number;
+  payments: Payment[];
+}
+
+export interface Payment {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  amount: string;
+  currency: string;
+  languageId: number;
+  status: string;
+  method: string;
+  idempotencyKey: string;
+  providerTransactionId: null;
+  providerTransactionStatus: null;
+  ip: string;
+  platform: string;
+}
+
+export interface Session {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  uuid: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  status: string;
+  lastUpdateTimestamp: string;
+  os: string;
+}
+
+export interface Subscription {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  currency: string;
+  status: string;
+  startedAt: string;
+  expiresAt: string;
+  autoRenew: boolean;
+  isTrial: boolean;
+  trialDays: number;
+  subscriptionPlan: SubscriptionPlan;
+}
+
+export interface SubscriptionPlan {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  description: string;
+  price: string;
+  discountPrice: string;
+  isPopular: boolean;
+  durationDays: number;
+  currency: string;
+  status: string;
 }
 
 export interface ISubscriptionProfile {
@@ -127,19 +193,19 @@ export interface ISubscriptionPlan {
   isPopular: boolean;
   durationDays: number;
   currency: string;
-  status: STATUS;
+  status: string;
 }
 export interface Session {
   id: number;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
   deletedAt: null;
   uuid: string;
   ipAddress: string;
   userAgent: string;
   platform: string;
   browser: string;
-  status: STATUS;
+  status: string;
   lastUpdateTimestamp: string;
   os: string;
 }

@@ -7,7 +7,7 @@ import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { getCookie, setCookieToServer } from "./actions";
@@ -39,10 +39,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const dispatch = useAppDispatch();
   const { profile } = authState;
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsAppReady(true);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     if (

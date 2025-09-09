@@ -1,8 +1,10 @@
 "use client";
 
+import AppButton from "@/components/base/AppButton";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
+import IconCheckAdult from "@/public/icons/icon-check-adult.svg";
 import classNames from "classnames";
 import React, { useCallback, useEffect, useState } from "react";
 
@@ -45,6 +47,17 @@ export const ThemeSwitcher = ({
           });
           return;
         }
+
+        if (profile?.countAdultVerified && profile.countAdultVerified >= 1) {
+          setIsAdultVerified(true);
+          try {
+            await onHandleSubmit({ isAdultVerified: true });
+          } catch (error) {
+            console.error("Failed to update adult verification status:", error);
+          }
+          return;
+        }
+
         openModal({
           type: "popup/adult-verification",
           propsState: {
@@ -56,33 +69,22 @@ export const ThemeSwitcher = ({
         });
       }
     },
-    [openModal, shift, isAuth, onHandleSubmit]
+    [openModal, shift, isAuth, onHandleSubmit, profile?.countAdultVerified]
   );
 
   return (
-    <label
+    <button
       className={classNames(
-        "inline-flex items-center cursor-pointer",
+        "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
+        isAdultVerified
+          ? " border-text-safe text-text-safe "
+          : " border-family-safe text-family-safe ",
         className
       )}
+      onClick={() => onHandleChange(!isAdultVerified)}
     >
-      <input
-        type="checkbox"
-        className="sr-only peer"
-        checked={isAdultVerified}
-        onChange={(e) => onHandleChange(e.target.checked)}
-      />
-      <div
-        className="flex items-center relative w-10 h-3 
-      bg-charcoal-gray rounded-full peer peer-checked:after:translate-x-full 
-      rtl:peer-checked:after:-translate-x-full
-      after:content-['R'] after:font-bold after:text-[10px] after:text-white after:text-center
-      after:leading-[100%] after:flex after:items-center after:justify-center
-      after:absolute after:top-1/2 after:-translate-y-1/2 
-      after:bg-charcoal-gray after:border-charcoal-gray after:border 
-      after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary peer-checked:after:bg-primary peer-checked:after:border-primary
-      after:shadow-1"
-      ></div>
-    </label>
+      {isAdultVerified && <IconCheckAdult />}
+      <span className="font-medium">Family Safe</span>
+    </button>
   );
 };

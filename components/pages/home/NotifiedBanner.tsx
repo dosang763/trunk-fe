@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const NotifiedBanner = () => {
   return (
-    <div className="w-full h-[80px] bg-pink-200 mt-[60px] flex items-end">
+    <div className=" h-[80px] bg-[#292929]  mt-[60px] flex items-end">
       <Image
         src={BannerNotifiedImg.src}
         alt="Desktop"

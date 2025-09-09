@@ -12,7 +12,10 @@ interface SlideBannerProps {
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
   return (
-    <div className="pt-0 sm:pt-[30px]" onClick={(e) => e.currentTarget.click()}>
+    <div
+      className="pt-0 sm:pt-[30px] relative"
+      onClick={(e) => e.currentTarget.click()}
+    >
       <Swiper
         // slidesPerView={isUnderSm ? 1 : 2}
         // centeredSlides={!isUnderSm}

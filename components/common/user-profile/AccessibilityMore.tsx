@@ -8,6 +8,7 @@ import { IFilterOption } from "../modals/FilterOptionByModal";
 import useAccessibility from "@/hooks/useAccessibility";
 import { ThemeMode } from "@/constants/enum";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 
 const themeList: IFilterOption[] = [
   {
@@ -63,10 +64,12 @@ const AccessibilityMore = () => {
 
   return (
     <div className="flex flex-col gap-2.5 mb-5">
-      <MenuItem
-        title={t("my-profile.notification")}
-        icon={<Bell24Icon className="dark:text-white" />}
-      />
+      <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
+        <MenuItem
+          title={t("my-profile.notification")}
+          icon={<Bell24Icon className="dark:text-white" />}
+        />
+      </Link>
       <MenuItem
         title={t("my-profile.theme")}
         icon={<Moon24Icon className="dark:text-white" />}

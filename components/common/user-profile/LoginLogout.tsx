@@ -23,6 +23,8 @@ import { usePathname, useRouter } from "next/navigation";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
 import { JSX } from "react";
+import useAuth from "@/hooks/useAuth";
+import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const LoginLogout = () => {
   const t = useTranslations("common");
@@ -32,7 +34,11 @@ const LoginLogout = () => {
   const { isExpandQuickPanel, setIsExpandQuickPanel } = useAccessibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const container2Ref = useRef<HTMLDivElement>(null);
+  const { setLoginInfo } = useAuth();
   const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
+  console.log("loginMethod", loginMethod);
+  const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
     email: <UserProfile1Icon />,
     google: <GoogleIcon />,
@@ -62,6 +68,15 @@ const LoginLogout = () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
           onConfirmHandler: () => {
+            // Set login info with profile email before logout
+            if (profile?.email) {
+              setLoginInfo({
+                method: isSNS ? loginMethod : EUserLoginMethod.NORMAL,
+                email: profile.email,
+                showSignBackInModal: true,
+              });
+            }
+
             dispatch(
               authActions.logout({
                 showSignBackInModal: true,
@@ -118,7 +133,7 @@ const LoginLogout = () => {
     <>
       <div ref={containerRef} className="relative">
         <div
-          className="p-1.5 rounded-xl border border-[#EBEBF5]/30 cursor-pointer"
+          className="rounded-xl border border-[#EBEBF5]/30 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
           {renderUserIcon()}

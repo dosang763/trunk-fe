@@ -3,7 +3,7 @@ import UserLayout from "@/layouts";
 
 const Page = () => {
   return (
-    <UserLayout hideFooter>
+    <UserLayout>
       <Subscription />
     </UserLayout>
   );

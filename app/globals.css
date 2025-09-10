@@ -419,6 +419,15 @@ a {
   width: 100%;
 }
 
+.bg-gradient {
+  background: linear-gradient(
+    98.93deg,
+    #ff9378 13.58%,
+    #fcffa6 47.53%,
+    #9dd7ff 81.48%
+  );
+}
+
 /* @utility shadow-c1 {
   box-shadow: 0px 12px 56px 0px #061c3d1f;
 }

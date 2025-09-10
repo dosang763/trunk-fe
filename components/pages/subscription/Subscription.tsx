@@ -25,6 +25,8 @@ const Subscription = () => {
       periodType: i.durationDays < 30 ? "D" : "M",
       period: i.durationDays < 30 ? i.durationDays : i.durationDays / 30,
       descriptionList: i.description.split("\n"),
+      isPopular: i.durationDays === 90 || i.isPopular, // Set popular for 3 months (90 days)
+      isThreeMonths: i.name === "3 Months", // Add flag for 3 months
     })) as ISubscriptionItemProps[];
 
   useLayoutEffect(() => {
@@ -101,6 +103,7 @@ const Subscription = () => {
                 key={i.id}
                 {...i}
                 className="w-full md:w-[calc(100%/2-20px)] lg:w-[calc(100%/3-20px)]"
+                isPopular={i.isPopular}
               />
             ))}
           </div>

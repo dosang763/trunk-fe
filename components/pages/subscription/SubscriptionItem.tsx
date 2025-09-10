@@ -15,10 +15,13 @@ export interface ISubscriptionItemProps extends ISubscriptionPlan {
   period?: number;
   isSaleOff?: boolean;
   className?: string;
+  isPopular: boolean;
+  isThreeMonths?: boolean; // Add this prop
 }
 
 const SubscriptionItem = ({
   isPopular,
+  isThreeMonths, // Add this prop
   descriptionList,
   name,
   periodType,
@@ -39,6 +42,8 @@ const SubscriptionItem = ({
       currency: rest.currency,
     });
   };
+
+  console.log(isThreeMonths);
   return (
     <div
       className={classNames(
@@ -49,18 +54,30 @@ const SubscriptionItem = ({
     >
       <div className="flex flex-row items-start justify-between px-[30px] py-[26px] border-b border-neutral-gray3/25">
         <h2 className="font-bold">{name}</h2>
-        {isPopular && (
-          <div className="px-2.5 py-[5px] text-[13px] font-bold leading-full bg-bagde-popular border border-primary2 rounded-sm text-black">
+        {isThreeMonths && (
+          <div className="px-2.5 py-[5px] text-[13px] font-bold leading-full border border-primary2 rounded-sm bg-gradient text-[#0C0C0D]">
             {t("subscription.popular")}
           </div>
         )}
+        {/* {isPopular && !isThreeMonths && (
+          <div
+            className={classNames(
+              "px-2.5 py-[5px] text-[13px] font-bold leading-full border border-primary2 rounded-sm",
+              isThreeMonths
+                ? "bg-red-500 text-white"
+                : "bg-bagde-popular text-black"
+            )}
+          >
+            {t("subscription.popular")}
+          </div>
+        )} */}
       </div>
       <div className="px-[30px] py-[30px]">
         <div className="flex flex-row items-start justify-between">
           <div>
             <div
               className={classNames("font-semibold text-[32px] leading-full", {
-                "text-primary": isPopular,
+                "text-primary": isPopular || isThreeMonths,
               })}
             >
               ${price}
@@ -112,6 +129,7 @@ const SubscriptionItem = ({
         <AppButton
           className={classNames("w-full mt-[50px]", {
             "text-neutral-gray8/30!": isCurrent,
+            "!bg-red !text-white": isThreeMonths,
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}

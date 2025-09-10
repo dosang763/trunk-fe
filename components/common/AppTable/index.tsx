@@ -82,7 +82,7 @@ const AppTable = memo(
           <div
             className={classNames(
               `${hasOverflow ? "overflow-x-auto!" : ""}`,
-              "border border-secondary/18 rounded-lg overflow-hidden"
+              "border border-secondary/18 rounded-lg overflow-hidden dark:border-neutral-gray8/16"
             )}
           >
             <table

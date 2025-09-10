@@ -60,7 +60,8 @@
       "apply": "Apply",
       "confirm": "Confirm",
       "submit": "Submit",
-      "ok": "OK"
+      "ok": "OK",
+      "close": "Close"
     },
     "log-in": {
       "log-in": "Log In",
@@ -204,6 +205,19 @@
         "title": "Goodbye for Now",
         "note": "Thank you for using SmileToon. We hope to see you again soon!",
         "ok": "OK"
+      },
+
+      "cancel-subscription-modal": {
+        "title": "We’re sorry\nto see you go!",
+        "note": "If you proceed, your plan will be set to",
+        "note-cancel": "cancel",
+        "note-end": "at the end of your current subscription period.",
+        "button-confirm": "Confirm Cancellation"
+      },
+
+      "cancel-subscription-success": {
+        "title": "Success!",
+        "description": "Your change has been confirmed."
       }
     },
 

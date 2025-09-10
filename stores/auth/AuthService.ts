@@ -3,6 +3,7 @@ import {
   IReqCheckPassword,
   IReqDeleteAccount,
   IReqLogin,
+  IReqLogout,
   IReqLogoutDevice,
   IReqRegister,
   IReqResetPassword,
@@ -88,6 +89,7 @@ export const AuthService = {
       ...config,
     });
   },
+
   logoutDevice: (
     body: Partial<IReqLogoutDevice>,
     config?: AxiosRequestConfig
@@ -96,8 +98,8 @@ export const AuthService = {
       ...config,
     });
   },
-  logout() {
-    return axiosInstance.post("/logout");
+  logout: (data: IReqLogout, config?: AxiosRequestConfig) => {
+    return axiosInstance.post("/auth/logout", data, config);
   },
 
   deleteAccount: (body: IReqDeleteAccount, config?: AxiosRequestConfig) => {

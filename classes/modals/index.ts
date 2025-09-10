@@ -49,6 +49,12 @@ import NotificationIndividualModal, {
   INotificationIndividualProps,
   TNotificationIndividualState,
 } from "@/components/common/modals/NotificationIndividualModal";
+import CancelSubscriptionModal, {
+  ICancelSubscriptionModalProps,
+} from "@/components/common/modals/CancelSubscriptionModal";
+import CancelSubscriptionSuccessModal, {
+  ICancelSubscriptionSuccessModalProps,
+} from "@/components/common/modals/CancelSubscriptionSuccessModal";
 
 export const MODALS = [
   "popup/login",
@@ -67,6 +73,8 @@ export const MODALS = [
   "popup/adult-verification",
   "popup/cookie-settings",
   "popup/notification-individual",
+  "popup/cancel-subscription",
+  "popup/cancel-subscription-success",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -272,6 +280,26 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TNotificationIndividualState,
+          }
+        );
+      }
+
+      case "popup/cancel-subscription": {
+        return React.createElement<ICancelSubscriptionModalProps>(
+          CancelSubscriptionModal,
+          {
+            container,
+            propsState: this._propsState as {
+              onConfirmHandler?: () => void;
+            },
+          }
+        );
+      }
+      case "popup/cancel-subscription-success": {
+        return React.createElement<ICancelSubscriptionSuccessModalProps>(
+          CancelSubscriptionSuccessModal,
+          {
+            container,
           }
         );
       }

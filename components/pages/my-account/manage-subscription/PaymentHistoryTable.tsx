@@ -43,9 +43,14 @@ const PaymentHistoryTable = () => {
             <span className="text-primary font-medium">
               {t("manage-subscription.active")}
             </span>
-            <span className="text-secondary/60">{`${startDate} ~ ${endDate}`}</span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60">
+              {`${startDate} ~ ${endDate}`}
+            </span>
           </div>
         );
+      },
+      headerProps: {
+        className: "dark:text-neutral-gray8/60",
       },
     },
     {
@@ -57,15 +62,18 @@ const PaymentHistoryTable = () => {
       render(_, rowData) {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            <span className="font-bold">
+            <span className="font-bold dark:text-white">
               {rowData.subscription.subscriptionPlan.name}
             </span>
-            <span>
+            <span className="dark:text-white">
               ${rowData.amount} / {rowData.method}
             </span>
             {/* <span className="text-secondary/60">Next Billing Date</span> */}
           </div>
         );
+      },
+      headerProps: {
+        className: "dark:text-neutral-gray8/60",
       },
     },
   ];

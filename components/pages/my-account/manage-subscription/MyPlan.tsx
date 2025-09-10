@@ -4,11 +4,25 @@ import AppButton from "@/components/base/AppButton";
 import SectionGrid from "../components/SectionGrid";
 import useAuth from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
+import { useDispatch } from "react-redux";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 
 const MyPlan = () => {
+  const dispatch = useDispatch();
   const t = useTranslations("common");
   const { mySubscriptionPlan } = useAuth();
-  const onHandleCancelPlan = () => {};
+  const onHandleCancelSubscription = () => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/cancel-subscription",
+        propsState: {
+          onConfirmHandler: () => {
+            console.log("onHandleCancelSubscription");
+          },
+        },
+      })
+    );
+  };
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>
       <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-[526px] w-full h-[90px]">
@@ -31,11 +45,11 @@ const MyPlan = () => {
         </div>
       </div>
       <AppButton
-        className="mt-5"
+        className="mt-5  w-[140px]"
         size="s"
         variant="outlined"
         color="tertiary"
-        onClick={onHandleCancelPlan}
+        onClick={onHandleCancelSubscription}
       >
         {t("manage-subscription.cancel-plan")}
       </AppButton>

@@ -248,6 +248,10 @@ export interface IReqLogoutDevice {
   uuid: string;
 }
 
+export interface IReqLogout {
+  refreshToken: string;
+}
+
 export interface IReqResetPasswordToken {
   token: string;
   password: string;

@@ -7,10 +7,10 @@ const SubscriptionEmpty = () => {
     <div>
       <div className="bg-tertiary/8 h-[251px] rounded-lg flex justify-center items-center">
         <div className="flex flex-col justify-center items-center gap-[5px]">
-          <div className="text-huge font-bold text-primary2">
+          <div className="text-huge font-bold text-primary2 dark:text-white">
             {t("manage-subscription.no-data")}
           </div>
-          <div className="text-huge font-medium text-secondary/60">
+          <div className="text-huge font-medium text-secondary/60 dark:text-neutral-gray8/60">
             {t("manage-subscription.no-data-note")}
           </div>
         </div>

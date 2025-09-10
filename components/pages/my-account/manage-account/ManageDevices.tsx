@@ -54,23 +54,19 @@ const ManageDevices = () => {
             },
             onConfirmHandler: async () => {
               try {
-                await logoutDevice({ uuid });
-              } finally {
-                dispatch(
-                  authActions.logout({
-                    showSignBackInModal: true,
-                  })
-                );
-                dispatch(contentWatchedActions.resetContentWatched());
+                logoutDevice({ uuid }).then(() => {
+                  fetchDevices();
+                });
                 dispatch(modalSliceActions.shiftFromQueue());
-                router.push("/");
+              } catch (error) {
+                console.log(error);
               }
             },
           },
         })
       );
     },
-    [dispatch, logoutDevice, t, router]
+    [dispatch, logoutDevice, t, fetchDevices]
   );
 
   useLayoutEffect(() => {

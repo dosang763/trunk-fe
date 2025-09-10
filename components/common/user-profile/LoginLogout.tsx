@@ -13,7 +13,7 @@ import LanguageSelect from "./LanguageSelect";
 import AccessibilityMore from "./AccessibilityMore";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import AppButton from "@/components/base/AppButton";
-import { authActions } from "@/stores/auth/authSlice";
+import { authActions, authAsyncActions } from "@/stores/auth/authSlice";
 import MyLibrary from "./MyLibrary";
 import Gender from "./Gender";
 import Setting from "./Setting";
@@ -67,7 +67,7 @@ const LoginLogout = () => {
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
-          onConfirmHandler: () => {
+          onConfirmHandler: async () => {
             // Set login info with profile email before logout
             if (profile?.email) {
               setLoginInfo({
@@ -77,8 +77,9 @@ const LoginLogout = () => {
               });
             }
 
+            // Call logout API first, then clear tokens
             dispatch(
-              authActions.logout({
+              authAsyncActions.logout({
                 showSignBackInModal: true,
               })
             );

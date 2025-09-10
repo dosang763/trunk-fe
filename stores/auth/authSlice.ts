@@ -8,6 +8,7 @@ import {
   IReqUserProfile,
   ISubscriptionProfile,
   IUser,
+  IReqLogout,
 } from "@/stores/auth/AuthService.type";
 import axiosInstance from "@/services/AxiosSetup";
 import {
@@ -296,6 +297,32 @@ const updateProfile = createAsyncThunk(
   }
 );
 
+// Add logout async thunk
+const logout = createAsyncThunk(
+  "auth/logout",
+  async (
+    payload: Partial<LoginInfo> | undefined,
+    { rejectWithValue, getState }
+  ) => {
+    try {
+      const state = getState() as { auth: TAuthState };
+      const refreshToken = state.auth.refreshToken;
+
+      if (!refreshToken) {
+        return rejectWithValue("No refresh token available");
+      }
+
+      await AuthService.logout({ refreshToken });
+      return payload;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -372,6 +399,28 @@ const authSlice = createSlice({
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;
       });
+    // Add logout async thunk handlers
+    builder
+      .addCase(logout.pending, () => {})
+      .addCase(logout.fulfilled, (state, action) => {
+        // Clear tokens and reset state after successful API call
+        refreshTokenStorage.set(undefined);
+        accessTokenStorage.set(undefined);
+        deleteCookieToServer(KEY_STORAGE.SESSION);
+        localStorage.removeItem(KEY_STORAGE.SOCIAL);
+        return {
+          ...initialState,
+          loginInfo: {
+            method: state.loginInfo?.method || "email",
+            email: state.loginInfo?.email || "",
+            showSignBackInModal: action.payload?.showSignBackInModal || false,
+          },
+        };
+      })
+      .addCase(logout.rejected, (state) => {
+        // Optionally handle logout failure - could show error message
+        // For now, we might still want to clear tokens locally if API fails
+      });
   },
 });
 
@@ -386,6 +435,7 @@ export const authAsyncActions = {
   getProfile,
   getProfileWithLang,
   updateProfile,
+  logout,
   // forgotPassword,
   // resetPassword,
   // setPassword,

@@ -5,11 +5,69 @@ import SectionGrid from "../components/SectionGrid";
 import { useAppSelector } from "@/stores/hook";
 import useManageAccount from "../hooks/useManageAccount";
 import { useTranslations } from "next-intl";
+import { useCallback, useState } from "react";
+import useModal from "@/hooks/useModal";
 
 const MatureContent = () => {
   const { onHandleSubmit } = useManageAccount();
   const { profile } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
+  const { openModal, shift } = useModal();
+
+  const [isMatureContent, setIsMatureContent] = useState(
+    profile?.isMatureContent
+  );
+
+  const onHandleChange = useCallback(
+    async (checked: boolean) => {
+      if (!checked) {
+        setIsMatureContent(false);
+        try {
+          await onHandleSubmit({
+            isAdultVerified: false,
+            isMatureContent: false,
+          });
+        } catch (error) {
+          console.error("Failed to update adult verification status:", error);
+        }
+      } else {
+        if (profile?.countAdultVerified && profile.countAdultVerified >= 1) {
+          setIsMatureContent(true);
+          try {
+            await onHandleSubmit({
+              isAdultVerified: true,
+              isMatureContent: true,
+            });
+          } catch (error) {
+            console.error("Failed to update adult verification status:", error);
+          }
+          return;
+        }
+
+        openModal({
+          type: "popup/adult-verification",
+          propsState: {
+            onConfirmHandler: async () => {
+              setIsMatureContent(true);
+              try {
+                await onHandleSubmit({
+                  isAdultVerified: true,
+                  isMatureContent: true,
+                });
+              } catch (error) {
+                console.error(
+                  "Failed to update adult verification status:",
+                  error
+                );
+              }
+              shift();
+            },
+          },
+        });
+      }
+    },
+    [openModal, shift, onHandleSubmit, profile?.countAdultVerified]
+  );
 
   return (
     <SectionGrid title={t("manage-account.mature-content")}>
@@ -25,11 +83,7 @@ const MatureContent = () => {
         <AppToggle
           className="ml-auto"
           checked={profile?.isMatureContent}
-          onHandleChange={(data) =>
-            onHandleSubmit({
-              isMatureContent: data,
-            })
-          }
+          onHandleChange={onHandleChange}
         />
       </div>
     </SectionGrid>

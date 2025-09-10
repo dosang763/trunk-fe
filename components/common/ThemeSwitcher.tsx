@@ -36,7 +36,10 @@ export const ThemeSwitcher = ({
       if (!checked) {
         setIsAdultVerified(false);
         try {
-          await onHandleSubmit({ isAdultVerified: false });
+          await onHandleSubmit({
+            isAdultVerified: false,
+            isMatureContent: false,
+          });
         } catch (error) {
           console.error("Failed to update adult verification status:", error);
         }
@@ -51,7 +54,10 @@ export const ThemeSwitcher = ({
         if (profile?.countAdultVerified && profile.countAdultVerified >= 1) {
           setIsAdultVerified(true);
           try {
-            await onHandleSubmit({ isAdultVerified: true });
+            await onHandleSubmit({
+              isAdultVerified: true,
+              isMatureContent: true,
+            });
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
           }
@@ -61,8 +67,19 @@ export const ThemeSwitcher = ({
         openModal({
           type: "popup/adult-verification",
           propsState: {
-            onConfirmHandler: () => {
+            onConfirmHandler: async () => {
               setIsAdultVerified(true);
+              try {
+                await onHandleSubmit({
+                  isAdultVerified: true,
+                  isMatureContent: true,
+                });
+              } catch (error) {
+                console.error(
+                  "Failed to update adult verification status:",
+                  error
+                );
+              }
               shift();
             },
           },

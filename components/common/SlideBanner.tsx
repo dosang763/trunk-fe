@@ -28,7 +28,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           waitForTransition: true,
           disableOnInteraction: true,
         }}
-        loop={!!(images.length > 4)}
+        loop
         navigation={{
           nextEl: ".swiper-button-next-custom",
           prevEl: ".swiper-button-prev-custom",
@@ -70,6 +70,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           <ChevronRight18Icon className="rotate-180" />
         </div>
       </>
+      <style jsx global>{``}</style>
     </div>
   );
 };

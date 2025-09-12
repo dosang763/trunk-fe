@@ -5,6 +5,7 @@ import { useAppSelector } from "@/stores/hook";
 import { IDataRecentlyItem } from "./DisplayItem";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
@@ -12,6 +13,7 @@ const RecentlyRead = () => {
   );
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
+  const router = useRouter();
 
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView).map(
     (i) => {
@@ -29,7 +31,7 @@ const RecentlyRead = () => {
         title={t("home.recent_read")}
         iconUrl=""
         itemLength={isUnderSm ? 2 : 7}
-        onHandleClick={() => {}}
+        onHandleClick={() => router.push("/my-library")}
       />
     </div>
   );

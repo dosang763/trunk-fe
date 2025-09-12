@@ -13,6 +13,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { toastSuccess } from "@/components/base/Toast";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -81,6 +82,7 @@ const SubscriptionItem = ({
         shift();
 
         if (popup && !popup.closed) {
+          toastSuccess(t("payment.payment-successful"));
           popup.close();
           setPopup(null);
         }

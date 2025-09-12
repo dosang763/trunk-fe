@@ -10,8 +10,7 @@ export interface ISubscriptionModalProps {
 }
 
 const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
-  const { getAllSubscription, resetSubsccriptionPlan, registerSubscription } =
-    useSubscription();
+  const { getAllSubscription, resetSubsccriptionPlan } = useSubscription();
 
   useEffect(() => {
     getAllSubscription();

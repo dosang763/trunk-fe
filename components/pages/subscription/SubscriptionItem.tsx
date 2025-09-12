@@ -4,14 +4,15 @@ import BGAroundIcon from "@/public/icons/bg-around.svg";
 import Check20Icon from "@/public/icons/check20.svg";
 
 import AppButton from "@/components/base/AppButton";
+import useAuth from "@/hooks/useAuth";
+import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import useAuth from "@/hooks/useAuth";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useEffect, useState } from "react";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -35,6 +36,7 @@ const SubscriptionItem = ({
   className,
   ...rest
 }: ISubscriptionItemProps) => {
+  const { shift } = useModal();
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
@@ -68,6 +70,31 @@ const SubscriptionItem = ({
     }
   };
 
+  useEffect(() => {
+    const channel = new BroadcastChannel("payment_success_channel");
+
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        event.data.type === "PAYMENT_SUCCESS" &&
+        event.data.action === "CLOSE_MODAL"
+      ) {
+        shift();
+
+        if (popup && !popup.closed) {
+          popup.close();
+          setPopup(null);
+        }
+      }
+    };
+
+    channel.addEventListener("message", handleMessage);
+
+    return () => {
+      channel.removeEventListener("message", handleMessage);
+      channel.close();
+    };
+  }, [shift, popup]);
+
   const onHandleClick = async () => {
     try {
       if (!isAuth) {
@@ -96,7 +123,6 @@ const SubscriptionItem = ({
     }
   };
 
-  console.log(isThreeMonths);
   return (
     <div
       className={classNames(
@@ -112,18 +138,6 @@ const SubscriptionItem = ({
             {t("subscription.popular")}
           </div>
         )}
-        {/* {isPopular && !isThreeMonths && (
-          <div
-            className={classNames(
-              "px-2.5 py-[5px] text-[13px] font-bold leading-full border border-primary2 rounded-sm",
-              isThreeMonths
-                ? "bg-red-500 text-white"
-                : "bg-bagde-popular text-black"
-            )}
-          >
-            {t("subscription.popular")}
-          </div>
-        )} */}
       </div>
       <div className="px-[30px] py-[30px]">
         <div className="flex flex-row items-start justify-between">

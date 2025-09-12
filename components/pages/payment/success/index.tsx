@@ -1,6 +1,7 @@
 "use client";
 
 import AppButton from "@/components/base/AppButton";
+import useModal from "@/hooks/useModal";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -8,14 +9,27 @@ import { useEffect } from "react";
 
 export default function PaymentSuccessPage() {
   const router = useRouter();
+  const { shift } = useModal();
   const t = useTranslations("common");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.push("/");
-    }, 15000);
-    return () => clearTimeout(timer);
-  }, [router]);
+    const channel = new BroadcastChannel("payment_success_channel");
+
+    channel.postMessage({
+      type: "PAYMENT_SUCCESS",
+      action: "CLOSE_MODAL",
+    });
+
+    shift();
+
+    setTimeout(() => {
+      channel.close();
+    }, 1000);
+
+    return () => {
+      channel.close();
+    };
+  }, [shift]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-green-50">

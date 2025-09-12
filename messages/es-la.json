@@ -295,6 +295,14 @@
       "note7": "Please note that purchased coins can only be used in the English (US) version of the platform."
     },
 
+    "payment": {
+      "go-home-now": "Go Home Now",
+      "payment-failed": "Payment Failed",
+      "payment-successful": "Payment Successful",
+      "thanks-for-your-purchase": "Thanks for your purchase.",
+      "redirecting": "You will be redirected to the home page in a few seconds.."
+    },
+
     "episode": {
       "booster-pass": "Booster Pass",
       "one-shot-one-thrill": "One shot, one thrill",

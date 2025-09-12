@@ -5,6 +5,7 @@ import DisplayCardListWrapper from "../../../common/DisplayCardListWrapper";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 const RealTimeRankings = () => {
   // const mockData: IDataCardItem[] = [
@@ -20,11 +21,12 @@ const RealTimeRankings = () => {
   //   },
   // ];
   const t = useTranslations("common");
+  const router = useRouter();
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
       <DisplayCardListWrapper
         title={t("home.real_time_rank")}
-        onClickButtonRight={() => {}}
+        onClickButtonRight={() => router.push("/popular")}
       >
         <Skeleton
           loading={true}

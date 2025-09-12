@@ -14,6 +14,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toastSuccess } from "@/components/base/Toast";
+import { authAsyncActions } from "@/stores/auth/authSlice";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -48,15 +49,13 @@ const SubscriptionItem = ({
   const { getProfile } = useAuth();
 
   const openPopup = (url: string) => {
-    const width = 600;
-    const height = 600;
-    const left = (window.innerWidth - width) / 2;
-    const top = (window.innerHeight - height) / 2;
+    const left = window.innerWidth / 2 - 250;
+    const top = window.innerHeight / 2 - 250;
 
     const newPopup = window.open(
       url,
       "paymentPopup",
-      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+      `width=600,height=600,top=${top},left=${left}`
     );
 
     setPopup(newPopup);
@@ -80,26 +79,14 @@ const SubscriptionItem = ({
         event.data.type === "PAYMENT_SUCCESS" &&
         event.data.action === "CLOSE_MODAL"
       ) {
+        dispatch(authAsyncActions.getProfile());
         setTimeout(() => {
-          getProfile()
-            .then(() => {
-              if (popup && !popup.closed) {
-                toastSuccess(t("payment.payment-successful"));
-                popup.close();
-                setPopup(null);
-                shift();
-              }
-            })
-            .catch((error) => {
-              console.error("Error getting profile:", error);
-              if (popup && !popup.closed) {
-                toastSuccess(t("payment.payment-successful"));
-                popup.close();
-                setPopup(null);
-                shift();
-              }
-            });
-        }, 3000); // Delay 3 giây
+          if (popup && !popup.closed) {
+            toastSuccess(t("payment.payment-successful"));
+            popup.close();
+            setPopup(null);
+          }
+        }, 3000);
       }
     };
 
@@ -109,7 +96,7 @@ const SubscriptionItem = ({
       channel.removeEventListener("message", handleMessage);
       channel.close();
     };
-  }, [shift, popup, getProfile, t]);
+  }, [shift, popup, dispatch, t]);
 
   const onHandleClick = async () => {
     try {

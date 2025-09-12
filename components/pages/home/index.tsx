@@ -23,7 +23,7 @@ const Home = () => {
       <DailyCalendar />
       <NewRelease />
       <BestCompletedSeries />
-      <NotifiedBanner />
+      {/* <NotifiedBanner /> */}
 
       <GenreHomeList />
       <MoreSeries />

@@ -7,20 +7,71 @@ import { useTranslations } from "next-intl";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
+  infoCard?: {
+    statusName?: string;
+    statusEn?: string;
+    limitAge?: string;
+  };
 };
 const ItemCard = ({
   imageUrl,
   topRank,
-  isNew,
-  isPopular,
-  isUp,
+  isUp = true,
   title,
   description,
   totalEpisode = 0,
   readPageEpisode = 0,
   className,
+  categories,
 }: ItemCardProps) => {
   const t = useTranslations("common");
+
+  const renderCategory = () => {
+    const renderColorTextCategory = (category: string) => {
+      switch (category) {
+        case "drama":
+          return <span className="text-[#FF804E]">Drama</span>;
+        case "romance":
+          return <span className="text-[#FF78AC]">Romance</span>;
+        case "bl":
+          return <span className="text-[#F14FF4]">BL</span>;
+        case "action":
+          return <span className="text-[#0660FC]">Action</span>;
+        case "school-life":
+          return <span className="text-[#43BCD4]">School life</span>;
+        case "historical":
+          return <span className="text-[#AF7A51]">Historical</span>;
+        case "horror":
+          return <span className="text-[#B22020]">Horror</span>;
+        case "thriller":
+          return <span className="text-[#809030]">Thriller</span>;
+        case "fantasy":
+          return <span className="text-[#A549EF]">Fantasy</span>;
+        case "sci-fi":
+          return <span className="text-[#45C7A9]">Sci-Fi</span>;
+
+        default:
+          return <span className="text-secondary/60">{category}</span>;
+      }
+    };
+
+    if (!categories || categories.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="flex flex-wrap gap-1 text-sm font-medium">
+        {categories.map((category, index) => (
+          <div key={index} className="flex items-center gap-1">
+            {renderColorTextCategory(category)}
+            {index < categories.length - 1 && (
+              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full" />
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  };
   return (
     <div
       className={classNames(
@@ -29,16 +80,18 @@ const ItemCard = ({
       )}
     >
       <div className="w-full h-[230px] sm:h-[455px] relative rounded-[inherit] border border-black/6">
-        <Image
-          src={imageUrl || ""}
-          alt=""
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          unoptimized
-          priority
-          className="w-full h-full object-cover rounded-base overflow-hidden"
-        />
-        {(isNew || isPopular) && (
+        <div className="">
+          <Image
+            src={imageUrl || ""}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            unoptimized
+            priority
+            className="w-full h-full object-cover rounded-base overflow-hidden"
+          />
+        </div>
+        {/* {(isNew || isPopular) && (
           <div className="absolute bottom-0 flex flex-row left-1/2 -translate-x-1/2">
             {isNew && isPopular ? (
               <>
@@ -59,21 +112,56 @@ const ItemCard = ({
               </BagdeBottom>
             )}
           </div>
-        )}
-        {isUp && (
-          <div className="absolute right-2.5 top-2.5 w-10 h-[30px] text-xs font-black text-white bg-primary rounded-base flex justify-center items-center">
-            {t("completed.up")}
+        )} */}
+        <div className="absolute top-2.5 flex flex-row w-full">
+          <div className="flex gap-[2px] ml-2.5">
+            <Image
+              src="/images/lable-NEW.png"
+              alt="end"
+              width={50}
+              height={30}
+            />
+            <Image
+              src="/images/lable-END.png"
+              alt="end"
+              width={50}
+              height={30}
+            />
           </div>
-        )}
+          <div className="absolute right-2.5">
+            <Image
+              src="/images/lable-more-15.png"
+              alt="end"
+              width={50}
+              height={30}
+            />
+          </div>
+        </div>
       </div>
       <div className="mt-3">
-        <div className="text-huge text-primary2 font-bold dark:text-white">
-          {title}
+        <div className="flex items-start gap-[5px] w-full">
+          {isUp && (
+            <div className="min-w-6 h-[18px] text-[11px] leading-[11px] font-bold uppercase text-white bg-primary2 rounded-[4px] flex justify-center items-center pt-[1px] mt-[5px]">
+              {t("completed.up")}
+            </div>
+          )}
+          <div
+            className={classNames(
+              "text-huge text-primary2 font-bold dark:text-white truncate",
+              isUp ? "max-w-[268px]" : "max-w-[298px]"
+            )}
+          >
+            {title}
+          </div>
         </div>
         <div className="text-base font-medium text-secondary/60">
           {description}
         </div>
       </div>
+      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60">
+        Tom
+      </div>
+      <div className="mt-[2px]">{renderCategory()}</div>
       <div className="mt-3 py-1 px-2.5 text-sm md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
         {readPageEpisode === 0
           ? totalEpisode

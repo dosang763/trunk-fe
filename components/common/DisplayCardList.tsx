@@ -16,6 +16,7 @@ export interface IDataCardItem {
   isNew?: boolean;
   isPopular?: boolean;
   isUp?: boolean;
+  categories?: string[];
 }
 
 interface IDisplayCardListProps {

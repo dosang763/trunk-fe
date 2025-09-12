@@ -71,6 +71,10 @@ const DailySection = () => {
     return now.isBefore(releaseDate);
   };
 
+  const categories = useMemo(() => {
+    return ["drama", "romance"];
+  }, [list]);
+
   return (
     <>
       <div>
@@ -110,6 +114,7 @@ const DailySection = () => {
                       readPageEpisode={getReadTime(e.id)}
                       isNew={isNewRelease(e)}
                       isPopular={getStatus(SETTING_KEY.POPULAR, e)}
+                      categories={categories}
                     />
                   </Link>
                 ))

@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_ACTIONS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -11,11 +16,11 @@ export default function PaymentSuccessPage() {
   const t = useTranslations("common");
 
   useEffect(() => {
-    const channel = new BroadcastChannel("payment_success_channel");
+    const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
 
     channel.postMessage({
-      type: "PAYMENT_SUCCESS",
-      action: "CLOSE_MODAL",
+      type: PAYMENT_MESSAGE_TYPES.SUCCESS,
+      action: PAYMENT_ACTIONS.CLOSE_MODAL,
     });
 
     shift();

@@ -4,17 +4,22 @@ import BGAroundIcon from "@/public/icons/bg-around.svg";
 import Check20Icon from "@/public/icons/check20.svg";
 
 import AppButton from "@/components/base/AppButton";
+import { toastSuccess } from "@/components/base/Toast";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
+import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { toastSuccess } from "@/components/base/Toast";
-import { authAsyncActions } from "@/stores/auth/authSlice";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_ACTIONS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -46,7 +51,6 @@ const SubscriptionItem = ({
   const [popup, setPopup] = useState<Window | null>(null);
   const { isAuth } = useAuth();
   const isCurrent = subscriptionPlanId === rest.id;
-  const { getProfile } = useAuth();
 
   const openPopup = (url: string) => {
     const left = window.innerWidth / 2 - 250;
@@ -72,16 +76,17 @@ const SubscriptionItem = ({
   };
 
   useEffect(() => {
-    const channel = new BroadcastChannel("payment_success_channel");
+    const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
 
     const handleMessage = (event: MessageEvent) => {
       if (
-        event.data.type === "PAYMENT_SUCCESS" &&
-        event.data.action === "CLOSE_MODAL"
+        event.data.type === PAYMENT_MESSAGE_TYPES.SUCCESS &&
+        event.data.action === PAYMENT_ACTIONS.CLOSE_MODAL
       ) {
         dispatch(authAsyncActions.getProfile());
         setTimeout(() => {
           if (popup && !popup.closed) {
+            shift();
             toastSuccess(t("payment.payment-successful"));
             popup.close();
             setPopup(null);

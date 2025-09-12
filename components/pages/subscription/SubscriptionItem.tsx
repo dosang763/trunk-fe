@@ -36,11 +36,22 @@ const SubscriptionItem = ({
     useSubscription();
   const isCurrent = subscriptionPlanId === rest.id;
   const onHandleClick = async () => {
-    registerSubscription({
-      planId: rest.id,
-      paymentMethod: "paypal",
-      currency: rest.currency,
-    });
+    try {
+      const res = await registerSubscription({
+        planId: rest.id,
+        paymentMethod: "paypal",
+        currency: rest.currency,
+      });
+
+      const approvalUrl = res?.data?.data?.approvalUrl;
+      if (approvalUrl) {
+        window.open(approvalUrl, "_blank");
+      } else {
+        console.error("Approval URL not found");
+      }
+    } catch (error) {
+      console.error("Error registering subscription:", error);
+    }
   };
 
   console.log(isThreeMonths);

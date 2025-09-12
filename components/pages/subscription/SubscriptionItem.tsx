@@ -1,13 +1,17 @@
 "use client";
 
-import Check20Icon from "@/public/icons/check20.svg";
 import BGAroundIcon from "@/public/icons/bg-around.svg";
+import Check20Icon from "@/public/icons/check20.svg";
 
 import AppButton from "@/components/base/AppButton";
-import classNames from "classnames";
-import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
 import useSubscription from "@/hooks/useSubscription";
+import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
+import useAuth from "@/hooks/useAuth";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useAppDispatch } from "@/stores/hook";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -32,22 +36,60 @@ const SubscriptionItem = ({
   ...rest
 }: ISubscriptionItemProps) => {
   const t = useTranslations("common");
-  const { isLoading, subscriptionPlanId, registerSubscription } =
+  const dispatch = useAppDispatch();
+  const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
     useSubscription();
+  const [popup, setPopup] = useState<Window | null>(null);
+  const { isAuth } = useAuth();
   const isCurrent = subscriptionPlanId === rest.id;
+
+  const openPopup = (url: string) => {
+    const width = 600;
+    const height = 600;
+    const left = (window.innerWidth - width) / 2;
+    const top = (window.innerHeight - height) / 2;
+
+    const newPopup = window.open(
+      url,
+      "paymentPopup",
+      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+    );
+
+    setPopup(newPopup);
+
+    if (newPopup) {
+      const checkPopup = setInterval(() => {
+        if (newPopup.closed) {
+          clearInterval(checkPopup);
+          setPopup(null);
+          setIsLoading(false);
+        }
+      }, 1000);
+    }
+  };
+
   const onHandleClick = async () => {
     try {
-      const res = await registerSubscription({
-        planId: rest.id,
-        paymentMethod: "paypal",
-        currency: rest.currency,
-      });
-
-      const approvalUrl = res?.data?.data?.approvalUrl;
-      if (approvalUrl) {
-        window.open(approvalUrl, "_blank");
+      if (!isAuth) {
+        dispatch(modalSliceActions.shiftFromQueue());
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/login",
+          })
+        );
       } else {
-        console.error("Approval URL not found");
+        const res = await registerSubscription({
+          planId: rest.id,
+          paymentMethod: "paypal",
+          currency: rest.currency,
+        });
+
+        const approvalUrl = res?.data?.data?.approvalUrl;
+        if (approvalUrl) {
+          openPopup(approvalUrl);
+        } else {
+          console.error("Approval URL not found");
+        }
       }
     } catch (error) {
       console.error("Error registering subscription:", error);

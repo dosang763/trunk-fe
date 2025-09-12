@@ -1,14 +1,15 @@
 "use client";
 
-import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
+import Subscription from "@/components/pages/subscription/Subscription";
+import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
-import { Link } from "@/i18n/routing";
-import { useEffect } from "react";
-import Skeleton from "../Skeleton";
+import Footer from "@/layouts/Footer";
+import Header from "@/layouts/Header";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
-import useAuth from "@/hooks/useAuth";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
 export interface ISubscriptionModalProps {
   container: HTMLElement;
@@ -17,6 +18,9 @@ export interface ISubscriptionModalProps {
 const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
   const { shift } = useModal();
   const { getProfile } = useAuth();
+
+  const pathname = usePathname(); // Lấy pathname hiện tại
+  const searchParams = useSearchParams(); // Lấy search params
   const {
     subscriptionPlansData,
     isLoadingFetch,
@@ -46,9 +50,18 @@ const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
   return (
     <AppModal
       container={container}
-      className="w-[500px] px-5 xs:px-[30px] py-[30px] xs:py-10"
+      className="!w-[100vw] !min-w-[100vw] !h-[100vh] !max-h-[100vh] !m-0 !rounded-none !p-0"
     >
-      <div className="flex text-center w-full">
+      <div className="w-full h-full dark:bg-primary2 bg-white">
+        <div onClick={() => shift()}>
+          <Header bAlwaysOnTop />
+        </div>
+        <Subscription />
+        <div onClick={() => shift()}>
+          <Footer />
+        </div>
+      </div>
+      {/* <div className="flex text-center w-full">
         <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white">
             Subscription
@@ -124,7 +137,7 @@ const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
             </Link>
           </div>
         </div>
-      </div>
+      </div> */}
     </AppModal>
   );
 };

@@ -74,6 +74,7 @@ const useSubscription = () => {
     ...subscriptionState,
     subscriptionPlansData,
     isLoading,
+    setIsLoading,
     isLoadingFetch,
     subscriptionPlanId,
     getAllSubscription,

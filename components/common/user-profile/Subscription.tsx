@@ -8,17 +8,27 @@ import PickYourPlan from "@/public/images/pick-your-plan.png";
 import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useAppDispatch } from "@/stores/hook";
 
 const Subscription = () => {
+  const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
   const { setIsExpandQuickPanel } = useAccessibility();
-
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/subscription",
+      })
+    );
+  };
   const redirectToSubscription = () => {
     setIsExpandQuickPanel();
     if (!isAuth || !mySubscriptionPlan) {
-      router.push("/subscription");
+      handleOpenSubscriptionModal();
       return;
     }
 

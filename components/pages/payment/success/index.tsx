@@ -1,8 +1,6 @@
 "use client";
 
-import AppButton from "@/components/base/AppButton";
 import useModal from "@/hooks/useModal";
-import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -38,12 +36,6 @@ export default function PaymentSuccessPage() {
       </h1>
       <p className="text-gray-700">{t("payment.thanks-for-your-purchase")}</p>
       <p className="text-sm text-gray-500 mt-2">{t("payment.redirecting")}</p>
-      <AppButton
-        className={classNames(" mt-[50px] !bg-red !text-white")}
-        onClick={() => router.push("/")}
-      >
-        {t("payment.go-home-now")}
-      </AppButton>
     </div>
   );
 }

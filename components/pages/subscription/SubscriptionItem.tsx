@@ -45,6 +45,7 @@ const SubscriptionItem = ({
   const [popup, setPopup] = useState<Window | null>(null);
   const { isAuth } = useAuth();
   const isCurrent = subscriptionPlanId === rest.id;
+  const { getProfile } = useAuth();
 
   const openPopup = (url: string) => {
     const width = 600;
@@ -79,13 +80,26 @@ const SubscriptionItem = ({
         event.data.type === "PAYMENT_SUCCESS" &&
         event.data.action === "CLOSE_MODAL"
       ) {
-        shift();
-
-        if (popup && !popup.closed) {
-          toastSuccess(t("payment.payment-successful"));
-          popup.close();
-          setPopup(null);
-        }
+        setTimeout(() => {
+          getProfile()
+            .then(() => {
+              if (popup && !popup.closed) {
+                toastSuccess(t("payment.payment-successful"));
+                popup.close();
+                setPopup(null);
+                shift();
+              }
+            })
+            .catch((error) => {
+              console.error("Error getting profile:", error);
+              if (popup && !popup.closed) {
+                toastSuccess(t("payment.payment-successful"));
+                popup.close();
+                setPopup(null);
+                shift();
+              }
+            });
+        }, 3000); // Delay 3 giây
       }
     };
 
@@ -95,7 +109,7 @@ const SubscriptionItem = ({
       channel.removeEventListener("message", handleMessage);
       channel.close();
     };
-  }, [shift, popup]);
+  }, [shift, popup, getProfile, t]);
 
   const onHandleClick = async () => {
     try {

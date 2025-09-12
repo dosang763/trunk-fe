@@ -16,6 +16,7 @@ type Props = {
   bCloseBtn?: boolean;
   bBlockClickBGCloseModal?: boolean;
   onCloseHandler?: () => void;
+  classNameClose?: string;
 };
 export default function AppModal({
   children,
@@ -24,6 +25,7 @@ export default function AppModal({
   bCloseBtn = true,
   bBlockClickBGCloseModal,
   onCloseHandler,
+  classNameClose,
 }: Props): React.ReactElement {
   const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
@@ -79,7 +81,8 @@ export default function AppModal({
               "absolute top-5 right-5 z-10",
               "w-[30px] h-[30px] rounded-[8px]",
               "flex items-center justify-center cursor-pointer",
-              "bg-tertiary/12 dark:bg-tertiary/24"
+              "bg-tertiary/12 dark:bg-tertiary/24",
+              classNameClose
             )}
           >
             <CloseIcon className="fill-Label-Secondary dark:text-neutral-gray8/60" />

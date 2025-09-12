@@ -24,6 +24,7 @@ const SubscriptionModal = ({ container }: ISubscriptionModalProps) => {
     <AppModal
       container={container}
       className="!w-[100vw] !min-w-[100vw] !h-[100vh] !max-h-[100vh] !m-0 !rounded-none !p-0"
+      classNameClose="bg-white"
     >
       <div className="w-full h-full dark:bg-primary2 bg-white">
         <Subscription />

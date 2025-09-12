@@ -14,7 +14,14 @@ export interface ISubscriptionPlan {
   durationDays: number;
   currency: string;
   status: string;
+}
+export interface IRegisterSubscriptionRes {
+  paymentId: number;
+  orderId: string;
   approvalUrl: string;
+  amount: number;
+  currency: string;
+  paymentMethod: string;
 }
 
 export type TRegisterSubscriptionParams = {
@@ -22,7 +29,8 @@ export type TRegisterSubscriptionParams = {
   paymentMethod: string;
   currency: string;
 };
-export type TSubscriptionResponse = IData<ISubscriptionPlan>;
+export type TSubscriptionResponse = IData<ISubscriptionPlan[]>;
+export type TRegisterSubscriptionResponse = IData<IRegisterSubscriptionRes>;
 
 export interface IHistorySubscription {
   id: number;

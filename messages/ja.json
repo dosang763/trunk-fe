@@ -60,7 +60,8 @@
       "apply": "Apply",
       "confirm": "Confirm",
       "submit": "Submit",
-      "ok": "OK"
+      "ok": "OK",
+      "close": "Close"
     },
     "log-in": {
       "log-in": "Log In",
@@ -204,6 +205,19 @@
         "title": "Goodbye for Now",
         "note": "Thank you for using SmileToon. We hope to see you again soon!",
         "ok": "OK"
+      },
+
+      "cancel-subscription-modal": {
+        "title": "We’re sorry\nto see you go!",
+        "note": "If you proceed, your plan will be set to",
+        "note-cancel": "cancel",
+        "note-end": "at the end of your current subscription period.",
+        "button-confirm": "Confirm Cancellation"
+      },
+
+      "cancel-subscription-success": {
+        "title": "Success!",
+        "description": "Your change has been confirmed."
       }
     },
 
@@ -330,7 +344,8 @@
       "required": "This field is required",
       "email-incorrect": "Please enter a valid email address.",
       "email-incorrect-forgot-password": "Please enter a valid E-mail address.",
-      "password-not-match": "Oops! Your passwords don’t match. Please try again.",
+      "email-exists": "This email has already being used. Please sign up with another email.",
+      "password-not-match": "Passwords do not match. Please try again.",
       "password-length": "Password must contain at least 6 characters.",
       "min-8-characters": "Min. 8 characters including letters, numbers and more than 1 special character(e.g. !@#$)"
     },

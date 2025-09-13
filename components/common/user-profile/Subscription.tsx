@@ -34,9 +34,14 @@ const Subscription = () => {
 
     router.push("/my-account?tab=subscription");
   };
+    const handleSubscribeClick = () => {
+    setIsExpandQuickPanel();
+    router.push("/subscription");
+  };
 
   return (
     <div>
+      {isAuth && (
       <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
         {mySubscriptionPlan ? (
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
@@ -60,11 +65,8 @@ const Subscription = () => {
             </div>
           </div>
         )}
-        <ChevronRight24Icon
-          className="cursor-pointer dark:text-white"
-          onClick={redirectToSubscription}
-        />
       </div>
+      )}
       <div className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white">
         <div className="flex flex-col gap-1">
           <Image
@@ -77,7 +79,10 @@ const Subscription = () => {
             {t("my-profile.pick-plan-note")}
           </div>
         </div>
-        <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
+        <AppButton 
+          className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold"
+          onClick={handleSubscribeClick}
+        >
           {t("menu-header.subscribe")}
         </AppButton>
       </div>

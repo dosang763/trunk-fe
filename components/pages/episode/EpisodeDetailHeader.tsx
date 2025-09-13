@@ -5,6 +5,7 @@ import useContent from "@/hooks/useContent";
 import classNames from "classnames";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 
 interface EpisodeDetailHeaderProps {
   isHiddenHeader: boolean;
@@ -35,7 +36,10 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
             onClick={onHandleBackList}
           />
           <div className="flex flex-col lg:flex-row items-start lg:items-center">
-            <div className="ml-0 lg:ml-[15px] text-white font-medium lg:font-normal">
+            <div 
+              className="ml-0 lg:ml-[15px] text-white font-medium lg:font-normal"
+              style={getTitleTruncationStyles()}
+            >
               {content?.title}
             </div>
             <div

@@ -288,6 +288,7 @@
     "adult-verification-modal": {
       "title": "Ready to unlock the full experience?",
       "note": "To explore everything from top to bottom, just confirm you're 18 or older.",
+      "checkbox-label": "I'm over the age of 18",
       "button": "Get In"
     },
 

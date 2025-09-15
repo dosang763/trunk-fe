@@ -37,7 +37,7 @@ const Help = ({ tab }: HelpProps) => {
     const tabLabels: { [key: string]: string } = {
       [tabList[0].value]: "Notifications",
       [tabList[1].value]: "FAQ",
-      [tabList[2].value]: "Question Answer",
+      [tabList[2].value]: "1:1 Q&A",
       [tabList[3].value]: "Term of Service",
       [tabList[4].value]: "Privacy Policy",
       [tabList[5].value]: "Cookie Policy",

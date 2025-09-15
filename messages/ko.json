@@ -252,7 +252,7 @@
     "help": {
       "notifications": "Notifications",
       "faq": "FAQ",
-      "question-answer": "Question Answer",
+      "question-answer": "1:1 Q&A",
       "terms": "Term of Service",
       "privacy": "Privacy Policy",
       "cookie": "Cookie Policy"
@@ -276,6 +276,7 @@
       "question-error": "Failed to create the question. Please try again later.",
       "subject": "Subject",
       "content": "Content",
+      "select-category": "Please choose your issue below",
       "submit-button": "Submit",
       "please-enter-a-title": "Please enter a title",
       "please-enter-your-question": "Please enter your question",

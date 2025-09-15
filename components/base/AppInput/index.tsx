@@ -109,7 +109,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
             "border-transparent":
               ((variant === "contained" || variant === "text") && !error) ||
               disabled,
-            "border-secondary/30 focus-within:border-primary2":
+            "border-secondary/30 dark:border-white/20 focus-within:border-primary2":
               variant === "outlined" && !error,
             "text-text-primary border-error focus:border-error": error,
           },

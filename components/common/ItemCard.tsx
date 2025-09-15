@@ -52,7 +52,7 @@ const ItemCard = ({
           return <span className="text-[#45C7A9]">Sci-Fi</span>;
 
         default:
-          return <span className="text-secondary/60">{category}</span>;
+          return <span className="text-secondary/60 dark:text-white">{category}</span>;
       }
     };
 
@@ -146,11 +146,11 @@ const ItemCard = ({
         >
           {title}
         </div>
-        <div className="text-base font-medium text-secondary/60">
+        <div className="text-base font-medium text-secondary/60 dark:text-white">
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60">
+      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60 dark:text-white">
         Tom
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>

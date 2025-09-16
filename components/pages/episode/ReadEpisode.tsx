@@ -14,6 +14,8 @@ import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import useContent from "@/hooks/useContent";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
+import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 interface ReadEpisodeProps {
   id: string;
@@ -25,6 +27,8 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const dispatch = useAppDispatch();
   const { episodeDetail, contentDetail } = useContent();
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
+  const { openModal } = useModal();
+  const t = useTranslations("common");
 
   useLayoutEffect(() => {
     (async () => {
@@ -101,7 +105,31 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           episodeDetail={episodeDetail}
           setIsHiddenHeaderFooter={setIsHiddenHeaderFooter}
         />
-        <EpisodeDetailFooter isHiddenHeaderFooter={isHiddenHeaderFooter} />
+        <EpisodeDetailFooter
+          isHiddenHeaderFooter={isHiddenHeaderFooter}
+          isFirstEpisode={
+            contentDetail?.content.episodes.findIndex(
+              (i) => i.id === episodeDetail?.id
+            ) === 0
+          }
+          isLastEpisode={
+            contentDetail?.content.episodes.findIndex(
+              (i) => i.id === episodeDetail?.id
+            ) ===
+            (contentDetail?.content.episodes.length || 0) - 1
+          }
+          handleShowLastEpisodeModal={() => {
+            openModal({
+              type: "popup/last-episode",
+              propsState: {
+                description:
+                  contentDetail?.content.isFinish === true
+                    ? t("episode.last-episode-description-2")
+                    : t("episode.last-episode-description"),
+              },
+            });
+          }}
+        />
       </div>
     </>
   );

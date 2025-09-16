@@ -323,7 +323,10 @@
       "note-1": "Any unauthorized use, reproduction, or distribution is strictly prohibited and may result in legal consequences under the applicable copyright and intellectual property laws.",
       "list": "List",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "last-episode": "Last Episode",
+      "last-episode-description": "This is the last episode. Please wait until the next episode is released.",
+      "last-episode-description-2": "This is the last episode. Feel free to check out our other collections!"
     },
 
     "validation": {

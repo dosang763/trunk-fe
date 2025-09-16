@@ -121,7 +121,11 @@ const SubmitForm = () => {
               />
             )}
           />
-          <AppButtonLoading loading={isLoading} type="submit">
+          <AppButtonLoading
+            loading={isLoading}
+            type="submit"
+            className="dark:bg-disabled dark:text-neutral-gray8/30"
+          >
             {t("button.submit")}
           </AppButtonLoading>
         </div>

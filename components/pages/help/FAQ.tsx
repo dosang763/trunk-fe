@@ -33,7 +33,9 @@ const FAQ = () => {
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
-      <h1 className="font-extrabold text-primary2"> {t("help.faq")} </h1>
+      <h1 className="font-extrabold text-primary2 dark:text-white">
+        {t("help.faq")}
+      </h1>
       {categoryList.length ? (
         <CategoryTabs
           tabSelected={categoryList?.[0].id}
@@ -43,7 +45,6 @@ const FAQ = () => {
           }}
         />
       ) : null}
-
       <AppAccordion
         list={faqList.map((i) => ({
           id: i.id,

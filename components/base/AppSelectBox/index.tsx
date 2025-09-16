@@ -98,7 +98,7 @@ const AppSelectBox = ({
   return (
     <div className={classNames("relative inline-block", className)}>
       {label && (
-        <div className="text-btn-sm font-semibold text-primary2 mb-2">
+        <div className="text-btn-sm font-semibold text-primary2 mb-2 dark:text-white">
           {label}
         </div>
       )}

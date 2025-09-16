@@ -4,15 +4,17 @@ interface AppButtonLoadingProps extends AppButtonProps {
   loading?: boolean;
   loadingText?: React.ReactNode;
   iconLoading?: React.ReactNode | boolean;
+  className?: string;
 }
 const AppButtonLoading = ({
   loading,
   children,
   loadingText = "Loading...",
+  className,
   ...rest
 }: AppButtonLoadingProps) => {
   return (
-    <AppButton {...rest} disabled={loading}>
+    <AppButton {...rest} disabled={loading} className={className}>
       {loading ? loadingText : children}
     </AppButton>
   );

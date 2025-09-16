@@ -3,7 +3,9 @@
 import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
-import SmileyHappyDarkIcon from "@/public/icons/smile-happy-dark.svg";
+import { useTheme } from "@/hooks/useTheme";
+import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
+
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
@@ -11,33 +13,36 @@ import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
 import { JSX } from "react";
-import { useTheme } from "@/hooks/useTheme";
 
 const Account = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const { isAuth, profile, loginInfo } = useAppSelector((state) => state.auth);
   const isLoginGoogle =
     isAuth &&
     profile?.loginWithSocial != null &&
     profile?.loginWithSocial === "google";
   const { setIsExpandQuickPanel } = useAccessibility();
+  const { isDarkMode } = useTheme();
   const handleOpenLoginModal = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
   };
   const socialIconMap: Record<string, JSX.Element> = {
-    email: <UserProfile1BlackIcon />,
+    email: isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />,
     google: <GoogleIcon />,
   };
-  const { isDarkMode } = useTheme();
   const renderUserIcon = () => {
     if (!isAuth) {
-      return isDarkMode ? <SmileyHappyDarkIcon /> : <SmileyHappyIcon />;
+      return <SmileyHappyIcon />;
     }
 
     return profile?.loginWithSocial ? (
-      socialIconMap[profile.loginWithSocial] ?? <UserProfile1BlackIcon />
+      socialIconMap[profile.loginWithSocial] ?? (
+        isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />
+      )
+    ) : isDarkMode ? (
+      <UserProfile1Icon />
     ) : (
       <UserProfile1BlackIcon />
     );
@@ -45,7 +50,9 @@ const Account = () => {
 
   return (
     <div className="flex flex-row items-center gap-3">
-      <div>{renderUserIcon()}</div>
+      <div className="border border-secondary/30 rounded-[10px] p-2.5">
+        {renderUserIcon()}
+      </div>
       {isAuth ? (
         <div className="flex flex-col">
           <Link
@@ -53,8 +60,8 @@ const Account = () => {
             passHref
             onClick={() => setIsExpandQuickPanel()}
           >
-            <div className="text-sm font-bold text-primary2 dark:text-white">
-              {profile?.email}
+            <div className="text-sm font-bold text-black dark:text-white">
+              {profile?.email || loginInfo?.email || t("my-profile.no-account")}
             </div>
           </Link>
           {isLoginGoogle && (

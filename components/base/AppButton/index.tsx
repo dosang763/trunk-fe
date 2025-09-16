@@ -77,7 +77,7 @@ const AppButton: React.FC<AppButtonProps> = ({
     "flex items-center justify-center text-nowrap transition-all cursor-pointer rounded-[5px]",
     styles[variant],
     {
-      "cursor-not-allowed!": disabled,
+      "cursor-not-allowed! text-neutral-gray5": disabled,
       // "text-neutral-gray5!": disabled && variant === "plain",
     },
     variant !== "custom" && sizeClasses[size],

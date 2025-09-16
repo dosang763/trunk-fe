@@ -1,12 +1,13 @@
 "use client";
 
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
+import Heart24Icon from "@/public/icons/heart24.svg";
 
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import Image from "next/image";
 import classNames from "classnames";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
 import { useRouter } from "@/i18n/routing";
 import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
@@ -18,6 +19,7 @@ import { useTranslations } from "next-intl";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
+  const [isLiked, setIsLiked] = useState<boolean>(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentDetail } = useAppSelector((state) => state.content);
@@ -108,12 +110,12 @@ const EpisodeInfo = () => {
       >
         <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit]">
           <Skeleton
-            loading={!content?.imagePc}
+            loading={!content?.imageMobile && !content?.imagePc}
             items={<LogoPlaceholder className="h-full" />}
             className="h-full"
           >
             <Image
-              src={content?.imagePc || ""}
+              src={content?.imageMobile || content?.imagePc || ""}
               alt=""
               className="w-full object-cover"
               priority
@@ -143,6 +145,11 @@ const EpisodeInfo = () => {
           <h2 className="font-bold text-primary2 mt-2 dark:text-white">
             {content?.title}
           </h2>
+          {content?.genre?.name && (
+            <div className="mt-1.5 text-sm font-semibold text-primary">
+              {content.genre.name}
+            </div>
+          )}
           <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-white">
             {content?.author.name}
           </div>
@@ -152,10 +159,31 @@ const EpisodeInfo = () => {
         </div>
       </div>
       <div className="px-5 lg:px-0">
-        <AppButton
+        <div className="flex items-center gap-3 mt-4">
+          <button
+            type="button"
+            aria-label="Like"
+            aria-pressed={isLiked}
+            className="w-[45px] h-[45px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10"
+            onClick={() => setIsLiked((prev) => !prev)}
+          >
+            <Heart24Icon 
+              className={`block flex-none w-6 h-6 transition-all duration-200 ${
+                isLiked 
+                  ? 'fill-[#f44336] text-[#f44336]' 
+                  : 'fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+              }`}
+              style={{
+                fill: isLiked ? '#f44336' : 'none',
+                stroke: isLiked ? '#f44336' : 'currentColor',
+                strokeWidth: '2'
+              }}
+            />
+          </button>
+          <AppButton
           variant="contained"
           color="primary"
-          className="w-full mt-[50px] rounded-base relative"
+          className="w-full rounded-base relative"
           onClick={handleRedirectEpisode}
         >
           <div>
@@ -167,7 +195,8 @@ const EpisodeInfo = () => {
           {/* {comic?.recentlyReadEpisodeId
                 ? "Continue Reading"
                 : "First Episode"} */}
-        </AppButton>
+          </AppButton>
+        </div>
       </div>
     </div>
   );

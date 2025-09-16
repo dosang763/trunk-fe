@@ -70,8 +70,8 @@ const Search = () => {
 
   return (
     <div className="container max-w-8xl mx-auto px-5 pt-5 sm:pt-[30px]">
-      <div className="flex flex-row items-center justify-between gap-5 pb-2.5 border-b border-[#D9D9D9]">
-        <h1 className="font-extrabold text-primary2">
+      <div className="flex flex-row items-center justify-between gap-5 pb-2.5 border-b border-[#D9D9D9] dark:border-white/20">
+        <h1 className="font-extrabold text-primary2 dark:text-white">
           {t("search.search-placeholder")}
         </h1>
         <AppInputSearch onSearch={handleSearch} />
@@ -88,7 +88,7 @@ const Search = () => {
           <SearchEmpty className="mt-[30px]" />
         ) : (
           <div className="mt-[30px]">
-            <div className="text-huge font-bold text-primary2 mb-2.5">
+            <div className="text-huge font-bold text-primary2 dark:text-white mb-2.5">
               {t("search.number-of-results", {
                 number: meta.total || 0,
                 query: query,

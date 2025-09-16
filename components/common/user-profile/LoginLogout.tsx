@@ -15,7 +15,6 @@ import { useClickOutside } from "@/hooks/useClickOutside";
 import AppButton from "@/components/base/AppButton";
 import { authActions, authAsyncActions } from "@/stores/auth/authSlice";
 import MyLibrary from "./MyLibrary";
-import Gender from "./Gender";
 import Setting from "./Setting";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
@@ -106,7 +105,6 @@ const LoginLogout = () => {
         {isAuth && (
           <>
             <MyLibrary />
-            <Gender />
           </>
         )}
         <LanguageSelect />

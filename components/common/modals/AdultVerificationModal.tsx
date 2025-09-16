@@ -1,4 +1,4 @@
-import Logotype from "@/public/icons/Logotype.svg";
+import Logotype from "@/public/logos/logo-detail-episode.svg";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
@@ -19,6 +19,7 @@ const AdultVerificationModal = ({
   const { onConfirmHandler } = propsState || {};
   const { onHandleSubmit } = useManageAccount();
   const t = useTranslations("common");
+  
   const handleConfirm = async () => {
     try {
       await onHandleSubmit({ isAdultVerified: true });
@@ -42,8 +43,10 @@ const AdultVerificationModal = ({
           <div className="mt-[5px] text-base font-medium text-secondary/60">
             {t("adult-verification-modal.note")}
           </div>
-          <div className="mt-5 text-huge font-bold text-primary">
-            {t("adult-verification-modal.button")}
+          <div className="mt-5 flex justify-center">
+            <div className="text-base font-bold text-primary">
+              {t("adult-verification-modal.checkbox-label")}
+            </div>
           </div>
         </div>
       </div>

@@ -35,41 +35,43 @@ const Subscription = () => {
 
     router.push("/my-account?tab=subscription");
   };
+  const handleSubscribeClick = () => {
+    setIsExpandQuickPanel();
+    router.push("/subscription");
+  };
 
   return (
     <div>
-      <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
-        {mySubscriptionPlan ? (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <span className="text-sm leading-5 font-medium dark:text-white">
-              {t("my-profile.my-subscription")}:
-            </span>
-            <span
-              className="text-base leading-[22px] font-bold cursor-pointer dark:text-white"
-              onClick={redirectToSubscription}
-            >
-              {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
-            </span>
-          </div>
-        ) : (
-          <div>
-            <div className="text-base leading-[22px] font-bold dark:text-white">
-              {t("my-profile.no-subscribe")}
+      {isAuth && (
+        <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
+          {mySubscriptionPlan ? (
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
+              <span className="text-sm leading-5 font-medium dark:text-white">
+                {t("my-profile.my-subscription")}:
+              </span>
+              <span
+                className="text-base leading-[22px] font-bold cursor-pointer dark:text-white"
+                onClick={redirectToSubscription}
+              >
+                {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
+              </span>
             </div>
-            <div className="font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
-              {t("my-profile.no-subscribe-note")}
+          ) : (
+            <div>
+              <div className="text-base leading-[22px] font-bold dark:text-white">
+                {t("my-profile.no-subscribe")}
+              </div>
+              <div className="font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
+                {t("my-profile.no-subscribe-note")}
+              </div>
             </div>
-          </div>
-        )}
-        <ChevronRight24Icon
-          className="cursor-pointer dark:text-white"
-          onClick={redirectToSubscription}
-        />
-      </div>
+          )}
+        </div>
+      )}
       {!isActiveMyPlan && (
         <div
           className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer"
-          onClick={handleOpenSubscriptionModal}
+          onClick={handleSubscribeClick}
         >
           <div className="flex flex-col gap-1">
             <Image
@@ -81,6 +83,9 @@ const Subscription = () => {
             <div className="font-medium text-tiny leading-[110%]">
               {t("my-profile.pick-plan-note")}
             </div>
+            <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
+              {t("menu-header.subscribe")}
+            </AppButton>
           </div>
           <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
             {t("menu-header.subscribe")}

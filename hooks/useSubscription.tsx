@@ -10,6 +10,7 @@ import useAuth from "./useAuth";
 import useModal from "./useModal";
 import { TRequestPage } from "@/services/type";
 import useAccessibility from "./useAccessibility";
+import { toastError } from "@/components/base/Toast";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -31,6 +32,7 @@ const useSubscription = () => {
   const [total, setTotal] = useState(10);
 
   const subscriptionPlanId = subscriptions?.[0]?.subscriptionPlan?.id;
+
   const getAllSubscription = useCallback(() => {
     if (languageCurrency) {
       setIsLoadingFetch(true);
@@ -41,6 +43,7 @@ const useSubscription = () => {
         .finally(() => setIsLoadingFetch(false));
     }
   }, [dispatch, languageCurrency]);
+
   const registerSubscription = useCallback(
     async (data: TRegisterSubscriptionParams) => {
       if (!isAuth) {
@@ -50,12 +53,17 @@ const useSubscription = () => {
         return;
       }
       setIsLoading(true);
-      return await SubscriptionService.registerSubscription(data).finally(() =>
-        setIsLoadingFetch(false)
-      );
+      return await SubscriptionService.registerSubscription(data)
+        .catch((err) => {
+          setIsLoading(false);
+          toastError(err.response?.data?.message);
+          throw err;
+        })
+        .finally(() => setIsLoading(false));
     },
     [isAuth, openModal]
   );
+
   const getPaymentHistory = useCallback(async () => {
     const params: TRequestPage = {
       page,

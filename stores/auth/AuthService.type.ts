@@ -98,7 +98,7 @@ export interface IProfile {
   subscriptions: ISubscriptionProfile[];
   language: string;
   loginWithSocial: null;
-
+  myPlan: Subscription;
   initialRef: string;
   countAdultVerified: number;
   payments: Payment[];

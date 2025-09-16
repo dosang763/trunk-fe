@@ -14,8 +14,8 @@ const useAuth = () => {
   const { isAuth, profile, loginInfo } = authState;
 
   const mySubscriptionPlan =
-    isAuth && profile?.subscriptions?.[0]
-      ? profile?.subscriptions?.[0]?.subscriptionPlan
+    isAuth && profile?.myPlan?.status === "active"
+      ? profile?.myPlan?.subscriptionPlan
       : null;
 
   const getProfile = useCallback(async () => {

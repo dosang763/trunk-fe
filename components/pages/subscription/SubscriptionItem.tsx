@@ -20,6 +20,7 @@ import {
   PAYMENT_ACTIONS,
   PAYMENT_MESSAGE_TYPES,
 } from "@/constants/broadcast_channels";
+import { useListentPaymentCompleted } from "@/hooks/useListentPaymentCompleted";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -75,6 +76,8 @@ const SubscriptionItem = ({
     }
   };
 
+  useListentPaymentCompleted();
+
   useEffect(() => {
     const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
 
@@ -85,11 +88,11 @@ const SubscriptionItem = ({
       ) {
         dispatch(authAsyncActions.getProfile());
         setTimeout(() => {
+          shift();
+          setPopup(null);
           if (popup && !popup.closed) {
-            shift();
             toastSuccess(t("payment.payment-successful"));
             popup.close();
-            setPopup(null);
           }
         }, 3000);
       }

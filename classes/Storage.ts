@@ -14,6 +14,7 @@ export const KEYS = [
   "syncSuccess",
   "syncError",
   "ref",
+  "isActiveMyPlan",
 ] as const;
 export type TLocalStorageKey = (typeof KEYS)[number];
 export const LOCAL_STORAGE_KEYS: {
@@ -34,6 +35,7 @@ export const LOCAL_STORAGE_KEYS: {
   syncSuccess: "syncSuccess",
   syncError: "syncError",
   ref: "ref",
+  isActiveMyPlan: "isActiveMyPlan",
 };
 
 export const ERROR_LOGIN_SOCIAL = {

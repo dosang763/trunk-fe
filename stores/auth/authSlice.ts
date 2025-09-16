@@ -67,6 +67,7 @@ export type TAuthState = {
   profile?: IProfile;
   subscriptions: ISubscriptionProfile[];
   isHasSubscription: boolean;
+  isActiveMyPlan?: boolean;
   loginInfo: LoginInfo;
   social?: string;
   // loginError?: TLoginError;
@@ -82,6 +83,7 @@ const initialState: TAuthState = {
   profile: undefined,
   subscriptions: [],
   isHasSubscription: false,
+  isActiveMyPlan: false,
   loginInfo: {
     method: EUserLoginMethod.NORMAL,
     email: "",
@@ -386,6 +388,7 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isHasSubscription = action.payload.subscriptions?.length > 0;
+        state.isActiveMyPlan = action.payload.myPlan.status === "active";
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;

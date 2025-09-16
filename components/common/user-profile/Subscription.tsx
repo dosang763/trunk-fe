@@ -9,10 +9,11 @@ import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 
 const Subscription = () => {
   const dispatch = useAppDispatch();
+  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
@@ -65,22 +66,27 @@ const Subscription = () => {
           onClick={redirectToSubscription}
         />
       </div>
-      <div className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white">
-        <div className="flex flex-col gap-1">
-          <Image
-            src={PickYourPlan.src}
-            alt=""
-            width={PickYourPlan.width}
-            height={PickYourPlan.height}
-          />
-          <div className="font-medium text-tiny leading-[110%]">
-            {t("my-profile.pick-plan-note")}
+      {!isActiveMyPlan && (
+        <div
+          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer"
+          onClick={handleOpenSubscriptionModal}
+        >
+          <div className="flex flex-col gap-1">
+            <Image
+              src={PickYourPlan.src}
+              alt=""
+              width={PickYourPlan.width}
+              height={PickYourPlan.height}
+            />
+            <div className="font-medium text-tiny leading-[110%]">
+              {t("my-profile.pick-plan-note")}
+            </div>
           </div>
+          <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
+            {t("menu-header.subscribe")}
+          </AppButton>
         </div>
-        <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
-          {t("menu-header.subscribe")}
-        </AppButton>
-      </div>
+      )}
     </div>
   );
 };

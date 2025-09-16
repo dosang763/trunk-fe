@@ -7,11 +7,9 @@ import {
 } from "@/constants/broadcast_channels";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function PaymentSuccessPage() {
-  const router = useRouter();
   const { shift } = useModal();
   const t = useTranslations("common");
 
@@ -40,7 +38,6 @@ export default function PaymentSuccessPage() {
         {t("payment.payment-successful")} 🎉
       </h1>
       <p className="text-gray-700">{t("payment.thanks-for-your-purchase")}</p>
-      <p className="text-sm text-gray-500 mt-2">{t("payment.redirecting")}</p>
     </div>
   );
 }

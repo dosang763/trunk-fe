@@ -35,7 +35,7 @@ const LoginLogout = () => {
   const container2Ref = useRef<HTMLDivElement>(null);
   const { setLoginInfo } = useAuth();
   const { isAuth, profile } = useAppSelector((state) => state.auth);
-  const loginMethod = useAppSelector((state) => state.auth.loginInfo?.method);
+  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
   const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
     email: <UserProfile1Icon />,

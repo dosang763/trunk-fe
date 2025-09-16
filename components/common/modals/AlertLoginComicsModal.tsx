@@ -4,6 +4,7 @@ import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
+import useAuth from "@/hooks/useAuth";
 
 export interface IAlertLoginComicsModalProps {
   container: HTMLElement;
@@ -12,11 +13,20 @@ export interface IAlertLoginComicsModalProps {
 const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
   const t = useTranslations("common");
   const { openModal, shift } = useModal();
+  const { loginInfo } = useAuth();
   const onConfirmHandler = () => {
     shift();
-    openModal({
-      type: "popup/login",
-    });
+    if (loginInfo?.email) {
+      // Nếu có email trong loginInfo, mở login modal
+      openModal({
+        type: "popup/login",
+      });
+    } else {
+      // Nếu không có email, mở signup modal
+      openModal({
+        type: "popup/sign-up",
+      });
+    }
   };
   return (
     <AppModal

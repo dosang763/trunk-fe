@@ -86,7 +86,12 @@ export const RegisterForm = (): React.ReactElement => {
       // );
     } catch (error) {
       console.log(error);
-      setErrorSignIn((error as IErrorResponse).message);
+      const apiError = error as IErrorResponse | undefined;
+      if (apiError && (apiError.statusCode === 409 || /already/i.test(apiError?.message))) {
+        setErrorSignIn(t("validation.email-exists"));
+      } else {
+        setErrorSignIn(apiError?.message || "");
+      }
     } finally {
       setIsLoading(false);
     }

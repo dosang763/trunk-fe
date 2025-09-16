@@ -36,7 +36,7 @@ const AppInputSearch = ({
     <AppInput
       type="text"
       variant="outlined"
-      renderPrefixInput={<Search24Icon />}
+      renderPrefixInput={<Search24Icon className="text-secondary/80 dark:text-white/70" />}
       placeholder={t("search.search-placeholder")}
       className=""
       classNameRoot="max-w-[500px] w-full bg-tertiary/8"

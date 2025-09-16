@@ -17,7 +17,7 @@
     "menu-header": {
       "daily": "Daily",
       "new": "New",
-      "popular": "Popular",
+      "Popular": "Popular",
       "completed": "Completed",
       "subscribe": "Subscribe",
       "home": "Home",
@@ -25,7 +25,10 @@
       "notifications": "Notifications",
       "my-library": "My Library",
       "settings": "Settings",
-      "my-subscription": "My Subscription"
+      "my-subscription": "My Subscription",
+      "For you": "For You",
+      "Recents": "Recents",
+      "Home": "Home"
     },
     "menu-footer": {
       "help ": "About",
@@ -57,7 +60,8 @@
       "apply": "Apply",
       "confirm": "Confirm",
       "submit": "Submit",
-      "ok": "OK"
+      "ok": "OK",
+      "close": "Close"
     },
     "log-in": {
       "log-in": "Log In",
@@ -201,6 +205,19 @@
         "title": "Goodbye for Now",
         "note": "Thank you for using SmileToon. We hope to see you again soon!",
         "ok": "OK"
+      },
+
+      "cancel-subscription-modal": {
+        "title": "We’re sorry\nto see you go!",
+        "note": "If you proceed, your plan will be set to",
+        "note-cancel": "cancel",
+        "note-end": "at the end of your current subscription period.",
+        "button-confirm": "Confirm Cancellation"
+      },
+
+      "cancel-subscription-success": {
+        "title": "Success!",
+        "description": "Your change has been confirmed."
       }
     },
 
@@ -225,7 +242,7 @@
       "payment-date": "Payment Date"
     },
     "search": {
-      "search-placeholder": "Search fot Title",
+      "search-placeholder": "Search",
       "search-note": "Sorry, no titles found",
       "search-note-2": "We couldn’t find any matches.\ntry searching for another title.",
       "top-binged-series": "Top Binged Series",
@@ -235,7 +252,7 @@
     "help": {
       "notifications": "Notifications",
       "faq": "FAQ",
-      "question-answer": "Question Answer",
+      "question-answer": "1:1 Q&A",
       "terms": "Term of Service",
       "privacy": "Privacy Policy",
       "cookie": "Cookie Policy"
@@ -259,6 +276,7 @@
       "question-error": "Failed to create the question. Please try again later.",
       "subject": "Subject",
       "content": "Content",
+      "select-category": "Please choose your issue below",
       "submit-button": "Submit",
       "please-enter-a-title": "Please enter a title",
       "please-enter-your-question": "Please enter your question",
@@ -271,6 +289,7 @@
     "adult-verification-modal": {
       "title": "Ready to unlock the full experience?",
       "note": "To explore everything from top to bottom, just confirm you're 18 or older.",
+      "checkbox-label": "I'm over the age of 18",
       "button": "Get In"
     },
 
@@ -327,7 +346,8 @@
       "required": "This field is required",
       "email-incorrect": "Please enter a valid email address.",
       "email-incorrect-forgot-password": "Please enter a valid E-mail address.",
-      "password-not-match": "Oops! Your passwords don’t match. Please try again.",
+      "email-exists": "This email has already being used. Please sign up with another email.",
+      "password-not-match": "Passwords do not match. Please try again.",
       "password-length": "Password must contain at least 6 characters.",
       "min-8-characters": "Min. 8 characters including letters, numbers and more than 1 special character(e.g. !@#$)"
     },

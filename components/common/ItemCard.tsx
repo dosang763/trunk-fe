@@ -4,6 +4,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { IDataCardItem } from "./DisplayCardList";
 import { useTranslations } from "next-intl";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
@@ -51,7 +52,7 @@ const ItemCard = ({
           return <span className="text-[#45C7A9]">Sci-Fi</span>;
 
         default:
-          return <span className="text-secondary/60">{category}</span>;
+          return <span className="text-secondary/60 dark:text-white">{category}</span>;
       }
     };
 
@@ -139,26 +140,17 @@ const ItemCard = ({
         </div>
       </div>
       <div className="mt-3">
-        <div className="flex items-start gap-[5px] w-full">
-          {isUp && (
-            <div className="min-w-6 h-[18px] text-[11px] leading-[11px] font-bold uppercase text-white bg-primary2 rounded-[4px] flex justify-center items-center pt-[1px] mt-[5px]">
-              {t("completed.up")}
-            </div>
-          )}
-          <div
-            className={classNames(
-              "text-huge text-primary2 font-bold dark:text-white truncate",
-              isUp ? "max-w-[268px]" : "max-w-[298px]"
-            )}
-          >
-            {title}
-          </div>
+        <div 
+          className="text-huge text-primary2 font-bold dark:text-white"
+          style={getTitleTruncationStyles()}
+        >
+          {title}
         </div>
-        <div className="text-base font-medium text-secondary/60">
+        <div className="text-base font-medium text-secondary/60 dark:text-white">
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60">
+      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60 dark:text-white">
         Tom
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>

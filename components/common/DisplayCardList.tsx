@@ -37,7 +37,7 @@ const DisplayCardList = ({
   return (
     <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px]">
       {list.map((item, index) => (
-        <Link href={`/episode/${item.id}`} passHref key={index}>
+        <Link href={`/episode/${item.id}`} passHref key={item.id}>
           <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} />
         </Link>
       ))}

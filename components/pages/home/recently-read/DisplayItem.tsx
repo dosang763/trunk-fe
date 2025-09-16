@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import Image from "next/image";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 
 export interface IDataRecentlyItem {
   id: number;
@@ -35,7 +36,9 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
         <div className="w-[163px] h-[240px] rounded-[5px] bg-neutral-gray8/16"></div>
       )}
 
-      <div className="font-bold text-sm">{data.title}</div>
+      <div className="font-bold text-sm text-primary2 dark:text-white" style={getTitleTruncationStyles()}>
+        {data.title}
+      </div>
     </div>
   );
 };

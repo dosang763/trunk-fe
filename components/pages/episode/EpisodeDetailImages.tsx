@@ -95,13 +95,22 @@ const EpisodeDetailImages = ({
             <div className="flex justify-center py-[20px] h-[108px] items-center">
               <div
                 className={classNames(
-                  "flex justify-between items-center w-full p-4 border rounded-[5px]",
+                  "flex justify-between items-center w-full p-4 border rounded-[5px] cursor-pointer",
                   {
                     "bg-neutral-gray8/16": !isBGWhite,
                     "border-neutral-gray8/16": !isBGWhite,
                     "border-secondary/18": isBGWhite,
                   }
                 )}
+                onClick={handleNextPageEpisode}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleNextPageEpisode();
+                  }
+                }}
               >
                 <div className="flex gap-[10px]">
                   <div className="w-[100px] h-[78px] rounded-[3px] overflow-hidden relative">

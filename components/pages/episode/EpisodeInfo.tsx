@@ -112,16 +112,18 @@ const EpisodeInfo = () => {
           <Skeleton
             loading={!content?.imageMobile && !content?.imagePc}
             items={<LogoPlaceholder className="h-full" />}
-            className="h-full"
+            className="h-full relative"
           >
-            <Image
-              src={content?.imageMobile || content?.imagePc || ""}
-              alt=""
-              className="w-full object-cover"
-              priority
-              unoptimized
-              fill
-            />
+            {(content?.imageMobile || content?.imagePc) && (
+              <Image
+                src={content.imageMobile || content.imagePc}
+                alt=""
+                sizes="(max-width: 375px) 100vw, (max-width: 375px) 50vw, 33vw"
+                className="w-full object-cover"
+                fill
+                priority
+              />
+            )}
           </Skeleton>
         </div>
         <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white lg:bg-none lg:static">
@@ -167,32 +169,32 @@ const EpisodeInfo = () => {
             className="w-[45px] h-[45px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10"
             onClick={() => setIsLiked((prev) => !prev)}
           >
-            <Heart24Icon 
+            <Heart24Icon
               className={`block flex-none w-6 h-6 transition-all duration-200 ${
-                isLiked 
-                  ? 'fill-[#f44336] text-[#f44336]' 
-                  : 'fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                isLiked
+                  ? "fill-[#f44336] text-[#f44336]"
+                  : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
               }`}
               style={{
-                fill: isLiked ? '#f44336' : 'none',
-                stroke: isLiked ? '#f44336' : 'currentColor',
-                strokeWidth: '2'
+                fill: isLiked ? "#f44336" : "none",
+                stroke: isLiked ? "#f44336" : "currentColor",
+                strokeWidth: "2",
               }}
             />
           </button>
           <AppButton
-          variant="contained"
-          color="primary"
-          className="w-full rounded-base relative"
-          onClick={handleRedirectEpisode}
-        >
-          <div>
-            {contentWatchedLastByContentId
-              ? t("episode.continue-reading")
-              : t("episode.first-episode")}
-          </div>
-          <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
-          {/* {comic?.recentlyReadEpisodeId
+            variant="contained"
+            color="primary"
+            className="w-full rounded-base relative"
+            onClick={handleRedirectEpisode}
+          >
+            <div>
+              {contentWatchedLastByContentId
+                ? t("episode.continue-reading")
+                : t("episode.first-episode")}
+            </div>
+            <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
+            {/* {comic?.recentlyReadEpisodeId
                 ? "Continue Reading"
                 : "First Episode"} */}
           </AppButton>

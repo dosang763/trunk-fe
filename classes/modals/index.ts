@@ -55,6 +55,9 @@ import CancelSubscriptionModal, {
 import CancelSubscriptionSuccessModal, {
   ICancelSubscriptionSuccessModalProps,
 } from "@/components/common/modals/CancelSubscriptionSuccessModal";
+import LastEpisodeModal, {
+  ILastEpisodeModalProps,
+} from "@/components/common/modals/LastEpisodeModal";
 
 export const MODALS = [
   "popup/login",
@@ -75,6 +78,7 @@ export const MODALS = [
   "popup/notification-individual",
   "popup/cancel-subscription",
   "popup/cancel-subscription-success",
+  "popup/last-episode",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -302,6 +306,17 @@ class Modal implements IModal {
             container,
           }
         );
+      }
+
+      case "popup/last-episode": {
+        return React.createElement<ILastEpisodeModalProps>(LastEpisodeModal, {
+          container,
+          propsState: this._propsState as {
+            title: string;
+            description: string;
+            onCloseHandler?: () => void;
+          },
+        });
       }
 
       default:

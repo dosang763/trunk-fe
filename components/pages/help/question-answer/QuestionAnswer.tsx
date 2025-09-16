@@ -23,7 +23,9 @@ const QuestionAnswer = () => {
   const [tab, setTab] = useState(listTab[0].id);
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
-      <h1 className="font-extrabold text-primary2">{t("qa.title")}</h1>
+      <h1 className="font-extrabold text-primary2 dark:text-white">
+        {t("qa.title")}
+      </h1>
       <CategoryTabs
         tabSelected={tab}
         listTab={listTab.map((i) => ({

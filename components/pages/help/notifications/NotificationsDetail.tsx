@@ -17,8 +17,10 @@ const NotificationsDetail = ({ info }: { info: INotificationSystem }) => {
   return (
     <div className="rounded-lg border border-secondary/18">
       <div className="px-10 pt-10 pb-5">
-        <h2 className="font-bold text-primary2">{info.title}</h2>
-        <div className="text-tiny leading-[130%] text-secondary/60 font-medium mt-2.5">
+        <h2 className="font-bold text-primary2 dark:text-white">
+          {info.title}
+        </h2>
+        <div className="text-tiny leading-[130%] text-secondary/60 font-medium mt-2.5 dark:text-neutral-gray8/60">
           {getTimeAgo(info.updatedAt)}, Updated
         </div>
       </div>

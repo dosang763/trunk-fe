@@ -25,6 +25,7 @@ export interface ContentDetail {
   contentSettings: ContentSettingInfo[];
   episodes: EpisodeInfo[];
   userContents: ContentSettingInfo[];
+  isFinish: boolean;
 }
 
 export interface ContentSettingInfo {

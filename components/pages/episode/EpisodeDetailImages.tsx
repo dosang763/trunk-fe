@@ -14,6 +14,7 @@ import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
 import React, { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -29,8 +30,8 @@ const EpisodeDetailImages = ({
   const router = useRouter();
   const t = useTranslations("common");
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
+  const [isMobile] = useWindowResizeMobile(768);
 
-  console.log(episodeDetail);
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
     return sortedImageUrl(episodeDetail.images.map((i) => i.path));
@@ -59,13 +60,12 @@ const EpisodeDetailImages = ({
 
   return (
     <div
-      className={classNames(
-        "container max-w-6xl1 mx-auto px-5 min-h-[100vh] h-full",
-        {
-          "bg-white": isBGWhite,
-          "bg-black": !isBGWhite,
-        }
-      )}
+      className={classNames("container max-w-6xl1 min-h-[100vh] h-full", {
+        "bg-white": isBGWhite,
+        "bg-black": !isBGWhite,
+        "px-0": isMobile,
+        "px-5 mx-auto": !isMobile,
+      })}
     >
       <div className="max-w-[720px] mx-auto pb-[161px] lg:pb-[66px]">
         <div

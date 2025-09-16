@@ -44,7 +44,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("welcome-back-login-modal.title")}
           </h2>
-          <div className="mt-[30px] text-base font-medium text-primary2">
+          <div className="mt-[30px] text-base font-medium text-primary2 dark:text-white">
             {t("welcome-back-login-modal.note")}
           </div>
           <AppButton
@@ -62,12 +62,12 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             <span>{loginInfo?.email}</span>
           </AppButton>
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">
-            <div className="text-sm font-bold text-secondary/60">
+            <div className="text-sm font-bold text-secondary/60 dark:text-neutral-gray8/60">
               {t("welcome-back-login-modal.log-in-with-different-account")}
             </div>
             <SocialLogin />
           </div>
-          <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60">
+          <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/60">
             {t("log-in.log-in-note")}{" "}
             <Link href="#" className="underline">
               {t("log-in.terms")}

@@ -109,7 +109,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
             "border-transparent":
               ((variant === "contained" || variant === "text") && !error) ||
               disabled,
-            "border-secondary/30 dark:border-white/20 focus-within:border-primary2":
+            "border-secondary/30 dark:border-white/20 focus-within:border-primary2 dark:focus-within:border-neutral-gray8/60":
               variant === "outlined" && !error,
             "text-text-primary border-error focus:border-error": error,
           },
@@ -139,7 +139,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           placeholder={placeholder}
           className={classNames(
             "row-start-1 col-start-1",
-            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium ${bgColor} 
+            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium dark:text-neutral-gray8/60 ${bgColor} 
               placeholder:text-secondary/60`,
             inputClasses[variant],
             {

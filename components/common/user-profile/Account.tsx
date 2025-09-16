@@ -38,9 +38,8 @@ const Account = () => {
     }
 
     return profile?.loginWithSocial ? (
-      socialIconMap[profile.loginWithSocial] ?? (
-        isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />
-      )
+      socialIconMap[profile.loginWithSocial] ??
+        (isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />)
     ) : isDarkMode ? (
       <UserProfile1Icon />
     ) : (
@@ -61,7 +60,7 @@ const Account = () => {
             onClick={() => setIsExpandQuickPanel()}
           >
             <div className="text-sm font-bold text-black dark:text-white">
-              {profile?.email || loginInfo?.email || t("my-profile.no-account")}
+              {profile?.email}
             </div>
           </Link>
           {isLoginGoogle && (

@@ -22,8 +22,6 @@ const GenreHomeList = () => {
     );
   }, [dispatch]);
 
-  console.log(contentGenreList);
-
   return (
     <Skeleton
       loading={isLoading}

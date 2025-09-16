@@ -52,7 +52,11 @@ const ItemCard = ({
           return <span className="text-[#45C7A9]">Sci-Fi</span>;
 
         default:
-          return <span className="text-secondary/60 dark:text-white">{category}</span>;
+          return (
+            <span className="text-secondary/60 dark:text-white">
+              {category}
+            </span>
+          );
       }
     };
 
@@ -81,7 +85,7 @@ const ItemCard = ({
       )}
     >
       <div className="w-full h-[230px] sm:h-[455px] relative rounded-[inherit] border border-black/6">
-        <div className="">
+        <div className="relative w-full h-full">
           <Image
             src={imageUrl || ""}
             alt=""
@@ -140,7 +144,7 @@ const ItemCard = ({
         </div>
       </div>
       <div className="mt-3">
-        <div 
+        <div
           className="text-huge text-primary2 font-bold dark:text-white"
           style={getTitleTruncationStyles()}
         >

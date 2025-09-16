@@ -35,10 +35,6 @@ const Subscription = () => {
 
     router.push("/my-account?tab=subscription");
   };
-  const handleSubscribeClick = () => {
-    setIsExpandQuickPanel();
-    router.push("/subscription");
-  };
 
   return (
     <div>
@@ -71,7 +67,7 @@ const Subscription = () => {
       {!isActiveMyPlan && (
         <div
           className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white "
-          onClick={handleSubscribeClick}
+          onClick={handleOpenSubscriptionModal}
         >
           <div className="flex flex-col gap-1">
             <Image

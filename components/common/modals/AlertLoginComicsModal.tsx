@@ -17,12 +17,10 @@ const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
   const onConfirmHandler = () => {
     shift();
     if (loginInfo?.email) {
-      // Nếu có email trong loginInfo, mở login modal
       openModal({
         type: "popup/login",
       });
     } else {
-      // Nếu không có email, mở signup modal
       openModal({
         type: "popup/sign-up",
       });

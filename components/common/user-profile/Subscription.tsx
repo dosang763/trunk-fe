@@ -35,6 +35,10 @@ const Subscription = () => {
 
     router.push("/my-account?tab=subscription");
   };
+  const handleSubscribeClick = () => {
+    setIsExpandQuickPanel();
+    router.push("/subscription");
+  };
 
   return (
     <div>
@@ -66,8 +70,8 @@ const Subscription = () => {
       )}
       {!isActiveMyPlan && (
         <div
-          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer"
-          onClick={handleOpenSubscriptionModal}
+          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white "
+          onClick={handleSubscribeClick}
         >
           <div className="flex flex-col gap-1">
             <Image
@@ -79,6 +83,9 @@ const Subscription = () => {
             <div className="font-medium text-tiny leading-[110%]">
               {t("my-profile.pick-plan-note")}
             </div>
+            {/* <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
+              {t("menu-header.subscribe")}
+            </AppButton> */}
           </div>
           <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">
             {t("menu-header.subscribe")}

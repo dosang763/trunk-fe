@@ -39,7 +39,7 @@ const AlertLoginComicsModal = ({ container }: IAlertLoginComicsModalProps) => {
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("episode.log-in-now-and-enjoy-free-comics")}
           </h2>
-          <div className="text-base font-medium text-secondary/60 mt-2.5 flex flex-col gap-4">
+          <div className="text-base font-medium text-secondary/60 dark:text-neutral-gray8/60 mt-2.5 flex flex-col gap-4">
             {t("episode.episode-info-note")}
           </div>
           <AppButton

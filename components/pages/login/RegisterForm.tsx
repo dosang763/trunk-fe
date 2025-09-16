@@ -168,7 +168,6 @@ export const RegisterForm = (): React.ReactElement => {
                 }
                 register("password").onChange(e);
               }}
-              error={errors.password?.message}
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />
@@ -190,13 +189,16 @@ export const RegisterForm = (): React.ReactElement => {
                 }
                 register("confirmPassword").onChange(e);
               }}
-              error={errors.confirmPassword?.message}
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />
-            {errorSignIn && (
-              <span className="mt-1 text-sm leading-5 text-error">
-                {errorSignIn}
+            {(errors.password?.message || errors.confirmPassword?.message || errorSignIn) && (
+              <span className="mt-2 text-sm leading-5 text-error">
+                {String(
+                  (errors.password?.message as string) ||
+                    (errors.confirmPassword?.message as string) ||
+                    errorSignIn
+                )}
               </span>
             )}
 

@@ -8,9 +8,15 @@ import { useTranslations } from "next-intl";
 
 interface EpisodeDetailFooterProps {
   isHiddenHeaderFooter: boolean;
+  isFirstEpisode?: boolean;
+  isLastEpisode?: boolean;
+  handleShowLastEpisodeModal?: () => void;
 }
 const EpisodeDetailFooter = ({
   isHiddenHeaderFooter,
+  isFirstEpisode,
+  isLastEpisode,
+  handleShowLastEpisodeModal,
 }: EpisodeDetailFooterProps) => {
   const { onHandleBackList, onHandleNext, onHandlePrev } = useContent();
   const t = useTranslations("common");
@@ -27,6 +33,7 @@ const EpisodeDetailFooter = ({
         variant="custom"
         className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
         onClick={onHandlePrev}
+        disabled={isFirstEpisode}
       >
         <NextSliderIcon className="rotate-180" />
         <span className="hidden lg:block">{t("episode.previous")}</span>
@@ -52,7 +59,13 @@ const EpisodeDetailFooter = ({
       <AppButton
         variant="custom"
         className="px-3.5 py-2 gap-1 hover:text-primary leading-[21px]"
-        onClick={onHandleNext}
+        onClick={() => {
+          if (isLastEpisode) {
+            handleShowLastEpisodeModal?.();
+            return;
+          }
+          onHandleNext();
+        }}
       >
         <span className="hidden lg:block">{t("episode.next")}</span>
         <NextSliderIcon />

@@ -19,8 +19,6 @@ const useContent = () => {
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
-      console.log(episode);
-
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
       const isUnauthenticated = !isAuth && !user;
       const contentId = contentDetail?.content?.id;

@@ -1,6 +1,7 @@
 "use client";
 
 import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
+import Heart24Icon from "@/public/icons/heart24.svg";
 
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -162,22 +163,22 @@ const EpisodeInfo = () => {
           <button
             type="button"
             aria-label="Like"
-            aria-pressed={false}
-            className="w-[44px] h-[44px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-colors"
+            aria-pressed={isLiked}
+            className="w-[45px] h-[45px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10"
             onClick={() => setIsLiked((prev) => !prev)}
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill={isLiked ? "#f44336" : "none"}
-              stroke={isLiked ? "#f44336" : "currentColor"}
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
+            <Heart24Icon 
+              className={`block flex-none w-6 h-6 transition-all duration-200 ${
+                isLiked 
+                  ? 'fill-[#f44336] text-[#f44336]' 
+                  : 'fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+              }`}
+              style={{
+                fill: isLiked ? '#f44336' : 'none',
+                stroke: isLiked ? '#f44336' : 'currentColor',
+                strokeWidth: '2'
+              }}
+            />
           </button>
           <AppButton
           variant="contained"

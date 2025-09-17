@@ -31,6 +31,8 @@ const FAQ = () => {
     fetchCategoryList();
   }, [fetchCategoryList]);
 
+  console.log(faqList, "faqList");
+
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
       <h1 className="font-extrabold text-primary2 dark:text-white">

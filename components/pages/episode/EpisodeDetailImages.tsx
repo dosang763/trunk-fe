@@ -15,6 +15,8 @@ import { useRouter } from "@/i18n/routing";
 import React, { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -31,6 +33,7 @@ const EpisodeDetailImages = ({
   const t = useTranslations("common");
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
+  const dispatch = useAppDispatch();
 
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
@@ -51,10 +54,15 @@ const EpisodeDetailImages = ({
   }, [contentDetail, episodeDetail]);
 
   const handleNextPageEpisode = () => {
-    if (episodeNext?.id && episodeNext?.paymentType === PAYMENT_TYPE.FREE) {
+    if (!episodeNext?.id) return;
+    if (episodeNext.paymentType === PAYMENT_TYPE.FREE) {
       router.push(
-        `/episode-detail/${episodeNext?.id}?id=${contentDetail?.content?.id}`
+        `/episode-detail/${episodeNext.id}?id=${contentDetail?.content?.id}`
       );
+      return;
+    }
+    if (episodeNext.paymentType === PAYMENT_TYPE.PAID) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
     }
   };
 

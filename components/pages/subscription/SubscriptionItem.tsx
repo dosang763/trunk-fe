@@ -6,6 +6,10 @@ import Check20Icon from "@/public/icons/check20.svg";
 import AppButton from "@/components/base/AppButton";
 import { toastSuccess } from "@/components/base/Toast";
 import useAuth from "@/hooks/useAuth";
+import {
+  IResponsePayment,
+  useListentPaymentCompleted,
+} from "@/hooks/useListentPaymentCompleted";
 import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
@@ -14,16 +18,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import {
-  BROADCAST_CHANNELS,
-  PAYMENT_ACTIONS,
-  PAYMENT_MESSAGE_TYPES,
-} from "@/constants/broadcast_channels";
-import {
-  IResponsePayment,
-  useListentPaymentCompleted,
-} from "@/hooks/useListentPaymentCompleted";
+import { useState } from "react";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -54,7 +49,7 @@ const SubscriptionItem = ({
   const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
     useSubscription();
   const [popup, setPopup] = useState<Window | null>(null);
-  const { isAuth, loginInfo } = useAuth();
+  const { isAuth } = useAuth();
   const isCurrent = subscriptionPlanId === rest.id;
 
   const openPopup = (url: string) => {
@@ -225,7 +220,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          // disabled={isCurrent || isLoading || isActiveMyPlan}
+          disabled={isCurrent || isLoading || isActiveMyPlan}
           onClick={onHandleClick}
         >
           {t("subscription.select-plan")}

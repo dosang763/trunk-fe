@@ -12,6 +12,7 @@ import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import TopBingedSeries from "./TopBingedSeries";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -107,6 +108,7 @@ const Search = () => {
                 </Link>
               ))}
             </div>
+            <TopBingedSeries className="my-[30px] justify-center text-[24px] leading-[28px]" />
           </div>
         )}
       </Skeleton>

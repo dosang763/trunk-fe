@@ -58,7 +58,7 @@ export const HEADER_NAV_LINKS: NavLink[] = [
 export const FOOTER_LINKS: IFooterLink[] = [
   {
     title: "Help",
-    href: "/help?tab=question-answer",
+    href: "/help",
     type: "link",
   },
   {

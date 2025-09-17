@@ -68,9 +68,9 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
-              lengthItem={4}
+              lengthItem={5}
               className="h-[230px] sm:h-[455px]"
             />
           </div>
@@ -78,7 +78,9 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       >
         <DisplayCardList
           data={transformedData}
+          itemLength={5}
           withTopRank
+          className="min-lg:grid-cols-5"
           // className="h-[230px] sm:h-[455px]"
         />
       </Skeleton>

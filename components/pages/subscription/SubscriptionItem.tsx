@@ -87,34 +87,6 @@ const SubscriptionItem = ({
     }
   });
 
-  // useEffect(() => {
-  //   const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
-
-  //   const handleMessage = (event: MessageEvent) => {
-  //     if (
-  //       event.data.type === PAYMENT_MESSAGE_TYPES.SUCCESS &&
-  //       event.data.action === PAYMENT_ACTIONS.CLOSE_MODAL
-  //     ) {
-  //       dispatch(authAsyncActions.getProfile());
-  //       setTimeout(() => {
-  //         shift();
-  //         setPopup(null);
-  //         if (popup && !popup.closed) {
-  //           toastSuccess(t("payment.payment-successful"));
-  //           popup.close();
-  //         }
-  //       }, 3000);
-  //     }
-  //   };
-
-  //   channel.addEventListener("message", handleMessage);
-
-  //   return () => {
-  //     channel.removeEventListener("message", handleMessage);
-  //     channel.close();
-  //   };
-  // }, [shift, popup, dispatch, t]);
-
   const onHandleClick = async () => {
     try {
       if (!isAuth) {
@@ -220,7 +192,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          disabled={isCurrent || isLoading || isActiveMyPlan}
+          // disabled={isCurrent || isLoading || isActiveMyPlan}
           onClick={onHandleClick}
         >
           {t("subscription.select-plan")}

@@ -1,36 +1,24 @@
 "use client";
 
 import {
-  BROADCAST_CHANNELS,
-  PAYMENT_ACTIONS,
-  PAYMENT_MESSAGE_TYPES,
-} from "@/constants/broadcast_channels";
+  IResponsePayment,
+  useListentPaymentCompleted,
+} from "@/hooks/useListentPaymentCompleted";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
 
 export default function PaymentSuccessPage() {
   const { shift } = useModal();
   const t = useTranslations("common");
 
-  useEffect(() => {
-    const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
-
-    channel.postMessage({
-      type: PAYMENT_MESSAGE_TYPES.SUCCESS,
-      action: PAYMENT_ACTIONS.CLOSE_MODAL,
-    });
-
-    shift();
-
-    setTimeout(() => {
-      channel.close();
-    }, 1000);
-
-    return () => {
-      channel.close();
-    };
-  }, [shift]);
+  useListentPaymentCompleted((data: IResponsePayment) => {
+    if (data) {
+      shift();
+      setTimeout(() => {
+        window.close();
+      }, 500);
+    }
+  });
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-green-50">

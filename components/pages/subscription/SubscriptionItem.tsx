@@ -10,7 +10,7 @@ import useModal from "@/hooks/useModal";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
 import { authAsyncActions } from "@/stores/auth/authSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
@@ -45,6 +45,7 @@ const SubscriptionItem = ({
   ...rest
 }: ISubscriptionItemProps) => {
   const { shift } = useModal();
+  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
@@ -211,7 +212,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          disabled={isCurrent || isLoading}
+          disabled={isCurrent || isLoading || isActiveMyPlan}
           onClick={onHandleClick}
         >
           {t("subscription.select-plan")}

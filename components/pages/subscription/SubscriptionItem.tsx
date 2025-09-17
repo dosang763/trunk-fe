@@ -20,7 +20,10 @@ import {
   PAYMENT_ACTIONS,
   PAYMENT_MESSAGE_TYPES,
 } from "@/constants/broadcast_channels";
-import { useListentPaymentCompleted } from "@/hooks/useListentPaymentCompleted";
+import {
+  IResponsePayment,
+  useListentPaymentCompleted,
+} from "@/hooks/useListentPaymentCompleted";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -51,7 +54,7 @@ const SubscriptionItem = ({
   const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
     useSubscription();
   const [popup, setPopup] = useState<Window | null>(null);
-  const { isAuth } = useAuth();
+  const { isAuth, loginInfo } = useAuth();
   const isCurrent = subscriptionPlanId === rest.id;
 
   const openPopup = (url: string) => {
@@ -77,35 +80,45 @@ const SubscriptionItem = ({
     }
   };
 
-  useListentPaymentCompleted();
-
-  useEffect(() => {
-    const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
-
-    const handleMessage = (event: MessageEvent) => {
-      if (
-        event.data.type === PAYMENT_MESSAGE_TYPES.SUCCESS &&
-        event.data.action === PAYMENT_ACTIONS.CLOSE_MODAL
-      ) {
-        dispatch(authAsyncActions.getProfile());
-        setTimeout(() => {
-          shift();
-          setPopup(null);
-          if (popup && !popup.closed) {
-            toastSuccess(t("payment.payment-successful"));
-            popup.close();
-          }
-        }, 3000);
+  useListentPaymentCompleted((data: IResponsePayment) => {
+    if (data) {
+      dispatch(authAsyncActions.getProfile());
+      shift();
+      setPopup(null);
+      toastSuccess(t("payment.payment-successful"));
+      if (popup && !popup.closed) {
+        popup.close();
       }
-    };
+    }
+  });
 
-    channel.addEventListener("message", handleMessage);
+  // useEffect(() => {
+  //   const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
 
-    return () => {
-      channel.removeEventListener("message", handleMessage);
-      channel.close();
-    };
-  }, [shift, popup, dispatch, t]);
+  //   const handleMessage = (event: MessageEvent) => {
+  //     if (
+  //       event.data.type === PAYMENT_MESSAGE_TYPES.SUCCESS &&
+  //       event.data.action === PAYMENT_ACTIONS.CLOSE_MODAL
+  //     ) {
+  //       dispatch(authAsyncActions.getProfile());
+  //       setTimeout(() => {
+  //         shift();
+  //         setPopup(null);
+  //         if (popup && !popup.closed) {
+  //           toastSuccess(t("payment.payment-successful"));
+  //           popup.close();
+  //         }
+  //       }, 3000);
+  //     }
+  //   };
+
+  //   channel.addEventListener("message", handleMessage);
+
+  //   return () => {
+  //     channel.removeEventListener("message", handleMessage);
+  //     channel.close();
+  //   };
+  // }, [shift, popup, dispatch, t]);
 
   const onHandleClick = async () => {
     try {
@@ -212,7 +225,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          disabled={isCurrent || isLoading || isActiveMyPlan}
+          // disabled={isCurrent || isLoading || isActiveMyPlan}
           onClick={onHandleClick}
         >
           {t("subscription.select-plan")}

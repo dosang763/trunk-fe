@@ -57,6 +57,7 @@ export type LoginInfo = {
   method: EUserLoginMethod;
   email: string;
   showSignBackInModal: boolean;
+  id: number;
 };
 
 export type TAuthState = {
@@ -88,6 +89,7 @@ const initialState: TAuthState = {
     method: EUserLoginMethod.NORMAL,
     email: "",
     showSignBackInModal: false,
+    id: 0,
   },
   social: undefined,
 };
@@ -150,6 +152,7 @@ const _logout: CaseReducer<
       method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
       showSignBackInModal: action.payload?.showSignBackInModal || false,
+      id: state.loginInfo?.id,
     },
   };
 };
@@ -361,6 +364,7 @@ const authSlice = createSlice({
           method: EUserLoginMethod.NORMAL,
           email,
           showSignBackInModal: false,
+          id: 0,
         };
       })
       .addCase(login.rejected, (state) => {
@@ -418,6 +422,7 @@ const authSlice = createSlice({
             method: state.loginInfo?.method || "email",
             email: state.loginInfo?.email || "",
             showSignBackInModal: action.payload?.showSignBackInModal || false,
+            id: state.loginInfo?.id,
           },
         };
       })

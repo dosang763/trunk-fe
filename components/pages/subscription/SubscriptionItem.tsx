@@ -192,7 +192,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          // disabled={isCurrent || isLoading || isActiveMyPlan}
+          disabled={isCurrent || isLoading || isActiveMyPlan}
           onClick={onHandleClick}
         >
           {t("subscription.select-plan")}

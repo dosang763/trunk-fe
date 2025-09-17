@@ -75,11 +75,12 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
           className={classNames(
             "w-full px-4 py-2",
             `border border-secondary1 rounded-[inherit] text-btn-base placeholder:text-secondary/60 dark:placeholder:text-neutral-gray8/30 focus:ring-0`,
-            "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
+            "dark:text-white",
             height,
             {
               "border-error!": error,
-              "border-neutral-gray5 focus:border-primary2": !error,
+              "border-neutral-gray5 focus:border-primary2 dark:border-neutral-gray8/30":
+                !error,
             }
           )}
           {...rest}

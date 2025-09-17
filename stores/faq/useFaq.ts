@@ -41,14 +41,37 @@ const useFaq = () => {
     async (params?: Partial<TFaqParams>) => {
       try {
         const res = await FaqService.getFaqList({ ...faqFilter, ...params });
+
+        // Check if response has data
+        if (!res.data.data) {
+          console.error("No data in response:", res.data);
+          setFaqList([]);
+          return;
+        }
+
         const { data, pagination } = res.data.data;
-        setFaqMeta({
-          total: pagination.total,
-          totalPages: pagination.totalPages,
-        });
-        setFaqList(data);
+
+        setFaqList(data || []);
+
+        if (pagination) {
+          setFaqMeta({
+            total: pagination.total || 0,
+            totalPages: pagination.totalPages || 0,
+          });
+        } else {
+          console.warn("No pagination data in response, using defaults");
+          setFaqMeta({
+            total: data?.length || 0,
+            totalPages: 1,
+          });
+        }
       } catch (err) {
-        console.log(err);
+        console.error("Error fetching FAQ list:", err);
+        setFaqList([]);
+        setFaqMeta({
+          total: 0,
+          totalPages: 0,
+        });
       }
     },
     [faqFilter]

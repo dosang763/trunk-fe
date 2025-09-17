@@ -108,7 +108,7 @@ const AppSelectBox = ({
         onClick={() => setOpen((prev) => !prev)}
         className={classNames(
           "relative px-4 py-3 flex items-center cursor-pointer",
-          "border border-black/10 rounded-lg dark:border-white/10 !outline-none",
+          "border border-black/10 rounded-lg dark:border-neutral-gray8/30 !outline-none",
           "transition-all ease-in-out duration-300",
           "min-w-[120px] w-full",
           {
@@ -139,7 +139,7 @@ const AppSelectBox = ({
             }
           )}
         >
-          <ArrowFillDown24Icon />
+          <ArrowFillDown24Icon className=" dark:text-white" />
         </div>
       </button>
 
@@ -149,7 +149,7 @@ const AppSelectBox = ({
           style={styles.popper}
           {...attributes.popper}
           className={classNames(
-            "z-10 bg-white py-[8px] rounded-md drop-shadow-[0px_5px_20px_rgba(0,0,0,0.1)] min-w-[120px] w-full"
+            "z-10 bg-white py-[8px] rounded-md drop-shadow-[0px_5px_20px_rgba(0,0,0,0.1)] min-w-[120px] w-full dark:bg-primary2 dark:border dark:border-neutral-gray8/30"
           )}
         >
           {/* <div

@@ -47,9 +47,6 @@ const Account = () => {
     );
   };
 
-  console.log("loginInfo", loginInfo);
-  console.log("profile", profile);
-
   return (
     <div className="flex flex-row items-center gap-3">
       <div className="border border-secondary/30 rounded-[10px] p-2.5">

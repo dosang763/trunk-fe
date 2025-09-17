@@ -17,7 +17,6 @@ export const SocketProvider = ({ children }: PropsWithChildren) => {
       if (!token || socketRef.current || !isAuth) return;
 
       const socketInstance = socketInit(token);
-      console.log(socketInstance);
       if (socketInstance) {
         socketRef.current = socketInstance;
         setReady(true);

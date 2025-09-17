@@ -39,15 +39,15 @@ const Subscription = () => {
   return (
     <div>
       {isAuth && mySubscriptionPlan && (
-        <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
+        <div 
+          className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg cursor-pointer"
+          onClick={redirectToSubscription}
+        >
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
               <span className="text-sm leading-5 font-medium dark:text-white">
                 {t("my-profile.my-subscription")}:
               </span>
-              <span
-                className="text-base leading-[22px] font-bold cursor-pointer dark:text-white"
-                onClick={redirectToSubscription}
-              >
+              <span className="text-base leading-[22px] font-bold dark:text-white">
                 {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
               </span>
             </div>

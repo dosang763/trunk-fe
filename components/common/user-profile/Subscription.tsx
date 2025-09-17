@@ -38,9 +38,8 @@ const Subscription = () => {
 
   return (
     <div>
-      {isAuth && (
+      {isAuth && mySubscriptionPlan && (
         <div className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg">
-          {mySubscriptionPlan ? (
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
               <span className="text-sm leading-5 font-medium dark:text-white">
                 {t("my-profile.my-subscription")}:
@@ -52,21 +51,11 @@ const Subscription = () => {
                 {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
               </span>
             </div>
-          ) : (
-            <div>
-              <div className="text-base leading-[22px] font-bold dark:text-white">
-                {t("my-profile.no-subscribe")}
-              </div>
-              <div className="font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
-                {t("my-profile.no-subscribe-note")}
-              </div>
-            </div>
-          )}
         </div>
       )}
       {!isActiveMyPlan && (
         <div
-          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white "
+          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer"
           onClick={handleOpenSubscriptionModal}
         >
           <div className="flex flex-col gap-1">

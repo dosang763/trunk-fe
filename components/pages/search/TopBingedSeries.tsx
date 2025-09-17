@@ -6,7 +6,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { ContentService } from "@/services/content/ContentService";
 import { SETTING_KEY } from "@/constants/enum";
-import { IContentData, IDataContent } from "@/services/content/ContentService.type";
+import { IContentData, IDataContent, IContentContent } from "@/services/content/ContentService.type";
 import { useEffect, useState } from "react";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 
@@ -14,7 +14,8 @@ interface TopBingedSeriesProps {
   className?: string;
 }
 const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
-  const [popularContent, setPopularContent] = useState<IDataContent[]>([]);
+  // Keep a flexible shape to handle both grouped-and-flat responses
+  const [popularContent, setPopularContent] = useState<(IDataContent | IContentContent)[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
 
@@ -27,9 +28,9 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           limit: 5,
           page: 1,
         });
-        
         if (response.status === 200 && response.data.data?.contents) {
-          setPopularContent(response.data.data.contents);
+          const raw = response.data.data.contents as unknown[];
+          setPopularContent(raw as (IDataContent | IContentContent)[]);
         }
       } catch (error) {
         console.error("Failed to fetch popular content:", error);
@@ -41,14 +42,23 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     fetchPopularContent();
   }, []);
 
-  // Transform the data to match DisplayCardList expected format
-  const transformedData = popularContent.map((item) => {
-    const contentId = item.contents[0]?.id || item.id;
+  // Normalize and flatten to an array of content items
+  const normalizedItems: IContentContent[] = popularContent.flatMap((item) => {
+    const maybeGroup = item as IDataContent;
+    if (Array.isArray((maybeGroup as IDataContent).contents)) {
+      return (maybeGroup as IDataContent).contents || [];
+    }
+    return [item as IContentContent];
+  });
+
+  // Transform the data to match DisplayCardList expected format (limit will be enforced by DisplayCardList)
+  const transformedData = normalizedItems.map((content) => {
+    const contentId = content.id;
     return {
       id: contentId,
-      imageUrl: item.contents[0]?.imagePc || "",
-      title: item.contents[0]?.title || "",
-      totalEpisode: item.episodeCount,
+      imageUrl: content.imagePc || "",
+      title: content.title || "",
+      totalEpisode: content.episodeCount,
       readPageEpisode: getReadTime(contentId),
     };
   });

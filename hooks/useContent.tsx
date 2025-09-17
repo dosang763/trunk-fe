@@ -5,6 +5,7 @@ import { contentActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useCallback } from "react";
+import useAuth from "./useAuth";
 
 const useContent = () => {
   const dispatch = useAppDispatch();
@@ -14,6 +15,7 @@ const useContent = () => {
   );
   const { contentDetail, episodes } = contentState;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
+  const { loginInfo } = useAuth();
 
   const router = useRouter();
 
@@ -39,10 +41,12 @@ const useContent = () => {
         return;
       }
 
-      if (!episode.nonUserViewing && isUnauthenticated) {
-        dispatch(
-          modalSliceActions.addToQueue({ type: "popup/alert-login-comics" })
-        );
+      if (episode.nonUserViewing && isUnauthenticated) {
+        if (loginInfo?.email) {
+          dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+          return;
+        }
+        dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
         return;
       }
 

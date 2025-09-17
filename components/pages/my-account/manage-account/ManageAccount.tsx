@@ -32,7 +32,7 @@ const ManageAccount = () => {
         <>
           <AccountInfo />
           <MatureContent />
-          <Gender />
+          {/* <Gender /> */}
           <ManageDevices />
           <DeleteAccount onHandleDelete={onHandleDelete} />
         </>

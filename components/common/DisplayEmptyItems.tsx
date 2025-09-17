@@ -1,7 +1,7 @@
 "use client";
 
-import LogoTrunkIcon from "@/public/icons/logo-trunk.svg";
-import LogoTrunkDarkIcon from "@/public/icons/logo-footer-dark.svg";
+import LogoTrunkIcon from "@/public/icons/logo-card-light.svg";
+import LogoTrunkDarkIcon from "@/public/icons/logo-card-dark.svg";
 import classNames from "classnames";
 import { useTheme } from "@/hooks/useTheme";
 

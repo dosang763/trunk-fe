@@ -1,8 +1,8 @@
 "use client";
 
 import classNames from "classnames";
-import { useLayoutEffect, useState } from "react";
-import { useAppDispatch } from "@/stores/hook";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import {
   contentActions,
   contentAsyncActions,
@@ -23,6 +23,7 @@ interface ReadEpisodeProps {
 }
 const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const [isLoading, setIsLoading] = useState(false);
+  const { isAuth } = useAppSelector((state) => state.auth);
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const dispatch = useAppDispatch();
   const { episodeDetail, contentDetail } = useContent();
@@ -45,7 +46,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
         //if not access > redirect to comic detail
       }
     })();
-  }, [dispatch, id, idContent]);
+  }, [dispatch, id, idContent, isAuth]);
   useLayoutEffect(() => {
     const handleScroll = () => {
       // setIsHiddenHeaderFooter(true);

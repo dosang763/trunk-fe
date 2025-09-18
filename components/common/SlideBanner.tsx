@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import classNames from "classnames";
 
 interface SlideBannerProps {
   images: { imageUrl: string; id: number }[];
@@ -17,10 +18,8 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
       onClick={(e) => e.currentTarget.click()}
     >
       <Swiper
-        // slidesPerView={isUnderSm ? 1 : 2}
-        // centeredSlides={!isUnderSm}
         spaceBetween={10}
-        slidesPerView={"auto"}
+        slidesPerView={2.57}
         centeredSlides
         autoplay={{
           delay: 3000,
@@ -42,22 +41,34 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
       >
         {images.map((i, index) => (
           <SwiperSlide key={index} className="flex!">
-            <Link
-              passHref
-              href={`/episode/${i.id}`}
-              className="w-full h-full relative"
-            >
-              <div className="relative w-full h-full text-center mx-auto flex justify-center items-center swiper-image">
-                <Image
-                  src={i.imageUrl}
-                  alt=""
-                  fill
-                  priority
-                  unoptimized
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </Link>
+            {({ isActive, isVisible, isNext, isPrev }) => {
+              console.log(isActive, isVisible, isNext, isPrev, i.id);
+              return (
+                <Link
+                  passHref
+                  href={`/episode/${i.id}`}
+                  className="w-[800px] h-full relative"
+                >
+                  <div
+                    className={classNames(
+                      "relative w-full h-full text-center mx-auto flex justify-center items-center",
+                      {
+                        "opacity-50": !isPrev,
+                      }
+                    )}
+                  >
+                    <Image
+                      src={i.imageUrl}
+                      alt=""
+                      fill
+                      priority
+                      unoptimized
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </Link>
+              );
+            }}
           </SwiperSlide>
         ))}
       </Swiper>

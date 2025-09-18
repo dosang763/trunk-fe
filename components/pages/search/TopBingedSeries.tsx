@@ -9,6 +9,8 @@ import { SETTING_KEY } from "@/constants/enum";
 import { IContentData, IDataContent, IContentContent } from "@/services/content/ContentService.type";
 import { useEffect, useState } from "react";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import axios from "axios";
+import { baseURL } from "@/constants/env";
 
 interface TopBingedSeriesProps {
   className?: string;
@@ -23,10 +25,15 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     const fetchPopularContent = async () => {
       try {
         setIsLoading(true);
-        const response = await ContentService.getContentClassification({
-          settingKey: SETTING_KEY.POPULAR,
-          limit: 5,
-          page: 1,
+        // Fetch without shared axios instance to avoid auth header
+        const response = await axios.get(`${baseURL}/content/content-classification`, {
+          params: {
+            settingKey: SETTING_KEY.POPULAR,
+            limit: 5,
+            page: 1,
+          },
+          headers: { "Content-Type": "application/json" },
+          withCredentials: false,
         });
         if (response.status === 200 && response.data.data?.contents) {
           const raw = response.data.data.contents as unknown[];

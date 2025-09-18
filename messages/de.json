@@ -246,7 +246,8 @@
       "search-note": "Sorry, no titles found",
       "search-note-2": "We couldn’t find any matches.\ntry searching for another title.",
       "top-binged-series": "Top Binged Series",
-      "number-of-results": "{number} Results for {query}"
+      "number-of-results": "{number} Results for {query}",
+      "number-of-results1": "{number} Results for <key>{query}</key>"
     },
 
     "help": {

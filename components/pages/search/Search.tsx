@@ -90,9 +90,10 @@ const Search = () => {
         ) : (
           <div className="mt-[30px]">
             <div className="text-huge font-bold text-primary2 dark:text-white mb-2.5">
-              {t("search.number-of-results", {
-                number: meta.total || 0,
+              {t.rich("search.number-of-results1", {
+                number: String(meta.total || 0),
                 query: query,
+                key: (chunks) => <span className="text-red-500">{chunks}</span>,
               })}
             </div>
             <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">

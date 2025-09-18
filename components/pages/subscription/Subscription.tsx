@@ -1,23 +1,43 @@
 "use client";
 
-import Pickyourplan3x from "@/public/images/pickyourplan3x.png";
-import TPick from "@/public/images/T-Pick.png";
-import TYour from "@/public/images/T-Your.png";
-import TPlan from "@/public/images/T-Plan.png";
 import Star1Icon from "@/public/icons/Star1.svg";
 import Star3Icon from "@/public/icons/Star3.svg";
 import StarLargeIcon from "@/public/icons/StarLarge.svg";
+import Pickyourplan3x from "@/public/images/pickyourplan3x.png";
+import TPick from "@/public/images/T-Pick.png";
+import TPlan from "@/public/images/T-Plan.png";
+import TYour from "@/public/images/T-Your.png";
 
-import Image from "next/image";
-import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
+import { toastSuccess } from "@/components/base/Toast";
+import AppLoading from "@/components/common/AppLoading";
+import useAuth from "@/hooks/useAuth";
+import {
+  IResponsePayment,
+  useListentPaymentCompleted,
+} from "@/hooks/useListentPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
-import { useLayoutEffect } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useCallback, useLayoutEffect, useState } from "react";
+import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
 
 const Subscription = () => {
-  const { subscriptionPlansData, getAllSubscription } = useSubscription();
+  const {
+    subscriptionPlansData,
+    getAllSubscription,
+    registerSubscription,
+    setIsLoading,
+  } = useSubscription();
+  const [isPaying, setIsPaying] = useState(false);
+  const { isAuth } = useAuth();
+  const dispatch = useAppDispatch();
   const t = useTranslations("common");
+  const [popup, setPopup] = useState<Window | null>(null);
+
   const list = subscriptionPlansData
     .sort((a, b) => a.durationDays - b.durationDays)
     .map((i) => ({
@@ -33,8 +53,82 @@ const Subscription = () => {
     getAllSubscription();
   }, [getAllSubscription]);
 
+  const openPopup = (url: string) => {
+    setIsPaying(true);
+    const left = window.innerWidth / 2 - 250;
+    const top = window.innerHeight / 2 - 250;
+
+    const newPopup = window.open(
+      url,
+      "paymentPopup",
+      `width=600,height=600,top=${top},left=${left}`
+    );
+
+    setPopup(newPopup);
+
+    if (newPopup) {
+      const checkPopup = setInterval(() => {
+        if (newPopup.closed) {
+          clearInterval(checkPopup);
+          setPopup(null);
+          setIsPaying(false);
+          setIsLoading(false);
+        }
+      }, 1000);
+    }
+  };
+
+  useListentPaymentCompleted((data: IResponsePayment) => {
+    if (data) {
+      setIsPaying(false);
+      dispatch(authAsyncActions.getProfile());
+      dispatch(modalSliceActions.shiftFromQueue());
+      setPopup(null);
+      toastSuccess(t("payment.payment-successful"));
+      if (popup && !popup.closed) {
+        popup.close();
+      }
+    }
+  });
+
+  const onHandleClickSelectPlan = useCallback(
+    async (id: number, currency: string) => {
+      try {
+        if (!isAuth) {
+          dispatch(modalSliceActions.shiftFromQueue());
+          dispatch(
+            modalSliceActions.addToQueue({
+              type: "popup/login",
+            })
+          );
+        } else {
+          const res = await registerSubscription({
+            planId: id,
+            paymentMethod: "paypal",
+            currency,
+          });
+
+          const approvalUrl = res?.data?.data?.approvalUrl;
+          if (approvalUrl) {
+            openPopup(approvalUrl);
+          } else {
+            console.error("Approval URL not found");
+          }
+        }
+      } catch (error) {
+        console.error("Error registering subscription:", error);
+      }
+    },
+    [isAuth, registerSubscription, dispatch]
+  );
+
   return (
-    <div className="min-h-screen bg-primary2 text-white">
+    <div
+      className={classNames("min-h-screen bg-primary2 text-white", {
+        "overflow-hidden h-full": isPaying,
+      })}
+    >
+      <AppLoading open={isPaying} className="backdrop-brightness-50" />
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />
@@ -104,6 +198,7 @@ const Subscription = () => {
                 {...i}
                 className="w-full md:w-[calc(100%/2-20px)] lg:w-[calc(100%/3-20px)]"
                 isPopular={i.isPopular}
+                onHandleClickSelectPlan={onHandleClickSelectPlan}
               />
             ))}
           </div>

@@ -1,25 +1,45 @@
 "use client";
 
 import ComicsListHome from "@/components/pages/home/recently-read/ComicsListHome";
-import { useAppSelector } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { IDataRecentlyItem } from "./DisplayItem";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { SORT_BY, SORT_DIRECTION } from "@/constants/enum";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { useCallback, useEffect, useState } from "react";
 
 const RecentlyRead = () => {
-  const { contentWatchedView } = useAppSelector(
-    (state) => state.contentWatched
+  const dispatch = useAppDispatch();
+  const { contentRecentlyReads, sortBy } = useAppSelector(
+    (state) => state.content
   );
   const [isUnderSm] = useWindowResizeMobile(640);
+  const [isLoading, setIsLoading] = useState(false);
+
   const t = useTranslations("common");
   const router = useRouter();
 
-  const list: IDataRecentlyItem[] = Object.values(contentWatchedView).map(
+  const fetchContent = useCallback(async () => {
+    const [sort, sortOrder] = sortBy.split("-");
+    dispatch(
+      contentAsyncActions.getRecentlyReads({
+        sortBy: sort as SORT_BY,
+        sortOrder: sortOrder as SORT_DIRECTION,
+      })
+    ).finally(() => setIsLoading(false));
+  }, [sortBy]);
+
+  useEffect(() => {
+    fetchContent();
+  }, [fetchContent]);
+
+  const list: IDataRecentlyItem[] = Object.values(contentRecentlyReads).map(
     (i) => {
       return {
-        ...i.contentInfo,
-        imageUrl: i.contentInfo?.imagePc,
+        ...i.content,
+        imageUrl: i.content?.imagePc,
       };
     }
   );

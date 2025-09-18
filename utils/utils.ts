@@ -1,3 +1,4 @@
+import { Currency } from "@/constants/enum";
 import dayjs from "dayjs";
 
 export function sortedImageUrl(list: string[]) {
@@ -34,6 +35,34 @@ export const getTimeAgo1 = (date: string) => {
     return Math.floor(interval) + " m";
   }
   return "Just now";
+};
+
+export const getCurrencySymbol = (currency: Currency = Currency.EN): string => {
+  switch (currency) {
+    case Currency.EN: // USD
+      return "$";
+    case Currency.ZH_CN: // CNY
+      return "¥";
+    case Currency.ZH_TW: // TWD
+      return "NT$";
+    case Currency.ES_LA: // MXN
+      return "Mex$";
+    case Currency.ES_ES: // EUR
+    case Currency.IT: // EUR
+    case Currency.DE: // EUR
+    case Currency.FR: // EUR
+      return "€";
+    case Currency.PT: // BRL
+      return "R$";
+    case Currency.JA: // JPY
+      return "¥";
+    case Currency.TH: // THB
+      return "฿";
+    case Currency.KO: // KRW
+      return "₩";
+    default:
+      return "$"; // fallback: trả về mã tiền tệ nếu không có mapping
+  }
 };
 
 export function getTimeAgo(dateString: string): string {

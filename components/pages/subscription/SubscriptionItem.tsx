@@ -4,23 +4,15 @@ import BGAroundIcon from "@/public/icons/bg-around.svg";
 import Check20Icon from "@/public/icons/check20.svg";
 
 import AppButton from "@/components/base/AppButton";
-import { toastSuccess } from "@/components/base/Toast";
-import useAuth from "@/hooks/useAuth";
-import {
-  IResponsePayment,
-  useListentPaymentCompleted,
-} from "@/hooks/useListentPaymentCompleted";
-import useModal from "@/hooks/useModal";
+import useAccessibility from "@/hooks/useAccessibility";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
-import { authAsyncActions } from "@/stores/auth/authSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useAppSelector } from "@/stores/hook";
+import { formatSmartNumber } from "@/utils/FormatNumber";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { formatSmartNumber } from "@/utils/FormatNumber";
-import useAccessibility from "@/hooks/useAccessibility";
+import { getCurrencySymbol } from "@/utils/utils";
+import { Currency } from "@/constants/enum";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -30,6 +22,7 @@ export interface ISubscriptionItemProps extends ISubscriptionPlan {
   className?: string;
   isPopular: boolean;
   isThreeMonths?: boolean; // Add this prop
+  onHandleClickSelectPlan?: (id: number, currency: string) => void;
 }
 
 const SubscriptionItem = ({
@@ -43,81 +36,14 @@ const SubscriptionItem = ({
   discountRate,
   isSaleOff,
   className,
+  onHandleClickSelectPlan,
   ...rest
 }: ISubscriptionItemProps) => {
-  const { shift } = useModal();
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
   const { languageCurrency } = useAccessibility();
   const t = useTranslations("common");
-  const dispatch = useAppDispatch();
-  const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
-    useSubscription();
-  const [popup, setPopup] = useState<Window | null>(null);
-  const { isAuth } = useAuth();
+  const { isLoading, subscriptionPlanId } = useSubscription();
   const isCurrent = subscriptionPlanId === rest.id;
-
-  const openPopup = (url: string) => {
-    const left = window.innerWidth / 2 - 250;
-    const top = window.innerHeight / 2 - 250;
-
-    const newPopup = window.open(
-      url,
-      "paymentPopup",
-      `width=600,height=600,top=${top},left=${left}`
-    );
-
-    setPopup(newPopup);
-
-    if (newPopup) {
-      const checkPopup = setInterval(() => {
-        if (newPopup.closed) {
-          clearInterval(checkPopup);
-          setPopup(null);
-          setIsLoading(false);
-        }
-      }, 1000);
-    }
-  };
-
-  useListentPaymentCompleted((data: IResponsePayment) => {
-    if (data) {
-      dispatch(authAsyncActions.getProfile());
-      shift();
-      setPopup(null);
-      toastSuccess(t("payment.payment-successful"));
-      if (popup && !popup.closed) {
-        popup.close();
-      }
-    }
-  });
-
-  const onHandleClick = async () => {
-    try {
-      if (!isAuth) {
-        dispatch(modalSliceActions.shiftFromQueue());
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/login",
-          })
-        );
-      } else {
-        const res = await registerSubscription({
-          planId: rest.id,
-          paymentMethod: "paypal",
-          currency: rest.currency,
-        });
-
-        const approvalUrl = res?.data?.data?.approvalUrl;
-        if (approvalUrl) {
-          openPopup(approvalUrl);
-        } else {
-          console.error("Approval URL not found");
-        }
-      }
-    } catch (error) {
-      console.error("Error registering subscription:", error);
-    }
-  };
 
   return (
     <div
@@ -143,11 +69,11 @@ const SubscriptionItem = ({
                 "text-primary": isPopular || isThreeMonths,
               })}
             >
-              {languageCurrency}
+              {getCurrencySymbol(languageCurrency as Currency)}
               {formatSmartNumber(price - (price * discountRate) / 100)}
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
-              {languageCurrency}
+              {getCurrencySymbol(languageCurrency as Currency)}
               {formatSmartNumber(price)}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
@@ -199,7 +125,10 @@ const SubscriptionItem = ({
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
           disabled={isCurrent || isLoading || isActiveMyPlan}
-          onClick={onHandleClick}
+          onClick={() =>
+            onHandleClickSelectPlan &&
+            onHandleClickSelectPlan(rest.id, rest.currency)
+          }
         >
           {t("subscription.select-plan")}
         </AppButton>

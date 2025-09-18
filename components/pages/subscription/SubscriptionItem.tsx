@@ -20,6 +20,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { formatSmartNumber } from "@/utils/FormatNumber";
+import useAccessibility from "@/hooks/useAccessibility";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -46,6 +47,7 @@ const SubscriptionItem = ({
 }: ISubscriptionItemProps) => {
   const { shift } = useModal();
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { languageCurrency } = useAccessibility();
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { isLoading, subscriptionPlanId, registerSubscription, setIsLoading } =
@@ -141,10 +143,12 @@ const SubscriptionItem = ({
                 "text-primary": isPopular || isThreeMonths,
               })}
             >
-              ${formatSmartNumber(price - (price * discountRate) / 100)}
+              {languageCurrency}
+              {formatSmartNumber(price - (price * discountRate) / 100)}
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
-              ${formatSmartNumber(price)}
+              {languageCurrency}
+              {formatSmartNumber(price)}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
               {t("subscription.billed-every")}{" "}

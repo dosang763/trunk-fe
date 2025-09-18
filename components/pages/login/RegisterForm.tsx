@@ -70,6 +70,9 @@ export const RegisterForm = (): React.ReactElement => {
       setIsLoading(true);
       await dispatch(authAsyncActions.register(body)).unwrap();
 
+      // After successful registration (with tokens), fetch user info
+      await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+
       // Save ref to localStorage for future use
       if (refValue) {
         await setCookieToServer(KEY_STORAGE.REF, refValue);

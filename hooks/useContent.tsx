@@ -41,7 +41,7 @@ const useContent = () => {
         return;
       }
 
-      if (episode.nonUserViewing && isUnauthenticated) {
+      if (episode.noneUserViewing === false && isUnauthenticated) {
         if (loginInfo?.email) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;

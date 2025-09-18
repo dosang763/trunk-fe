@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect } from "react";
-import { accessTokenStorage } from "./storageManager";
+import { accessTokenStorage, refreshTokenStorage } from "./storageManager";
 import { useSearchParams } from "next/navigation";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
@@ -16,12 +16,16 @@ const AppCheckLoginBySNS = () => {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
-    const { token } = (message || {}) as {
+    const { token, refresh_token } = (message || {}) as {
       message: string;
       token: string;
+      refresh_token?: string;
     };
     if (token) {
       accessTokenStorage.set(token);
+      if (refresh_token) {
+        refreshTokenStorage.set(refresh_token);
+      }
       setToken(token);
       await setCookieToServer(KEY_STORAGE.SESSION, token);
 
@@ -54,7 +58,7 @@ const AppCheckLoginBySNS = () => {
   });
 
   const handleSetAuth = useCallback(
-    async (access_token: string, social: string) => {
+    async (access_token: string, social: string, refresh_token?: string) => {
       const refFromUrl = searchParams.get("ref");
       if (refFromUrl) {
         localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
@@ -69,6 +73,7 @@ const AppCheckLoginBySNS = () => {
         postMessage({
           message: "Login success!",
           token: access_token,
+          refresh_token,
         });
         window.close();
       });
@@ -78,10 +83,12 @@ const AppCheckLoginBySNS = () => {
 
   useEffect(() => {
     const access_token = searchParams.get("token");
+    const refresh_token =
+      searchParams.get("refresh_token") || searchParams.get("refreshToken");
     const social = searchParams.get("social");
     if (!access_token || !social) return;
 
-    handleSetAuth(access_token, social);
+    handleSetAuth(access_token, social, refresh_token || undefined);
   }, [handleSetAuth, searchParams]);
   return <></>;
 };

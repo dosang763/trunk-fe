@@ -5,7 +5,7 @@ import SortVerticalIcon from "@/public/icons/sort-vertical18.svg";
 import { useAppSelector } from "@/stores/hook";
 import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
 import { capitalizeFirstLetter } from "@/utils";
@@ -26,32 +26,78 @@ const EpisodeList = () => {
     ? contentWatchedView[contentDetail?.content.id]
     : null;
   const [direction, setDirection] = useState<"ASC" | "DESC">("ASC");
+  const episodeListRef = useRef<HTMLDivElement>(null);
+
   const indexFirstEpisodeHasPaid = useMemo(() => {
     if (isHasSubscription) return -1;
     return list.findIndex((i) => i.paymentType === PAYMENT_TYPE.PAID);
   }, [isHasSubscription, list]);
+
   const episodeLength = contentDetail?.content?.episodes?.length || 0;
+
+  // Auto-scroll to recently read episode when component mounts or list changes
+  useEffect(() => {
+    if (episodeListRef.current) {
+      const episodeItems = episodeListRef.current.querySelectorAll(
+        "[data-episode-item]"
+      );
+
+      // Find the recently read episode using existing logic
+      const recentlyReadIndex = list.findIndex((episode) =>
+        isRecentlyReadEpisode(episode.id)
+      );
+
+      if (recentlyReadIndex !== -1) {
+        const targetEpisode = episodeItems[recentlyReadIndex] as HTMLElement;
+
+        if (targetEpisode) {
+          // Add a small delay to ensure the DOM is fully rendered
+          setTimeout(() => {
+            targetEpisode.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }, 100);
+        }
+      }
+    }
+  }, [list, contentWatchedViewByContentId]);
+
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");
   };
+
   const isRecentlyReadEpisode = (id: number) => {
     if (!contentWatchedViewByContentId) return false;
     return contentWatchedViewByContentId.lastReadEpisode?.episodeId === id;
   };
+
   const isReadEpisode = (id: number) => {
     if (!contentWatchedViewByContentId) return false;
     return contentWatchedViewByContentId.idsEpisodeRead?.includes(id);
   };
+
   const getPaidType = (id: number, fallback: string = "FREE") => {
     if (isRecentlyReadEpisode(id)) {
       return t("episode.recently-read");
     }
     if (isReadEpisode(id)) {
       return t("episode.read");
-    } else {
-      return fallback;
     }
+
+    // Check for Free After Log-in episodes
+    const episode = list.find((ep) => ep.id === id);
+    if (
+      episode &&
+      episode.paymentType === PAYMENT_TYPE.FREE &&
+      episode.noneUserViewing === false
+    ) {
+      return t("episode.free-after-log-in");
+    }
+
+    return fallback;
   };
+
   return (
     <div className="h-full w-full pt-[16px] lg:pt-0">
       <div className="flex justify-between px-5 lg:px-0 py-3.5 border-t-2 border-primary2">
@@ -74,6 +120,7 @@ const EpisodeList = () => {
       </div>
 
       <div
+        ref={episodeListRef}
         className={classNames("flex flex-col", {
           "flex-col-reverse": direction === "DESC",
         })}
@@ -81,29 +128,32 @@ const EpisodeList = () => {
         {list.map((episode, index) => (
           <React.Fragment key={episode.id}>
             {indexFirstEpisodeHasPaid === index && <BossterPassSection />}
-            <EpisodeItem
-              id={episode.id}
-              imageUrl={episode.thumbnail}
-              episodeNumber={`${
-                episode.episodeNumber ?? episode.episodeString
-              }`}
-              title={episode.title}
-              paidType={getPaidType(
-                episode.id,
-                capitalizeFirstLetter(episode.paymentType)
-              )}
-              locked={
-                episode.paymentType === PAYMENT_TYPE.PAID && !isHasSubscription
-              }
-              isRead={
-                isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
-              }
-              className={classNames({
-                "last:border-b": direction !== "DESC",
-                "first:border-b": direction === "DESC",
-              })}
-              onClick={() => goViewEpisode(episode)}
-            />
+            <div data-episode-item>
+              <EpisodeItem
+                id={episode.id}
+                imageUrl={episode.thumbnail}
+                episodeNumber={`${
+                  episode.episodeNumber ?? episode.episodeString
+                }`}
+                title={episode.title}
+                paidType={getPaidType(
+                  episode.id,
+                  capitalizeFirstLetter(episode.paymentType)
+                )}
+                locked={
+                  episode.paymentType === PAYMENT_TYPE.PAID &&
+                  !isHasSubscription
+                }
+                isRead={
+                  isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
+                }
+                className={classNames({
+                  "last:border-b": direction !== "DESC",
+                  "first:border-b": direction === "DESC",
+                })}
+                onClick={() => goViewEpisode(episode)}
+              />
+            </div>
           </React.Fragment>
         ))}
       </div>

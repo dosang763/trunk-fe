@@ -40,12 +40,15 @@ const NotificationsTable = ({
           </div>
         ))}
       </div>
-      <AppPagination
-        count={notificationSystemMeta?.totalPages}
-        defaultPage={notificationSystemFilter.page}
-        onPageChange={(page) => updateFilters({ page })}
-        className="justify-center"
-      />
+      {!!notificationSystemMeta?.totalPages &&
+        notificationSystemMeta?.totalPages > 5 && (
+          <AppPagination
+            count={notificationSystemMeta?.totalPages}
+            defaultPage={notificationSystemFilter.page}
+            onPageChange={(page) => updateFilters({ page })}
+            className="justify-center"
+          />
+        )}
     </>
   );
 };

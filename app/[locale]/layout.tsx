@@ -31,14 +31,14 @@ export default async function RootLayout({
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }>) {
-  const messages = await getMessages({ locale: params.locale });
-
+  const messages = await getMessages();
+  const { locale } = await params;
   return (
-    <html lang={params.locale}>
+    <html lang={locale}>
       <body className={montserrat.className}>
-        <NextIntlClientProvider messages={messages} locale={params.locale}>
+        <NextIntlClientProvider messages={messages}>
           <StoreProvider>
             <AppProvider>{children}</AppProvider>
           </StoreProvider>

@@ -19,6 +19,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { formatSmartNumber } from "@/utils/FormatNumber";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -38,6 +39,7 @@ const SubscriptionItem = ({
   periodType,
   period = 0,
   price,
+  discountRate,
   isSaleOff,
   className,
   ...rest
@@ -139,10 +141,10 @@ const SubscriptionItem = ({
                 "text-primary": isPopular || isThreeMonths,
               })}
             >
-              ${price}
+              ${formatSmartNumber(price - (price * discountRate) / 100)}
             </div>
-            <div className="font-medium text-lg leading-full text-white/40 mt-[5px]">
-              ${price}
+            <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
+              ${formatSmartNumber(price)}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
               {t("subscription.billed-every")}{" "}

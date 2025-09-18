@@ -8,8 +8,9 @@ export interface ISubscriptionPlan {
   deletedAt: null;
   name: string;
   description: string;
-  price: string;
+  price: number;
   discountPrice: null;
+  discountRate: number;
   isPopular: boolean;
   durationDays: number;
   currency: string;

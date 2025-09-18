@@ -57,14 +57,14 @@ const FAQ = () => {
           if (expanded) fetchFaqDetail({ id });
         }}
       />
-      {isHasFaqList && (
+      {/* {isHasFaqList && (
         <AppPagination
           count={faqMeta?.totalPages}
           defaultPage={faqFilter.page}
           onPageChange={(page) => setFaqFilter((prev) => ({ ...prev, page }))}
           className="justify-center"
         />
-      )}
+      )} */}
     </div>
   );
 };

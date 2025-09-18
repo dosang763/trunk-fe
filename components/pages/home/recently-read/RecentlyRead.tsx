@@ -15,14 +15,14 @@ const RecentlyRead = () => {
   const t = useTranslations("common");
   const router = useRouter();
 
-  const list: IDataRecentlyItem[] = Object.values(contentWatchedView).map(
-    (i) => {
+  const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
+    .reverse()
+    .map((i) => {
       return {
         ...i.contentInfo,
         imageUrl: i.contentInfo?.imagePc,
       };
-    }
-  );
+    });
 
   return (
     <div className="container max-w-7xl mx-auto px-5 pt-[30px]">

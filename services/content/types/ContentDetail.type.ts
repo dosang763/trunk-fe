@@ -4,8 +4,156 @@ import { IContent } from "./Content.type";
 import { IProfile } from "@/stores/auth/AuthService.type";
 
 export interface IContentDetail {
-  content: ContentDetail;
-  recentlyContents: null;
+  content: DataContent;
+  recentlyContents: Content[];
+  likeInfo: LikeInfo;
+}
+
+export interface DataContent {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  author: Author;
+  genre: Genre;
+  isAdult: boolean;
+  status: string;
+  viewCount: number;
+  likeCount: number;
+  contentSettings: ContentSetting[];
+  episodes: Episode[];
+  userContents: Content[];
+  isFinish: boolean;
+}
+
+export interface Author {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  email: string;
+  bankNumber: string;
+  memo: string;
+}
+
+export interface ContentSetting {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  setting: Setting;
+  status: string;
+  type: string;
+}
+
+export interface Setting {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  key: string;
+  value: string;
+  group: string;
+  order: number;
+  status: string;
+}
+
+export interface Episode {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  episodeNumber: number;
+  status: string;
+  episodeString: string;
+  title: string;
+  expectedReleaseDate: string;
+  thumbnail: string;
+  noneUserViewing: boolean;
+  viewCount: number;
+  paymentType: string;
+  paymentUnit: string;
+  paymentAmount: null;
+  bgColor: string;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  name: string;
+}
+
+export interface Content {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  type: string;
+  status: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  os: string;
+  lastUpdateTime: string;
+  language: null;
+  episode?: Episode;
+  user?: User;
+  content?: RecentlyContentContent;
+}
+
+export interface RecentlyContentContent {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  isAdult: boolean;
+  status: string;
+  viewCount: number;
+  likeCount: number;
+}
+
+export interface User {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  email: string;
+  password: string;
+  status: string;
+  forgotPasswordToken: null;
+  forgotPasswordTokenExpiresAt: null;
+  signUpIp: string;
+  verificationIp: null;
+  verifiedAt: null;
+  platform: string;
+  initialRef: string;
+  ref: string;
+  gender: string;
+  agreeUseInfomation: boolean;
+  agreeUseInfomationAt: null;
+  isMatureContent: boolean;
+  isAdultVerified: boolean;
+  countAdultVerified: number;
+  language: string;
+}
+
+export interface LikeInfo {
+  isLiked: boolean;
+  likeCount: number;
 }
 
 export interface ContentDetail {

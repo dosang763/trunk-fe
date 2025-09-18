@@ -7,7 +7,7 @@ import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import Image from "next/image";
 import classNames from "classnames";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
 import { useRouter } from "@/i18n/routing";
 import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
@@ -16,13 +16,19 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import LogoPlaceholder from "@/components/common/LogoPlaceholder";
 import Skeleton from "@/components/common/Skeleton";
 import { useTranslations } from "next-intl";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { LikeService } from "@/stores/like/likeService";
+import { AxiosError } from "axios";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
-  const [isLiked, setIsLiked] = useState<boolean>(false);
+  const { contentDetail } = useAppSelector((state) => state.content);
+
+  const [isLiked, setIsLiked] = useState<boolean>(
+    contentDetail?.likeInfo.isLiked || false
+  );
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { contentDetail } = useAppSelector((state) => state.content);
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
@@ -101,6 +107,41 @@ const EpisodeInfo = () => {
     }
   };
 
+  const handleLike = async () => {
+    try {
+      const res = await LikeService.likeContent(content?.id!);
+      if (res) {
+        dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
+      }
+    } catch (error: any) {
+      const err = error as AxiosError;
+      if (err.response?.data) {
+        toastError((err.response.data as any).message);
+      } else {
+        toastError(err.message);
+      }
+    }
+  };
+
+  const handleUnlike = async () => {
+    try {
+      const res = await LikeService.unlikeContent(content?.id!);
+      if (res) {
+        dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
+      }
+    } catch (error: any) {
+      const err = error as AxiosError;
+      if (err.response?.data) {
+        toastError((err.response.data as any).message);
+      } else {
+        toastError(err.message);
+      }
+    }
+  };
+  useEffect(() => {
+    setIsLiked(contentDetail?.likeInfo.isLiked || false);
+  }, [contentDetail]);
+
   return (
     <div className="shrink-0 w-full lg:w-[375px]">
       <div
@@ -167,7 +208,7 @@ const EpisodeInfo = () => {
             aria-label="Like"
             aria-pressed={isLiked}
             className="w-[45px] h-[45px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10"
-            onClick={() => setIsLiked((prev) => !prev)}
+            onClick={isLiked ? handleUnlike : handleLike}
           >
             <Heart24Icon
               className={`block flex-none w-6 h-6 transition-all duration-200 ${

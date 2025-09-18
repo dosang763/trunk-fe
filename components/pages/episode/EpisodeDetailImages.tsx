@@ -62,10 +62,10 @@ const EpisodeDetailImages = ({
     if (episodeNext.noneUserViewing === false && !isAuth) {
       if (loginInfo?.email && !isAuth) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+      } else {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
         return;
       }
-      dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
-      return;
     }
 
     if (episodeNext.paymentType === PAYMENT_TYPE.FREE) {

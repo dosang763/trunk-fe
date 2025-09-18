@@ -217,7 +217,19 @@ const register = createAsyncThunk(
   async (options: IReqRegister, { rejectWithValue }) => {
     try {
       const response = await AuthService.register(options);
-      return response.data;
+      // Some backends return the same structure as login
+      // Try to extract tokens if present and persist them
+      const access_token = (response as any)?.data?.data?.access_token;
+      const refresh_token = (response as any)?.data?.data?.refresh_token;
+
+      if (access_token && refresh_token) {
+        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${access_token}`;
+        refreshTokenStorage.set(refresh_token);
+        accessTokenStorage.set(access_token);
+        await setCookieToServer(KEY_STORAGE.SESSION, access_token);
+      }
+
+      return { access_token, refresh_token, email: options.email };
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -374,8 +386,19 @@ const authSlice = createSlice({
 
     builder
       .addCase(register.pending, () => {})
-      .addCase(register.fulfilled, () => {
-        // state.user = action.payload;
+      .addCase(register.fulfilled, (state, action) => {
+        const { access_token, refresh_token, email } = action.payload || {};
+        if (access_token && refresh_token) {
+          state.token = access_token;
+          state.refreshToken = refresh_token;
+          state.isAuth = !!access_token;
+          state.loginInfo = {
+            method: EUserLoginMethod.NORMAL,
+            email,
+            showSignBackInModal: false,
+            id: 0,
+          };
+        }
       })
       .addCase(register.rejected, (state) => {
         state.user = undefined;

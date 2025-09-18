@@ -176,9 +176,9 @@ const accessibilitySlice = createSlice({
         state.languageDisplayList =
           action.payload?.map((i) => ({
             id: i.id,
-            code: i.key.toLowerCase(),
+            code: i?.key?.toLowerCase(),
             label: i.value,
-            locale: i.locale.toLowerCase(),
+            locale: i?.locale?.toLowerCase(),
             currency:
               i.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
           })) || [];

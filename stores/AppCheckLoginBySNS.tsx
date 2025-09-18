@@ -8,7 +8,7 @@ import { setCookieToServer } from "./actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
-import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import { authActions, authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -25,6 +25,8 @@ const AppCheckLoginBySNS = () => {
       accessTokenStorage.set(token);
       if (refresh_token) {
         refreshTokenStorage.set(refresh_token);
+        // ensure logout API has refresh token in Redux state
+        dispatch(authActions.setRefreshToken(refresh_token));
       }
       setToken(token);
       await setCookieToServer(KEY_STORAGE.SESSION, token);

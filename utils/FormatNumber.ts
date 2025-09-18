@@ -1,17 +1,8 @@
-import { KEY_STORAGE } from "@/constants/const";
-import { getCookie } from "@/stores/actions";
 import BigNumber from "bignumber.js";
 export const decimalToken = 1e18;
 
 export const DEFAULT_DECIMAL = 8;
-
-export const getDefaultLang = async () => {
-  const refCookie = await getCookie(KEY_STORAGE.LOCALE);
-  const refValue = refCookie?.value || "en";
-  return refValue;
-};
-
-export const LANG_DEFAULT = await getDefaultLang();
+export const LANG_DEFAULT = "en-US";
 
 export function formatNumber(num: string | number) {
   return new BigNumber(num).toFormat(0);

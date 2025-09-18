@@ -1,18 +1,24 @@
-import axios, { AxiosError } from "axios";
+import { KEY_STORAGE } from "@/constants/const";
 import { baseURL } from "@/constants/env";
+import { setCookieToServer } from "@/stores/actions";
+import { authActions, LoginInfo } from "@/stores/auth/authSlice";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import {
   accessTokenStorage,
   refreshTokenStorage,
 } from "@/stores/storageManager";
-import refreshToken from "./refreshToken";
-import _ from "lodash";
 import { store } from "@/stores/store";
-import { authActions, LoginInfo } from "@/stores/auth/authSlice";
-import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { setCookieToServer } from "@/stores/actions";
-import { KEY_STORAGE } from "@/constants/const";
+import axios, { AxiosError } from "axios";
+import _ from "lodash";
+import refreshToken from "./refreshToken";
 
 let storeInstance: typeof store;
+
+export function getLocaleClient() {
+  if (typeof document === "undefined") return "en";
+  const match = document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : "en";
+}
 
 export const injectStore = (_store: typeof store) => {
   storeInstance = _store;
@@ -49,6 +55,8 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   async (config) => {
     const token = accessTokenStorage.get();
+    config.headers["x-client-lang"] = getLocaleClient();
+
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }

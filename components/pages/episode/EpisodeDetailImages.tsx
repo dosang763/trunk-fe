@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import useAuth from "@/hooks/useAuth";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -34,6 +35,7 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
+  const { loginInfo } = useAuth();
 
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
@@ -55,6 +57,16 @@ const EpisodeDetailImages = ({
 
   const handleNextPageEpisode = () => {
     if (!episodeNext?.id) return;
+
+    if (episodeNext.noneUserViewing === false) {
+      if (loginInfo?.email) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+        return;
+      }
+      dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+      return;
+    }
+
     if (episodeNext.paymentType === PAYMENT_TYPE.FREE) {
       router.push(
         `/episode-detail/${episodeNext.id}?id=${contentDetail?.content?.id}`

@@ -141,7 +141,7 @@ const EpisodeInfo = () => {
           )}
           {days && (
             <div className="inline text-sm font-bold text-primary2 dark:text-white">
-              Every {days}
+              {t("episode.every")} {days}
             </div>
           )}
           <h2 className="font-bold text-primary2 mt-2 dark:text-white">

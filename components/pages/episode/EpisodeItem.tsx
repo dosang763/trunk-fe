@@ -77,6 +77,8 @@ const EpisodeItem = ({
               ? t("episode.free")
               : paidType === "PAID"
               ? t("episode.paid")
+              : paidType === t("episode.free-after-log-in")
+              ? t("episode.free-after-log-in")
               : paidType}
           </div>
         )}

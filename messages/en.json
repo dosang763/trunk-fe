@@ -343,7 +343,9 @@
       "next": "Next",
       "last-episode": "Last Episode",
       "last-episode-description": "This is the last episode. Please wait until the next episode is released.",
-      "last-episode-description-2": "This is the last episode. Feel free to check out our other collections!"
+      "last-episode-description-2": "This is the last episode. Feel free to check out our other collections!",
+      "every": "Every",
+      "free-after-log-in": "Free After Log-in"
     },
 
     "validation": {

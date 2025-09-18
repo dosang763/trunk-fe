@@ -48,9 +48,19 @@ const EpisodeList = () => {
     }
     if (isReadEpisode(id)) {
       return t("episode.read");
-    } else {
-      return fallback;
     }
+
+    // Check for Free After Log-in episodes
+    const episode = list.find((ep) => ep.id === id);
+    if (
+      episode &&
+      episode.paymentType === PAYMENT_TYPE.FREE &&
+      episode.noneUserViewing === false
+    ) {
+      return t("episode.free-after-log-in");
+    }
+
+    return fallback;
   };
   return (
     <div className="h-full w-full pt-[16px] lg:pt-0">

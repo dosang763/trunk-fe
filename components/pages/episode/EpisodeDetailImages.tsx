@@ -15,7 +15,7 @@ import { useRouter } from "@/i18n/routing";
 import React, { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import useAuth from "@/hooks/useAuth";
 
@@ -35,6 +35,7 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
+  const { isAuth } = useAppSelector((state) => state.auth);
   const { loginInfo } = useAuth();
 
   const listImage = useMemo(() => {
@@ -58,9 +59,10 @@ const EpisodeDetailImages = ({
   const handleNextPageEpisode = () => {
     if (!episodeNext?.id) return;
 
-    if (episodeNext.noneUserViewing === false) {
-      if (loginInfo?.email) {
+    if (episodeNext.noneUserViewing === false && !isAuth) {
+      if (loginInfo?.email && !isAuth) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+        return;
       } else {
         dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
         return;

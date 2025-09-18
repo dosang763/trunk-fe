@@ -11,6 +11,8 @@ import { useAppSelector } from "@/stores/hook";
 import { formatSmartNumber } from "@/utils/FormatNumber";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
+import { getCurrencySymbol } from "@/utils/utils";
+import { Currency } from "@/constants/enum";
 
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
@@ -67,11 +69,11 @@ const SubscriptionItem = ({
                 "text-primary": isPopular || isThreeMonths,
               })}
             >
-              {languageCurrency}
+              {getCurrencySymbol(languageCurrency as Currency)}
               {formatSmartNumber(price - (price * discountRate) / 100)}
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
-              {languageCurrency}
+              {getCurrencySymbol(languageCurrency as Currency)}
               {formatSmartNumber(price)}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">

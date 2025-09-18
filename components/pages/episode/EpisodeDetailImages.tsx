@@ -62,6 +62,7 @@ const EpisodeDetailImages = ({
     if (episodeNext.noneUserViewing === false && !isAuth) {
       if (loginInfo?.email && !isAuth) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+        return;
       } else {
         dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
         return;

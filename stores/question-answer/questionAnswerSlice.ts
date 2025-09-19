@@ -11,15 +11,18 @@ import {
   TQuestionAnswerParams,
 } from "./QuestionAnswerService.type";
 import { QuestionAnswerService } from "./QuestionAnswerService";
+import { QAA_STATUS } from "@/constants/enum";
 
 export type TQuestionAnswerState = {
   qaList: IQuestionAnswer[];
   qaFilter: TQuestionAnswerParams;
+  hasLocalNew: boolean;
 };
 
 const initialState: TQuestionAnswerState = {
   qaFilter: {},
   qaList: [],
+  hasLocalNew: false,
 };
 
 const _setFilter: CaseReducer<
@@ -64,16 +67,74 @@ const questionAnswerSlice = createSlice({
   initialState,
   reducers: {
     setFilter: _setFilter,
+    setHasLocalNew: (state, action: PayloadAction<boolean>) => {
+      state.hasLocalNew = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
       .addCase(getQuestionAnswerList.pending, () => {})
       .addCase(getQuestionAnswerList.fulfilled, (state, action) => {
-        state.qaList = action.payload;
+        const payload = action.payload as IQuestionAnswer[];
+        // Use per-ticket last viewed timestamps so new admin replies become unread again
+        let readMap: Record<number, number> = {};
+        if (typeof window !== "undefined") {
+          try {
+            const existed = window.localStorage.getItem("qa_read_map");
+            readMap = existed ? JSON.parse(existed) : {};
+          } catch {}
+        }
+        state.qaList = payload.map((item) => {
+          const latestReplyAt = Array.isArray(item.res) && item.res.length
+            ? Math.max(
+                ...item.res.map((r) => new Date(r.createdAt).getTime() || 0)
+              )
+            : 0;
+          const lastViewedAt = readMap[item.id] || 0; // epoch ms
+          const computedIsRead =
+            item.isRead || (latestReplyAt > 0 && lastViewedAt >= latestReplyAt);
+          return {
+            ...item,
+            isRead: computedIsRead,
+          };
+        });
+        state.hasLocalNew = state.qaList.some(
+          (q) => q.status === QAA_STATUS.COMPLETE && !q.isRead
+        );
       })
       .addCase(getQuestionAnswerList.rejected, () => {});
     builder
-      .addCase(markReadQA.fulfilled, () => {})
+      .addCase(markReadQA.fulfilled, (state, action) => {
+        // Optimistically update read state for the item
+        const id = (action.meta.arg as TQuestionAnswerMarkReadParams).id;
+        const item = state.qaList.find((q) => q.id === id);
+        if (item) {
+          item.isRead = true;
+        }
+        // Persist last viewed timestamp per ticket to keep state after reload
+        if (typeof window !== "undefined") {
+          try {
+            const key = "qa_read_map";
+            const existed = window.localStorage.getItem(key);
+            const map: Record<number, number> = existed ? JSON.parse(existed) : {};
+            const latestReplyAt = (() => {
+              const target = state.qaList.find((q) => q.id === id);
+              if (target && Array.isArray(target.res) && target.res.length) {
+                return Math.max(
+                  ...target.res.map((r) => new Date(r.createdAt).getTime() || 0)
+                );
+              }
+              return Date.now();
+            })();
+            map[id] = latestReplyAt;
+            window.localStorage.setItem(key, JSON.stringify(map));
+          } catch {}
+        }
+        // Recalculate unread state to toggle the N badge accordingly
+        state.hasLocalNew = state.qaList.some(
+          (q) => q.status === QAA_STATUS.COMPLETE && !q.isRead
+        );
+      })
       .addCase(markReadQA.rejected, () => {});
   },
 });

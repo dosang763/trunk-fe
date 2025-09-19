@@ -8,7 +8,7 @@ import TPick from "@/public/images/T-Pick.png";
 import TPlan from "@/public/images/T-Plan.png";
 import TYour from "@/public/images/T-Your.png";
 
-import { toastSuccess } from "@/components/base/Toast";
+import { toastError, toastSuccess } from "@/components/base/Toast";
 import AppLoading from "@/components/common/AppLoading";
 import useAuth from "@/hooks/useAuth";
 import {
@@ -22,8 +22,12 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 
 const Subscription = () => {
   const {
@@ -90,6 +94,27 @@ const Subscription = () => {
       }
     }
   });
+
+  useEffect(() => {
+    const failureChannel = new BroadcastChannel(
+      BROADCAST_CHANNELS.PAYMENT.FAILURE
+    );
+    failureChannel.onmessage = (event) => {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastError(t("payment.payment-failed"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      }
+    };
+
+    return () => {
+      failureChannel.close();
+    };
+  }, [dispatch, popup, t]);
 
   const onHandleClickSelectPlan = useCallback(
     async (id: number, currency: string) => {

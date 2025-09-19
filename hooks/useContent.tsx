@@ -41,13 +41,14 @@ const useContent = () => {
         return;
       }
 
-      if (episode.noneUserViewing === false && isUnauthenticated) {
-        if (loginInfo?.email) {
+      if (episode.noneUserViewing === false && !isAuth) {
+        if (loginInfo?.email && !isAuth) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
-          return;
+          // return;
+        } else {
+          dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+          // return;
         }
-        dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
-        return;
       }
 
       if (contentId && episode.id) {

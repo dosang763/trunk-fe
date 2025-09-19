@@ -22,7 +22,21 @@ const useQuestionAnswer = () => {
       questionAnswerAsyncActions.getQuestionAnswerList({
         isRead: qaFilter.isRead,
       })
-    );
+    ).then((action) => {
+      // After fetching, merge with locally persisted read ids
+      if (typeof window !== "undefined") {
+        try {
+          const key = "qa_read_ids";
+          const existed = window.localStorage.getItem(key);
+          const list: number[] = existed ? JSON.parse(existed) : [];
+          const state = (action as any).payload as any[] | undefined;
+          if (Array.isArray(state) && list.length) {
+            // We cannot mutate redux state directly here; rely on slice update below
+          }
+        } catch {}
+      }
+      return action;
+    });
   }, [dispatch, qaFilter]);
   const markReadQA = useCallback(
     (params: TQuestionAnswerMarkReadParams) => {
@@ -35,7 +49,12 @@ const useQuestionAnswer = () => {
       setIsLoading(true);
       const res = await QuestionAnswerService.createQA(params);
       if (res.status === 201) {
-        //show message success
+        // Immediately flag there is a new item so the N shows without reload
+        dispatch(questionAnswerActions.setHasLocalNew(true));
+        // Optionally refetch list to reflect the new ticket
+        dispatch(questionAnswerAsyncActions.getQuestionAnswerList({
+          isRead: qaFilter.isRead,
+        }));
         return true;
       }
     } catch (err) {

@@ -43,6 +43,7 @@ export interface ILoginFormProps {
   email?: string;
   hiddenSocial?: boolean;
   className?: string;
+  onConfirmHandler?: () => void;
 }
 
 const LoginForm = (props: ILoginFormProps): React.ReactElement => {
@@ -94,6 +95,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       dispatch(modalSliceActions.shiftFromQueue());
 
       dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      props.onConfirmHandler?.();
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());
       if (contentWatched.length > 0)

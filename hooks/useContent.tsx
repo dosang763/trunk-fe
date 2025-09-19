@@ -4,7 +4,7 @@ import { EpisodeInfo } from "@/services/content/types/ContentDetail.type";
 import { contentActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useAuth from "./useAuth";
 
 const useContent = () => {
@@ -16,8 +16,16 @@ const useContent = () => {
   const { contentDetail, episodes } = contentState;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
   const { loginInfo } = useAuth();
+  const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
   const router = useRouter();
+
+  useEffect(() => {
+    if (isAuth && pendingUrl) {
+      router.push(pendingUrl);
+      setPendingUrl(null);
+    }
+  }, [isAuth, pendingUrl, router]);
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
@@ -28,6 +36,7 @@ const useContent = () => {
 
       if (isPaid) {
         if (isUnauthenticated) {
+          setPendingUrl(episodeDetailUrl);
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
@@ -42,6 +51,7 @@ const useContent = () => {
       }
 
       if (episode.noneUserViewing === false && !isAuth) {
+        setPendingUrl(episodeDetailUrl);
         if (loginInfo?.email && !isAuth) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           // return;
@@ -49,10 +59,10 @@ const useContent = () => {
           dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
           // return;
         }
-      }
-
-      if (contentId && episode.id) {
-        router.push(episodeDetailUrl);
+      } else {
+        if (contentId && episode.id) {
+          router.push(episodeDetailUrl);
+        }
       }
     },
     [

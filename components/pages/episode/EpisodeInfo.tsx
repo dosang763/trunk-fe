@@ -29,6 +29,8 @@ const EpisodeInfo = () => {
   const { openModal } = useModal();
   const { loginInfo } = useAuth();
 
+  const [pendingUrl, setPendingUrl] = useState<string | null>(null);
+
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
   );
@@ -87,17 +89,30 @@ const EpisodeInfo = () => {
       );
     };
 
+    useEffect(() => {
+      if (isAuth && pendingUrl) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+      }
+    }, [isAuth, pendingUrl, router]);
+
     if (!contentWatchedLastByContentId) {
       const firstEpisode = episodes[0];
       if (firstEpisode) {
         // Check noneUserViewing for first episode
         if (firstEpisode.noneUserViewing === false && !isAuth) {
+          setPendingUrl(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
           if (loginInfo?.email && !isAuth) {
             dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           } else {
             dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
           }
+        } else {
+          if (contentId && firstEpisode.id) {
+            router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
+          }
         }
+        return;
 
         return firstEpisode.paymentType === PAYMENT_TYPE.FREE
           ? router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`)
@@ -111,10 +126,15 @@ const EpisodeInfo = () => {
 
     // Check noneUserViewing for next episode
     if (getNextEpisode.noneUserViewing === false && !isAuth) {
+      setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
       if (loginInfo?.email && !isAuth) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
       } else {
         dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+      }
+    } else {
+      if (contentId && getNextEpisode.id) {
+        router.push(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
       }
     }
 

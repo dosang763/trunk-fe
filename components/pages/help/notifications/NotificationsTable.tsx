@@ -40,8 +40,8 @@ const NotificationsTable = ({
           </div>
         ))}
       </div>
-      {!!notificationSystemMeta?.totalPages &&
-        notificationSystemMeta?.totalPages > 5 && (
+      {!!notificationSystemMeta?.total &&
+        notificationSystemMeta?.total > 5 && (
           <AppPagination
             count={notificationSystemMeta?.totalPages}
             defaultPage={notificationSystemFilter.page}

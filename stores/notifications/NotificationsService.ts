@@ -17,7 +17,7 @@ export const NotificationsService = {
     config?: AxiosRequestConfig
   ) => {
     return axiosInstance.get<TNotificationSystemResponse>(
-      "/notifications/system",
+      "/notifications",
       {
         ...config,
         params,
@@ -29,7 +29,7 @@ export const NotificationsService = {
     config?: AxiosRequestConfig
   ) => {
     return axiosInstance.get<TNotificationSystemDetailResponse>(
-      `/notifications/system/${id}`,
+      `/notifications/${id}`,
       {
         ...config,
       }

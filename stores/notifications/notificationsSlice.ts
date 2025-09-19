@@ -24,7 +24,7 @@ export type TNotificationsState = {
 const initialState: TNotificationsState = {
   notificationSystemList: [],
   notificationSystemFilter: {
-    limit: 10,
+    limit: 5,
     page: 1,
   },
   notificationSystemMeta: undefined,

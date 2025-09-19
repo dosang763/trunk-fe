@@ -1,87 +1,232 @@
 "use client";
 
-import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
-
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import { Pagination, Navigation, Autoplay } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import classNames from "classnames";
+import Slider from "react-slick";
+import { useRef, useState, useCallback } from "react";
+import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 
 interface SlideBannerProps {
   images: { imageUrl: string; id: number }[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
+  const sliderRef = useRef<Slider>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStartTime, setDragStartTime] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const handleNext = () => {
+    sliderRef.current?.slickNext();
+  };
+
+  const handlePrev = () => {
+    sliderRef.current?.slickPrev();
+  };
+
+  const handleBeforeChange = useCallback(() => {
+    setIsDragging(true);
+    setDragStartTime(Date.now());
+  }, []);
+
+  const handleAfterChange = useCallback((current: number) => {
+    setCurrentSlide(current);
+    setTimeout(() => {
+      setIsDragging(false);
+    }, 100);
+  }, []);
+
+  const handleLinkClick = useCallback(
+    (e: React.MouseEvent, imageId: number) => {
+      const timeSinceStart = Date.now() - dragStartTime;
+      if (isDragging || timeSinceStart < 200) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    },
+    [isDragging, dragStartTime]
+  );
+
+  const handleThumbnailClick = useCallback((index: number) => {
+    setCurrentSlide(index);
+    sliderRef.current?.slickGoTo(index);
+  }, []);
+
+  const settings = {
+    // className: "center",
+    centerMode: true,
+    infinite: true,
+    centerPadding: "220px",
+    slidesToShow: 1,
+    speed: 500,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: true,
+    arrows: false,
+    dots: true,
+    beforeChange: handleBeforeChange,
+    afterChange: handleAfterChange,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          centerPadding: "40px",
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          centerPadding: "80px",
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          centerPadding: "40px",
+        },
+      },
+    ],
+  };
+
   return (
-    <div
-      className="pt-0 sm:pt-[30px] relative"
-      onClick={(e) => e.currentTarget.click()}
-    >
-      <Swiper
-        spaceBetween={10}
-        slidesPerView={2.57}
-        centeredSlides
-        autoplay={{
-          delay: 3000,
-          pauseOnMouseEnter: true,
-          waitForTransition: true,
-          disableOnInteraction: true,
-        }}
-        loop
-        navigation={{
-          nextEl: ".swiper-button-next-custom",
-          prevEl: ".swiper-button-prev-custom",
-        }}
-        pagination={{
-          clickable: true,
-          el: ".swiper-pagination-custom",
-        }}
-        modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper h-[185px] sm:h-[230px] min-md:h-[400px] z-[0]!"
-      >
-        {images.map((i, index) => (
-          <SwiperSlide key={index} className="flex!">
-            {({ isActive, isVisible, isNext, isPrev }) => {
-              console.log(isActive, isVisible, isNext, isPrev, i.id);
-              return (
-                <Link
-                  passHref
-                  href={`/episode/${i.id}`}
-                  className="w-[800px] h-full relative"
-                >
-                  <div
-                    className={classNames(
-                      "relative w-full h-full text-center mx-auto flex justify-center items-center",
-                      {
-                        "opacity-50": !isPrev,
-                      }
-                    )}
-                  >
-                    <Image
-                      src={i.imageUrl}
-                      alt=""
-                      fill
-                      priority
-                      unoptimized
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </Link>
-              );
-            }}
-          </SwiperSlide>
+    <div className="slider-container pt-0 sm:pt-[30px] relative">
+      <Slider ref={sliderRef} {...settings}>
+        {images.map((image, index) => (
+          <div key={image.id}>
+            <Link
+              passHref
+              href={`/episode/${image.id}`}
+              className="block w-[800px] h-full "
+              onClick={(e) => handleLinkClick(e, image.id)}
+            >
+              <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
+                <Image
+                  src={image.imageUrl}
+                  alt={`Slide ${index + 1}`}
+                  fill
+                  priority
+                  unoptimized
+                  className="w-full h-full object-cover px-[5px]"
+                />
+              </div>
+            </Link>
+          </div>
         ))}
-      </Swiper>
-      <div className="swiper-pagination-custom h-6 mt-5 flex justify-center items-center" />
-      <>
-        <div className="swiper-button-next-custom hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
-          <ChevronRight18Icon />
-        </div>
-        <div className="swiper-button-prev-custom hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-44px)] -translate-x-1/2 cursor-pointer">
-          <ChevronRight18Icon className="rotate-180" />
-        </div>
-      </>
-      <style jsx global>{``}</style>
+      </Slider>
+      {/* Custom Navigation Buttons */}
+      <button
+        onClick={handleNext}
+        className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+        aria-label="Next slide"
+      >
+        <ChevronRight18Icon />
+      </button>
+      <button
+        onClick={handlePrev}
+        className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+        aria-label="Previous slide"
+      >
+        <ChevronRight18Icon className="rotate-180" />
+      </button>
+
+      <style jsx global>{`
+        .slider-container .slick-slide {
+          width: 800px !important;
+        }
+
+        .slider-container .slick-slide .relative {
+          width: 800px !important;
+          max-width: 800px !important;
+          margin: 0 auto;
+          transition: transform 0.3s ease;
+        }
+
+        .slider-container .slick-slide.slick-center .relative {
+          z-index: 2;
+        }
+
+        .slider-container .slick-slide:not(.slick-center) .relative {
+          opacity: 0.7;
+        }
+
+        .slider-container .slick-center {
+          display: flex !important;
+          justify-content: center !important;
+          align-items: center !important;
+        }
+
+        .slider-container .slick-slide .slider-item {
+          width: 800px !important;
+          max-width: 800px !important;
+        }
+
+        .slider-container .slick-track {
+          display: flex !important;
+          align-items: center !important;
+        }
+
+        .slider-container {
+          width: 100%;
+          overflow: hidden;
+        }
+
+        .slider-container .slick-dots {
+          margin-top: 5px;
+          position: static;
+          & > li {
+            width: 15px;
+            height: 8px;
+          }
+        }
+
+        .slider-container .slick-dots li button:before {
+          color: #6b7280;
+          font-size: 12px;
+        }
+
+        .slider-container .slick-dots li.slick-active button:before {
+          color: #f56200;
+        }
+
+        @media (max-width: 768px) {
+          .slider-container .slick-slide .slider-item {
+            width: 90vw !important;
+            max-width: 90vw !important;
+          }
+
+          .slider-container .slick-slide .relative {
+            width: 90vw !important;
+            max-width: 90vw !important;
+          }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .slider-container .slick-slide .slider-item {
+            width: 600px !important;
+            max-width: 600px !important;
+          }
+
+          .slider-container .slick-slide .relative {
+            width: 600px !important;
+            max-width: 600px !important;
+          }
+        }
+
+        @media (min-width: 1025px) {
+          .slider-container .slick-slide .slider-item {
+            width: 800px !important;
+            max-width: 800px !important;
+          }
+
+          .slider-container .slick-slide .relative {
+            width: 800px !important;
+            max-width: 800px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

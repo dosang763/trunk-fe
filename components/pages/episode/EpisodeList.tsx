@@ -5,7 +5,7 @@ import SortVerticalIcon from "@/public/icons/sort-vertical18.svg";
 import { useAppSelector } from "@/stores/hook";
 import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
 import classNames from "classnames";
 import { capitalizeFirstLetter } from "@/utils";
@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 
 const EpisodeList = () => {
   const t = useTranslations("common");
-  const { isHasSubscription } = useAuth();
+  const { isHasSubscription, isAuth } = useAuth();
   const { goViewEpisode } = useContent();
   const { contentDetail, episodes: list } = useContent();
   const { contentWatchedView } = useAppSelector(
@@ -77,26 +77,33 @@ const EpisodeList = () => {
     return contentWatchedViewByContentId.idsEpisodeRead?.includes(id);
   };
 
-  const getPaidType = (id: number, fallback: string = "FREE") => {
-    if (isRecentlyReadEpisode(id)) {
-      return t("episode.recently-read");
-    }
-    if (isReadEpisode(id)) {
-      return t("episode.read");
-    }
+  const getPaidType = useCallback(
+    (id: number, fallback: string = "FREE") => {
+      if (isRecentlyReadEpisode(id)) {
+        return t("episode.recently-read");
+      }
+      if (isReadEpisode(id)) {
+        return t("episode.read");
+      }
 
-    // Check for Free After Log-in episodes
-    const episode = list.find((ep) => ep.id === id);
-    if (
-      episode &&
-      episode.paymentType === PAYMENT_TYPE.FREE &&
-      episode.noneUserViewing === false
-    ) {
-      return t("episode.free-after-log-in");
-    }
+      // Check for Free After Log-in episodes
+      const episode = list.find((ep) => ep.id === id);
+      if (
+        episode &&
+        episode.paymentType === PAYMENT_TYPE.FREE &&
+        episode.noneUserViewing === false
+      ) {
+        if (isAuth) {
+          return t("episode.free");
+        } else {
+          return t("episode.free-after-log-in");
+        }
+      }
 
-    return fallback;
-  };
+      return fallback;
+    },
+    [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode]
+  );
 
   return (
     <div className="h-full w-full pt-[16px] lg:pt-0">

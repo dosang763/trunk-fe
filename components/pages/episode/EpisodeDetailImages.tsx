@@ -6,13 +6,16 @@ import AppButton from "@/components/base/AppButton";
 import Skeleton from "@/components/common/Skeleton";
 import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
 import LogoIcon from "@/public/logos/logo-detail-episode.svg";
-import { IContentDetail } from "@/services/content/types/ContentDetail.type";
+import {
+  EpisodeInfo,
+  IContentDetail,
+} from "@/services/content/types/ContentDetail.type";
 import { IEpisode } from "@/services/content/types/Episode.type";
 import { sortedImageUrl } from "@/utils/utils";
 import classNames from "classnames";
 import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
-import React, { useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -35,13 +38,23 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
-  const { isAuth } = useAppSelector((state) => state.auth);
+  const { isAuth, user, isHasSubscription } = useAppSelector(
+    (state) => state.auth
+  );
   const { loginInfo } = useAuth();
+  const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
     return sortedImageUrl(episodeDetail.images.map((i) => i.path));
   }, [episodeDetail]);
+
+  useEffect(() => {
+    if (isAuth && pendingUrl) {
+      router.push(pendingUrl);
+      setPendingUrl(null);
+    }
+  }, [isAuth, pendingUrl, router]);
 
   const episodeNext = useMemo(() => {
     const currentIndex =
@@ -58,27 +71,56 @@ const EpisodeDetailImages = ({
 
   const handleNextPageEpisode = () => {
     if (!episodeNext?.id) return;
-
-    if (episodeNext.noneUserViewing === false && !isAuth) {
-      if (loginInfo?.email && !isAuth) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
-        // return;
-      } else {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
-        // return;
-      }
-    }
-
-    if (episodeNext.paymentType === PAYMENT_TYPE.FREE) {
-      router.push(
-        `/episode-detail/${episodeNext.id}?id=${contentDetail?.content?.id}`
-      );
-      return;
-    }
-    if (episodeNext.paymentType === PAYMENT_TYPE.PAID) {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
-    }
+    goViewEpisode(episodeNext);
   };
+
+  const goViewEpisode = useCallback(
+    (episode: EpisodeInfo) => {
+      const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
+      const isUnauthenticated = !isAuth && !user;
+      const contentId = contentDetail?.content?.id;
+      const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
+
+      if (isPaid) {
+        if (isUnauthenticated) {
+          setPendingUrl(episodeDetailUrl);
+          dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+          return;
+        }
+        if (!isHasSubscription) {
+          dispatch(
+            modalSliceActions.addToQueue({ type: "popup/subscription" })
+          );
+        } else {
+          router.push(episodeDetailUrl);
+        }
+        return;
+      }
+
+      if (episode.noneUserViewing === false && !isAuth) {
+        setPendingUrl(episodeDetailUrl);
+        if (loginInfo?.email && !isAuth) {
+          dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+          // return;
+        } else {
+          dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+          // return;
+        }
+      } else {
+        if (contentId && episode.id) {
+          router.push(episodeDetailUrl);
+        }
+      }
+    },
+    [
+      contentDetail?.content?.id,
+      dispatch,
+      isAuth,
+      isHasSubscription,
+      router,
+      user,
+    ]
+  );
 
   return (
     <div

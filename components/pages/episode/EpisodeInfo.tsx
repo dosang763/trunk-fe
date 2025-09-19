@@ -19,10 +19,13 @@ import { useTranslations } from "next-intl";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { LikeService } from "@/stores/like/likeService";
 import { AxiosError } from "axios";
+import useModal from "@/hooks/useModal";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
   const { contentDetail } = useAppSelector((state) => state.content);
+  const { isAuth } = useAppSelector((state) => state.auth);
+  const { openModal } = useModal();
 
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
@@ -108,6 +111,12 @@ const EpisodeInfo = () => {
   };
 
   const handleLike = async () => {
+    if (!isAuth) {
+      openModal({
+        type: "popup/login",
+      });
+      return;
+    }
     try {
       const res = await LikeService.likeContent(content?.id!);
       if (res) {
@@ -124,6 +133,12 @@ const EpisodeInfo = () => {
   };
 
   const handleUnlike = async () => {
+    if (!isAuth) {
+      openModal({
+        type: "popup/login",
+      });
+      return;
+    }
     try {
       const res = await LikeService.unlikeContent(content?.id!);
       if (res) {

@@ -54,6 +54,7 @@ export enum ContentSettingType {
 }
 
 export enum SETTING_KEY {
+  ALL = "",
   NEW = "new",
   POPULAR = "popular",
   COMPLETED = "completed",

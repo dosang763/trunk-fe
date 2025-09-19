@@ -93,14 +93,14 @@ export const ThemeSwitcher = ({
     <button
       className={classNames(
         "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
-        isAdultVerified
+        !isAdultVerified
           ? " border-text-safe text-text-safe "
           : " border-family-safe text-white ",
         className
       )}
       onClick={() => onHandleChange(!isAdultVerified)}
     >
-      {isAdultVerified && <IconCheckAdult />}
+      {!isAdultVerified && <IconCheckAdult />}
       <span className="font-medium">Family Safe</span>
     </button>
   );

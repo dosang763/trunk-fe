@@ -20,7 +20,7 @@ import { useTranslations } from "next-intl";
 const DailySection = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
-  const { dailyCalendar } = useAppSelector((state) => state.content);
+  const { contentClassification } = useAppSelector((state) => state.content);
   const updateQuery = useQueryUpdater();
   const searchParams = useSearchParams();
   const dataFilter = Object.fromEntries(searchParams.entries()) as {
@@ -30,7 +30,7 @@ const DailySection = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const list = useMemo(() => {
-    const allContents = dailyCalendar?.contents.reduce((prev, curr) => {
+    const allContents = contentClassification?.reduce((prev, curr) => {
       return [...prev, ...curr.contents];
     }, [] as IContentContent[]);
 
@@ -44,14 +44,14 @@ const DailySection = () => {
       .sort((a, b) => b.id - a.id);
 
     return uniqueContents;
-  }, [dailyCalendar?.contents]);
+  }, [contentClassification]);
 
   useLayoutEffect(() => {
     (async () => {
       setIsLoading(true);
       dispatch(
-        contentAsyncActions.getDailyCalendar({
-          key: dataFilter.dayFilter,
+        contentAsyncActions.getContentClassification({
+          settingKey: SETTING_KEY.ALL,
           // hot fix
           limit: 1000,
         })
@@ -65,15 +65,17 @@ const DailySection = () => {
     );
   };
 
-  const isNewRelease = (content: IContentContent) => {
-    const now = dayjs();
-    const releaseDate = dayjs(content.expectedReleaseDate).add(1, "day");
-    return now.isBefore(releaseDate);
-  };
-
   const categories = useMemo(() => {
     return ["drama", "romance"];
   }, [list]);
+
+  const isNew = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) > -1
+    );
+  };
 
   return (
     <>
@@ -112,7 +114,7 @@ const DailySection = () => {
                       imageUrl={e.imagePc}
                       totalEpisode={e.episodeCount}
                       readPageEpisode={getReadTime(e.id)}
-                      isNew={isNewRelease(e)}
+                      isNew={isNew(e)}
                       isPopular={getStatus(SETTING_KEY.POPULAR, e)}
                       categories={categories}
                     />

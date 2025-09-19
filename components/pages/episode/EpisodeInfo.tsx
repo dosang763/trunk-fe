@@ -20,12 +20,14 @@ import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { LikeService } from "@/stores/like/likeService";
 import { AxiosError } from "axios";
 import useModal from "@/hooks/useModal";
+import useAuth from "@/hooks/useAuth";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
   const { contentDetail } = useAppSelector((state) => state.content);
   const { isAuth } = useAppSelector((state) => state.auth);
   const { openModal } = useModal();
+  const { loginInfo } = useAuth();
 
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
@@ -88,6 +90,15 @@ const EpisodeInfo = () => {
     if (!contentWatchedLastByContentId) {
       const firstEpisode = episodes[0];
       if (firstEpisode) {
+        // Check noneUserViewing for first episode
+        if (firstEpisode.noneUserViewing === false && !isAuth) {
+          if (loginInfo?.email && !isAuth) {
+            dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+          } else {
+            dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+          }
+        }
+
         return firstEpisode.paymentType === PAYMENT_TYPE.FREE
           ? router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`)
           : showSubscriptionPopup();
@@ -97,6 +108,15 @@ const EpisodeInfo = () => {
     }
 
     if (!getNextEpisode) return showNoEpisodeToast();
+
+    // Check noneUserViewing for next episode
+    if (getNextEpisode.noneUserViewing === false && !isAuth) {
+      if (loginInfo?.email && !isAuth) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+      } else {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
+      }
+    }
 
     switch (getNextEpisode.paymentType) {
       case PAYMENT_TYPE.FREE:

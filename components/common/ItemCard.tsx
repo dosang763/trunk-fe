@@ -13,17 +13,21 @@ export type ItemCardProps = IDataCardItem & {
     statusEn?: string;
     limitAge?: string;
   };
+  isEnd?: boolean;
+  ageRating?: string;
 };
 const ItemCard = ({
   imageUrl,
   topRank,
-  isUp = true,
+  isEnd,
   title,
   description,
   totalEpisode = 0,
   readPageEpisode = 0,
   className,
   categories,
+  isNew,
+  ageRating,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -77,6 +81,25 @@ const ItemCard = ({
       </div>
     );
   };
+
+  const renderAgeRating = (ageRating: string) => {
+    switch (ageRating) {
+      case "15":
+        return <Image src="/images/lable-more-15.png" alt="end" width={50} />;
+      case "18":
+        return (
+          <Image
+            src="/images/lable-more-18.png"
+            alt="end"
+            width={50}
+            height={30}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <div
       className={classNames(
@@ -120,26 +143,25 @@ const ItemCard = ({
         )} */}
         <div className="absolute top-2.5 flex flex-row w-full">
           <div className="flex gap-[2px] ml-2.5">
-            <Image
-              src="/images/lable-NEW.png"
-              alt="end"
-              width={50}
-              height={30}
-            />
-            <Image
-              src="/images/lable-END.png"
-              alt="end"
-              width={50}
-              height={30}
-            />
+            {isNew && (
+              <Image
+                src="/images/lable-NEW.png"
+                alt="end"
+                width={50}
+                height={30}
+              />
+            )}
+            {isEnd && (
+              <Image
+                src="/images/lable-END.png"
+                alt="end"
+                width={50}
+                height={30}
+              />
+            )}
           </div>
           <div className="absolute right-2.5">
-            <Image
-              src="/images/lable-more-15.png"
-              alt="end"
-              width={50}
-              height={30}
-            />
+            {renderAgeRating(ageRating || "")}
           </div>
         </div>
       </div>

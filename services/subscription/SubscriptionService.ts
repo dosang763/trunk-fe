@@ -13,7 +13,7 @@ export const SubscriptionService = {
     currency: string,
     config?: AxiosRequestConfig
   ) => {
-    return axiosInstance.get<TSubscriptionResponse>("/payment/payment-plans", {
+    return axiosInstance.get<TSubscriptionResponse>("/subscription/plans", {
       ...config,
       params: { currency },
     });
@@ -23,7 +23,7 @@ export const SubscriptionService = {
     config?: AxiosRequestConfig
   ) => {
     return axiosInstance.post<TRegisterSubscriptionResponse>(
-      "/payment/create-payment-intent",
+      "/payment/subscription/create-intent",
       data,
       config
     );
@@ -34,6 +34,14 @@ export const SubscriptionService = {
       {
         ...config,
         params,
+      }
+    );
+  },
+  cancelSubscription: (params: TRequestPage, config?: AxiosRequestConfig) => {
+    return axiosInstance.patch<THistorySubscriptionResponse>(
+      "/subscription/cancel/{id}",
+      {
+        ...config,
       }
     );
   },

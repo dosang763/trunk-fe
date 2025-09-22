@@ -108,6 +108,14 @@ const Subscription = () => {
         if (popup && !popup.closed) {
           popup.close();
         }
+      } else if (event.data?.type === PAYMENT_MESSAGE_TYPES.CANCELLED) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastError(t("payment.payment-cancel"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
       }
     };
 

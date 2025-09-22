@@ -1,28 +1,77 @@
 "use client";
 
 import AppButton from "@/components/base/AppButton";
-import SectionGrid from "../components/SectionGrid";
+import { toastError } from "@/components/base/Toast";
 import useAuth from "@/hooks/useAuth";
-import { useTranslations } from "next-intl";
-import { useDispatch } from "react-redux";
+import useModal from "@/hooks/useModal";
+import { SubscriptionService } from "@/services/subscription/SubscriptionService";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { formatSmartNumber } from "@/utils/FormatNumber";
+import { AxiosError } from "axios";
+import { useTranslations } from "next-intl";
+import { useCallback } from "react";
+import { useDispatch } from "react-redux";
+import SectionGrid from "../components/SectionGrid";
+import useManageAccount from "../hooks/useManageAccount";
 
 const MyPlan = () => {
   const dispatch = useDispatch();
+  const { shift } = useModal();
   const t = useTranslations("common");
-  const { mySubscriptionPlan } = useAuth();
+  const { mySubscriptionPlan, profile } = useAuth();
+  const { getProfile } = useManageAccount();
+
+  const onConfirmCancelSubscription = useCallback(async () => {
+    if (!profile?.myPlan?.id) return;
+    try {
+      const data = await SubscriptionService.cancelSubscription(
+        profile?.myPlan?.id
+      );
+
+      if (data) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/cancel-subscription-success",
+            propsState: {
+              title: t("manage-account.cancel-subscription-success.title"),
+              description: t(
+                "manage-account.cancel-subscription-success.description"
+              ),
+              confirmText: t("button.ok"),
+              onConfirmHandler: () => {
+                shift();
+              },
+              onCloseHandler: () => {
+                shift();
+              },
+            },
+          })
+        );
+      }
+    } catch (error) {
+      const err = error as AxiosError;
+      if (err.response?.data) {
+        toastError((err.response.data as any).message);
+      } else {
+        toastError(err.message);
+      }
+    } finally {
+      getProfile();
+    }
+  }, [mySubscriptionPlan, dispatch]);
   const onHandleCancelSubscription = () => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/cancel-subscription",
         propsState: {
           onConfirmHandler: () => {
-            console.log("onHandleCancelSubscription");
+            onConfirmCancelSubscription();
           },
         },
       })
     );
   };
+
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>
       <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-[526px] w-full h-[90px]">
@@ -40,7 +89,8 @@ const MyPlan = () => {
             {t("manage-subscription.off")}
           </span>
           <span className="text-primary text-sm font-bold dark:text-white">
-            $ {mySubscriptionPlan?.price || 0}/{t("manage-subscription.month")}
+            $ {formatSmartNumber(mySubscriptionPlan?.price || 0)}/
+            {t("manage-subscription.month")}
           </span>
         </div>
       </div>

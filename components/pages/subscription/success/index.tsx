@@ -7,7 +7,7 @@ import {
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 
-export default function PaymentSuccessPage() {
+export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
   const t = useTranslations("common");
 

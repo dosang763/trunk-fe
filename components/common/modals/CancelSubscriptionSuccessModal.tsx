@@ -1,10 +1,7 @@
-import Logotype from "@/public/icons/Logotype.svg";
-
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
-import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
-import { useTranslations } from "next-intl";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface ICancelSubscriptionSuccessModalProps {
   container: HTMLElement;
@@ -18,9 +15,10 @@ const CancelSubscriptionSuccessModal = ({
   propsState,
 }: ICancelSubscriptionSuccessModalProps) => {
   const t = useTranslations("common");
+  const { shift } = useModal();
 
   const handleConfirm = async () => {
-    propsState?.onConfirmHandler?.();
+    shift();
   };
 
   return (

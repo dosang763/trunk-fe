@@ -26,7 +26,11 @@ const MyQueries = () => {
         title: i.title,
         content: i.description,
         status: i.status,
-        time: getTimeAgo(i.createdAt),
+        time: getTimeAgo(
+          (i as any).createdAtTimestamp
+            ? new Date(Number((i as any).createdAtTimestamp)).toISOString()
+            : i.createdAt
+        ),
         replies: i.res.map((i) => ({
           id: i.id,
           content: i.response,

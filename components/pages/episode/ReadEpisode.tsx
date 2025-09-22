@@ -1,21 +1,21 @@
 "use client";
 
-import classNames from "classnames";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import AppLoading from "@/components/common/AppLoading";
+import { BACKGROUND_COLOR, SETTING_KEY } from "@/constants/enum";
+import useContent from "@/hooks/useContent";
+import useModal from "@/hooks/useModal";
 import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import EpisodeDetailImages from "./EpisodeDetailImages";
-import AppLoading from "@/components/common/AppLoading";
-import { BACKGROUND_COLOR, SETTING_KEY } from "@/constants/enum";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import useContent from "@/hooks/useContent";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import classNames from "classnames";
+import { useTranslations } from "next-intl";
+import { useEffect, useLayoutEffect, useState } from "react";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
-import useModal from "@/hooks/useModal";
-import { useTranslations } from "next-intl";
+import EpisodeDetailImages from "./EpisodeDetailImages";
 
 interface ReadEpisodeProps {
   id: string;
@@ -30,6 +30,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const { openModal } = useModal();
   const t = useTranslations("common");
+  const [isLastEpisode, setIsLastEpisode] = useState(false);
 
   useLayoutEffect(() => {
     (async () => {
@@ -88,6 +89,16 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     }
   }, [contentDetail, dispatch, id, idContent]);
 
+  useEffect(() => {
+    if (
+      contentDetail?.content.contentSettings
+        .map((i) => i.setting?.key)
+        .includes(SETTING_KEY.COMPLETED)
+    ) {
+      setIsLastEpisode(true);
+    }
+  }, [contentDetail]);
+
   return (
     <>
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
@@ -125,9 +136,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
               type: "popup/last-episode",
               propsState: {
                 description:
-                  contentDetail?.content.contentSettings?.findIndex(
-                    (i) => i.setting?.key === SETTING_KEY.COMPLETED
-                  ) ?? -1 > -1
+                  isLastEpisode === true
                     ? t("episode.last-episode-description-2")
                     : t("episode.last-episode-description"),
               },

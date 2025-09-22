@@ -15,6 +15,7 @@ import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
+import { SETTING_KEY } from "@/constants/enum";
 
 const DailyCalendar = () => {
   const dispatch = useAppDispatch();
@@ -32,6 +33,9 @@ const DailyCalendar = () => {
             id: item.id,
             totalEpisode: item.episodeCount,
             readPageEpisode: getReadTime(item.id),
+            isNew: item.contentSettings.findIndex(
+              (i) => i.setting?.key === SETTING_KEY.NEW
+            ) > -1,
           }))
         : [],
     [dailyCalendarPreview, getReadTime]

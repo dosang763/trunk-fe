@@ -92,146 +92,158 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
   };
 
   return (
-    <div className="slider-container pt-0 sm:pt-[30px] relative">
-      <Slider ref={sliderRef} {...settings}>
-        {images.map((image, index) => (
-          <div key={image.id}>
-            <Link
-              passHref
-              href={`/episode/${image.id}`}
-              className="block w-[800px] h-full "
-              onClick={(e) => handleLinkClick(e, image.id)}
-            >
-              <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
-                <Image
-                  src={image.imageUrl}
-                  alt={`Slide ${index + 1}`}
-                  fill
-                  priority
-                  unoptimized
-                  className="w-full h-full object-cover px-[5px]"
-                />
+    <>
+      {images.length > 1 ? (
+        <div className="slider-container pt-0 sm:pt-[30px] relative">
+          <Slider ref={sliderRef} {...settings}>
+            {images.map((image, index) => (
+              <div key={image.id}>
+                <Link
+                  passHref
+                  href={`/episode/${image.id}`}
+                  className="block w-[800px] h-full "
+                  onClick={(e) => handleLinkClick(e, image.id)}
+                >
+                  <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
+                    <Image
+                      src={image.imageUrl}
+                      alt={`Slide ${index + 1}`}
+                      fill
+                      priority
+                      unoptimized
+                      className="w-full h-full object-cover px-[5px]"
+                    />
+                  </div>
+                </Link>
               </div>
-            </Link>
-          </div>
-        ))}
-      </Slider>
-      {/* Custom Navigation Buttons */}
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={handleNext}
-            className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
-            aria-label="Next slide"
-          >
-            <ChevronRight18Icon />
-          </button>
-          <button
-            onClick={handlePrev}
-            className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
-            aria-label="Previous slide"
-          >
-            <ChevronRight18Icon className="rotate-180" />
-          </button>
-        </>
+            ))}
+          </Slider>
+          {/* Custom Navigation Buttons */}
+          <>
+            <button
+              onClick={handleNext}
+              className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+              aria-label="Next slide"
+            >
+              <ChevronRight18Icon />
+            </button>
+            <button
+              onClick={handlePrev}
+              className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+              aria-label="Previous slide"
+            >
+              <ChevronRight18Icon className="rotate-180" />
+            </button>
+          </>
+
+          <style jsx global>{`
+            .slider-container .slick-slide {
+              width: 800px !important;
+            }
+
+            .slider-container .slick-slide .relative {
+              width: 800px !important;
+              max-width: 800px !important;
+              margin: 0 auto;
+              transition: transform 0.3s ease;
+            }
+
+            .slider-container .slick-slide.slick-center .relative {
+              z-index: 2;
+            }
+
+            .slider-container .slick-slide:not(.slick-center) .relative {
+              opacity: 0.7;
+            }
+
+            .slider-container .slick-center {
+              display: flex !important;
+              justify-content: center !important;
+              align-items: center !important;
+            }
+
+            .slider-container .slick-slide .slider-item {
+              width: 800px !important;
+              max-width: 800px !important;
+            }
+
+            .slider-container .slick-track {
+              display: flex !important;
+              align-items: center !important;
+            }
+
+            .slider-container {
+              width: 100%;
+              overflow: hidden;
+            }
+
+            .slider-container .slick-dots {
+              margin-top: 5px;
+              position: static;
+              & > li {
+                width: 15px;
+                height: 8px;
+              }
+            }
+
+            .slider-container .slick-dots li button:before {
+              color: #6b7280;
+              font-size: 12px;
+            }
+
+            .slider-container .slick-dots li.slick-active button:before {
+              color: #f56200;
+            }
+
+            @media (max-width: 768px) {
+              .slider-container .slick-slide .slider-item {
+                width: 90vw !important;
+                max-width: 90vw !important;
+              }
+
+              .slider-container .slick-slide .relative {
+                width: 90vw !important;
+                max-width: 90vw !important;
+              }
+            }
+
+            @media (min-width: 769px) and (max-width: 1024px) {
+              .slider-container .slick-slide .slider-item {
+                width: 600px !important;
+                max-width: 600px !important;
+              }
+
+              .slider-container .slick-slide .relative {
+                width: 600px !important;
+                max-width: 600px !important;
+              }
+            }
+
+            @media (min-width: 1025px) {
+              .slider-container .slick-slide .slider-item {
+                width: 800px !important;
+                max-width: 800px !important;
+              }
+
+              .slider-container .slick-slide .relative {
+                width: 800px !important;
+                max-width: 800px !important;
+              }
+            }
+          `}</style>
+        </div>
+      ) : (
+        <div className="sm:pt-[30px] flex justify-center items-center">
+          <Image
+            src={images[0].imageUrl}
+            alt={`Slide ${1}`}
+            width={800}
+            height={400}
+            className="max-w-[800px] max-h-[400px] object-cover"
+          />
+        </div>
       )}
-
-      <style jsx global>{`
-        .slider-container .slick-slide {
-          width: 800px !important;
-        }
-
-        .slider-container .slick-slide .relative {
-          width: 800px !important;
-          max-width: 800px !important;
-          margin: 0 auto;
-          transition: transform 0.3s ease;
-        }
-
-        .slider-container .slick-slide.slick-center .relative {
-          z-index: 2;
-        }
-
-        .slider-container .slick-slide:not(.slick-center) .relative {
-          opacity: 0.7;
-        }
-
-        .slider-container .slick-center {
-          display: flex !important;
-          justify-content: center !important;
-          align-items: center !important;
-        }
-
-        .slider-container .slick-slide .slider-item {
-          width: 800px !important;
-          max-width: 800px !important;
-        }
-
-        .slider-container .slick-track {
-          display: flex !important;
-          align-items: center !important;
-        }
-
-        .slider-container {
-          width: 100%;
-          overflow: hidden;
-        }
-
-        .slider-container .slick-dots {
-          margin-top: 5px;
-          position: static;
-          & > li {
-            width: 15px;
-            height: 8px;
-          }
-        }
-
-        .slider-container .slick-dots li button:before {
-          color: #6b7280;
-          font-size: 12px;
-        }
-
-        .slider-container .slick-dots li.slick-active button:before {
-          color: #f56200;
-        }
-
-        @media (max-width: 768px) {
-          .slider-container .slick-slide .slider-item {
-            width: 90vw !important;
-            max-width: 90vw !important;
-          }
-
-          .slider-container .slick-slide .relative {
-            width: 90vw !important;
-            max-width: 90vw !important;
-          }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-          .slider-container .slick-slide .slider-item {
-            width: 600px !important;
-            max-width: 600px !important;
-          }
-
-          .slider-container .slick-slide .relative {
-            width: 600px !important;
-            max-width: 600px !important;
-          }
-        }
-
-        @media (min-width: 1025px) {
-          .slider-container .slick-slide .slider-item {
-            width: 800px !important;
-            max-width: 800px !important;
-          }
-
-          .slider-container .slick-slide .relative {
-            width: 800px !important;
-            max-width: 800px !important;
-          }
-        }
-      `}</style>
-    </div>
+    </>
   );
 };
 

@@ -40,6 +40,7 @@ export const ThemeSwitcher = ({
             isAdultVerified: false,
             isMatureContent: false,
           });
+          window.location.reload();
         } catch (error) {
           console.error("Failed to update adult verification status:", error);
         }
@@ -58,6 +59,7 @@ export const ThemeSwitcher = ({
               isAdultVerified: true,
               isMatureContent: true,
             });
+            window.location.reload();
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
           }
@@ -74,6 +76,7 @@ export const ThemeSwitcher = ({
                   isAdultVerified: true,
                   isMatureContent: true,
                 });
+                window.location.reload();
               } catch (error) {
                 console.error(
                   "Failed to update adult verification status:",

@@ -1,10 +1,7 @@
-import Logotype from "@/public/icons/Logotype.svg";
-
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
-import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
-import { useTranslations } from "next-intl";
 import useModal from "@/hooks/useModal";
+import { useTranslations } from "next-intl";
 
 export interface ICancelSubscriptionModalProps {
   container: HTMLElement;
@@ -23,28 +20,10 @@ const CancelSubscriptionModal = ({
 
   const handleConfirm = async () => {
     try {
-      await onConfirmHandler?.();
+      onConfirmHandler?.();
 
       // Close current modal
       shift();
-
-      // Open success confirmation modal
-      openModal({
-        type: "popup/cancel-subscription-success",
-        propsState: {
-          title: t("manage-account.cancel-subscription-success.title"),
-          description: t(
-            "manage-account.cancel-subscription-success.description"
-          ),
-          confirmText: t("button.ok"),
-          onConfirmHandler: () => {
-            shift();
-          },
-          onCloseHandler: () => {
-            shift();
-          },
-        },
-      });
     } catch (error) {
       console.error("Failed to cancel subscription:", error);
     }

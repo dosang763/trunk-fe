@@ -6,69 +6,73 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { ContentService } from "@/services/content/ContentService";
 import { SETTING_KEY } from "@/constants/enum";
-import { IContentData, IDataContent, IContentContent } from "@/services/content/ContentService.type";
-import { useEffect, useState } from "react";
+import {
+  IContentData,
+  IDataContent,
+  IContentContent,
+} from "@/services/content/ContentService.type";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import axios from "axios";
-import { baseURL } from "@/constants/env";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
 
 interface TopBingedSeriesProps {
   className?: string;
 }
 const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
-  // Keep a flexible shape to handle both grouped-and-flat responses
-  const [popularContent, setPopularContent] = useState<(IDataContent | IContentContent)[]>([]);
+  const dispatch = useAppDispatch();
+  const { contentClassification } = useAppSelector((state) => state.content);
+
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
+  const [genreFilter, setGenreFilter] = useState<number>(-1);
 
-  useEffect(() => {
-    const fetchPopularContent = async () => {
-      try {
-        setIsLoading(true);
-        // Fetch without shared axios instance to avoid auth header
-        const response = await axios.get(`${baseURL}/content/content-classification`, {
-          params: {
-            settingKey: SETTING_KEY.POPULAR,
-            limit: 5,
-            page: 1,
-          },
-          headers: { "Content-Type": "application/json" },
-          withCredentials: false,
-        });
-        if (response.status === 200 && response.data.data?.contents) {
-          const raw = response.data.data.contents as unknown[];
-          setPopularContent(raw as (IDataContent | IContentContent)[]);
-        }
-      } catch (error) {
-        console.error("Failed to fetch popular content:", error);
-      } finally {
-        setIsLoading(false);
-      }
+  useLayoutEffect(() => {
+    setIsLoading(true);
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.POPULAR,
+        genreId: genreFilter === -1 ? undefined : genreFilter,
+      })
+    ).finally(() => setIsLoading(false));
+    return () => {
+      dispatch(contentActions.resetcontentClassification());
     };
+  }, [dispatch, genreFilter]);
 
-    fetchPopularContent();
-  }, []);
+  // // Normalize and flatten to an array of content items
+  // const normalizedItems: IContentContent[] = popularContent.flatMap((item) => {
+  //   const maybeGroup = item as IDataContent;
+  //   if (Array.isArray((maybeGroup as IDataContent).contents)) {
+  //     return (maybeGroup as IDataContent).contents || [];
+  //   }
+  //   return [item as IContentContent];
+  // });
 
-  // Normalize and flatten to an array of content items
-  const normalizedItems: IContentContent[] = popularContent.flatMap((item) => {
-    const maybeGroup = item as IDataContent;
-    if (Array.isArray((maybeGroup as IDataContent).contents)) {
-      return (maybeGroup as IDataContent).contents || [];
-    }
-    return [item as IContentContent];
-  });
-
-  // Transform the data to match DisplayCardList expected format (limit will be enforced by DisplayCardList)
-  const transformedData = normalizedItems.map((content) => {
-    const contentId = content.id;
-    return {
-      id: contentId,
-      imageUrl: content.imagePc || "",
-      title: content.title || "",
-      totalEpisode: content.episodeCount,
-      readPageEpisode: getReadTime(contentId),
-    };
-  });
+  // // Transform the data to match DisplayCardList expected format (limit will be enforced by DisplayCardList)
+  // const transformedData = normalizedItems.map((content) => {
+  //   const contentId = content.id;
+  //   return {
+  //     id: contentId,
+  //     imageUrl: content.imagePc || "",
+  //     title: content.title || "",
+  //     totalEpisode: content.episodeCount,
+  //     readPageEpisode: getReadTime(contentId),
+  //   };
+  // });
+  const content = useMemo(() => {
+    const contents = contentClassification?.[0]?.contents || [];
+    return contents.map((item) => ({
+      id: item.id,
+      imageUrl: item.imagePc || "",
+      title: item.title || "",
+      totalEpisode: item.episodeCount,
+      readPageEpisode: getReadTime(item.id),
+    }));
+  }, [contentClassification, getReadTime]);
 
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>
@@ -84,7 +88,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
         }
       >
         <DisplayCardList
-          data={transformedData}
+          data={content}
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"

@@ -29,6 +29,7 @@ export interface DataContent {
   episodes: Episode[];
   userContents: Content[];
   isFinish: boolean;
+  language: Language;
 }
 
 export interface Author {
@@ -36,10 +37,12 @@ export interface Author {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
+  createdAtTimestamp: string;
+  updatedAtTimestamp: string;
   name: string;
-  email: string;
-  bankNumber: string;
-  memo: string;
+  email: null;
+  bankNumber: null;
+  memo: null;
 }
 
 export interface ContentSetting {
@@ -47,16 +50,20 @@ export interface ContentSetting {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
-  setting: Setting;
+  createdAtTimestamp: null;
+  updatedAtTimestamp: null;
+  setting: Language;
   status: string;
   type: string;
 }
 
-export interface Setting {
+export interface Language {
   id: number;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
+  createdAtTimestamp: string;
+  updatedAtTimestamp: string;
   key: string;
   value: string;
   group: string;
@@ -89,6 +96,58 @@ export interface Genre {
   updatedAt: string;
   deletedAt: null;
   name: string;
+}
+
+export interface UserContent {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  type: string;
+  status: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  os: string;
+  lastUpdateTime: string;
+  language: string;
+  episode: Episode;
+}
+
+export interface LikeInfo {
+  isLiked: boolean;
+  likeCount: number;
+}
+
+export interface Author {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  email: null;
+  bankNumber: null;
+  memo: null;
+}
+
+export interface ContentSetting {
+  id: number;
+  deletedAt: null;
+  status: string;
+  type: string;
+}
+
+export interface Setting {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  key: string;
+  value: string;
+  group: string;
+  order: number;
+  status: string;
 }
 
 export interface Content {

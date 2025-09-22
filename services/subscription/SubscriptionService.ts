@@ -38,7 +38,7 @@ export const SubscriptionService = {
     );
   },
   cancelSubscription: (id: number, config?: AxiosRequestConfig) => {
-    return axiosInstance.patch<THistorySubscriptionResponse>(
+    return axiosInstance.put<THistorySubscriptionResponse>(
       `/subscription/cancel/${id}`,
       {
         ...config,

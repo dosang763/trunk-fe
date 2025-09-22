@@ -7,6 +7,7 @@ import { formatDate } from "@/utils/formatDate";
 import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { formatSmartNumber } from "@/utils/FormatNumber";
 
 const PaymentHistoryTable = () => {
   const t = useTranslations("common");
@@ -66,7 +67,7 @@ const PaymentHistoryTable = () => {
               {rowData.subscription.subscriptionPlan.name}
             </span>
             <span className="dark:text-white">
-              ${rowData.amount} / {rowData.method}
+              ${formatSmartNumber(rowData.amount)} / {rowData.method}
             </span>
             {/* <span className="text-secondary/60">Next Billing Date</span> */}
           </div>

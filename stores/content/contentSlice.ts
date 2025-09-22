@@ -265,7 +265,10 @@ const contentSlice = createSlice({
       .addCase(getContentDetail.pending, () => {})
       .addCase(getContentDetail.fulfilled, (state, action) => {
         state.contentDetail = action.payload;
-        state.episodes = action.payload.content.episodes;
+        state.episodes = action.payload.content.episodes.map((episode) => ({
+          ...episode,
+          noneUserViewing: episode.noneUserViewing || false,
+        }));
       })
       .addCase(getContentDetail.rejected, (state) => {
         state.contentDetail = undefined;

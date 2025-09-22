@@ -82,7 +82,7 @@ export interface Episode {
   title: string;
   expectedReleaseDate: string;
   thumbnail: string;
-  noneUserViewing: booleangi;
+  noneUserViewing: booleangit;
   viewCount: number;
   paymentType: string;
   paymentUnit: string;

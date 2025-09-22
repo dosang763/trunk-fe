@@ -64,7 +64,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   //   };
   // });
   const content = useMemo(() => {
-    const contents = contentClassification?.[0]?.contents || [];
+    const contents = contentClassification?.[1]?.contents || [];
     return contents.map((item) => ({
       id: item.id,
       imageUrl: item.imagePc || "",
@@ -73,6 +73,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       readPageEpisode: getReadTime(item.id),
     }));
   }, [contentClassification, getReadTime]);
+
+  console.log(contentClassification, "contentClassification");
 
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>

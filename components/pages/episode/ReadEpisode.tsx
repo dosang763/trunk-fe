@@ -9,7 +9,7 @@ import {
 } from "@/stores/content/contentSlice";
 import EpisodeDetailImages from "./EpisodeDetailImages";
 import AppLoading from "@/components/common/AppLoading";
-import { BACKGROUND_COLOR } from "@/constants/enum";
+import { BACKGROUND_COLOR, SETTING_KEY } from "@/constants/enum";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import useContent from "@/hooks/useContent";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
@@ -125,7 +125,9 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
               type: "popup/last-episode",
               propsState: {
                 description:
-                  contentDetail?.content.isFinish === true
+                  contentDetail?.content.contentSettings?.findIndex(
+                    (i) => i.setting?.key === SETTING_KEY.COMPLETED
+                  ) ?? -1 > -1
                     ? t("episode.last-episode-description-2")
                     : t("episode.last-episode-description"),
               },

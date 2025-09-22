@@ -1,19 +1,16 @@
 "use client";
 
 import ComicsListHome from "@/components/pages/home/recently-read/ComicsListHome";
-import { useAppSelector } from "@/stores/hook";
-import { IDataRecentlyItem } from "./DisplayItem";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
-import { SORT_BY, SORT_DIRECTION } from "@/constants/enum";
+// import { useState } from "react";
+import { IDataRecentlyItem } from "./DisplayItem";
 
 const RecentlyRead = () => {
-  const dispatch = useAppDispatch();
-  const [isLoading, setIsLoading] = useState(false);
+  // const dispatch = useAppDispatch();
+  // const [isLoading, setIsLoading] = useState(false);
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched

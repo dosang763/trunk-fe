@@ -63,7 +63,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
     autoplaySpeed: 3000,
     pauseOnHover: true,
     arrows: false,
-    dots: true,
+    dots: images.length > 1,
     beforeChange: handleBeforeChange,
     afterChange: handleAfterChange,
     responsive: [
@@ -117,20 +117,24 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         ))}
       </Slider>
       {/* Custom Navigation Buttons */}
-      <button
-        onClick={handleNext}
-        className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
-        aria-label="Next slide"
-      >
-        <ChevronRight18Icon />
-      </button>
-      <button
-        onClick={handlePrev}
-        className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
-        aria-label="Previous slide"
-      >
-        <ChevronRight18Icon className="rotate-180" />
-      </button>
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={handleNext}
+            className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+            aria-label="Next slide"
+          >
+            <ChevronRight18Icon />
+          </button>
+          <button
+            onClick={handlePrev}
+            className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+            aria-label="Previous slide"
+          >
+            <ChevronRight18Icon className="rotate-180" />
+          </button>
+        </>
+      )}
 
       <style jsx global>{`
         .slider-container .slick-slide {

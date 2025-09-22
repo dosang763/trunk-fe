@@ -24,6 +24,7 @@ export interface IContentWatchedView {
     lastReadEpisode?: IContentWatched;
     nextEpisodeId?: number;
     contentInfo?: Partial<IContent>;
+    lastUpdateTime?: string;
   } | null;
 }
 
@@ -46,6 +47,7 @@ function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
       idsEpisodeRead: [episodeId],
       lastReadEpisode: item,
       contentInfo,
+      lastUpdateTime: new Date().toISOString(),
     };
   } else {
     if (
@@ -55,6 +57,7 @@ function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
       existing.idsEpisodeRead.push(episodeId);
     }
     existing.lastReadEpisode = item;
+    existing.lastUpdateTime = new Date().toISOString();
   }
 }
 

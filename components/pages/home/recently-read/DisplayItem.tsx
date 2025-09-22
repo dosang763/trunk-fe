@@ -6,6 +6,7 @@ export interface IDataRecentlyItem {
   id: number;
   title?: string;
   imageUrl?: string;
+  lastUpdateTime?: string;
 }
 
 interface DisplayItemProps {
@@ -36,7 +37,10 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
         <div className="w-[163px] h-[240px] rounded-[5px] bg-neutral-gray8/16"></div>
       )}
 
-      <div className="font-bold text-sm text-primary2 dark:text-white" style={getTitleTruncationStyles()}>
+      <div
+        className="font-bold text-sm text-primary2 dark:text-white"
+        style={getTitleTruncationStyles()}
+      >
         {data.title}
       </div>
     </div>

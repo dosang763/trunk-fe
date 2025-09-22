@@ -6,17 +6,30 @@ import { IDataRecentlyItem } from "./DisplayItem";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { SORT_BY, SORT_DIRECTION } from "@/constants/enum";
 
 const RecentlyRead = () => {
+  const dispatch = useAppDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
   const router = useRouter();
 
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
-    .reverse()
+    .filter((item) => item !== null)
+    .sort((a, b) => {
+      const timeA = new Date(a?.lastUpdateTime || 0).getTime();
+      const timeB = new Date(b?.lastUpdateTime || 0).getTime();
+      return timeB - timeA;
+    })
     .map((i) => {
       return {
         ...i.contentInfo,

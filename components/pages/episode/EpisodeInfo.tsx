@@ -73,6 +73,13 @@ const EpisodeInfo = () => {
     }
   }, [contentDetail, contentWatchedLastByContentId]);
 
+  useEffect(() => {
+    if (isAuth && pendingUrl) {
+      router.push(pendingUrl);
+      setPendingUrl(null);
+    }
+  }, [isAuth, pendingUrl, router]);
+
   const handleRedirectEpisode = () => {
     const contentId = contentDetail?.content?.id;
     const episodes = contentDetail?.content?.episodes || [];
@@ -89,16 +96,10 @@ const EpisodeInfo = () => {
       );
     };
 
-    useEffect(() => {
-      if (isAuth && pendingUrl) {
-        router.push(pendingUrl);
-        setPendingUrl(null);
-      }
-    }, [isAuth, pendingUrl, router]);
-
     if (!contentWatchedLastByContentId) {
       const firstEpisode = episodes[0];
       if (firstEpisode) {
+        console.log("firstEpisode", firstEpisode);
         // Check noneUserViewing for first episode
         if (firstEpisode.noneUserViewing === false && !isAuth) {
           setPendingUrl(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
@@ -107,6 +108,7 @@ const EpisodeInfo = () => {
           } else {
             dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
           }
+          return;
         } else {
           if (contentId && firstEpisode.id) {
             router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
@@ -131,6 +133,7 @@ const EpisodeInfo = () => {
       } else {
         dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
       }
+      return;
     } else {
       if (contentId && getNextEpisode.id) {
         router.push(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);

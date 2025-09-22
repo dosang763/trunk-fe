@@ -16,13 +16,10 @@ export const NotificationsService = {
     params: TNotificationSystemParams,
     config?: AxiosRequestConfig
   ) => {
-    return axiosInstance.get<TNotificationSystemResponse>(
-      "/notifications",
-      {
-        ...config,
-        params,
-      }
-    );
+    return axiosInstance.get<TNotificationSystemResponse>("/notifications", {
+      ...config,
+      params,
+    });
   },
   getNotificationsSystemDetail: (
     { id }: TNotificationSystemDetailParams,
@@ -39,7 +36,7 @@ export const NotificationsService = {
     params: TNotificationUserParams,
     config?: AxiosRequestConfig
   ) => {
-    return axiosInstance.get<TNotificationUserResponse>("/notifications/user", {
+    return axiosInstance.get<TNotificationUserResponse>("/notifications", {
       ...config,
       params,
     });
@@ -49,7 +46,7 @@ export const NotificationsService = {
     config?: AxiosRequestConfig
   ) => {
     return axiosInstance.get<TNotificationUserDetailResponse>(
-      `/notifications/user/${id}`,
+      `/notifications/${id}`,
       {
         ...config,
       }

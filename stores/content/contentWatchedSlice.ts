@@ -16,6 +16,7 @@ export interface IContentWatched {
   contentId: number;
   episodeId: number;
   contentInfo?: Partial<IContent>;
+  language?: string;
 }
 
 export interface IContentWatchedView {

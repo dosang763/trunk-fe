@@ -3,7 +3,7 @@
 import ComicsListHome from "@/components/pages/home/recently-read/ComicsListHome";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useAppSelector } from "@/stores/hook";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 // import { useState } from "react";
 import { IDataRecentlyItem } from "./DisplayItem";
@@ -19,9 +19,15 @@ const RecentlyRead = () => {
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
   const router = useRouter();
+  const locale = useLocale();
 
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
     .filter((item) => item !== null)
+    .filter((item) => {
+      // Filter by current language
+      const itemLanguage = item?.lastReadEpisode?.language || locale;
+      return itemLanguage === locale;
+    })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();
       const timeB = new Date(b?.lastUpdateTime || 0).getTime();

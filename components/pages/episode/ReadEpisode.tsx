@@ -82,6 +82,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
             title: contentDetail.content.title,
             imagePc: contentDetail.content.imagePc,
           },
+          language: contentDetail.content.language.key,
         })
       );
     }

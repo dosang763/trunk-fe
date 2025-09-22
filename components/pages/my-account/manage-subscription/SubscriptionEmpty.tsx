@@ -1,8 +1,19 @@
 import AppButton from "@/components/base/AppButton";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useTranslations } from "next-intl";
 
 const SubscriptionEmpty = () => {
   const t = useTranslations("common");
+  const dispatch = useAppDispatch();
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/subscription",
+      })
+    );
+  };
   return (
     <div>
       <div className="bg-tertiary/8 h-[251px] rounded-lg flex justify-center items-center">
@@ -15,7 +26,10 @@ const SubscriptionEmpty = () => {
           </div>
         </div>
       </div>
-      <AppButton className="max-w-[500px] w-full mx-auto mt-[50px]">
+      <AppButton
+        className="max-w-[500px] w-full mx-auto mt-[50px]"
+        onClick={handleOpenSubscriptionModal}
+      >
         {t("manage-subscription.explore-plan")}
       </AppButton>
     </div>

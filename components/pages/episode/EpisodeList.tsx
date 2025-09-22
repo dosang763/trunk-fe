@@ -27,6 +27,7 @@ const EpisodeList = () => {
     : null;
   const [direction, setDirection] = useState<"ASC" | "DESC">("ASC");
   const episodeListRef = useRef<HTMLDivElement>(null);
+  const hasAutoScrolledRef = useRef(false);
 
   const indexFirstEpisodeHasPaid = useMemo(() => {
     if (isHasSubscription) return -1;
@@ -35,9 +36,13 @@ const EpisodeList = () => {
 
   const episodeLength = contentDetail?.content?.episodes?.length || 0;
 
-  // Auto-scroll to recently read episode when component mounts or list changes
+  // Auto-scroll to recently read episode only on initial mount
   useEffect(() => {
-    if (episodeListRef.current) {
+    if (
+      episodeListRef.current &&
+      !hasAutoScrolledRef.current &&
+      list.length > 0
+    ) {
       const episodeItems = episodeListRef.current.querySelectorAll(
         "[data-episode-item]"
       );
@@ -51,17 +56,23 @@ const EpisodeList = () => {
         const targetEpisode = episodeItems[recentlyReadIndex] as HTMLElement;
 
         if (targetEpisode) {
-          // Add a small delay to ensure the DOM is fully rendered
           setTimeout(() => {
             targetEpisode.scrollIntoView({
               behavior: "smooth",
               block: "center",
             });
+            hasAutoScrolledRef.current = true;
           }, 100);
         }
+      } else {
+        hasAutoScrolledRef.current = true;
       }
     }
   }, [list, contentWatchedViewByContentId]);
+
+  useEffect(() => {
+    hasAutoScrolledRef.current = false;
+  }, [contentDetail?.content?.id]);
 
   const handleDirection = () => {
     setDirection(direction === "ASC" ? "DESC" : "ASC");

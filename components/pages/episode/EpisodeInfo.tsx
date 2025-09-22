@@ -112,7 +112,6 @@ const EpisodeInfo = () => {
             router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
           }
         }
-        return;
 
         return firstEpisode.paymentType === PAYMENT_TYPE.FREE
           ? router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`)

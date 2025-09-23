@@ -262,6 +262,26 @@ const Subscription = () => {
                   <span className="text-white/40">•</span>
                   {t("subscription.note7")}
                 </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note8")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line pl-3">
+                  <span className="text-white/40">-</span>
+                  {t("subscription.note9")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line pl-3">
+                  <span className="text-white/40">-</span>
+                  {t("subscription.note10")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line pl-3">
+                  <span className="text-white/40">-</span>
+                  {t("subscription.note11")}
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-5 whitespace-pre-line">
+                  <span className="text-white/40">•</span>
+                  {t("subscription.note12")}
+                </li>
               </ul>
             </div>
           </div>

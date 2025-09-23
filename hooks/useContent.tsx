@@ -21,11 +21,11 @@ const useContent = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (isAuth && pendingUrl) {
+    if (isAuth && pendingUrl && isActiveMyPlan) {
       router.push(pendingUrl);
       setPendingUrl(null);
     }
-  }, [isAuth, pendingUrl, router]);
+  }, [isAuth, pendingUrl, router, isActiveMyPlan]);
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {

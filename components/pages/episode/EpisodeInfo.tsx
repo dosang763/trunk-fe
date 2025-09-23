@@ -25,7 +25,7 @@ import useAuth from "@/hooks/useAuth";
 const EpisodeInfo = () => {
   const t = useTranslations("common");
   const { contentDetail } = useAppSelector((state) => state.content);
-  const { isAuth } = useAppSelector((state) => state.auth);
+  const { isAuth, isActiveMyPlan } = useAppSelector((state) => state.auth);
   const { openModal } = useModal();
   const { loginInfo } = useAuth();
 
@@ -74,11 +74,11 @@ const EpisodeInfo = () => {
   }, [contentDetail, contentWatchedLastByContentId]);
 
   useEffect(() => {
-    if (isAuth && pendingUrl) {
+    if (isAuth && pendingUrl && isActiveMyPlan) {
       router.push(pendingUrl);
       setPendingUrl(null);
     }
-  }, [isAuth, pendingUrl, router]);
+  }, [isAuth, pendingUrl, router, isActiveMyPlan]);
 
   const handleRedirectEpisode = () => {
     const contentId = contentDetail?.content?.id;

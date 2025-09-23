@@ -304,12 +304,17 @@
       "select-plan": "Select Plan",
       "note": "Subscribe now to binge to your heart’s content.",
       "note1": "Read faster. Unlock more. Boost your story time.",
-      "note2": "The payment transaction date may vary by up to one day from the billing date, depending on your device’s time zone settings.",
-      "note3": "If your payment cannot be processed, your ‘VIP Subscription’ may be temporarily placed on hold. Please check and update your payment information if needed.",
-      "note4": "While on hold, the system will continue to attempt payment for up to 7 days. If the payment is still unsuccessful after 7 days, your subscription will be cancelled.",
-      "note5": "If you request a cancellation on the billing date, it will take effect from the next billing cycle, and no further charges will be made.",
-      "note6": "If your ‘VIP Subscription’ is currently in the cancellation process, you can click ‘Resume’ before the next billing cycle begins to keep your membership active.",
-      "note7": "Please note that purchased coins can only be used in the English (US) version of the platform."
+      "note2": "Special event offers apply only to your first billing cycle. Standard rates will apply for all following renewals.",
+      "note3": "A SMILETOON VIP Subscription grants unlimited access to VIP-exclusive comics in the language you choose at the time of purchase. Access to other languages requires a separate subscription.",
+      "note4": "By signing up for a SMILETOON VIP Subscription, you acknowledge and accept our Terms of Service and Privacy Policy.",
+      "note5": "You may cancel your subscription at any time. Once canceled, you will not be charged for future renewals, but your VIP benefits will remain active until the end of your current subscription period.",
+      "note6": "Subscriptions are based on an auto-renewal model. Your chosen plan will automatically renew at the same price and interval you originally selected (e.g., a 3-month plan will continue billing every 3 months at the same rate).",
+      "note7": "If your selected payment method fails, your VIP access may be suspended or revoked.",
+      "note8": "Refunds for VIP subscriptions are available only if:",
+      "note9": "Requested within 14 days of purchase.",
+      "note10": "No VIP content has been accessed.",
+      "note11": "No discounted or used VIP benefits exist during the refund month.",
+      "note12": "For complete details regarding SMILETOON VIP Subscriptions, please review our Terms of Service."
     },
 
     "payment": {

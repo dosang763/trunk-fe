@@ -57,8 +57,6 @@ const EpisodeDetailImages = ({
       setIsShowChaperPaid(false);
     } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
-      setPendingUrl(null);
-      setIsShowChaperPaid(false);
     }
   }, [isAuth, pendingUrl, router, isShowChaperPaid]);
 

@@ -12,9 +12,9 @@ export interface ISubscriptionPlan {
   discountPrice: null;
   discountRate: number;
   isPopular: boolean;
-  durationDays: number;
   currency: string;
   status: string;
+  duration: number;
 }
 export interface IRegisterSubscriptionRes {
   paymentId: number;

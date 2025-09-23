@@ -43,14 +43,15 @@ const Subscription = () => {
   const [popup, setPopup] = useState<Window | null>(null);
 
   const list = subscriptionPlansData
-    .sort((a, b) => a.durationDays - b.durationDays)
+    .sort((a, b) => a.duration - b.duration)
     .map((i) => ({
       ...i,
-      periodType: i.durationDays < 30 ? "D" : "M",
-      period: i.durationDays < 30 ? i.durationDays : i.durationDays / 30,
+      periodType: "M",
+      period: i.duration,
       descriptionList: i.description.split("\n"),
-      isPopular: i.durationDays === 90 || i.isPopular, // Set popular for 3 months (90 days)
-      isThreeMonths: i.name === "3 Months", // Add flag for 3 months
+      isPopular: i.duration === 3 || i.isPopular, // Set popular for 3 months (90 days)
+      isThreeMonths: i.duration === 3, // Add flag for 3 months
+      isSaleOff: i.duration === 3,
     })) as ISubscriptionItemProps[];
 
   useLayoutEffect(() => {

@@ -38,7 +38,7 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
-  const { isAuth, user, isHasSubscription } = useAppSelector(
+  const { isAuth, user, isActiveMyPlan } = useAppSelector(
     (state) => state.auth
   );
   const { loginInfo } = useAuth();
@@ -87,7 +87,7 @@ const EpisodeDetailImages = ({
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
-        if (!isHasSubscription) {
+        if (!isActiveMyPlan) {
           dispatch(
             modalSliceActions.addToQueue({ type: "popup/subscription" })
           );
@@ -112,14 +112,7 @@ const EpisodeDetailImages = ({
         }
       }
     },
-    [
-      contentDetail?.content?.id,
-      dispatch,
-      isAuth,
-      isHasSubscription,
-      router,
-      user,
-    ]
+    [contentDetail?.content?.id, dispatch, isAuth, isActiveMyPlan, router, user]
   );
 
   return (

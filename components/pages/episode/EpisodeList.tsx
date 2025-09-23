@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 
 const EpisodeList = () => {
   const t = useTranslations("common");
-  const { isHasSubscription, isAuth } = useAuth();
+  const { isActiveMyPlan, isAuth } = useAuth();
   const { goViewEpisode } = useContent();
   const { contentDetail, episodes: list } = useContent();
   const { contentWatchedView } = useAppSelector(
@@ -30,9 +30,9 @@ const EpisodeList = () => {
   const hasAutoScrolledRef = useRef(false);
 
   const indexFirstEpisodeHasPaid = useMemo(() => {
-    if (isHasSubscription) return -1;
+    if (isActiveMyPlan) return -1;
     return list.findIndex((i) => i.paymentType === PAYMENT_TYPE.PAID);
-  }, [isHasSubscription, list]);
+  }, [isActiveMyPlan, list]);
 
   const episodeLength = contentDetail?.content?.episodes?.length || 0;
 
@@ -158,10 +158,7 @@ const EpisodeList = () => {
                   episode.id,
                   capitalizeFirstLetter(episode.paymentType)
                 )}
-                locked={
-                  episode.paymentType === PAYMENT_TYPE.PAID &&
-                  !isHasSubscription
-                }
+                locked={!isActiveMyPlan}
                 isRead={
                   isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
                 }

@@ -67,8 +67,7 @@ export type TAuthState = {
   user?: IUser;
   profile?: IProfile;
   subscriptions: ISubscriptionProfile[];
-  isHasSubscription: boolean;
-  isActiveMyPlan?: boolean;
+  isActiveMyPlan: boolean;
   loginInfo: LoginInfo;
   social?: string;
   // loginError?: TLoginError;
@@ -83,7 +82,6 @@ const initialState: TAuthState = {
   user: undefined,
   profile: undefined,
   subscriptions: [],
-  isHasSubscription: false,
   isActiveMyPlan: false,
   loginInfo: {
     method: EUserLoginMethod.NORMAL,
@@ -223,7 +221,9 @@ const register = createAsyncThunk(
       const refresh_token = (response as any)?.data?.data?.refresh_token;
 
       if (access_token && refresh_token) {
-        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${access_token}`;
+        axiosInstance.defaults.headers.common[
+          "Authorization"
+        ] = `Bearer ${access_token}`;
         refreshTokenStorage.set(refresh_token);
         accessTokenStorage.set(access_token);
         await setCookieToServer(KEY_STORAGE.SESSION, access_token);
@@ -414,7 +414,6 @@ const authSlice = createSlice({
       .addCase(getProfile.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
-        state.isHasSubscription = action.payload.subscriptions?.length > 0;
         state.isActiveMyPlan = action.payload.myPlan?.status === "active";
       })
       .addCase(getProfile.rejected, (state) => {
@@ -424,7 +423,6 @@ const authSlice = createSlice({
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
-        state.isHasSubscription = action.payload.subscriptions?.length > 0;
         state.isActiveMyPlan = action.payload.myPlan?.status === "active";
       })
       .addCase(getProfileWithLang.rejected, (state) => {

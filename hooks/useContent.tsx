@@ -10,7 +10,7 @@ import useAuth from "./useAuth";
 const useContent = () => {
   const dispatch = useAppDispatch();
   const contentState = useAppSelector((state) => state.content);
-  const { user, isAuth, isHasSubscription } = useAppSelector(
+  const { user, isAuth, isActiveMyPlan } = useAppSelector(
     (state) => state.auth
   );
   const { contentDetail, episodes } = contentState;
@@ -40,7 +40,7 @@ const useContent = () => {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
-        if (!isHasSubscription) {
+        if (!isActiveMyPlan) {
           dispatch(
             modalSliceActions.addToQueue({ type: "popup/subscription" })
           );
@@ -65,14 +65,7 @@ const useContent = () => {
         }
       }
     },
-    [
-      contentDetail?.content?.id,
-      dispatch,
-      isAuth,
-      isHasSubscription,
-      router,
-      user,
-    ]
+    [contentDetail?.content?.id, dispatch, isAuth, isActiveMyPlan, router, user]
   );
   const onHandleBackList = () => {
     router.push(`/episode/${contentDetail?.content.id}`);

@@ -10,6 +10,7 @@ import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { IContentContent } from "@/services/content/ContentService.type";
 
 const NewRelease = () => {
   const dispatch = useAppDispatch();
@@ -31,6 +32,22 @@ const NewRelease = () => {
     );
   }, [dispatch]);
 
+  const isEnd = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
+
+  const isNew = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) > -1
+    );
+  };
+
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
       <DisplayCardListWrapper title={t("home.new_release")}>
@@ -49,6 +66,10 @@ const NewRelease = () => {
               id: i.id,
               totalEpisode: i.episodeCount,
               readPageEpisode: getReadTime(i.id),
+              isFifteen: i.isFifteen,
+              isAdult: i.isAdult,
+              isEnd: isEnd(i),
+              isNew: isNew(i),
             }))}
           />
         </Skeleton>

@@ -224,7 +224,11 @@ const contentSlice = createSlice({
       .addCase(getDailyCalendar.pending, () => {})
       .addCase(getDailyCalendar.fulfilled, (state, action) => {
         state.dailyCalendar = action.payload;
-        state.dailyCalendarPreview = action.payload.contents?.[0];
+        const selectedDayContent = action.payload.contents?.find(
+          (item) => item.key === state.dayFilter
+        );
+        state.dailyCalendarPreview =
+          selectedDayContent || action.payload.contents?.[0];
       })
       .addCase(getDailyCalendar.rejected, () => {});
     builder

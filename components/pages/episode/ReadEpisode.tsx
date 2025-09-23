@@ -84,6 +84,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
             imagePc: contentDetail.content.imagePc,
           },
           language: contentDetail.content.language.key,
+          isAdult: contentDetail.content.isAdult,
         })
       );
     }

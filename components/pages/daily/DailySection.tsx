@@ -77,6 +77,13 @@ const DailySection = () => {
     );
   };
 
+  const isEnd = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
   return (
     <>
       <div>
@@ -117,6 +124,9 @@ const DailySection = () => {
                       isNew={isNew(e)}
                       isPopular={getStatus(SETTING_KEY.POPULAR, e)}
                       categories={categories}
+                      isFifteen={e.isFifteen}
+                      isAdult={e.isAdult}
+                      isEnd={isEnd(e)}
                     />
                   </Link>
                 ))

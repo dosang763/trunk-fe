@@ -17,6 +17,8 @@ export interface IDataCardItem {
   isPopular?: boolean;
   isUp?: boolean;
   categories?: string[];
+  isFifteen?: boolean;
+  isAdult?: boolean;
 }
 
 interface IDisplayCardListProps {
@@ -36,8 +38,13 @@ const DisplayCardList = ({
   const list = data && data.length ? data.slice(0, itemLength) : [];
   const iterationsLength =
     itemLength - list.length > 0 ? itemLength - list.length : 0;
+
   return (
-    <div className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px] ${className ?? ""}`}>
+    <div
+      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px] ${
+        className ?? ""
+      }`}
+    >
       {list.map((item, index) => (
         <Link href={`/episode/${item.id}`} passHref key={item.id}>
           <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} />

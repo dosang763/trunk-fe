@@ -9,6 +9,7 @@ import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { IContentContent } from "@/services/content/ContentService.type";
 
 const BestCompletedSeries = () => {
   const dispatch = useAppDispatch();
@@ -24,6 +25,22 @@ const BestCompletedSeries = () => {
       })
     );
   }, [dispatch]);
+
+  const isEnd = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
+
+  const isNew = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) > -1
+    );
+  };
 
   return (
     <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
@@ -41,6 +58,10 @@ const BestCompletedSeries = () => {
               imageUrl: i.imagePc,
               title: i.title,
               id: i.id,
+              isFifteen: i.isFifteen,
+              isAdult: i.isAdult,
+              isEnd: isEnd(i),
+              isNew: isNew(i),
             }))}
           />
         </Skeleton>

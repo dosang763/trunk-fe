@@ -28,6 +28,8 @@ const ItemCard = ({
   categories,
   isNew,
   ageRating,
+  isFifteen,
+  isAdult,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -82,22 +84,28 @@ const ItemCard = ({
     );
   };
 
-  const renderAgeRating = (ageRating: string) => {
-    switch (ageRating) {
-      case "15":
-        return <Image src="/images/lable-more-15.png" alt="end" width={50} />;
-      case "18":
-        return (
-          <Image
-            src="/images/lable-more-18.png"
-            alt="end"
-            width={50}
-            height={30}
-          />
-        );
-      default:
-        return null;
+  const renderAgeRating = (isFifteen: boolean, isAdult: boolean) => {
+    if (isFifteen) {
+      return (
+        <Image
+          src="/images/lable-more-15.png"
+          alt="end"
+          width={50}
+          height={30}
+        />
+      );
     }
+    if (isAdult) {
+      return (
+        <Image
+          src="/images/lable-more-18.png"
+          alt="end"
+          width={50}
+          height={30}
+        />
+      );
+    }
+    return null;
   };
 
   return (
@@ -161,7 +169,7 @@ const ItemCard = ({
             )}
           </div>
           <div className="absolute right-2.5">
-            {renderAgeRating(ageRating || "")}
+            {renderAgeRating(isFifteen || false, isAdult || false)}
           </div>
         </div>
       </div>

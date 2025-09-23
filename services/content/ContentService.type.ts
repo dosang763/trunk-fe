@@ -46,6 +46,8 @@ export interface IContentContent {
   episodeCount: number;
   contentSettings: ContentSettingInfo[];
   userContents: ContentSettingInfo[];
+  isAdult: boolean;
+  isFifteen: boolean;
 }
 
 export interface ContentSettingInfo {

@@ -24,6 +24,7 @@ const DailyCalendar = () => {
   );
   const { getReadTime } = UseRecentlyContentRead();
   const t = useTranslations("common");
+
   const contents = useMemo<IDataCardItem[]>(
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
@@ -33,13 +34,22 @@ const DailyCalendar = () => {
             id: item.id,
             totalEpisode: item.episodeCount,
             readPageEpisode: getReadTime(item.id),
-            isNew: item.contentSettings.findIndex(
-              (i) => i.setting?.key === SETTING_KEY.NEW
-            ) > -1,
+            isNew:
+              item.contentSettings.findIndex(
+                (i) => i.setting?.key === SETTING_KEY.NEW
+              ) > -1,
+            isEnd:
+              item.contentSettings.findIndex(
+                (i) => i.setting?.key === SETTING_KEY.COMPLETED
+              ) > -1,
+            isFifteen: item.isFifteen,
+            isAdult: item.isAdult,
           }))
         : [],
     [dailyCalendarPreview, getReadTime]
   );
+
+  console.log("contents", contents);
 
   useEffect(() => {
     dispatch(

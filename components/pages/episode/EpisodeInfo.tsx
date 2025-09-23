@@ -224,7 +224,7 @@ const EpisodeInfo = () => {
             )}
           </Skeleton>
         </div>
-        <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white lg:bg-none lg:static">
+        <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white dark:bg-episode-detail-top-black lg:bg-none lg:static">
           {classification && (
             <>
               <div className="inline text-sm font-bold text-primary2 dark:text-white">

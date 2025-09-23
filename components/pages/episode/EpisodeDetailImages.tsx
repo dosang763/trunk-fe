@@ -140,7 +140,7 @@ const EpisodeDetailImages = ({
                     unoptimized
                     width={720}
                     height={405}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full"
                   />
                 </div>
               ) : null}

@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 // import { useState } from "react";
 import { IDataRecentlyItem } from "./DisplayItem";
+import useManageAccount from "../../my-account/hooks/useManageAccount";
 
 const RecentlyRead = () => {
   // const dispatch = useAppDispatch();
@@ -15,6 +16,8 @@ const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+  const { profile } = useManageAccount();
+  const isAdultVerified = profile?.isAdultVerified;
 
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
@@ -27,6 +30,12 @@ const RecentlyRead = () => {
       // Filter by current language
       const itemLanguage = item?.lastReadEpisode?.language || locale;
       return itemLanguage === locale;
+    })
+    .filter((item) => {
+      const itemIsAdult = item?.lastReadEpisode?.isAdult || false;
+      // Nếu isAdultVerified = false, hiển thị truyện có isAdult = false
+      // Nếu isAdultVerified = true, hiển thị truyện có isAdult = true
+      return itemIsAdult === isAdultVerified;
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();

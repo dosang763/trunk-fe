@@ -74,8 +74,6 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     }));
   }, [contentClassification, getReadTime]);
 
-  console.log(contentClassification, "contentClassification");
-
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>
       <Skeleton

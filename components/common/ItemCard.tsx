@@ -84,29 +84,29 @@ const ItemCard = ({
     );
   };
 
-  const renderAgeRating = (isFifteen: boolean, isAdult: boolean) => {
-    if (isFifteen) {
-      return (
-        <Image
-          src="/images/lable-more-15.png"
-          alt="end"
-          width={50}
-          height={30}
-        />
-      );
-    }
-    if (isAdult) {
-      return (
-        <Image
-          src="/images/lable-more-18.png"
-          alt="end"
-          width={50}
-          height={30}
-        />
-      );
-    }
-    return null;
-  };
+  // const renderAgeRating = (isFifteen: boolean, isAdult: boolean) => {
+  //   if (isFifteen) {
+  //     return (
+  //       <Image
+  //         src="/images/lable-more-15.png"
+  //         alt="end"
+  //         width={50}
+  //         height={30}
+  //       />
+  //     );
+  //   }
+  //   if (isAdult) {
+  //     return (
+  //       <Image
+  //         src="/images/lable-more-18.png"
+  //         alt="end"
+  //         width={50}
+  //         height={30}
+  //       />
+  //     );
+  //   }
+  //   return null;
+  // };
 
   return (
     <div
@@ -169,7 +169,24 @@ const ItemCard = ({
             )}
           </div>
           <div className="absolute right-2.5">
-            {renderAgeRating(isFifteen || false, isAdult || false)}
+            {/* {renderAgeRating(isFifteen || false, isAdult || false)}
+            {} */}
+            {isFifteen && (
+              <Image
+                src="/images/lable-more-15.png"
+                alt="end"
+                width={50}
+                height={30}
+              />
+            )}
+            {isAdult && (
+              <Image
+                src="/images/lable-more-18.png"
+                alt="end"
+                width={50}
+                height={30}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -101,7 +101,7 @@ const SubscriptionItem = ({
                     }
                   )}
                 >
-                  50%
+                  {discountRate}%
                 </span>
                 <span
                   className={classNames(

@@ -158,7 +158,9 @@ const EpisodeList = () => {
                   episode.id,
                   capitalizeFirstLetter(episode.paymentType)
                 )}
-                locked={!isActiveMyPlan}
+                locked={
+                  episode.paymentType === PAYMENT_TYPE.PAID && !isActiveMyPlan
+                }
                 isRead={
                   isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
                 }

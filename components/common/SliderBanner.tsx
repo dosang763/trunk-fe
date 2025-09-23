@@ -31,6 +31,8 @@ const SliderBanner = ({ slides }: SliderBannerProps) => {
         infinite: true,
         centerMode: true,
         centerPadding: "6px",
+        // centerMode: false,
+        // centerPadding: "0px",
         slidesToShow: 1,
         speed: 500,
         autoplay: false,

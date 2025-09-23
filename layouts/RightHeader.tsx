@@ -34,7 +34,7 @@ export default function RightHeader() {
         {/* <Button href="/subscription" passHref className="hidden md:flex w-1/2"> */}
         {!isActiveMyPlan && (
           <AppButton
-            className="bg-btn-subscribe text-white rounded-[10px] border-0
+            className="hidden md:flex bg-btn-subscribe text-white rounded-[10px] border-0
             text-sm leading-5 font-extrabold! uppercase h-[36px] gap-1 transition-all duration-300 ease-in-out"
             variant="contained"
             onClick={handleOpenSubscriptionModal}

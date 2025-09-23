@@ -43,6 +43,7 @@ const EpisodeDetailImages = ({
   );
   const { loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
+  const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
@@ -50,11 +51,16 @@ const EpisodeDetailImages = ({
   }, [episodeDetail]);
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isActiveMyPlan) {
+    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
       router.push(pendingUrl);
       setPendingUrl(null);
+      setIsShowChaperPaid(false);
+    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      setPendingUrl(null);
+      setIsShowChaperPaid(false);
     }
-  }, [isAuth, pendingUrl, router, isActiveMyPlan]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
 
   const episodeNext = useMemo(() => {
     const currentIndex =
@@ -82,8 +88,9 @@ const EpisodeDetailImages = ({
       const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
 
       if (isPaid) {
+        setPendingUrl(episodeDetailUrl);
+        setIsShowChaperPaid(true);
         if (isUnauthenticated) {
-          setPendingUrl(episodeDetailUrl);
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }

@@ -17,15 +17,21 @@ const useContent = () => {
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
   const { loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
+  const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 
   const router = useRouter();
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isActiveMyPlan) {
+    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
       router.push(pendingUrl);
       setPendingUrl(null);
+      setIsShowChaperPaid(false);
+    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      setPendingUrl(null);
+      setIsShowChaperPaid(false);
     }
-  }, [isAuth, pendingUrl, router, isActiveMyPlan]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
@@ -35,8 +41,9 @@ const useContent = () => {
       const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
 
       if (isPaid) {
+        setPendingUrl(episodeDetailUrl);
+        setIsShowChaperPaid(true);
         if (isUnauthenticated) {
-          setPendingUrl(episodeDetailUrl);
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }

@@ -25,11 +25,14 @@ import useAuth from "@/hooks/useAuth";
 const EpisodeInfo = () => {
   const t = useTranslations("common");
   const { contentDetail } = useAppSelector((state) => state.content);
-  const { isAuth, isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isAuth, isActiveMyPlan, user } = useAppSelector(
+    (state) => state.auth
+  );
   const { openModal } = useModal();
   const { loginInfo } = useAuth();
 
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
+  const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
@@ -74,15 +77,21 @@ const EpisodeInfo = () => {
   }, [contentDetail, contentWatchedLastByContentId]);
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isActiveMyPlan) {
+    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
       router.push(pendingUrl);
       setPendingUrl(null);
+      setIsShowChaperPaid(false);
+    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      setPendingUrl(null);
+      setIsShowChaperPaid(false);
     }
-  }, [isAuth, pendingUrl, router, isActiveMyPlan]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
 
   const handleRedirectEpisode = () => {
     const contentId = contentDetail?.content?.id;
     const episodes = contentDetail?.content?.episodes || [];
+    const isUnauthenticated = !isAuth && !user;
 
     const showSubscriptionPopup = () => {
       dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
@@ -99,7 +108,6 @@ const EpisodeInfo = () => {
     if (!contentWatchedLastByContentId) {
       const firstEpisode = episodes[0];
       if (firstEpisode) {
-        console.log("firstEpisode", firstEpisode);
         // Check noneUserViewing for first episode
         if (firstEpisode.noneUserViewing === false && !isAuth) {
           setPendingUrl(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
@@ -125,6 +133,22 @@ const EpisodeInfo = () => {
 
     if (!getNextEpisode) return showNoEpisodeToast();
 
+    const isPaid = getNextEpisode.paymentType === PAYMENT_TYPE.PAID;
+
+    if (isPaid) {
+      setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+      setIsShowChaperPaid(true);
+      if (isUnauthenticated) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+        return;
+      }
+      if (!isActiveMyPlan) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      } else {
+        setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+      }
+      return;
+    }
     // Check noneUserViewing for next episode
     if (getNextEpisode.noneUserViewing === false && !isAuth) {
       setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);

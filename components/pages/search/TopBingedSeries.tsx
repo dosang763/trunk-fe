@@ -64,7 +64,11 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   //   };
   // });
   const content = useMemo(() => {
-    const contents = contentClassification?.[1]?.contents || [];
+    // Tìm content có key là "popular" thay vì lấy item đầu tiên
+    const popularContent = contentClassification?.find(
+      (item) => item.key === "popular"
+    );
+    const contents = popularContent?.contents || [];
     return contents.map((item) => ({
       id: item.id,
       imageUrl: item.imagePc || "",

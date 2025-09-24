@@ -1,15 +1,15 @@
 /**
  * Utility function to create inline styles for title truncation
- * Limits text to 2 lines with ellipsis
+ * Limits text to N lines with ellipsis (default 2 lines)
  */
-export const getTitleTruncationStyles = () => ({
+export const getTitleTruncationStyles = (lines: number = 2) => ({
   display: '-webkit-box',
-  WebkitLineClamp: 2,
+  WebkitLineClamp: lines,
   WebkitBoxOrient: 'vertical' as const,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   lineHeight: '1.3',
-  maxHeight: 'calc(1.3em * 2)'
+  maxHeight: `calc(1.3em * ${lines})`
 });
 
 /**

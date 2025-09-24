@@ -6,6 +6,7 @@ import classNames from "classnames";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { getTitleTruncationStyles } from "@/utils/titleTruncation";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface EpisodeDetailHeaderProps {
   isHiddenHeader: boolean;
@@ -14,6 +15,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
   const { contentDetail, episodeDetail, onHandleBackList } = useContent();
   const content = contentDetail?.content;
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(768);
 
   return (
     <div
@@ -38,7 +40,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
           <div className="flex flex-col lg:flex-row items-start lg:items-center">
             <div
               className="ml-0 lg:ml-[15px] text-white font-medium lg:font-normal"
-              style={getTitleTruncationStyles()}
+              style={getTitleTruncationStyles(isMobile ? 1 : 2)}
             >
               {content?.title}
             </div>

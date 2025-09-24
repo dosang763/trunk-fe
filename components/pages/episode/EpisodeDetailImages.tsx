@@ -179,7 +179,15 @@ const EpisodeDetailImages = ({
                 }}
               >
                 <div className="flex gap-[10px]">
-                  <div className="w-[100px] h-[78px] rounded-[3px] overflow-hidden relative">
+                  <div
+                    className={classNames(
+                      "rounded-[3px] overflow-hidden relative",
+                      {
+                        "w-[90px] h-[54px]": isMobile,
+                        "w-[100px] h-[78px]": !isMobile,
+                      }
+                    )}
+                  >
                     <Skeleton
                       loading={!episodeNext?.thumbnail}
                       className="h-full"
@@ -190,8 +198,8 @@ const EpisodeDetailImages = ({
                         src={episodeNext?.thumbnail}
                         alt=""
                         priority
-                        width={100}
-                        height={78}
+                        width={isMobile ? 90 : 100}
+                        height={isMobile ? 54 : 78}
                         className="w-full h-full object-cover"
                       />
                     </Skeleton>

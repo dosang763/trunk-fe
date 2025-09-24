@@ -27,9 +27,9 @@ const ItemCard = ({
   className,
   categories,
   isNew,
-  ageRating,
   isFifteen,
   isAdult,
+  isLike,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -188,6 +188,7 @@ const ItemCard = ({
               />
             )}
           </div>
+          <div className="absolute right-2.5 bottom-0s">{isLike && 1111}</div>
         </div>
       </div>
       <div className="mt-3">

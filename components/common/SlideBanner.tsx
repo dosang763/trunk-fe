@@ -62,7 +62,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
     centerPadding: "220px",
     slidesToShow: 1,
     speed: 500,
-    autoplay: true,
+    // autoplay: true,
     autoplaySpeed: 3000,
     pauseOnHover: true,
     arrows: false,
@@ -73,8 +73,8 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 3,
-          centerPadding: "40px",
+          slidesToShow: 1,
+          centerPadding: "0px",
         },
       },
       {
@@ -140,10 +140,6 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           </>
 
           <style jsx global>{`
-            .slider-container .slick-slide {
-              width: 800px !important;
-            }
-
             .slider-container .slick-slide .relative {
               width: 800px !important;
               max-width: 800px !important;
@@ -198,7 +194,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
               color: #f56200;
             }
 
-            @media (max-width: 768px) {
+            @media (max-width: 1024px) {
               .slider-container .slick-slide .slider-item {
                 width: 100% !important;
                 max-width: 100% !important;
@@ -210,19 +206,26 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
               }
             }
 
-            @media (min-width: 769px) and (max-width: 1024px) {
-              .slider-container .slick-slide .slider-item {
-                width: 600px !important;
-                max-width: 600px !important;
-              }
+            // @media (min-width: 769px) and (max-width: 1024px) {
+            //   .slider-container .slick-slide {
+            //     width: 600px !important;
+            //   }
 
-              .slider-container .slick-slide .relative {
-                width: 600px !important;
-                max-width: 600px !important;
-              }
-            }
+            //   .slider-container .slick-slide .slider-item {
+            //     width: 600px !important;
+            //     max-width: 600px !important;
+            //   }
+
+            //   .slider-container .slick-slide .relative {
+            //     width: 600px !important;
+            //     max-width: 600px !important;
+            //   }
+            // }
 
             @media (min-width: 1025px) {
+              .slider-container .slick-slide {
+                width: 800px !important;
+              }
               .slider-container .slick-slide .slider-item {
                 width: 800px !important;
                 max-width: 800px !important;

@@ -33,7 +33,12 @@ const AppCookieSettings = () => {
         }
       } catch {}
     },
-    [profile?.id, setIsAnalyticalCookies, setIsFirstVisit, setIsFunctionalCookies]
+    [
+      profile?.id,
+      setIsAnalyticalCookies,
+      setIsFirstVisit,
+      setIsFunctionalCookies,
+    ]
   );
 
   // On login, decide whether to show popup: only if this user hasn't accepted before
@@ -51,7 +56,7 @@ const AppCookieSettings = () => {
   return (
     <div
       className={classNames(
-        "fixed z-50 left-0 bottom-0 p-0 xs:p-5 text-white max-w-[425px] w-full",
+        "fixed z-50 left-0 bottom-0 p-0 xs:p-5 text-white max-w-[425px]",
         { hidden: !isAuth || !isFirstVisit }
       )}
     >

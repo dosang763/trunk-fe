@@ -19,6 +19,7 @@ export interface IDataCardItem {
   categories?: string[];
   isFifteen?: boolean;
   isAdult?: boolean;
+  isLike?: boolean;
 }
 
 interface IDisplayCardListProps {

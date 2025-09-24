@@ -16,13 +16,14 @@ const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
-  const { profile } = useManageAccount();
-  const isAdultVerified = profile?.isAdultVerified;
+  const isAdultVerified = localStorage.getItem("x-safe-mode");
 
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
   const router = useRouter();
   const locale = useLocale();
+
+  console.log(contentWatchedView, "contentWatchedView");
 
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
     .filter((item) => item !== null)
@@ -33,9 +34,13 @@ const RecentlyRead = () => {
     })
     .filter((item) => {
       const itemIsAdult = item?.lastReadEpisode?.isAdult || false;
-      // Nếu isAdultVerified = false, hiển thị truyện có isAdult = false
-      // Nếu isAdultVerified = true, hiển thị truyện có isAdult = true
-      return itemIsAdult === isAdultVerified;
+      if (isAdultVerified === "active") {
+        return itemIsAdult === false;
+      } else if (isAdultVerified === "inactive") {
+        return itemIsAdult === true;
+      }
+      // Mặc định hiển thị tất cả nếu không có giá trị
+      return true;
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();
@@ -48,6 +53,8 @@ const RecentlyRead = () => {
         imageUrl: i.contentInfo?.imagePc,
       };
     });
+
+  console.log(list, "list");
 
   return (
     <>

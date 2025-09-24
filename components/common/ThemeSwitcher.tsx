@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useState } from "react";
 // Constants for localStorage keys
 const SAFE_MODE_KEY = "x-safe-mode";
 const ACTIVE_COUNT_KEY = "activeCount";
+const INACTIVE_COUNT_KEY = "inactiveCount";
 
 export const ThemeSwitcher = ({
   className,
@@ -18,6 +19,7 @@ export const ThemeSwitcher = ({
   const { openModal, shift } = useModal();
   const [isAdultVerified, setIsAdultVerified] = useState(false);
   const [activeCount, setActiveCount] = useState(0);
+  const [inactiveCount, setInactiveCount] = useState(0);
   const { isAuth } = useAuth();
   const { profile } = useManageAccount();
   const { onHandleSubmit } = useManageAccount();
@@ -26,81 +28,126 @@ export const ThemeSwitcher = ({
   useEffect(() => {
     const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
     const savedActiveCount = localStorage.getItem(ACTIVE_COUNT_KEY);
+    const savedInactiveCount = localStorage.getItem(INACTIVE_COUNT_KEY);
 
-    if (savedSafeMode) {
-      // If there's a saved value, use it
-      setIsAdultVerified(savedSafeMode === "active");
-    } else {
-      // First time visit - auto set to inactive
-      localStorage.setItem(SAFE_MODE_KEY, "inactive");
-      setIsAdultVerified(false);
-    }
+    localStorage.setItem(SAFE_MODE_KEY, "active");
+    setIsAdultVerified(false);
 
     if (savedActiveCount) {
       setActiveCount(parseInt(savedActiveCount, 10));
+    }
+    if (savedInactiveCount) {
+      setInactiveCount(parseInt(savedInactiveCount, 10));
     }
   }, []);
 
   // Update localStorage when isAdultVerified changes
   useEffect(() => {
-    localStorage.setItem(
-      SAFE_MODE_KEY,
-      isAdultVerified ? "active" : "inactive"
-    );
+    if (isAdultVerified === false) {
+      localStorage.setItem(SAFE_MODE_KEY, "active");
+    } else {
+      localStorage.setItem(SAFE_MODE_KEY, "inactive");
+    }
   }, [isAdultVerified]);
 
   // Sync with profile when logged in
   useEffect(() => {
     if (isAuth && profile?.isAdultVerified !== undefined) {
-      const profileStatus = profile.isAdultVerified;
+      const profileStatus = profile?.isAdultVerified;
       setIsAdultVerified(profileStatus);
+
       localStorage.setItem(
         SAFE_MODE_KEY,
-        profileStatus ? "active" : "inactive"
+        profileStatus === false ? "active" : "inactive"
       );
     }
   }, [isAuth, profile?.isAdultVerified]);
 
   const onHandleChange = useCallback(
     async (checked: boolean) => {
+      if (!isAuth) {
+        const currentMode = localStorage.getItem(SAFE_MODE_KEY);
+
+        if (currentMode === "active") {
+          setIsAdultVerified(true);
+          localStorage.setItem(SAFE_MODE_KEY, "inactive");
+
+          const newInactiveCount = inactiveCount + 1;
+          setInactiveCount(newInactiveCount);
+          localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
+
+          if (inactiveCount >= 1) {
+            return;
+          }
+
+          openModal({
+            type: "popup/adult-verification",
+            propsState: {
+              onConfirmHandler: async () => {
+                setIsAdultVerified(true);
+                localStorage.setItem(SAFE_MODE_KEY, "inactive");
+
+                // Tăng inactiveCount
+                const newInactiveCount = inactiveCount + 1;
+                setInactiveCount(newInactiveCount);
+                localStorage.setItem(
+                  INACTIVE_COUNT_KEY,
+                  newInactiveCount.toString()
+                );
+
+                shift();
+
+                window.location.reload();
+              },
+            },
+          });
+          window.location.reload();
+        } else {
+          if (inactiveCount >= 1) {
+            setIsAdultVerified(false);
+            localStorage.setItem(SAFE_MODE_KEY, "active");
+
+            window.location.reload();
+          }
+        }
+        return;
+      }
+
+      // Logic cho user đã login
       if (!checked) {
         // Turn off adult mode
         setIsAdultVerified(false);
-        localStorage.setItem(SAFE_MODE_KEY, "inactive");
+        localStorage.setItem(SAFE_MODE_KEY, "active");
 
-        // Only call API if logged in
-        if (isAuth) {
+        // Tăng inactiveCount
+        const newInactiveCount = inactiveCount + 1;
+        setInactiveCount(newInactiveCount);
+        localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
+
+        try {
+          await onHandleSubmit({
+            isAdultVerified: false,
+            isMatureContent: false,
+          });
+          window.location.reload();
+        } catch (error) {
+          console.error("Failed to update adult verification status:", error);
+        }
+      } else {
+        // Turn on adult mode
+        if (inactiveCount >= 1) {
+          // User đã chuyển sang inactive trước đó - không cần modal
+          setIsAdultVerified(true);
+          localStorage.setItem(SAFE_MODE_KEY, "inactive");
+
           try {
             await onHandleSubmit({
-              isAdultVerified: false,
-              isMatureContent: false,
+              isAdultVerified: true,
+              isMatureContent: true,
             });
             window.location.reload();
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
-          }
-        }
-      } else {
-        // Turn on adult mode
-        if (activeCount >= 1) {
-          // User has verified before - directly set active
-          setIsAdultVerified(true);
-          localStorage.setItem(SAFE_MODE_KEY, "active");
-
-          // Only call API if logged in
-          if (isAuth) {
-            try {
-              await onHandleSubmit({
-                isAdultVerified: true,
-                isMatureContent: true,
-              });
-              window.location.reload();
-            } catch (error) {
-              console.error(
-                "Failed to update adult verification status:",
-                error
-              );
-            }
           }
           return;
         }
@@ -112,27 +159,27 @@ export const ThemeSwitcher = ({
             onConfirmHandler: async () => {
               // Set adult verified in localStorage
               setIsAdultVerified(true);
-              localStorage.setItem(SAFE_MODE_KEY, "active");
+              localStorage.setItem(SAFE_MODE_KEY, "inactive");
 
-              // Increment activeCount and save to localStorage
-              const newActiveCount = activeCount + 1;
-              setActiveCount(newActiveCount);
-              localStorage.setItem(ACTIVE_COUNT_KEY, newActiveCount.toString());
+              // Increment inactiveCount and save to localStorage
+              const newInactiveCount = inactiveCount + 1;
+              setInactiveCount(newInactiveCount);
+              localStorage.setItem(
+                INACTIVE_COUNT_KEY,
+                newInactiveCount.toString()
+              );
 
-              // Only call API if logged in
-              if (isAuth) {
-                try {
-                  await onHandleSubmit({
-                    isAdultVerified: true,
-                    isMatureContent: true,
-                  });
-                  window.location.reload();
-                } catch (error) {
-                  console.error(
-                    "Failed to update adult verification status:",
-                    error
-                  );
-                }
+              try {
+                await onHandleSubmit({
+                  isAdultVerified: true,
+                  isMatureContent: true,
+                });
+                window.location.reload();
+              } catch (error) {
+                console.error(
+                  "Failed to update adult verification status:",
+                  error
+                );
               }
               shift();
             },
@@ -140,21 +187,21 @@ export const ThemeSwitcher = ({
         });
       }
     },
-    [openModal, shift, isAuth, onHandleSubmit, activeCount]
+    [openModal, shift, isAuth, onHandleSubmit, inactiveCount]
   );
 
   return (
     <button
       className={classNames(
         "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
-        !isAdultVerified
+        isAdultVerified === false
           ? " border-text-safe text-text-safe "
           : " border-family-safe text-white ",
         className
       )}
       onClick={() => onHandleChange(!isAdultVerified)}
     >
-      {!isAdultVerified && <IconCheckAdult />}
+      {isAdultVerified === false && <IconCheckAdult />}
       <span className="font-medium">Family Safe</span>
     </button>
   );

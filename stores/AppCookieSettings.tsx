@@ -56,7 +56,7 @@ const AppCookieSettings = () => {
   return (
     <div
       className={classNames(
-        "fixed z-50 left-0 bottom-0 p-0 xs:p-5 text-white max-w-[425px]",
+        "fixed z-50 left-0 bottom-0 p-0 text-white max-w-[405px]",
         { hidden: !isAuth || !isFirstVisit }
       )}
     >
@@ -75,7 +75,7 @@ const AppCookieSettings = () => {
         <div className="font-extrabold text-tiny text-white">
           Welcome to SmileToon!
         </div>
-        <div className="font-medium text-tiny leading-[130%] text-neutral-gray8/60 mt-[5px]">
+        <div className="font-medium text-[11px] leading-[130%] text-neutral-gray8/60 mt-[5px]">
           This site uses cookies to personalize your webtoon viewing experience,
           improve site functionality, and support marketing efforts. By Clicking
           &quot;Accept All,&quot; you consent to the use of all cookies. To

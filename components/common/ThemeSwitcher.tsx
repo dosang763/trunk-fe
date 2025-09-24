@@ -24,62 +24,22 @@ export const ThemeSwitcher = ({
   const { profile } = useManageAccount();
   const { onHandleSubmit } = useManageAccount();
 
-  // Initialize from localStorage on mount
-  useEffect(() => {
-    const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
-    const savedActiveCount = localStorage.getItem(ACTIVE_COUNT_KEY);
-    const savedInactiveCount = localStorage.getItem(INACTIVE_COUNT_KEY);
-
-    localStorage.setItem(SAFE_MODE_KEY, "active");
-    setIsAdultVerified(false);
-
-    if (savedActiveCount) {
-      setActiveCount(parseInt(savedActiveCount, 10));
-    }
-    if (savedInactiveCount) {
-      setInactiveCount(parseInt(savedInactiveCount, 10));
-    }
-  }, []);
-
-  // Update localStorage when isAdultVerified changes
-  useEffect(() => {
-    if (isAdultVerified === false) {
-      localStorage.setItem(SAFE_MODE_KEY, "active");
-    } else {
-      localStorage.setItem(SAFE_MODE_KEY, "inactive");
-    }
-  }, [isAdultVerified]);
-
-  // Sync with profile when logged in
-  useEffect(() => {
-    if (isAuth && profile?.isAdultVerified !== undefined) {
-      const profileStatus = profile?.isAdultVerified;
-      setIsAdultVerified(profileStatus);
-
-      localStorage.setItem(
-        SAFE_MODE_KEY,
-        profileStatus === false ? "active" : "inactive"
-      );
-    }
-  }, [isAuth, profile?.isAdultVerified]);
-
   const onHandleChange = useCallback(
     async (checked: boolean) => {
       if (!isAuth) {
         const currentMode = localStorage.getItem(SAFE_MODE_KEY);
 
         if (currentMode === "active") {
-          setIsAdultVerified(true);
-          localStorage.setItem(SAFE_MODE_KEY, "inactive");
-
-          const newInactiveCount = inactiveCount + 1;
-          setInactiveCount(newInactiveCount);
-          localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
-
+          // Chuyển từ active sang inactive
           if (inactiveCount >= 1) {
+            // Đã verify trước đó, chuyển trực tiếp
+            setIsAdultVerified(true);
+            localStorage.setItem(SAFE_MODE_KEY, "inactive");
+            window.location.reload();
             return;
           }
 
+          // Lần đầu tiên, cần verify
           openModal({
             type: "popup/adult-verification",
             propsState: {
@@ -96,17 +56,15 @@ export const ThemeSwitcher = ({
                 );
 
                 shift();
-
                 window.location.reload();
               },
             },
           });
-          window.location.reload();
         } else {
+          // Chuyển từ inactive sang active
           if (inactiveCount >= 1) {
             setIsAdultVerified(false);
             localStorage.setItem(SAFE_MODE_KEY, "active");
-
             window.location.reload();
           }
         }
@@ -188,6 +146,49 @@ export const ThemeSwitcher = ({
     },
     [openModal, shift, isAuth, onHandleSubmit, inactiveCount]
   );
+
+  // Initialize from localStorage on mount
+  useEffect(() => {
+    const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
+    const savedActiveCount = localStorage.getItem(ACTIVE_COUNT_KEY);
+    const savedInactiveCount = localStorage.getItem(INACTIVE_COUNT_KEY);
+
+    if (savedSafeMode === null) {
+      localStorage.setItem(SAFE_MODE_KEY, "active");
+      setIsAdultVerified(false);
+    } else {
+      setIsAdultVerified(savedSafeMode === "inactive");
+    }
+
+    if (savedActiveCount) {
+      setActiveCount(parseInt(savedActiveCount, 10));
+    }
+    if (savedInactiveCount) {
+      setInactiveCount(parseInt(savedInactiveCount, 10));
+    }
+  }, []);
+
+  // Update localStorage when isAdultVerified changes
+  useEffect(() => {
+    if (isAdultVerified === false) {
+      localStorage.setItem(SAFE_MODE_KEY, "active");
+    } else {
+      localStorage.setItem(SAFE_MODE_KEY, "inactive");
+    }
+  }, [isAdultVerified]);
+
+  // Sync with profile when logged in
+  useEffect(() => {
+    if (isAuth && profile?.isAdultVerified !== undefined) {
+      const profileStatus = profile?.isAdultVerified;
+      setIsAdultVerified(profileStatus);
+
+      localStorage.setItem(
+        SAFE_MODE_KEY,
+        profileStatus === false ? "active" : "inactive"
+      );
+    }
+  }, [isAuth, profile?.isAdultVerified]);
 
   return (
     <button

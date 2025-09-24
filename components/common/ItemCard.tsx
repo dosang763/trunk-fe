@@ -71,7 +71,7 @@ const ItemCard = ({
     }
 
     return (
-      <div className="flex flex-wrap gap-1 text-sm font-medium">
+      <div className="flex flex-wrap gap-1 text-tiny md:text-sm font-normal md:font-medium">
         {categories.map((category, index) => (
           <div key={index} className="flex items-center gap-1">
             {renderColorTextCategory(category)}
@@ -155,16 +155,18 @@ const ItemCard = ({
               <Image
                 src="/images/lable-NEW.png"
                 alt="end"
-                width={50}
-                height={30}
+                width={34.6}
+                height={20.7}
+                className="md:w-[50px] md:h-[30px]"
               />
             )}
             {isEnd && (
               <Image
                 src="/images/lable-END.png"
                 alt="end"
-                width={50}
-                height={30}
+                width={34.6}
+                height={20.7}
+                className="md:w-[50px] md:h-[30px]"
               />
             )}
           </div>
@@ -175,16 +177,18 @@ const ItemCard = ({
               <Image
                 src="/images/lable-more-15.png"
                 alt="end"
-                width={50}
-                height={30}
+                width={34.6}
+                height={20.7}
+                className="md:w-[50px] md:h-[30px]"
               />
             )}
             {isAdult && (
               <Image
                 src="/images/lable-more-18.png"
                 alt="end"
-                width={50}
-                height={30}
+                width={34.6}
+                height={20.7}
+                className="md:w-[50px] md:h-[30px]"
               />
             )}
           </div>
@@ -193,20 +197,20 @@ const ItemCard = ({
       </div>
       <div className="mt-3">
         <div
-          className="text-huge text-primary2 font-bold dark:text-white"
+          className="text-sm md:text-huge text-primary2 font-bold dark:text-white"
           style={getTitleTruncationStyles()}
         >
           {title}
         </div>
-        <div className="text-base font-medium text-secondary/60 dark:text-white">
+        <div className="text-tiny md:text-base font-medium text-secondary/60 dark:text-white">
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[14px] leading-[20px] text-secondary/60 dark:text-white">
+      <div className="mt-[2px] text-[10px] md:text-[14px] leading-[14px] md:leading-[20px] text-secondary/60 dark:text-white">
         Tom
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>
-      <div className="mt-3 py-1 px-2.5 text-sm md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
+      <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-tiny md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
         {readPageEpisode === 0
           ? totalEpisode
           : `${readPageEpisode}/${totalEpisode}`}

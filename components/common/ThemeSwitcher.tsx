@@ -113,13 +113,13 @@ export const ThemeSwitcher = ({
         return;
       }
 
-      // Logic cho user đã login
+      // Logic login
       if (!checked) {
         // Turn off adult mode
         setIsAdultVerified(false);
         localStorage.setItem(SAFE_MODE_KEY, "active");
 
-        // Tăng inactiveCount
+        // inactiveCount
         const newInactiveCount = inactiveCount + 1;
         setInactiveCount(newInactiveCount);
         localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
@@ -136,7 +136,6 @@ export const ThemeSwitcher = ({
       } else {
         // Turn on adult mode
         if (inactiveCount >= 1) {
-          // User đã chuyển sang inactive trước đó - không cần modal
           setIsAdultVerified(true);
           localStorage.setItem(SAFE_MODE_KEY, "inactive");
 

@@ -39,8 +39,6 @@ const RecentlyRead = () => {
       } else if (isAdultVerified === "inactive") {
         return itemIsAdult === true;
       }
-      // Mặc định hiển thị tất cả nếu không có giá trị
-      return true;
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();

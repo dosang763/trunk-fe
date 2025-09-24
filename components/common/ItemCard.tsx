@@ -155,8 +155,8 @@ const ItemCard = ({
               <Image
                 src="/images/lable-NEW.png"
                 alt="end"
-                width={35}
-                height={21}
+                width={34.6}
+                height={20.7}
                 className="md:w-[50px] md:h-[30px]"
               />
             )}
@@ -164,8 +164,8 @@ const ItemCard = ({
               <Image
                 src="/images/lable-END.png"
                 alt="end"
-                width={35}
-                height={21}
+                width={34.6}
+                height={20.7}
                 className="md:w-[50px] md:h-[30px]"
               />
             )}
@@ -177,8 +177,8 @@ const ItemCard = ({
               <Image
                 src="/images/lable-more-15.png"
                 alt="end"
-                width={35}
-                height={21}
+                width={34.6}
+                height={20.7}
                 className="md:w-[50px] md:h-[30px]"
               />
             )}
@@ -186,8 +186,8 @@ const ItemCard = ({
               <Image
                 src="/images/lable-more-18.png"
                 alt="end"
-                width={35}
-                height={21}
+                width={34.6}
+                height={20.7}
                 className="md:w-[50px] md:h-[30px]"
               />
             )}

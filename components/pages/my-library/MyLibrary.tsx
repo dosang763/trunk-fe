@@ -16,12 +16,14 @@ import { contentWatchedAsyncActions } from "@/stores/content/contentWatchedSlice
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
+import { useTranslations } from "next-intl";
 
 const MyLibrary = () => {
   const dispatch = useAppDispatch();
   const { contentRecentlyReads, sortBy } = useAppSelector(
     (state) => state.content
   );
+  const t = useTranslations("common");
 
   const [isEditLibrary, setIsEditLibrary] = useState(false);
   const [selected, setSelected] = useState<IParamsRecentlyRead[]>([]);
@@ -73,12 +75,8 @@ const MyLibrary = () => {
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
-        title="My Library"
-        description={
-          isUnderSm
-            ? ""
-            : "You’d miss it even for a day, right? The one and only thrill that hits you instantly – Dunk Six!"
-        }
+        title={t("my-library.my-library")}
+        description={isUnderSm ? "" : t("daily.daily-calendar-description")}
         className="max-sm:justify-center max-sm:py-2"
         classNameTitle="max-sm:text-btn-lg!"
       />

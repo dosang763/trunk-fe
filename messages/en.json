@@ -141,6 +141,9 @@
     "new": {
       "new-title": "New"
     },
+    "my-library": {
+      "my-library": "My Library"
+    },
     "popular": {
       "popular-title": "Popular"
     },

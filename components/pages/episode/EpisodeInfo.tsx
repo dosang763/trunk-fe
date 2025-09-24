@@ -85,8 +85,11 @@ const EpisodeInfo = () => {
       setIsShowChaperPaid(false);
     } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+    } else if (!isShowChaperPaid && pendingUrl) {
+      router.push(pendingUrl);
+      setPendingUrl(null);
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan]);
 
   const handleRedirectEpisode = () => {
     const contentId = contentDetail?.content?.id;

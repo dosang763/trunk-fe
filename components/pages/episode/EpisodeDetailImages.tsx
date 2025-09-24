@@ -51,14 +51,20 @@ const EpisodeDetailImages = ({
   }, [episodeDetail]);
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
-      router.push(pendingUrl);
-      setPendingUrl(null);
-      setIsShowChaperPaid(false);
-    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+    if (isAuth && pendingUrl) {
+      if (isShowChaperPaid && isActiveMyPlan) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+        setIsShowChaperPaid(false);
+      } else if (isShowChaperPaid && !isActiveMyPlan) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      } else if (!isShowChaperPaid) {
+        // Handle redirect for free episodes after login
+        router.push(pendingUrl);
+        setPendingUrl(null);
+      }
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
 
   const episodeNext = useMemo(() => {
     const currentIndex =
@@ -106,10 +112,8 @@ const EpisodeDetailImages = ({
         setPendingUrl(episodeDetailUrl);
         if (loginInfo?.email && !isAuth) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
-          // return;
         } else {
           dispatch(modalSliceActions.addToQueue({ type: "popup/sign-up" }));
-          // return;
         }
       } else {
         if (contentId && episode.id) {

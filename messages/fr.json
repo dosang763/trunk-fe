@@ -254,8 +254,8 @@
     },
     "search": {
       "search-placeholder": "Search",
-      "search-note": "Sorry, no titles found",
-      "search-note-2": "We couldn’t find any matches.\ntry searching for another title.",
+      "search-note": "No Results Found.",
+      "search-note-2": "Please try searching again.",
       "top-binged-series": "Top Binged Series",
       "number-of-results": "{number} Results for {query}",
       "number-of-results1": "{number} Results for <key>{query}</key>"

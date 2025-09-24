@@ -42,13 +42,13 @@ const DisplayCardList = ({
 
   return (
     <div
-      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[15px] mt-[15px] ${
+      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[12.5px] mt-[15px] ${
         className ?? ""
       }`}
     >
       {list.map((item, index) => (
         <Link href={`/episode/${item.id}`} passHref key={item.id}>
-          <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} />
+          <ItemCard {...item} topRank={withTopRank ? index + 1 : undefined} classNameCard="!h-[340px] !w-[240px]"/>
         </Link>
       ))}
       {iterationsLength > 0 && (

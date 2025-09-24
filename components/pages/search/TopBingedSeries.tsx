@@ -4,20 +4,14 @@ import DisplayCardList from "@/components/common/DisplayCardList";
 import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
-import { ContentService } from "@/services/content/ContentService";
 import { SETTING_KEY } from "@/constants/enum";
-import {
-  IContentData,
-  IDataContent,
-  IContentContent,
-} from "@/services/content/ContentService.type";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useLayoutEffect, useMemo, useState } from "react";
 
 interface TopBingedSeriesProps {
   className?: string;

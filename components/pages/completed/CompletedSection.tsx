@@ -15,6 +15,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import DailySection from "../daily/DailySection";
 
 const CompletedSection = () => {
   const t = useTranslations("common");
@@ -47,11 +48,11 @@ const CompletedSection = () => {
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
-        title={t("completed.completed-title")}
-        description={t("daily.daily-calendar-description")}
+        title={t("recents.recents-title")}
+        description={t("recents.recents-description")}
         className="hidden sm:flex"
       />
-      <GenreFilter
+      {/* <GenreFilter
         selected={genreFilter}
         onClick={setGenreFilter}
         className="sm:mt-[30px]"
@@ -90,7 +91,8 @@ const CompletedSection = () => {
             );
           })}
         </div>
-      </Skeleton>
+      </Skeleton> */}
+      <DailySection />
     </div>
   );
 };

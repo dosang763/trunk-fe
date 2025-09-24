@@ -49,8 +49,6 @@ const DailyCalendar = () => {
     [dailyCalendarPreview, getReadTime]
   );
 
-  console.log("contents", contents);
-
   useEffect(() => {
     dispatch(
       contentAsyncActions.getDailyCalendar({

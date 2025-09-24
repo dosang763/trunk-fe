@@ -4,13 +4,15 @@ import useLegal from "@/stores/legal/useLegal";
 import { getTimeAgo } from "@/utils/utils";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import classNames from "classnames";
 
 interface LegalComponentProps {
   type: string;
 }
 const LegalComponent = ({ type }: LegalComponentProps) => {
   const t = useTranslations("common");
-
+  const [isMobile] = useWindowResizeMobile(768);
   const { legalDetailByName, isLoading, fetchLegalDetailByName } = useLegal();
   console.log(legalDetailByName);
 
@@ -24,7 +26,15 @@ const LegalComponent = ({ type }: LegalComponentProps) => {
       {isLoading ? (
         <>Loading...</>
       ) : legalDetailByName?.content ? (
-        <div className="bg-tertiary/8 rounded-[8px] border border-secondary/18 px-10 pt-5 pb-[60px]">
+        <div
+          className={classNames(
+            "bg-tertiary/8 rounded-[8px] border border-secondary/18 px-10 pt-5 ",
+            {
+              "px-5 pb-[30px]": isMobile,
+              "px-10 pb-[60px] ": !isMobile,
+            }
+          )}
+        >
           <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right">
             {getTimeAgo(legalDetailByName?.updatedAt)},{" "}
             {t("notifications.updated-at")}

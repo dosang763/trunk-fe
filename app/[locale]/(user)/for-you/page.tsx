@@ -1,5 +1,4 @@
-import DailySection from "@/components/pages/daily/DailySection";
-import PopularSection from "@/components/pages/popular/PopularSection";
+import ForYouSection from "@/components/pages/for-you/ForYouSection";
 import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const Page = () => {
-  return <DailySection />;
+  return <ForYouSection />;
 };
 
 export default Page;

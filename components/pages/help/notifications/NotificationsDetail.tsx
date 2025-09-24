@@ -6,8 +6,6 @@ import { getTimeAgo } from "@/utils/utils";
 import { useEffect } from "react";
 
 const NotificationsDetail = ({ info }: { info: INotificationSystem }) => {
-  console.log(info);
-
   const { resetNotificationSystemDetailState } = useNotifications();
   useEffect(() => {
     return () => {

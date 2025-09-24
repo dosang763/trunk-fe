@@ -56,7 +56,6 @@ const Help = ({ tab }: HelpProps) => {
           }))}
           tab={tabSelected}
           allowChangeTab={(tab) => {
-            console.log(tab);
             if (
               (tab === tabList[1].value || tab === tabList[2].value) &&
               (!isAuth || !token)
@@ -73,7 +72,7 @@ const Help = ({ tab }: HelpProps) => {
       </div>
       <div className="container max-w-6xl1 mx-auto px-5 pt-3.5! sm:pt-[30px] border-b-0 flex lg:hidden">
         <AppSelectBox
-          defaultValue={tabSelected}
+          value={tabSelected}
           options={tabList}
           onChange={onHandleChange}
           className="w-full"

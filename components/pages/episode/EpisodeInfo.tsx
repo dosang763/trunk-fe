@@ -21,9 +21,11 @@ import { LikeService } from "@/stores/like/likeService";
 import { AxiosError } from "axios";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(768);
   const { contentDetail } = useAppSelector((state) => state.content);
   const { isAuth } = useAppSelector((state) => state.auth);
   const { openModal } = useModal();
@@ -99,7 +101,6 @@ const EpisodeInfo = () => {
     if (!contentWatchedLastByContentId) {
       const firstEpisode = episodes[0];
       if (firstEpisode) {
-        console.log("firstEpisode", firstEpisode);
         // Check noneUserViewing for first episode
         if (firstEpisode.noneUserViewing === false && !isAuth) {
           setPendingUrl(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
@@ -200,10 +201,14 @@ const EpisodeInfo = () => {
   }, [contentDetail]);
 
   return (
-    <div className="shrink-0 w-full lg:w-[375px]">
+    <div
+      className={classNames("shrink-0 w-full lg:w-[375px]", {
+        "bg-white dark:bg-[#0C0C0D] pb-[20px]": isMobile,
+      })}
+    >
       <div
         className={
-          "relative w-full h-full lg:rounded-[15px] lg:border border-black/6"
+          "relative w-full h-full lg:rounded-[15px] lg:border border-black/6 dark:border-neutral-gray8/16"
         }
       >
         <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit]">
@@ -224,7 +229,15 @@ const EpisodeInfo = () => {
             )}
           </Skeleton>
         </div>
-        <div className="py-5 px-5 absolute left-0 -bottom-[40px] w-full bg-episode-detail-top-white dark:bg-episode-detail-top-black lg:bg-none lg:static">
+        <div
+          className={classNames(
+            "py-5 px-5 absolute left-0 -bottom-[40px] w-full  lg:bg-none lg:static",
+            {
+              "bg-episode-detail-top-white dark:bg-episode-detail-top-black":
+                isMobile,
+            }
+          )}
+        >
           {classification && (
             <>
               <div className="inline text-sm font-bold text-primary2 dark:text-white">
@@ -250,10 +263,10 @@ const EpisodeInfo = () => {
               {content.genre.name}
             </div>
           )}
-          <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-white">
+          <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
             {content?.author.name}
           </div>
-          <div className="mt-4 text-sm leading-5 text-secondary/60 dark:text-white">
+          <div className="mt-4 text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60 pb-[10px]">
             {content?.description}
           </div>
         </div>
@@ -264,7 +277,13 @@ const EpisodeInfo = () => {
             type="button"
             aria-label="Like"
             aria-pressed={isLiked}
-            className="w-[45px] h-[45px] flex items-center justify-center rounded-base border border-black/12 bg-white dark:bg-primary2 dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10"
+            className={classNames(
+              "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
+              {
+                "dark:bg-[#0C0C0D]": isMobile,
+                "dark:bg-primary2": !isMobile,
+              }
+            )}
             onClick={isLiked ? handleUnlike : handleLike}
           >
             <Heart24Icon

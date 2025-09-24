@@ -3,10 +3,12 @@ import useLegal from "@/stores/legal/useLegal";
 import { getTimeAgo } from "@/utils/utils";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import classNames from "classnames";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const CookiePolicy = () => {
+  const [isMobile] = useWindowResizeMobile(768);
   const t = useTranslations("common");
-
   const { legalList, isLoading, fetchLegalList } = useLegal();
   const cookie = legalList?.[0] || {};
 
@@ -27,7 +29,15 @@ const CookiePolicy = () => {
       {isLoading ? (
         <>Loading...</>
       ) : cookie.content ? (
-        <div className="bg-tertiary/8 rounded-[8px] border border-secondary/18 px-10 pt-5 pb-[60px]">
+        <div
+          className={classNames(
+            "bg-tertiary/8 rounded-[8px] border border-secondary/18  pt-5 pb-[60px]",
+            {
+              "px-5 pb-[30px]": isMobile,
+              "px-10 pb-[60px] ": !isMobile,
+            }
+          )}
+        >
           <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right">
             {cookie.createdAt && getTimeAgo(cookie.createdAt)}
             {isUpdated && `, ${t("notifications.updated-at")}`}

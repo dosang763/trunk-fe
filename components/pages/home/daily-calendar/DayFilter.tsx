@@ -7,7 +7,6 @@ interface DayFilterProps {
   onSelectDay?: (day: string) => void;
 }
 const DayFilter = ({ selectedDay, onSelectDay }: DayFilterProps) => {
-  console.log("selectedDay", selectedDay);
   const t = useTranslations("common");
   return (
     <div className="flex flex-row gap-1.5 max-sm:w-full">

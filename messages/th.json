@@ -149,6 +149,14 @@
       "all": "All",
       "up": "UP"
     },
+    "for-you": {
+      "for-you-title": "For You",
+      "for-you-description": "See the comics we think you’ll love."
+    },
+    "recents": {
+      "recents-title": "Recents",
+      "recents-description": "Continue your journey with the stories you love."
+    },
     "theme": {
       "light": "Light",
       "dark": "Dark",

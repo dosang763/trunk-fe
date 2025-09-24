@@ -5,12 +5,15 @@ import { Link } from "@/i18n/routing";
 import Slider from "react-slick";
 import { useRef, useState, useCallback } from "react";
 import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface SlideBannerProps {
   images: { imageUrl: string; id: number }[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
   const sliderRef = useRef<Slider>(null);
+  const [isMobile] = useWindowResizeMobile(768);
+
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartTime, setDragStartTime] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -197,13 +200,13 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
 
             @media (max-width: 768px) {
               .slider-container .slick-slide .slider-item {
-                width: 90vw !important;
-                max-width: 90vw !important;
+                width: 100% !important;
+                max-width: 100% !important;
               }
 
               .slider-container .slick-slide .relative {
-                width: 90vw !important;
-                max-width: 90vw !important;
+                width: 100% !important;
+                max-width: 100% !important;
               }
             }
 

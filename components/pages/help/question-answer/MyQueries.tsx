@@ -8,7 +8,6 @@ const MyQueries = () => {
 
   const handleClickItem = useCallback(
     (id: number, expanded?: boolean) => {
-      console.log("a", id, expanded);
       if (expanded) {
         markReadQA({ id });
       }

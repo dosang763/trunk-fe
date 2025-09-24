@@ -92,8 +92,6 @@ const AppMultiSelect = forwardRef<HTMLDivElement, AppMultiSelectProps>(
 
     const handleSelect = useCallback(
       (selectedValue: string) => {
-        console.log("acc");
-
         if (value.includes(selectedValue)) {
           onChange?.(value.filter((v) => v !== selectedValue));
         } else {

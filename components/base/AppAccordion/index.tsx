@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { QAA_STATUS, TRICK_ACCORDION } from "@/constants/enum";
 import { useTranslations } from "next-intl";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 export interface IReply {
   id: number;
@@ -100,6 +101,7 @@ const AccordionItem = ({
   const [height, setHeight] = useState("0px");
   const contentRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(768);
   useEffect(() => {
     if (contentRef.current) {
       if (open) {
@@ -168,7 +170,12 @@ const AccordionItem = ({
           "overflow-hidden transition-all duration-300 ease-in-out bg-tertiary/8"
         )}
       >
-        <div className="p-10 flex flex-row items-start gap-[15px]">
+        <div
+          className={classNames("p-5 flex items-start gap-[15px]", {
+            "flex-col": isMobile,
+            "flex-row": !isMobile,
+          })}
+        >
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
             {t("notifications.a")}
           </div>

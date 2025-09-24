@@ -15,6 +15,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import DailySection from "../daily/DailySection";
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();
@@ -49,7 +50,7 @@ const PopularSection = () => {
         description={t("daily.daily-calendar-description")}
         className="hidden sm:flex"
       />
-      <GenreFilter
+      {/* <GenreFilter
         selected={genreFilter}
         onClick={setGenreFilter}
         className="sm:mt-[30px]"
@@ -85,7 +86,8 @@ const PopularSection = () => {
             );
           })}
         </div>
-      </Skeleton>
+      </Skeleton> */}
+      <DailySection />
     </div>
   );
 };

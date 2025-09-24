@@ -1,8 +1,9 @@
 import Logotype from "@/public/logos/logo-detail-episode.svg";
-
+import LogotypeDark from "@/public/logos/logo-modal-dark.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
+import useAuth from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
 
 export interface IAdultVerificationModalProps {
@@ -18,11 +19,15 @@ const AdultVerificationModal = ({
 }: IAdultVerificationModalProps) => {
   const { onConfirmHandler } = propsState || {};
   const { onHandleSubmit } = useManageAccount();
+  const { isAuth } = useAuth();
   const t = useTranslations("common");
-  
+
   const handleConfirm = async () => {
     try {
-      await onHandleSubmit({ isAdultVerified: true });
+      // Only call API if logged in
+      if (isAuth) {
+        await onHandleSubmit({ isAdultVerified: true });
+      }
       onConfirmHandler?.();
     } catch (error) {
       console.error("Failed to update adult verification status:", error);
@@ -35,12 +40,13 @@ const AdultVerificationModal = ({
       className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex flex-col text-center w-full">
-        <Logotype className="mx-auto" />
+        <Logotype className="mx-auto dark:hidden" />
+        <LogotypeDark className="mx-auto hidden dark:block" />
         <div className="w-full mt-[30px]">
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("adult-verification-modal.title")}
           </h2>
-          <div className="mt-[5px] text-base font-medium text-secondary/60">
+          <div className="mt-[5px] text-base font-medium text-secondary/60 dark:text-neutral-gray8/60">
             {t("adult-verification-modal.note")}
           </div>
           <div className="mt-5 flex justify-center">

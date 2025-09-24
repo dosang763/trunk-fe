@@ -1,21 +1,21 @@
-import LogoIcon from "@/public/logos/logo-footer-smiletoon.svg";
-import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon-mobile.svg";
-import InstagramWhiteIcon from "@/public/icons/Instagram.svg";
-import GoogleWhiteIcon from "@/public/icons/google-white.svg";
-import AppleWhiteIcon from "@/public/icons/apple-white.svg";
-import XTwitterWhiteIcon from "@/public/icons/x-twitter-white.svg";
-import FacebookWhiteIcon from "@/public/icons/facebook-white.svg";
-import TelegramWhiteIcon from "@/public/icons/telegram-white.svg";
+"use client";
 
-import { DetailedHTMLProps, HTMLAttributes } from "react";
+import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon-mobile.svg";
+import LogoMobileDarkIcon from "@/public/logos/logo-footer-smiletoon-mobile-dark.svg";
+import LogoIcon from "@/public/logos/logo-footer-smiletoon.svg";
+
 import classNames from "classnames";
-import React from "react";
-import SwitchLocale from "./SwitchLocale";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
 import FooterLink from "./FooterLink";
+import SwitchLocale from "./SwitchLocale";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function Footer(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
 ) {
+  const [isMobile] = useWindowResizeMobile(768);
+  const { isDarkMode } = useTheme();
   return (
     <footer
       {...props}
@@ -27,7 +27,12 @@ export default function Footer(
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon className="hidden lg:block dark:text-white" />
-          <LogoMobileIcon className="block lg:hidden dark:text-white" />
+
+          {isDarkMode ? (
+            <LogoMobileDarkIcon className="block lg:hidden" />
+          ) : (
+            <LogoMobileIcon className="block lg:hidden" />
+          )}
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
             <FooterLink />

@@ -32,11 +32,11 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
         </Link>
         <div className="flex flex-row items-center lg:ml-[30px] gap-5 lg:gap-0">
           <ChevronLeft24Icon
-            className="text-white"
+            className="text-white cursor-pointer"
             onClick={onHandleBackList}
           />
           <div className="flex flex-col lg:flex-row items-start lg:items-center">
-            <div 
+            <div
               className="ml-0 lg:ml-[15px] text-white font-medium lg:font-normal"
               style={getTitleTruncationStyles()}
             >

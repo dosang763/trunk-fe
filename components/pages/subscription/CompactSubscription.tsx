@@ -1,0 +1,195 @@
+"use client";
+
+import { toastError, toastSuccess } from "@/components/base/Toast";
+import useAuth from "@/hooks/useAuth";
+import {
+  IResponsePayment,
+  useListentPaymentCompleted,
+} from "@/hooks/useListentPaymentCompleted";
+import useSubscription from "@/hooks/useSubscription";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
+import CompactSubcriptionItem from "./CompactSubscriptionItem";
+import { ISubscriptionItemProps } from "./SubscriptionItem";
+
+const CompactSubscription = () => {
+  const {
+    subscriptionPlansData,
+    getAllSubscription,
+    registerSubscription,
+    setIsLoading,
+  } = useSubscription();
+  const [isPaying, setIsPaying] = useState(false);
+  const { isAuth } = useAuth();
+  const dispatch = useAppDispatch();
+  const t = useTranslations("common");
+  const [popup, setPopup] = useState<Window | null>(null);
+
+  // Build list exactly like Subscription.tsx
+  const list = useMemo(
+    () =>
+      [...subscriptionPlansData]
+        .sort((a, b) => a.duration - b.duration)
+        .map((i) => ({
+          ...i,
+          periodType: "M" as const,
+          period: i.duration,
+          descriptionList: i.description.split("\n"),
+          isPopular: i.duration === 3 || i.isPopular,
+          isThreeMonths: i.duration === 3,
+          isSaleOff: i.duration === 3,
+          subheader: i.subheader,
+        })) as ISubscriptionItemProps[],
+    [subscriptionPlansData]
+  );
+
+  useEffect(() => {
+    getAllSubscription();
+  }, [getAllSubscription]);
+
+  const openPopup = (url: string) => {
+    setIsPaying(true);
+    const left = window.innerWidth / 2 - 250;
+    const top = window.innerHeight / 2 - 250;
+
+    const newPopup = window.open(
+      url,
+      "paymentPopup",
+      `width=600,height=600,top=${top},left=${left}`
+    );
+
+    setPopup(newPopup);
+
+    if (newPopup) {
+      const checkPopup = setInterval(() => {
+        if (newPopup.closed) {
+          clearInterval(checkPopup);
+          setPopup(null);
+          setIsPaying(false);
+          setIsLoading(false);
+        }
+      }, 1000);
+    }
+  };
+
+  useListentPaymentCompleted((data: IResponsePayment) => {
+    if (data) {
+      setIsPaying(false);
+      dispatch(authAsyncActions.getProfile());
+      dispatch(modalSliceActions.shiftFromQueue());
+      setPopup(null);
+      toastSuccess(t("payment.payment-successful"));
+      if (popup && !popup.closed) {
+        popup.close();
+      }
+    }
+  });
+
+  useEffect(() => {
+    const failureChannel = new BroadcastChannel(
+      BROADCAST_CHANNELS.PAYMENT.FAILURE
+    );
+    failureChannel.onmessage = (event) => {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastError(t("payment.payment-failed"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      } else if (event.data?.type === PAYMENT_MESSAGE_TYPES.CANCELLED) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastError(t("payment.payment-cancel"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      }
+    };
+
+    return () => {
+      failureChannel.close();
+    };
+  }, [dispatch, popup, t]);
+
+  const onHandleClickSelectPlan = useCallback(
+    async (id: number, currency: string) => {
+      try {
+        if (!isAuth) {
+          dispatch(modalSliceActions.shiftFromQueue());
+          dispatch(
+            modalSliceActions.addToQueue({
+              type: "popup/login",
+            })
+          );
+        } else {
+          const res = await registerSubscription({
+            planId: id,
+            paymentMethod: "paypal",
+            currency,
+          });
+
+          const approvalUrl = res?.data?.data?.approvalUrl;
+          if (approvalUrl) {
+            openPopup(approvalUrl);
+          } else {
+            console.error("Approval URL not found");
+          }
+        }
+      } catch (error) {
+        console.error("Error registering subscription:", error);
+      }
+    },
+    [isAuth, registerSubscription, dispatch]
+  );
+
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/subscription",
+      })
+    );
+  };
+
+  return (
+    <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
+      <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
+        <h2 className="text-[20px] font-bold text-gray-900 dark:text-white">
+          {t("modal-subscription.modal-select-plan")}
+        </h2>
+      </div>
+
+      <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">
+        {list.map((i) => (
+          <CompactSubcriptionItem
+            key={i.id}
+            {...i}
+            className="rounded-[12px]"
+            onHandleClickSelectPlan={onHandleClickSelectPlan}
+          />
+        ))}
+      </div>
+
+      <div className="px-6 pb-2 pt-3 text-center pr-8">
+        <button
+          className="text-primary2 dark:text-white  underline text-sm"
+          onClick={handleOpenSubscriptionModal}
+        >
+          {t("modal-subscription.modal-explore-subscription")}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default CompactSubscription;

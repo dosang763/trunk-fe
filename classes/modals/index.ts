@@ -187,6 +187,9 @@ class Modal implements IModal {
           CompactSubscriptionModal,
           {
             container,
+            propsState: this._propsState as {
+              onCloseHandler?: () => void;
+            },
           }
         );
       }

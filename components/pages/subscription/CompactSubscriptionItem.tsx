@@ -24,6 +24,7 @@ const CompactSubcriptionItem = ({
   price,
   discountRate,
   isPopular,
+  subheader,
   className,
   onHandleClickSelectPlan,
 }: Props) => {
@@ -33,11 +34,19 @@ const CompactSubcriptionItem = ({
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
   const isCurrent = subscriptionPlanId === id;
 
-  const discountText = isThreeMonths ? "33% OFF" : period === 6 ? "50% OFF" : "";
+  const discountText = isThreeMonths
+    ? "33% OFF"
+    : period === 6
+    ? "50% OFF"
+    : "";
   const periodText =
     periodType === "D"
-      ? `${period} ${t("subscription.day")}${period > 1 ? t("subscription.s") : ""}`
-      : `${period} ${t("subscription.month")}${period > 1 ? t("subscription.s") : ""}`;
+      ? `${period} ${t("subscription.day")}${
+          period > 1 ? t("subscription.s") : ""
+        }`
+      : `${period} ${t("subscription.month")}${
+          period > 1 ? t("subscription.s") : ""
+        }`;
   const monthlyPrice = price - (price * discountRate) / 100;
 
   const disabled = isCurrent || isLoading || isActiveMyPlan;
@@ -45,8 +54,8 @@ const CompactSubcriptionItem = ({
   return (
     <div
       className={classNames(
-        "relative rounded-[12px] border bg-gray-50 dark:bg-gray-900",
-        isThreeMonths ? "border-red-500" : "border-gray-200",
+        "relative rounded-[12px] border bg-white dark:bg-primary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30",
+        isThreeMonths && "!border-red-500 !border-[2px]",
         disabled && "opacity-60 cursor-not-allowed",
         className
       )}
@@ -57,23 +66,25 @@ const CompactSubcriptionItem = ({
         </span>
       )}
 
-      <div className="flex items-stretch">
+      <div className="flex items-center">
         <div className="flex-1 px-5 py-4">
           <div className="font-semibold text-[16px] text-gray-900 dark:text-white">
             {name || periodText}
           </div>
-          {isThreeMonths && (
+          {subheader && (
             <div className="mt-2">
-              <span className="inline-flex items-center h-6 px-4 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs">
-                2+1 months
+              <span className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium">
+                {subheader} {t("modal-subscription.months")}
               </span>
             </div>
           )}
         </div>
         <div
           className={classNames(
-            "relative w-[150px] flex items-center justify-end pr-4 rounded-r-[12px]",
-            isThreeMonths ? "bg-[#FFE9E9]" : "bg-gray-100 dark:bg-gray-800"
+            "relative w-[165px] h-[90px] flex items-center justify-end pr-4 rounded-r-[12px]",
+            isThreeMonths
+              ? "bg-[#FFE9E9] dark:bg-tertiary/18"
+              : "bg-tertiary/8 dark:bg-tertiary/18"
           )}
         >
           <div className="text-right">
@@ -83,7 +94,8 @@ const CompactSubcriptionItem = ({
               </div>
             )}
             <div className="text-red-500 font-semibold text-sm">
-              {getCurrencySymbol(languageCurrency as Currency)} {formatSmartNumber(monthlyPrice)}/month
+              {getCurrencySymbol(languageCurrency as Currency)}{" "}
+              {formatSmartNumber(monthlyPrice)}/month
             </div>
           </div>
         </div>
@@ -91,9 +103,11 @@ const CompactSubcriptionItem = ({
 
       {/* Full-row click, same behavior contract as SubscriptionItem */}
       <button
-        className="absolute inset-0 z-[1] outline-none focus:ring-0"
+        className="absolute inset-0 z-[1] outline-none focus:ring-0 cursor-pointer"
         onClick={() =>
-          !disabled && onHandleClickSelectPlan && onHandleClickSelectPlan(id, currency)
+          !disabled &&
+          onHandleClickSelectPlan &&
+          onHandleClickSelectPlan(id, currency)
         }
         disabled={disabled}
         aria-label={t("subscription.select-plan")}

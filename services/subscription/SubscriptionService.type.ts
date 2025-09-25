@@ -15,6 +15,7 @@ export interface ISubscriptionPlan {
   currency: string;
   status: string;
   duration: number;
+  subheader: string;
 }
 export interface IRegisterSubscriptionRes {
   paymentId: number;

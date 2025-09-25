@@ -7,6 +7,7 @@ import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import IconSmile from "@/public/icons/icon-smile.svg";
 
 interface EpisodeItemProps {
   id: number;
@@ -42,6 +43,11 @@ const EpisodeItem = ({
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/compactSubscription",
+        propsState: {
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
       })
     );
   };
@@ -53,8 +59,6 @@ const EpisodeItem = ({
       onClick?.();
     }
   };
-
-  console.log(paidType);
 
   return (
     <div
@@ -119,7 +123,12 @@ const EpisodeItem = ({
               paidType
             )} */}
             {paidType === "Free" && t("episode.free")}
-            {paidType === "Paid" && <>{t("episode.paid")}</>}
+            {paidType === "Paid" && (
+              <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] min-w-[102px] text-primary">
+                <IconSmile />
+                <span className="text-center">{t("episode.vip")}</span>
+              </div>
+            )}
             {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
           </div>
         )}

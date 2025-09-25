@@ -35,7 +35,7 @@ const CompactSubscription = () => {
   // Build list exactly like Subscription.tsx
   const list = useMemo(
     () =>
-      ([...subscriptionPlansData]
+      [...subscriptionPlansData]
         .sort((a, b) => a.duration - b.duration)
         .map((i) => ({
           ...i,
@@ -45,7 +45,8 @@ const CompactSubscription = () => {
           isPopular: i.duration === 3 || i.isPopular,
           isThreeMonths: i.duration === 3,
           isSaleOff: i.duration === 3,
-        })) as ISubscriptionItemProps[]),
+          subheader: i.subheader,
+        })) as ISubscriptionItemProps[],
     [subscriptionPlansData]
   );
 
@@ -151,26 +152,40 @@ const CompactSubscription = () => {
     [isAuth, registerSubscription, dispatch]
   );
 
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/subscription",
+      })
+    );
+  };
+
   return (
     <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
       <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
-        <h2 className="text-[20px] font-semibold text-gray-900 dark:text-white">
-          {t("subscription.title")}
+        <h2 className="text-[20px] font-bold text-gray-900 dark:text-white">
+          {t("modal-subscription.modal-select-plan")}
         </h2>
       </div>
 
-      <div className="px-[14px] pr-8 pt-1 pb-2 flex flex-col gap-3">
+      <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">
         {list.map((i) => (
-          <CompactSubcriptionItem key={i.id} {...i} className="rounded-[12px]" />
+          <CompactSubcriptionItem
+            key={i.id}
+            {...i}
+            className="rounded-[12px]"
+            onHandleClickSelectPlan={onHandleClickSelectPlan}
+          />
         ))}
       </div>
 
       <div className="px-6 pb-2 pt-3 text-center pr-8">
         <button
-          onClick={() => {}}
-          className="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 underline text-sm"
+          className="text-primary2 dark:text-white  underline text-sm"
+          onClick={handleOpenSubscriptionModal}
         >
-          Explore Subscription
+          {t("modal-subscription.modal-explore-subscription")}
         </button>
       </div>
     </div>

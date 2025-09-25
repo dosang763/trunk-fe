@@ -364,7 +364,8 @@
       "last-episode-description": "This is the last episode. Please wait until the next episode is released.",
       "last-episode-description-2": "This is the last episode. Feel free to check out our other collections!",
       "every": "Every",
-      "free-after-log-in": "Free After Log-in"
+      "free-after-log-in": "Free After Log-in",
+      "vip": "VIP Only"
     },
 
     "validation": {
@@ -402,6 +403,12 @@
       "note-cookie": "Cookie settings.",
       "note": "This site uses cookies to personalize your webtoon viewing experience, improve site functionality, and support marketing efforts. By Clicking &quot;Accept All,&quot; you consent to the use of all cookies. To learn more or customize your preferences, visit our Privacy Policy or Cookie Policy.",
       "accept-all": "Accept All"
+    },
+
+    "modal-subscription": {
+      "modal-select-plan": "Subscription",
+      "modal-explore-subscription": "Explore Subscription",
+      "months": "months"
     }
   }
 }

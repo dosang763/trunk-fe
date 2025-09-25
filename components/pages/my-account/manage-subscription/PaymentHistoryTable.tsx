@@ -25,7 +25,7 @@ const PaymentHistoryTable = () => {
 
   const columns: Array<IColumn<IHistorySubscription>> = [
     {
-      title: t("manage-subscription.status"),
+      title: t("manage-subscription.subscription-period"),
       key: "status",
       rowProps: {
         className: "min-w-[249px] max-w-[249px] truncate ",
@@ -55,8 +55,32 @@ const PaymentHistoryTable = () => {
       },
     },
     {
-      title: t("manage-subscription.details"),
+      title: t("manage-subscription.plan"),
       key: "id",
+      rowProps: {
+        className: "min-w-[249px] max-w-[249px] truncate",
+      },
+      render(_, rowData) {
+        return (
+          <div className="flex flex-col items-start gap-1 text-sm leading-5">
+            <span className="font-bold dark:text-white">
+              {rowData.subscription.subscriptionPlan.name}
+            </span>
+            <span className="dark:text-white">
+              ${formatSmartNumber(rowData.amount)} / {rowData.method}
+            </span>
+            {/* <span className="text-secondary/60">Next Billing Date</span> */}
+          </div>
+        );
+      },
+      headerProps: {
+        className: "dark:text-neutral-gray8/60",
+      },
+    },
+
+    {
+      title: t("manage-subscription.status"),
+      key: "status",
       rowProps: {
         className: "min-w-[249px] max-w-[249px] truncate",
       },

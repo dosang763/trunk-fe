@@ -7,9 +7,15 @@ import { useEffect } from "react";
 
 export interface ICompactSubscriptionModalProps {
   container: HTMLElement;
+  propsState: {
+    onCloseHandler?: () => void;
+  };
 }
 
-const CompactSubscriptionModal = ({ container }: ICompactSubscriptionModalProps) => {
+const CompactSubscriptionModal = ({
+  container,
+  propsState,
+}: ICompactSubscriptionModalProps) => {
   const { getAllSubscription, resetSubsccriptionPlan } = useSubscription();
 
   useEffect(() => {
@@ -20,11 +26,7 @@ const CompactSubscriptionModal = ({ container }: ICompactSubscriptionModalProps)
   }, [getAllSubscription, resetSubsccriptionPlan]);
 
   return (
-    <AppModal
-      container={container}
-      className="!w-[460px] !min-w-[460px] !max-w-[460px] !h-[507px] !max-h-[507px] !m-0 !rounded-[20px] !p-0"
-      classNameClose="bg-white dark:bg-gray-800"
-    >
+    <AppModal container={container} className="!w-[460px]">
       <div className="w-full h-full dark:bg-primary2 bg-white">
         <CompactSubscription />
       </div>

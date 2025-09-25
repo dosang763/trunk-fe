@@ -48,7 +48,7 @@ const Subscription = () => {
                 {t("my-profile.my-subscription")}:
               </span>
               <span className="text-base leading-[22px] font-bold dark:text-white">
-                {getPeriodSubscription(mySubscriptionPlan.durationDays)} Plan
+                {getPeriodSubscription(mySubscriptionPlan.durationDays) || mySubscriptionPlan.name} Plan
               </span>
             </div>
         </div>

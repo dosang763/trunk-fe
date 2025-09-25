@@ -3,6 +3,8 @@ import classNames from "classnames";
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface EpisodeItemProps {
   id: number;
@@ -30,6 +32,7 @@ const EpisodeItem = ({
   onClick,
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(768);
   return (
     <div
       key={id}
@@ -42,7 +45,12 @@ const EpisodeItem = ({
       )}
       onClick={onClick}
     >
-      <div className="max-w-[90px] lg:max-w-[160px] h-[70px] lg:h-[125px] w-full relative rounded-base overflow-hidden">
+      <div
+        className={classNames(
+          "w-full relative rounded-base overflow-hidden",
+          isMobile ? "max-w-[90px] h-[54px] mt-[10px]" : "max-w-[160px] h-[125px] mt-0"
+        )}
+      >
         <Image
           src={imageUrl}
           alt=""
@@ -62,7 +70,7 @@ const EpisodeItem = ({
           <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold dark:text-white">
             {episodeNumber}
           </div>
-          <div className="px-0 lg:px-2.5 dark:text-white">
+          <div className="px-0 lg:px-2.5 dark:text-white min-w-0" style={isMobile ? getTitleTruncationStyles(1) : undefined}>
             {title}
             {isUp && (
               <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">

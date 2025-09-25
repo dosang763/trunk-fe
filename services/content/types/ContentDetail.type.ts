@@ -30,6 +30,7 @@ export interface DataContent {
   userContents: Content[];
   isFinish: boolean;
   language: Language;
+  totalEpisodeCount: number;
 }
 
 export interface Author {
@@ -167,6 +168,7 @@ export interface Content {
   episode?: Episode;
   user?: User;
   content?: RecentlyContentContent;
+  totalEpisodeCount: number;
 }
 
 export interface RecentlyContentContent {

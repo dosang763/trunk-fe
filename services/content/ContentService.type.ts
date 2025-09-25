@@ -48,6 +48,14 @@ export interface IContentContent {
   userContents: ContentSettingInfo[];
   isAdult: boolean;
   isFifteen: boolean;
+  isLiked: boolean;
+  author: Author;
+  haveNewEpisode: boolean;
+}
+
+export interface Author {
+  id: number;
+  name: string;
 }
 
 export interface ContentSettingInfo {

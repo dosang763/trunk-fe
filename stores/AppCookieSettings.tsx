@@ -8,6 +8,7 @@ import useCookieSettings from "./cookie-settings/useCookieSettings";
 import { useCallback, useEffect } from "react";
 import { useAppSelector } from "./hook";
 import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 const AppCookieSettings = () => {
   const {
@@ -17,7 +18,7 @@ const AppCookieSettings = () => {
     setIsFirstVisit,
   } = useCookieSettings();
   const { isAuth, profile } = useAppSelector((state) => state.auth);
-
+  const t = useTranslations("common");
   const onHandleAction = useCallback(
     (status: boolean) => {
       setIsAnalyticalCookies(status);
@@ -61,31 +62,17 @@ const AppCookieSettings = () => {
       )}
     >
       <div className="relative bg-[#2C2C2C] border border-neutral-gray8/16 rounded-lg p-[30px]">
-        <div
-          className={classNames(
-            "absolute top-2.5 right-2.5 z-10",
-            "w-[30px] h-[30px] rounded-[8px]",
-            "flex items-center justify-center cursor-pointer",
-            "bg-tertiary/12 dark:bg-tertiary/24"
-          )}
-          onClick={() => setIsFirstVisit(false)}
-        >
-          <CloseIcon className="fill-Label-Secondary dark:text-neutral-gray8/60" />
-        </div>
         <div className="font-extrabold text-tiny text-white">
-          Welcome to SmileToon!
+          {t("modal-cookie-settings.title")}
         </div>
         <div className="font-medium text-[11px] leading-[130%] text-neutral-gray8/60 mt-[5px]">
-          This site uses cookies to personalize your webtoon viewing experience,
-          improve site functionality, and support marketing efforts. By Clicking
-          &quot;Accept All,&quot; you consent to the use of all cookies. To
-          learn more or customize your preferences, visit our{" "}
+          {t("modal-cookie-settings.note")}
           <Link
             passHref
             href="/help?tab=privacy"
             className="underline text-blue"
           >
-            Privacy Policy
+            {t("log-in.privacy")}
           </Link>{" "}
           or{" "}
           <Link
@@ -93,19 +80,19 @@ const AppCookieSettings = () => {
             href="/help?tab=cookie"
             className="underline text-blue"
           >
-            Cookie settings.
+            {t("modal-cookie-settings.note-cookie")}
           </Link>{" "}
-          US residents may opt out of the sale/sharing of personal information.
+          {t("modal-cookie-settings.note-us")}
         </div>
         <div className="flex flex-row items-center gap-[5px] mt-[5px]">
           <AppButton
             variant="outlined"
             color="tertiary"
             size="s"
-            className="text-white border border-neutral-gray8/60! hover:text-white! w-full"
+            className="text-white border border-neutral-gray8/16! hover:text-white! w-full bg-[#2C2C2C]!  "
             onClick={onHandleAction.bind(null, true)}
           >
-            Accept All
+            {t("modal-cookie-settings.accept-all")}
           </AppButton>
         </div>
       </div>

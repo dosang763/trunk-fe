@@ -85,10 +85,14 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           },
           language: contentDetail.content.language.key,
           isAdult: contentDetail.content.isAdult,
+          totalEpisodeCount: contentDetail.content.episodes.length,
         })
       );
     }
   }, [contentDetail, dispatch, id, idContent]);
+
+  console.log(contentDetail, "contentDetail");
+  console.log(contentDetail?.content.episodes.length, "totalEpisodeCount");
 
   useEffect(() => {
     if (

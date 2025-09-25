@@ -59,6 +59,8 @@ const DailyCalendar = () => {
     );
   }, [dispatch, dayFilter]);
 
+  console.log(contents, "contents");
+
   return (
     <div className="container max-w-7xl mx-auto px-5 pt-[60px]">
       <DisplayCardListWrapper

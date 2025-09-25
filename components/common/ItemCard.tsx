@@ -5,6 +5,9 @@ import Image from "next/image";
 import { IDataCardItem } from "./DisplayCardList";
 import { useTranslations } from "next-intl";
 import { getTitleTruncationStyles } from "@/utils/titleTruncation";
+import Heart24Icon from "@/public/icons/heart24.svg";
+import LabelUpIcon from "@/public/icons/label-up.svg";
+import LabelUpDarkIcon from "@/public/icons/label-up-dark.svg";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
@@ -30,6 +33,8 @@ const ItemCard = ({
   isFifteen,
   isAdult,
   isLike,
+  author,
+  haveNewEpisode,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -192,22 +197,42 @@ const ItemCard = ({
               />
             )}
           </div>
-          <div className="absolute right-2.5 bottom-0s">{isLike && 1111}</div>
+        </div>
+        <div className="absolute right-[10px] bottom-[10px]">
+          {isLike && (
+            <Heart24Icon
+              className={`block flex-none w-6 h-6 transition-all duration-200 fill-[#f44336] text-[#f44336]`}
+              style={{
+                fill: "#f44336",
+                stroke: "#f44336",
+                strokeWidth: "2",
+              }}
+            />
+          )}
         </div>
       </div>
       <div className="mt-3">
-        <div
-          className="text-sm md:text-huge text-primary2 font-bold dark:text-white"
-          style={getTitleTruncationStyles()}
-        >
-          {title}
+        <div className="flex flex-row items-center gap-[5px]">
+          {haveNewEpisode && (
+            <div>
+              <LabelUpIcon className="dark:hidden" />
+              <LabelUpDarkIcon className="hidden dark:block" />
+            </div>
+          )}
+          <div
+            className="text-sm md:text-huge text-primary2 font-bold dark:text-white"
+            style={getTitleTruncationStyles()}
+          >
+            {title}
+          </div>
         </div>
+
         <div className="text-tiny md:text-base font-medium text-secondary/60 dark:text-white">
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[10px] md:text-[14px] leading-[14px] md:leading-[20px] text-secondary/60 dark:text-white">
-        Tom
+      <div className="mt-[2px] text-[10px] md:text-[14px] leading-[14px] md:leading-[20px] text-secondary/30 dark:text-white">
+        {author}
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>
       <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-tiny md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">

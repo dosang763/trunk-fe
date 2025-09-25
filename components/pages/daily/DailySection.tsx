@@ -84,6 +84,8 @@ const DailySection = () => {
       ) > -1
     );
   };
+
+  console.log(list, "list");
   return (
     <>
       <div>
@@ -127,6 +129,9 @@ const DailySection = () => {
                       isFifteen={e.isFifteen}
                       isAdult={e.isAdult}
                       isEnd={isEnd(e)}
+                      isLike={e.isLiked}
+                      author={e.author.name}
+                      haveNewEpisode={e.haveNewEpisode}
                     />
                   </Link>
                 ))

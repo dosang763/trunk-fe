@@ -23,8 +23,6 @@ const RecentlyRead = () => {
   const router = useRouter();
   const locale = useLocale();
 
-  console.log(contentWatchedView, "contentWatchedView");
-
   const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
     .filter((item) => item !== null)
     .filter((item) => {
@@ -46,14 +44,16 @@ const RecentlyRead = () => {
       return timeB - timeA;
     })
     .map((i) => {
+      console.log(i, "totalEpisodeCount");
       return {
         ...i.contentInfo,
         imageUrl: i.contentInfo?.imagePc,
+        watchedEpisodes: i.idsEpisodeRead?.length || 0,
+        totalEpisodes: i.lastReadEpisode?.totalEpisodeCount,
       };
     });
-
   console.log(list, "list");
-
+  console.log(contentWatchedView, "contentWatchedView");
   return (
     <>
       {list.length > 0 && (

@@ -20,6 +20,7 @@ export interface IDataCardItem {
   isFifteen?: boolean;
   isAdult?: boolean;
   isLike?: boolean;
+  haveNewEpisode?: boolean;
 }
 
 interface IDisplayCardListProps {

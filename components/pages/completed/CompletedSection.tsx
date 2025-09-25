@@ -1,20 +1,10 @@
 "use client";
 
-import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
-import GenreFilter from "@/components/common/GenreFilter";
-import ItemCard from "@/components/common/ItemCard";
 import NoticeSection from "@/components/common/NoticeSection";
-import Skeleton from "@/components/common/Skeleton";
-import { SETTING_KEY } from "@/constants/enum";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import {
-  contentActions,
-  contentAsyncActions,
-} from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { Link } from "@/i18n/routing";
-import { useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
 import DailySection from "../daily/DailySection";
 
 const CompletedSection = () => {
@@ -30,20 +20,20 @@ const CompletedSection = () => {
     [contentClassification]
   );
 
-  useLayoutEffect(() => {
-    (async () => {
-      setIsLoading(true);
-      await dispatch(
-        contentAsyncActions.getContentClassification({
-          settingKey: SETTING_KEY.COMPLETED,
-          genreId: genreFilter === -1 ? undefined : genreFilter,
-        })
-      ).finally(() => setIsLoading(false));
-    })();
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
-  }, [dispatch, genreFilter]);
+  // useLayoutEffect(() => {
+  //   (async () => {
+  //     setIsLoading(true);
+  //     await dispatch(
+  //       contentAsyncActions.getContentClassification({
+  //         settingKey: SETTING_KEY.COMPLETED,
+  //         genreId: genreFilter === -1 ? undefined : genreFilter,
+  //       })
+  //     ).finally(() => setIsLoading(false));
+  //   })();
+  //   return () => {
+  //     dispatch(contentActions.resetcontentClassification());
+  //   };
+  // }, [dispatch, genreFilter]);
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">

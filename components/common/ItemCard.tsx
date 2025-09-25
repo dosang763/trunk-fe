@@ -8,6 +8,7 @@ import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 import Heart24Icon from "@/public/icons/heart24.svg";
 import LabelUpIcon from "@/public/icons/label-up.svg";
 import LabelUpDarkIcon from "@/public/icons/label-up-dark.svg";
+import { Genre } from "@/services/content/ContentService.type";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
@@ -19,6 +20,7 @@ export type ItemCardProps = IDataCardItem & {
   isEnd?: boolean;
   ageRating?: string;
   classNameCard?: string;
+  genres?: Genre[];
 };
 const ItemCard = ({
   imageUrl,
@@ -37,6 +39,7 @@ const ItemCard = ({
   author,
   haveNewEpisode,
   classNameCard,
+  genres,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -91,29 +94,26 @@ const ItemCard = ({
     );
   };
 
-  // const renderAgeRating = (isFifteen: boolean, isAdult: boolean) => {
-  //   if (isFifteen) {
-  //     return (
-  //       <Image
-  //         src="/images/lable-more-15.png"
-  //         alt="end"
-  //         width={50}
-  //         height={30}
-  //       />
-  //     );
-  //   }
-  //   if (isAdult) {
-  //     return (
-  //       <Image
-  //         src="/images/lable-more-18.png"
-  //         alt="end"
-  //         width={50}
-  //         height={30}
-  //       />
-  //     );
-  //   }
-  //   return null;
-  // };
+  const renderGenres = () => {
+    if (!genres || genres.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="flex flex-wrap gap-1 text-[16px] md:text-[12px] font-normal md:font-medium">
+        {genres.map((genre, index) => (
+          <div key={genre.id} className="flex items-center gap-1">
+            <span className="text-secondary/60 dark:text-white">
+              {genre.name}
+            </span>
+            {index < genres.length - 1 && (
+              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full" />
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div
@@ -247,6 +247,8 @@ const ItemCard = ({
         {author}
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>
+      {/* Thêm render genres */}
+      <div className="mt-[2px]">{renderGenres()}</div>
       <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-tiny md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
         {readPageEpisode === 0
           ? totalEpisode

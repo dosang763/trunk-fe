@@ -125,7 +125,7 @@ const DailySection = () => {
                       readPageEpisode={getReadTime(e.id)}
                       isNew={isNew(e)}
                       isPopular={getStatus(SETTING_KEY.POPULAR, e)}
-                      categories={categories}
+                      genres={e.genre}
                       isFifteen={e.isFifteen}
                       isAdult={e.isAdult}
                       isEnd={isEnd(e)}

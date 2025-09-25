@@ -41,16 +41,55 @@ export interface IContentContent {
   title: string;
   imagePc: string;
   imageMobile: string;
-  genre: Genre;
   expectedReleaseDate: string;
   episodeCount: number;
-  contentSettings: ContentSettingInfo[];
-  userContents: ContentSettingInfo[];
-  isAdult: boolean;
-  isFifteen: boolean;
-  isLiked: boolean;
   author: Author;
   haveNewEpisode: boolean;
+  genre: Genre[];
+  exclusiveness: string;
+  isFifteen: boolean;
+  isAdult: boolean;
+  mainBanner: null | string;
+  isLiked: boolean;
+  contentSettings: ContentSettingInfo[];
+  userContents: ContentSettingInfo[];
+}
+
+export interface Author {
+  id: number;
+  name: string;
+}
+
+export interface ContentSetting {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  setting: Setting;
+  status: string;
+  type: string;
+}
+
+export interface Setting {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  key: string;
+  value: string;
+  group: string;
+  order: number;
+  status: string;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  type: string;
+  order: number;
 }
 
 export interface Author {
@@ -78,14 +117,6 @@ export interface SettingInfo {
   group: SettingGroup;
   order: number;
   status: STATUS;
-}
-
-export interface Genre {
-  id: number;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: null;
-  name: string;
 }
 
 export type IReqContentClassification = Partial<TRequestPage> & {

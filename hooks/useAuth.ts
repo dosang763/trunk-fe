@@ -39,7 +39,8 @@ const useAuth = () => {
     [authState.isAuth, dispatch]
   );
 
-  const getPeriodSubscription = useCallback((durationDays: number) => {
+  const getPeriodSubscription = useCallback((durationDays?: number) => {
+    if (!durationDays || Number.isNaN(durationDays)) return "";
     const periodType = durationDays < 30 ? "D" : "M";
     const period = durationDays < 30 ? durationDays : durationDays / 30;
     return `${period} ${periodType === "D" ? "day" : "month"}${

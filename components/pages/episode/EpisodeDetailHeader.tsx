@@ -20,7 +20,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
   return (
     <div
       className={classNames(
-        "fixed top-0 left-0 right-0 transition-transform duration-300 flex items-center bg-[rgba(47,47,47,1)] h-[69px] w-full transform",
+        "fixed top-0 left-0 right-0 transition-transform duration-300 flex items-center bg-[rgba(47,47,47,1)] h-[69px] w-full transform z-50",
         {
           "-translate-y-full": isHiddenHeader,
         }
@@ -34,10 +34,10 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
         </Link>
         <div className="flex flex-row items-center lg:ml-[30px] gap-5 lg:gap-0">
           <ChevronLeft24Icon
-            className="text-white cursor-pointer"
+            className="text-white cursor-pointer shrink-0"
             onClick={onHandleBackList}
           />
-          <div className="flex flex-col lg:flex-row items-start lg:items-center">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center min-w-0">
             <div
               className="ml-0 lg:ml-[15px] text-white font-medium lg:font-normal"
               style={getTitleTruncationStyles(isMobile ? 1 : 2)}

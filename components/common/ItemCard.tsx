@@ -224,9 +224,9 @@ const ItemCard = ({
         </div>
       </div>
       <div className="mt-3">
-        <div className="flex flex-row items-center gap-[5px]">
+        <div className="flex flex-row  gap-[5px]">
           {haveNewEpisode && (
-            <div>
+            <div className="mt-1">
               <LabelUpIcon className="dark:hidden" />
               <LabelUpDarkIcon className="hidden dark:block" />
             </div>

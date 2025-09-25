@@ -10,12 +10,14 @@ import EpisodeList from "./EpisodeList";
 import AppLoading from "@/components/common/AppLoading";
 import EpisodeInfo from "./EpisodeInfo";
 import useContent from "@/hooks/useContent";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface ComicDetailProps {
   id: string;
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
+  const [isMobile] = useWindowResizeMobile(768);
   const [isLoading, setIsLoading] = useState(true);
   const { resetEpisodeList } = useContent();
 

@@ -22,6 +22,7 @@ import { AxiosError } from "axios";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import EpisodeList from "./EpisodeList";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
@@ -237,7 +238,7 @@ const EpisodeInfo = () => {
           "relative w-full h-full lg:rounded-[15px] lg:border border-black/6 dark:border-neutral-gray8/16"
         }
       >
-        <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit]">
+        <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit] z-0">
           <Skeleton
             loading={!content?.imageMobile && !content?.imagePc}
             items={<LogoPlaceholder className="h-full" />}
@@ -248,7 +249,7 @@ const EpisodeInfo = () => {
                 src={content.imageMobile || content.imagePc}
                 alt=""
                 sizes="(max-width: 375px) 100vw, (max-width: 375px) 50vw, 33vw"
-                className="w-full object-cover"
+                className="w-full object-cover z-0"
                 fill
                 priority
               />
@@ -257,12 +258,19 @@ const EpisodeInfo = () => {
         </div>
         <div
           className={classNames(
-            "py-5 px-5 absolute left-0 -bottom-[40px] w-full  lg:bg-none lg:static",
             {
-              "bg-episode-detail-top-white dark:bg-episode-detail-top-black":
+              "bg-episode-detail-top-white dark:bg-episode-detail-top-black w-full h-[130px] absolute top-[250px] left-0 z-0":
                 isMobile,
+            },
+            {
+              hidden: !isMobile,
             }
           )}
+        ></div>
+        <div
+          className={classNames("py-5 px-5 w-full  lg:bg-none lg:static", {
+            "mt-[-150px] relative z-1": isMobile,
+          })}
         >
           {classification && (
             <>
@@ -295,52 +303,55 @@ const EpisodeInfo = () => {
           <div className="mt-4 text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60 pb-[10px]">
             {content?.description}
           </div>
-        </div>
-      </div>
-      <div className="px-5 lg:px-0">
-        <div className="flex items-center gap-3 mt-4">
-          <button
-            type="button"
-            aria-label="Like"
-            aria-pressed={isLiked}
-            className={classNames(
-              "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
-              {
-                "dark:bg-[#0C0C0D]": isMobile,
-                "dark:bg-primary2": !isMobile,
-              }
-            )}
-            onClick={isLiked ? handleUnlike : handleLike}
-          >
-            <Heart24Icon
-              className={`block flex-none w-6 h-6 transition-all duration-200 ${
-                isLiked
-                  ? "fill-[#f44336] text-[#f44336]"
-                  : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-              }`}
-              style={{
-                fill: isLiked ? "#f44336" : "none",
-                stroke: isLiked ? "#f44336" : "currentColor",
-                strokeWidth: "2",
-              }}
-            />
-          </button>
-          <AppButton
-            variant="contained"
-            color="primary"
-            className="w-full rounded-base relative"
-            onClick={handleRedirectEpisode}
-          >
-            <div>
-              {contentWatchedLastByContentId
-                ? t("episode.continue-reading")
-                : t("episode.first-episode")}
-            </div>
-            <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
-            {/* {comic?.recentlyReadEpisodeId
+          <div className="px-5 lg:px-0">
+            <div className="flex items-center gap-3 mt-4">
+              <button
+                type="button"
+                aria-label="Like"
+                aria-pressed={isLiked}
+                className={classNames(
+                  "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
+                  {
+                    "dark:bg-[#0C0C0D]": isMobile,
+                    "dark:bg-primary2": !isMobile,
+                  }
+                )}
+                onClick={isLiked ? handleUnlike : handleLike}
+              >
+                <Heart24Icon
+                  className={`block flex-none w-6 h-6 transition-all duration-200 ${
+                    isLiked
+                      ? "fill-[#f44336] text-[#f44336]"
+                      : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                  }`}
+                  style={{
+                    fill: isLiked ? "#f44336" : "none",
+                    stroke: isLiked ? "#f44336" : "currentColor",
+                    strokeWidth: "2",
+                  }}
+                />
+              </button>
+              <AppButton
+                variant="contained"
+                color="primary"
+                className="w-full rounded-base relative"
+                onClick={handleRedirectEpisode}
+              >
+                <div>
+                  {contentWatchedLastByContentId
+                    ? t("episode.continue-reading")
+                    : t("episode.first-episode")}
+                </div>
+                <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
+                {/* {comic?.recentlyReadEpisodeId
                 ? "Continue Reading"
                 : "First Episode"} */}
-          </AppButton>
+              </AppButton>
+            </div>
+          </div>
+
+          {/* Episode List */}
+          {/* <EpisodeList className={isMobile ? "block" : "hidden"} /> */}
         </div>
       </div>
     </div>

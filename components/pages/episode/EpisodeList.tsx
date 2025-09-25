@@ -14,7 +14,11 @@ import React from "react";
 import useAuth from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
 
-const EpisodeList = () => {
+interface EpisodeListProps {
+  className?: string;
+}
+
+const EpisodeList = ({ className }: EpisodeListProps) => {
   const t = useTranslations("common");
   const { isActiveMyPlan, isAuth } = useAuth();
   const { goViewEpisode } = useContent();
@@ -117,7 +121,7 @@ const EpisodeList = () => {
   );
 
   return (
-    <div className="h-full w-full lg:pt-0">
+    <div className={classNames("h-full w-full lg:pt-0 ", className)}>
       <div className="flex justify-between px-5 lg:px-0 py-[12px] border-t-2 border-primary2">
         <div className="text-[14px] font-bold dark:text-white">
           {episodeLength} {t("episode.episodes")}

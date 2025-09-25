@@ -18,6 +18,7 @@ export type ItemCardProps = IDataCardItem & {
   };
   isEnd?: boolean;
   ageRating?: string;
+  classNameCard?: string;
 };
 const ItemCard = ({
   imageUrl,
@@ -35,6 +36,7 @@ const ItemCard = ({
   isLike,
   author,
   haveNewEpisode,
+  classNameCard,
 }: ItemCardProps) => {
   const t = useTranslations("common");
 
@@ -120,7 +122,12 @@ const ItemCard = ({
         className
       )}
     >
-      <div className="w-full h-[230px] sm:h-[455px] relative rounded-[inherit] border border-black/6">
+      <div
+        className={classNames(
+          "w-full h-[230px] sm:h-[455px] relative rounded-[inherit] border border-black/6",
+          classNameCard
+        )}
+      >
         <div className="relative w-full h-full">
           <Image
             src={imageUrl || ""}
@@ -131,6 +138,11 @@ const ItemCard = ({
             priority
             className="w-full h-full object-cover rounded-base overflow-hidden"
           />
+          {topRank && (
+            <div className="absolute -bottom-2 -left-2 bg-primary2/75 rounded-[6px] w-[50px] h-[50px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center">
+              {topRank}
+            </div>
+          )}
         </div>
         {/* {(isNew || isPopular) && (
           <div className="absolute bottom-0 flex flex-row left-1/2 -translate-x-1/2">
@@ -240,11 +252,6 @@ const ItemCard = ({
           ? totalEpisode
           : `${readPageEpisode}/${totalEpisode}`}
       </div>
-      {topRank && (
-        <div className="absolute -top-2 -left-2 bg-primary2/80 rounded-[6px] w-[50px] h-[50px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center">
-          {topRank}
-        </div>
-      )}
     </div>
   );
 };
@@ -269,3 +276,21 @@ const BagdeBottom = ({
     </div>
   );
 };
+// const BagdeBottom = ({
+//   children,
+//   className,
+// }: {
+//   className?: string;
+//   children?: React.ReactNode;
+// }) => {
+//   return (
+//     <div
+//       className={classNames(
+//         "h-[35px] w-[100px] bg-white/80 text-base leading-[100%] text-primary2 font-extrabold flex items-center justify-center",
+//         className
+//       )}
+//     >
+//       {children}
+//     </div>
+//   );
+// };

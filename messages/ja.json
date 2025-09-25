@@ -254,8 +254,8 @@
     },
     "search": {
       "search-placeholder": "Search",
-      "search-note": "Sorry, no titles found",
-      "search-note-2": "We couldn’t find any matches.\ntry searching for another title.",
+      "search-note": "No Results Found.",
+      "search-note-2": "Please try searching again.",
       "top-binged-series": "Top Binged Series",
       "number-of-results": "{number} Results for {query}",
       "number-of-results1": "{number} Results for <key>{query}</key>"
@@ -394,6 +394,14 @@
       "functional-cookies": "Functional Cookies",
       "functional-cookies-note": "Functional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedback, and other third-party features.",
       "confirm-my-choices": "Confirm My Choices"
+    },
+
+    "modal-cookie-settings": {
+      "title": "Welcome to SmileToon!",
+      "note-us": "US residents may opt out of the sale/sharing of personal information.",
+      "note-cookie": "Cookie settings.",
+      "note": "This site uses cookies to personalize your webtoon viewing experience, improve site functionality, and support marketing efforts. By Clicking &quot;Accept All,&quot; you consent to the use of all cookies. To learn more or customize your preferences, visit our Privacy Policy or Cookie Policy.",
+      "accept-all": "Accept All"
     }
   }
 }

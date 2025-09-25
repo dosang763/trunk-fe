@@ -13,6 +13,7 @@ import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import TopBingedSeries from "./TopBingedSeries";
+import { SETTING_KEY } from "@/constants/enum";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -69,6 +70,22 @@ const Search = () => {
     [reset]
   );
 
+  const isNew = (content: TContentSearchData) => {
+    return (
+      content.settingClassification.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) > -1
+    );
+  };
+
+  const isEnd = (content: TContentSearchData) => {
+    return (
+      content.settingClassification.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
+
   return (
     <div className="container max-w-8xl mx-auto px-5 pt-5 sm:pt-[30px]">
       <div className="flex flex-row items-center justify-between gap-5 pb-2.5 border-b border-[#D9D9D9] dark:border-white/20">
@@ -105,6 +122,13 @@ const Search = () => {
                     title={content.title}
                     totalEpisode={content.episodeCount}
                     readPageEpisode={getReadTime(content.id)}
+                    author={content.author.name}
+                    isFifteen={content.isFifteen}
+                    isAdult={content.isAdult}
+                    isNew={isNew(content)}
+                    isEnd={isEnd(content)}
+                    isLike={content.isLiked}
+                    haveNewEpisode={content.haveNewEpisode}
                   />
                 </Link>
               ))}

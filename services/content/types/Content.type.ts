@@ -58,6 +58,9 @@ export type TContentSearchData = {
   settingDate: Setting[];
   userContent: null;
   lastWatchedEpisode: null;
+  isFifteen: boolean;
+  isLiked: boolean;
+  haveNewEpisode: boolean;
 };
 
 export interface AuthorInfo {

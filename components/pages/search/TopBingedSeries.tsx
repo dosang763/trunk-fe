@@ -6,6 +6,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { IContentContent } from "@/services/content/ContentService.type";
 import {
   contentActions,
   contentAsyncActions,
@@ -57,6 +58,23 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   //     readPageEpisode: getReadTime(contentId),
   //   };
   // });
+
+  const isNew = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) > -1
+    );
+  };
+
+  const isEnd = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
+  
   const content = useMemo(() => {
     // Tìm content có key là "popular" thay vì lấy item đầu tiên
     const popularContent = contentClassification?.find(
@@ -69,6 +87,13 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       title: item.title || "",
       totalEpisode: item.episodeCount,
       readPageEpisode: getReadTime(item.id),
+      author: item.author.name,
+      isNew: isNew(item),
+      isEnd: isEnd(item),
+      isFifteen: item.isFifteen,
+      isAdult: item.isAdult,
+      isLike: item.isLiked,
+      haveNewEpisode: item.haveNewEpisode,
     }));
   }, [contentClassification, getReadTime]);
 

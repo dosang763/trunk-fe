@@ -1,27 +1,20 @@
 "use client";
 
-import ItemCard from "@/components/common/ItemCard";
-import DayOfWeekFilter from "./DayOfWeekFilter";
-import NoticeSection from "../../common/NoticeSection";
-import { EDAYS, SETTING_KEY } from "@/constants/enum";
-import useQueryUpdater from "@/hooks/useQueryUpdater";
-import { useSearchParams } from "next/navigation";
-import { Link } from "@/i18n/routing";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { useLayoutEffect, useMemo, useState } from "react";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { IContentContent } from "@/services/content/ContentService.type";
-import dayjs from "dayjs";
-import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
+import ItemCard from "@/components/common/ItemCard";
+import Skeleton from "@/components/common/Skeleton";
+import { EDAYS, SETTING_KEY } from "@/constants/enum";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { IContentContent } from "@/services/content/ContentService.type";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useSearchParams } from "next/navigation";
+import { useLayoutEffect, useMemo, useState } from "react";
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
-  const t = useTranslations("common");
   const { contentClassification } = useAppSelector((state) => state.content);
-  const updateQuery = useQueryUpdater();
   const searchParams = useSearchParams();
   const dataFilter = Object.fromEntries(searchParams.entries()) as {
     dayFilter: EDAYS | string;
@@ -65,10 +58,6 @@ const DailySection = () => {
     );
   };
 
-  const categories = useMemo(() => {
-    return ["drama", "romance"];
-  }, [list]);
-
   const isNew = (content: IContentContent) => {
     return (
       content.contentSettings.findIndex(
@@ -85,7 +74,6 @@ const DailySection = () => {
     );
   };
 
-  console.log(list, "list");
   return (
     <>
       <div>

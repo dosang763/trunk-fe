@@ -54,6 +54,8 @@ const EpisodeItem = ({
     }
   };
 
+  console.log(paidType);
+
   return (
     <div
       key={id}
@@ -69,7 +71,9 @@ const EpisodeItem = ({
       <div
         className={classNames(
           "w-full relative rounded-base overflow-hidden",
-          isMobile ? "max-w-[90px] h-[54px] mt-[10px]" : "max-w-[160px] h-[125px] mt-0"
+          isMobile
+            ? "max-w-[90px] h-[54px] mt-[10px]"
+            : "max-w-[160px] h-[125px] mt-0"
         )}
       >
         <Image
@@ -91,7 +95,10 @@ const EpisodeItem = ({
           <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold dark:text-white">
             {episodeNumber}
           </div>
-          <div className="px-0 lg:px-2.5 dark:text-white min-w-0" style={isMobile ? getTitleTruncationStyles(1) : undefined}>
+          <div
+            className="px-0 lg:px-2.5 dark:text-white min-w-0"
+            style={isMobile ? getTitleTruncationStyles(1) : undefined}
+          >
             {title}
             {isUp && (
               <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">
@@ -102,13 +109,18 @@ const EpisodeItem = ({
         </div>
         {paidType && (
           <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white">
-            {paidType === "FREE"
-              ? t("episode.free")
-              : paidType === "PAID"
-              ? t("episode.paid")
-              : paidType === t("episode.free-after-log-in")
-              ? t("episode.free-after-log-in")
-              : paidType}
+            {/* {paidType === "FREE" ? (
+              t("episode.free")
+            ) : paidType === "PAID" ? (
+              <>{t("episode.paid")}</>
+            ) : paidType === "FREE_AFTER_LOGIN" ? (
+              t("episode.free-after-log-in")
+            ) : (
+              paidType
+            )} */}
+            {paidType === "Free" && t("episode.free")}
+            {paidType === "Paid" && <>{t("episode.paid")}</>}
+            {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
           </div>
         )}
       </div>

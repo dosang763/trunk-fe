@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 
 interface EpisodeItemProps {
   id: number;
@@ -33,6 +35,25 @@ const EpisodeItem = ({
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(768);
+  const dispatch = useAppDispatch();
+
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/compactSubscription",
+      })
+    );
+  };
+
+  const handleClick = () => {
+    if (locked || paidType === "PAID") {
+      handleOpenSubscriptionModal();
+    } else {
+      onClick?.();
+    }
+  };
+
   return (
     <div
       key={id}
@@ -43,7 +64,7 @@ const EpisodeItem = ({
         },
         className
       )}
-      onClick={onClick}
+      onClick={handleClick}
     >
       <div
         className={classNames(

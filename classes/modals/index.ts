@@ -58,6 +58,9 @@ import CancelSubscriptionSuccessModal, {
 import LastEpisodeModal, {
   ILastEpisodeModalProps,
 } from "@/components/common/modals/LastEpisodeModal";
+import CompactSubscriptionModal, {
+  ICompactSubscriptionModalProps,
+} from "@/components/common/modals/CompactSubscriptionModal";
 
 export const MODALS = [
   "popup/login",
@@ -65,6 +68,7 @@ export const MODALS = [
   "popup/forgot-password",
   "popup/verification-email",
   "popup/subscription",
+  "popup/compactSubscription",
   "popup/filter-option-by",
   "popup/confirm",
   "popup/goodbye-now",
@@ -177,6 +181,14 @@ class Modal implements IModal {
         return React.createElement<ISubscriptionModalProps>(SubscriptionModal, {
           container,
         });
+      }
+      case "popup/compactSubscription": {
+        return React.createElement<ICompactSubscriptionModalProps>(
+          CompactSubscriptionModal,
+          {
+            container,
+          }
+        );
       }
       case "popup/filter-option-by": {
         return React.createElement<IFilterOptionByModalProps>(

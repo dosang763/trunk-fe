@@ -38,8 +38,8 @@ export interface Admin {
 
 export interface IRes {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   deletedAt: null;
   ticketId: number;
   adminId: number;
@@ -47,7 +47,7 @@ export interface IRes {
   attachments: any[] | null;
   status: string;
   isRead: boolean;
-  responseCompletedTime: Date;
+  responseCompletedTime: string;
   isInternal: boolean;
   admin: Admin;
 }

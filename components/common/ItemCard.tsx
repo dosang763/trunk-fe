@@ -100,7 +100,7 @@ const ItemCard = ({
     }
 
     return (
-      <div className="flex flex-wrap gap-1 text-[16px] md:text-[12px] font-normal md:font-medium">
+      <div className="flex flex-wrap gap-1 text-[12px] md:text-[12px] font-normal md:font-medium">
         {genres.map((genre, index) => (
           <div key={genre?.id} className="flex items-center gap-1">
             <span className="text-secondary/60 dark:text-white">
@@ -243,7 +243,7 @@ const ItemCard = ({
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[10px] md:text-[14px] leading-[14px] md:leading-[20px] text-secondary/30 dark:text-white">
+      <div className="mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white">
         {author}
       </div>
       <div className="mt-[2px]">{renderCategory()}</div>

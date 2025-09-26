@@ -77,14 +77,14 @@ const DailySection = () => {
   return (
     <>
       <div>
-        <div className="container max-w-6xl1 mx-auto px-5 pt-5">
+        <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-5">
           {/* <DayOfWeekFilter
             selectedDay={dataFilter.dayFilter}
             onClick={(dayFilter) => updateQuery({ dayFilter })}
           /> */}
         </div>
       </div>
-      <div className="container max-w-6xl1 mx-auto px-5 pt-[30px]">
+      <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-[30px]">
         {/* <NoticeSection
           title={t("daily.daily-calendar")}
           description={t("daily.daily-calendar-description")}
@@ -93,7 +93,7 @@ const DailySection = () => {
         <Skeleton
           loading={isLoading}
           items={
-            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={8}
                 className="h-[230px] md:h-[455px]"
@@ -101,7 +101,7 @@ const DailySection = () => {
             </div>
           }
         >
-          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[15px]">
             {list?.length
               ? list.map((e, i) => (
                   <Link href={`/episode/${e.id}`} passHref key={i} className="">

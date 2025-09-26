@@ -30,18 +30,18 @@ const PopularSection = () => {
     [contentClassification]
   );
 
-  // useLayoutEffect(() => {
-  //   setIsLoading(true);
-  //   dispatch(
-  //     contentAsyncActions.getContentClassification({
-  //       settingKey: SETTING_KEY.POPULAR,
-  //       genreId: genreFilter === -1 ? undefined : genreFilter,
-  //     })
-  //   ).finally(() => setIsLoading(false));
-  //   return () => {
-  //     dispatch(contentActions.resetcontentClassification());
-  //   };
-  // }, [dispatch, genreFilter]);
+  useLayoutEffect(() => {
+    setIsLoading(true);
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.POPULAR,
+        genreId: genreFilter === -1 ? undefined : genreFilter,
+      })
+    ).finally(() => setIsLoading(false));
+    return () => {
+      dispatch(contentActions.resetcontentClassification());
+    };
+  }, [dispatch, genreFilter]);
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
@@ -50,7 +50,7 @@ const PopularSection = () => {
         description={t("daily.daily-calendar-description")}
         className="hidden sm:flex"
       />
-      {/* <GenreFilter
+      <GenreFilter
         selected={genreFilter}
         onClick={setGenreFilter}
         className="sm:mt-[30px]"
@@ -86,8 +86,8 @@ const PopularSection = () => {
             );
           })}
         </div>
-      </Skeleton> */}
-      <DailySection />
+      </Skeleton>
+      {/* <DailySection /> */}
     </div>
   );
 };

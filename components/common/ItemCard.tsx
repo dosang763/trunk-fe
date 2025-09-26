@@ -86,7 +86,7 @@ const ItemCard = ({
           <div key={index} className="flex items-center gap-1">
             {renderColorTextCategory(category)}
             {index < categories.length - 1 && (
-              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full" />
+              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full " />
             )}
           </div>
         ))}
@@ -107,7 +107,7 @@ const ItemCard = ({
               {genre.name}
             </span>
             {index < genres.length - 1 && (
-              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full" />
+              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full dark:bg-neutral-gray8/60" />
             )}
           </div>
         ))}
@@ -249,10 +249,19 @@ const ItemCard = ({
       <div className="mt-[2px]">{renderCategory()}</div>
       {/* Thêm render genres */}
       <div className="mt-[2px]">{renderGenres()}</div>
-      <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-tiny md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
-        {readPageEpisode === 0
-          ? totalEpisode
-          : `${readPageEpisode}/${totalEpisode}`}
+      <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
+        {readPageEpisode === 0 ? (
+          totalEpisode
+        ) : (
+          <div className="flex flex-row gap-1 ">
+            <span className="text-primary2 dark:text-white">
+              {readPageEpisode}
+            </span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60 text-[14px]">
+              / {totalEpisode}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -52,7 +52,7 @@ const DisplayCardList = ({
             <ItemCard
               {...item}
               topRank={withTopRank ? index + 1 : undefined}
-              classNameCard="!h-[340px] !w-[240px]"
+              // classNameCard="!h-[340px] !w-[240px]"
             />
           </Link>
         );

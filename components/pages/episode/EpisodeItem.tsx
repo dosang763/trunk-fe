@@ -125,12 +125,13 @@ const EpisodeItem = ({
               paidType
             )} */}
             {paidType === "Free" && t("episode.free")}
-            {paidType === "Paid" && (
-              <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] min-w-[102px] text-primary">
-                <IconSmile />
-                <span className="text-center">{t("episode.vip")}</span>
-              </div>
-            )}
+            {paidType === "Paid" ||
+              (paidType === "VIP Only" && (
+                <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] min-w-[102px] text-primary">
+                  <IconSmile />
+                  <span className="text-center">{t("episode.vip")}</span>
+                </div>
+              ))}
             {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
             {paidType === "Recently Read" && t("episode.recently-read")}
             {paidType === "Read" && t("episode.read")}

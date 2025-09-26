@@ -115,9 +115,18 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
         }
       }
 
+      // Check if episode is paid and user doesn't have active plan
+      if (
+        episode &&
+        episode.paymentType === PAYMENT_TYPE.PAID &&
+        !isActiveMyPlan
+      ) {
+        return t("episode.vip");
+      }
+
       return fallback;
     },
-    [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode]
+    [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode, isActiveMyPlan]
   );
 
   return (

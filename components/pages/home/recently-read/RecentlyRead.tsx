@@ -36,14 +36,7 @@ const RecentlyRead = () => {
       const itemIsAdult =
         item?.lastReadEpisode?.contentInfo?.isAdult ||
         item?.lastReadEpisode?.isAdult;
-      console.log(
-        "Filtering item:",
-        item?.contentInfo?.id,
-        "isAdult:",
-        itemIsAdult,
-        "isAdultVerified:",
-        isAdultVerified
-      );
+
       if (isAdultVerified === "active") {
         return itemIsAdult === false;
       } else if (isAdultVerified === "inactive") {

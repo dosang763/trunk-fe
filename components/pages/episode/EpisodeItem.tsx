@@ -133,6 +133,7 @@ const EpisodeItem = ({
             )}
             {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
             {paidType === "Recently Read" && t("episode.recently-read")}
+            {paidType === "Read" && t("episode.read")}
           </div>
         )}
       </div>

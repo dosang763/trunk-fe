@@ -181,7 +181,7 @@ const EpisodeDetailImages = ({
                 <div className="flex gap-[10px]">
                   <div
                     className={classNames(
-                      "rounded-[3px] overflow-hidden relative",
+                      "rounded-[3px] overflow-hidden relative shrink-0",
                       {
                         "w-[90px] h-[54px]": isMobile,
                         "w-[100px] h-[78px]": !isMobile,

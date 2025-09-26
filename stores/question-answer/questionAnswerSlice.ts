@@ -38,7 +38,7 @@ const getQuestionAnswerList = createAsyncThunk(
       const response = await QuestionAnswerService.getQuestionAnswerList(
         params
       );
-      return response.data.data;
+      return response.data;
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -75,7 +75,7 @@ const questionAnswerSlice = createSlice({
     builder
       .addCase(getQuestionAnswerList.pending, () => {})
       .addCase(getQuestionAnswerList.fulfilled, (state, action) => {
-        const payload = action.payload as IQuestionAnswer[];
+        const payload = action.payload.data.data as IQuestionAnswer[];
         // Use per-ticket last viewed timestamps so new admin replies become unread again
         let readMap: Record<number, number> = {};
         if (typeof window !== "undefined") {
@@ -85,11 +85,12 @@ const questionAnswerSlice = createSlice({
           } catch {}
         }
         state.qaList = payload.map((item) => {
-          const latestReplyAt = Array.isArray(item.res) && item.res.length
-            ? Math.max(
-                ...item.res.map((r) => new Date(r.createdAt).getTime() || 0)
-              )
-            : 0;
+          const latestReplyAt =
+            Array.isArray(item.res) && item.res.length
+              ? Math.max(
+                  ...item.res.map((r) => new Date(r.createdAt).getTime() || 0)
+                )
+              : 0;
           const lastViewedAt = readMap[item.id] || 0; // epoch ms
           const computedIsRead =
             item.isRead || (latestReplyAt > 0 && lastViewedAt >= latestReplyAt);
@@ -116,7 +117,9 @@ const questionAnswerSlice = createSlice({
           try {
             const key = "qa_read_map";
             const existed = window.localStorage.getItem(key);
-            const map: Record<number, number> = existed ? JSON.parse(existed) : {};
+            const map: Record<number, number> = existed
+              ? JSON.parse(existed)
+              : {};
             const latestReplyAt = (() => {
               const target = state.qaList.find((q) => q.id === id);
               if (target && Array.isArray(target.res) && target.res.length) {

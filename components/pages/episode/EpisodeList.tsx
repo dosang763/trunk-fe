@@ -94,15 +94,24 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
 
   const getPaidType = useCallback(
     (id: number, fallback: string = "FREE") => {
-      if (isRecentlyReadEpisode(id)) {
+      const episode = list.find((ep) => ep.id === id);
+      if (
+        isRecentlyReadEpisode(id) &&
+        episode &&
+        episode.paymentType === PAYMENT_TYPE.FREE
+      ) {
         return t("episode.recently-read");
       }
-      if (isReadEpisode(id)) {
+      if (
+        isReadEpisode(id) &&
+        episode &&
+        episode.paymentType === PAYMENT_TYPE.FREE
+      ) {
         return t("episode.read");
       }
 
       // Check for Free After Log-in episodes
-      const episode = list.find((ep) => ep.id === id);
+
       if (
         episode &&
         episode.paymentType === PAYMENT_TYPE.FREE &&
@@ -120,6 +129,14 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
         episode &&
         episode.paymentType === PAYMENT_TYPE.PAID &&
         !isActiveMyPlan
+      ) {
+        return t("episode.vip");
+      }
+
+      if (
+        episode &&
+        episode.paymentType === PAYMENT_TYPE.PAID &&
+        isActiveMyPlan
       ) {
         return t("episode.vip");
       }

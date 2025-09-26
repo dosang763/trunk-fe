@@ -2,6 +2,15 @@ import { TFilePitch } from "@/components/common/upload-file/AppUploadFileSection
 import { IResponseData } from "../../services/type";
 import { QAA_STATUS } from "@/constants/enum";
 
+export interface IQuestionAnswerData {
+  data: IQuestionAnswer[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  ticketsWithUnreadResponses: number;
+}
+
 export interface IQuestionAnswer {
   id: number;
   userId: number;
@@ -15,19 +24,32 @@ export interface IQuestionAnswer {
   deletedAt: null;
   status: QAA_STATUS;
   res: IRes[];
+
+  hasUnreadResponse: boolean;
+  responseCount: number;
+  unreadResponseCount: number;
+  createdAtTimestamp: string;
 }
+
+export interface Admin {
+  id: number;
+  username: string;
+}
+
 export interface IRes {
   id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
   ticketId: number;
   adminId: number;
   response: string;
-  attachments: unknown[];
+  attachments: any[] | null;
   status: string;
-  responseCompletedTime: string;
+  isRead: boolean;
+  responseCompletedTime: Date;
   isInternal: boolean;
-  createdAt: string;
-  updatedAt: string;
-  admin: IAdmin;
+  admin: Admin;
 }
 
 export interface IAdmin {
@@ -65,7 +87,7 @@ export type TQuestionAnswerDetailParams = {
 export type TQuestionAnswerMarkReadParams = {
   id: number;
 };
-export type TQuestionAnswerResponse = IResponseData<IQuestionAnswer[]>;
+export type TQuestionAnswerResponse = IResponseData<IQuestionAnswerData>;
 // export type TQuestionAnswerDetailResponse = IResponseData<{
 //   status: string;
 //   message: string;

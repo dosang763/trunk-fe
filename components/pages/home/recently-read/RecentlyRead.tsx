@@ -33,7 +33,9 @@ const RecentlyRead = () => {
       return itemLanguage === locale;
     })
     .filter((item) => {
-      const itemIsAdult = item?.lastReadEpisode?.contentInfo?.isAdult;
+      const itemIsAdult =
+        item?.lastReadEpisode?.contentInfo?.isAdult ||
+        item?.lastReadEpisode?.isAdult;
       console.log(
         "Filtering item:",
         item?.contentInfo?.id,

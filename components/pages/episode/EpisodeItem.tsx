@@ -60,6 +60,8 @@ const EpisodeItem = ({
     }
   };
 
+  console.log(paidType, "paidType");
+
   return (
     <div
       key={id}
@@ -130,6 +132,7 @@ const EpisodeItem = ({
               </div>
             )}
             {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
+            {paidType === "Recently Read" && t("episode.recently-read")}
           </div>
         )}
       </div>

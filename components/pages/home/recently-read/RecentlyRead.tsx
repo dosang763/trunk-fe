@@ -40,9 +40,9 @@ const RecentlyRead = () => {
       if (isAdultVerified === "active") {
         return itemIsAdult === false;
       } else if (isAdultVerified === "inactive") {
-        return itemIsAdult === true;
+        return true;
       }
-      return true; // Thêm trường hợp mặc định
+      return true;
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();

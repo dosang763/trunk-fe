@@ -46,8 +46,8 @@ const GenreHomeList = () => {
                   id: i.content.id,
                   totalEpisode: i.countEpisode,
                   readPageEpisode: i.countUserContent,
-                  // isFifteen: i.content.isFifteen,
-                  // isAdult: i.content.isAdult,
+                  isFifteen: i.content.isFifteen,
+                  isAdult: i.content.isAdult,
                   // isEnd: i.content.isEnd,
                   // isNew: i.content.isNew,
                 }))}

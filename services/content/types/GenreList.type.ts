@@ -35,6 +35,8 @@ export interface Content {
   expectedReleaseDate: string;
   status: string;
   viewCount: number;
+  isFifteen: boolean;
+  isAdult: boolean;
 }
 
 export type TResContentGenreList = IResponseData<{

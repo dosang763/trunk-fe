@@ -44,6 +44,8 @@ const DailyCalendar = () => {
               ) > -1,
             isFifteen: item.isFifteen,
             isAdult: item.isAdult,
+            isLike: item.isLiked,
+            haveNewEpisode: item.haveNewEpisode,
           }))
         : [],
     [dailyCalendarPreview, getReadTime]
@@ -58,8 +60,6 @@ const DailyCalendar = () => {
       })
     );
   }, [dispatch, dayFilter]);
-
-  console.log(contents, "contents");
 
   return (
     <div className="container max-w-7xl mx-auto px-5 pt-[60px]">

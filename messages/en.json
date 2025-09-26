@@ -250,7 +250,9 @@
       "date": "Date",
       "payment-method": "Payment Method",
       "payment-status": "Payment Status",
-      "payment-date": "Payment Date"
+      "payment-date": "Payment Date",
+      "subscription-period": "Subscription Period",
+      "plan": "Plan"
     },
     "search": {
       "search-placeholder": "Search",

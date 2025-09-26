@@ -16,6 +16,7 @@ import { Link } from "@/i18n/routing";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import DailySection from "../daily/DailySection";
+import { IContentContent } from "@/services/content/ContentService.type";
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();
@@ -42,6 +43,14 @@ const PopularSection = () => {
       dispatch(contentActions.resetcontentClassification());
     };
   }, [dispatch, genreFilter]);
+
+  const isEnd = (content: IContentContent) => {
+    return (
+      content.contentSettings.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) > -1
+    );
+  };
 
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
@@ -81,6 +90,13 @@ const PopularSection = () => {
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew > -1}
                   topRank={i + 1}
+                  isEnd={isEnd(e)}
+                  isLike={e.isLiked}
+                  author={e.author.name}
+                  haveNewEpisode={e.haveNewEpisode}
+                  genres={e.genre}
+                  isFifteen={e.isFifteen}
+                  isAdult={e.isAdult}
                 />
               </Link>
             );

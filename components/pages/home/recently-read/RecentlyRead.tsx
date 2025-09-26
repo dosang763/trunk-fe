@@ -16,7 +16,9 @@ const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+
   const isAdultVerified = localStorage.getItem("x-safe-mode");
+  console.log(isAdultVerified, "isAdultVerified");
 
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
@@ -31,12 +33,21 @@ const RecentlyRead = () => {
       return itemLanguage === locale;
     })
     .filter((item) => {
-      const itemIsAdult = item?.lastReadEpisode?.isAdult || false;
+      const itemIsAdult = item?.lastReadEpisode?.contentInfo?.isAdult;
+      console.log(
+        "Filtering item:",
+        item?.contentInfo?.id,
+        "isAdult:",
+        itemIsAdult,
+        "isAdultVerified:",
+        isAdultVerified
+      );
       if (isAdultVerified === "active") {
         return itemIsAdult === false;
       } else if (isAdultVerified === "inactive") {
         return itemIsAdult === true;
       }
+      return true; // Thêm trường hợp mặc định
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();
@@ -52,6 +63,7 @@ const RecentlyRead = () => {
         totalEpisodes: i.lastReadEpisode?.totalEpisodeCount,
       };
     });
+
   console.log(list, "list");
   console.log(contentWatchedView, "contentWatchedView");
   return (

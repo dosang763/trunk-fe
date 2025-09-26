@@ -70,6 +70,7 @@ const NewRelease = () => {
               isAdult: i.isAdult,
               isEnd: isEnd(i),
               isNew: isNew(i),
+              isLike: i.isLiked,
             }))}
           />
         </Skeleton>

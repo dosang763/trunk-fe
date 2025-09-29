@@ -411,6 +411,10 @@
       "modal-select-plan": "Subscription",
       "modal-explore-subscription": "Explore Subscription",
       "months": "months"
+    },
+
+    "item-card": {
+      "up": "UP"
     }
   }
 }

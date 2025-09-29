@@ -36,7 +36,7 @@ const CompactSubscription = () => {
   const list = useMemo(
     () =>
       [...subscriptionPlansData]
-        .sort((a, b) => a.duration - b.duration)
+        // .sort((a, b) => a.duration - b.duration)
         .map((i) => ({
           ...i,
           periodType: "M" as const,
@@ -170,7 +170,7 @@ const CompactSubscription = () => {
       </div>
 
       <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">
-        {list.map((i) => (
+        {list.slice(0, 3).map((i) => (
           <CompactSubcriptionItem
             key={i.id}
             {...i}

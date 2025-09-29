@@ -250,7 +250,9 @@
       "date": "Date",
       "payment-method": "Payment Method",
       "payment-status": "Payment Status",
-      "payment-date": "Payment Date"
+      "payment-date": "Payment Date",
+      "subscription-period": "Subscription Period",
+      "plan": "Plan"
     },
     "search": {
       "search-placeholder": "Search",
@@ -409,6 +411,10 @@
       "modal-select-plan": "Subscription",
       "modal-explore-subscription": "Explore Subscription",
       "months": "months"
+    },
+
+    "item-card": {
+      "up": "UP"
     }
   }
 }

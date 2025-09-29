@@ -224,19 +224,16 @@ const ItemCard = ({
         </div>
       </div>
       <div className="mt-3">
-        <div className="flex flex-row  gap-[5px]">
+        <div
+          className="text-sm md:text-huge text-primary2 font-bold dark:text-white flex items-center"
+          style={getTitleTruncationStyles()}
+        >
           {haveNewEpisode === true && (
-            <div className="mt-1">
-              <LabelUpIcon className="dark:hidden" />
-              <LabelUpDarkIcon className="hidden dark:block" />
-            </div>
+            <span className="top-[-3px] relative mr-[5px] bg-primary2 dark:bg-white text-white dark:text-[#0C0C0D] px-[4px] py-[2px] rounded-[4px] text-[11px] flex-shrink-0">
+              {t("item-card.up")}
+            </span>
           )}
-          <div
-            className="text-sm md:text-huge text-primary2 font-bold dark:text-white"
-            style={getTitleTruncationStyles()}
-          >
-            {title}
-          </div>
+          {title}
         </div>
 
         <div className="text-tiny md:text-base font-medium text-secondary/60 dark:text-white">

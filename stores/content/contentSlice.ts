@@ -142,7 +142,7 @@ const getContentGenreList = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await ContentService.getContentGenreList();
-      return response.data.data.genres;
+      return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);

@@ -8,12 +8,12 @@ import { useAppDispatch } from "@/stores/hook";
 import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
 import useContent from "@/hooks/useContent";
-// import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
   const { contentGenreList } = useContent();
-  // const { getReadTime } = UseRecentlyContentRead();
+  const { getReadTime } = UseRecentlyContentRead();
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     setIsLoading(true);
@@ -40,14 +40,14 @@ const GenreHomeList = () => {
           <div className="container max-w-7xl mx-auto mt-[60px]">
             <DisplayCardListWrapper title={genre.name}>
               <DisplayCardList
-                data={genre.displays.map((i) => ({
-                  imageUrl: i.content.imagePc,
-                  title: i.content.title,
-                  id: i.content.id,
-                  totalEpisode: i.countEpisode,
-                  readPageEpisode: i.countUserContent,
-                  isFifteen: i.content.isFifteen,
-                  isAdult: i.content.isAdult,
+                data={genre.contents.map((i) => ({
+                  imageUrl: i.imagePc,
+                  title: i.title,
+                  id: i.id,
+                  totalEpisode: i.episodeCount,
+                  readPageEpisode: getReadTime(i.id),
+                  isFifteen: i.isFifteen,
+                  isAdult: i.isAdult,
                   // isEnd: i.content.isEnd,
                   // isNew: i.content.isNew,
                 }))}

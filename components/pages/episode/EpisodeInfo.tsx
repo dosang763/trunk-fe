@@ -62,6 +62,18 @@ const EpisodeInfo = () => {
         .join(", "),
     [content?.contentSettings]
   );
+  const genreNames = useMemo(() => {
+    const cg = (content as any)?.contentGenres as
+      | Array<{ genre?: { name?: string } }>
+      | undefined;
+    if (Array.isArray(cg) && cg.length > 0) {
+      return cg
+        .map((i) => i?.genre?.name)
+        .filter(Boolean)
+        .join(", ");
+    }
+    return content?.genre?.name || "";
+  }, [content]);
   const contentWatchedLastByContentId = contentDetail?.content.id
     ? contentWatchedView[contentDetail?.content.id]?.lastReadEpisode
     : null;
@@ -292,9 +304,9 @@ const EpisodeInfo = () => {
           <h2 className="font-bold text-primary2 mt-2 dark:text-white">
             {content?.title}
           </h2>
-          {content?.genre?.name && (
+          {genreNames && (
             <div className="mt-1.5 text-sm font-semibold text-primary">
-              {content.genre.name}
+              {genreNames}
             </div>
           )}
           <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">

@@ -42,7 +42,6 @@ const RecentlyRead = () => {
       } else if (isAdultVerified === "inactive") {
         return true;
       }
-      return true;
     })
     .sort((a, b) => {
       const timeA = new Date(a?.lastUpdateTime || 0).getTime();

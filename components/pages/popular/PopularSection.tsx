@@ -89,7 +89,7 @@ const PopularSection = () => {
                   totalEpisode={e.episodeCount}
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew > -1}
-                  topRank={i + 1}
+                  // topRank={i + 1}
                   isEnd={isEnd(e)}
                   isLike={e.isLiked}
                   author={e.author.name}

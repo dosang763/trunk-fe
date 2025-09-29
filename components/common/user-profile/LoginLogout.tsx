@@ -106,7 +106,7 @@ const LoginLogout = () => {
             <MyLibrary />
           </>
         )}
-        <LanguageSelect />
+        {/* <LanguageSelect /> */}
         {isAuth && <Setting />}
         <div className="h-px bg-secondary/18 dark:bg-neutral-gray8/16" />
         <AccessibilityMore />

@@ -36,7 +36,7 @@ export default function Footer(
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
             <FooterLink />
-            <SwitchLocale />
+            {/* <SwitchLocale /> */}
           </div>
         </div>
         <div className="text-sm leading-5 font-medium text-secondary/60 dark:text-neutral-gray8/60 flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t border-neutral-gray3/25">

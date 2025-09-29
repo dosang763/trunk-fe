@@ -57,11 +57,11 @@ const AppCookieSettings = () => {
   return (
     <div
       className={classNames(
-        "fixed z-50 left-0 bottom-0 p-0 text-white max-w-[405px]",
+        "fixed z-50 left-0 bottom-0 p-0 text-white max-w-[405px] translate-y-[1px]",
         { hidden: !isAuth || !isFirstVisit }
       )}
     >
-      <div className="relative bg-[#2C2C2C] border border-neutral-gray8/16 rounded-lg p-[30px]">
+      <div className="relative bg-[#2C2C2C] border border-neutral-gray8/16 rounded-t-lg rounded-b-none md:rounded-lg p-[30px]">
         <button
           aria-label="Close cookie banner"
           className="absolute top-[10px] right-[10px] w-[28px] h-[28px] rounded-md bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A]"

@@ -130,7 +130,16 @@ const EpisodeItem = ({
                   <span className="text-center">{t("episode.vip")}</span>
                 </div>
               ))}
-            {paidType === "Free After Log-in" && t("episode.free-after-log-in")}
+            {paidType === "Free After Log-in" && (
+              <span
+                className={classNames(
+                  "text-right",
+                  isMobile ? "inline-block w-[102px] leading-tight" : undefined
+                )}
+              >
+                {t("episode.free-after-log-in")}
+              </span>
+            )}
             {paidType === "Recently Read" && t("episode.recently-read")}
             {paidType === "Read" && t("episode.read")}
           </div>

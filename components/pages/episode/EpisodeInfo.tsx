@@ -62,6 +62,15 @@ const EpisodeInfo = () => {
         .join(", "),
     [content?.contentSettings]
   );
+  const genreNames = useMemo(
+    () =>
+      (
+        ((content as any)?.contentGenres
+          ?.map((g: any) => g?.genre?.name)
+          .filter(Boolean) ?? []) as string[]
+      ).join(", ") || content?.genre?.name || "",
+    [(content as any)?.contentGenres]
+  );
   const contentWatchedLastByContentId = contentDetail?.content.id
     ? contentWatchedView[contentDetail?.content.id]?.lastReadEpisode
     : null;
@@ -279,7 +288,7 @@ const EpisodeInfo = () => {
               </div>
               <div
                 className={classNames(
-                  "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-neutral-gray3/25"
+              "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-black/20 dark:bg-white/30"
                 )}
               />
             </>
@@ -292,9 +301,9 @@ const EpisodeInfo = () => {
           <h2 className="font-bold text-primary2 mt-2 dark:text-white">
             {content?.title}
           </h2>
-          {content?.genre?.name && (
+          {genreNames && (
             <div className="mt-1.5 text-sm font-semibold text-primary">
-              {content.genre.name}
+              {genreNames}
             </div>
           )}
           <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">

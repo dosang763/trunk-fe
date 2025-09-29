@@ -60,8 +60,6 @@ const EpisodeItem = ({
     }
   };
 
-  console.log(paidType, "paidType");
-
   return (
     <div
       key={id}

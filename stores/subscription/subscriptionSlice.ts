@@ -23,11 +23,9 @@ const _resetSubscriptionPlans: CaseReducer<TSubscriptionState> = (state) => {
 
 const getAllSubscriptionByCurrency = createAsyncThunk(
   "subscription/getAllSubscriptionByCurrency",
-  async (currency: string, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const response = await SubscriptionService.getAllSubscriptionByCurrency(
-        currency
-      );
+      const response = await SubscriptionService.getAllSubscriptionByCurrency();
       return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {

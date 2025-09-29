@@ -28,6 +28,7 @@ export interface IContentWatchedView {
     nextEpisodeId?: number;
     contentInfo?: Partial<IContent>;
     lastUpdateTime?: string;
+    lastReadTime?: string;
   } | null;
 }
 
@@ -41,8 +42,11 @@ const initialState: TContentWatchedState = {
   contentWatchedView: {},
 };
 
-function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
-  const { contentId, episodeId, contentInfo } = item;
+function updateWatchedItem(
+  state: TContentWatchedState,
+  item: IContentWatched & { lastReadTime?: string }
+) {
+  const { contentId, episodeId, contentInfo, lastReadTime } = item;
   const existing = state.contentWatchedView?.[contentId];
 
   if (!existing) {
@@ -51,6 +55,7 @@ function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
       lastReadEpisode: item,
       contentInfo,
       lastUpdateTime: new Date().toISOString(),
+      lastReadTime: lastReadTime || new Date().toISOString(),
     };
   } else {
     if (
@@ -61,6 +66,9 @@ function updateWatchedItem(state: TContentWatchedState, item: IContentWatched) {
     }
     existing.lastReadEpisode = item;
     existing.lastUpdateTime = new Date().toISOString();
+    if (lastReadTime) {
+      existing.lastReadTime = lastReadTime;
+    }
   }
 }
 
@@ -68,7 +76,11 @@ const _setSingleContent: CaseReducer<
   TContentWatchedState,
   PayloadAction<IContentWatched>
 > = (state, action) => {
-  updateWatchedItem(state, action.payload);
+  const itemWithLastReadTime = {
+    ...action.payload,
+    lastReadTime: new Date().toISOString(),
+  };
+  updateWatchedItem(state, itemWithLastReadTime);
 };
 const _setMultiContent: CaseReducer<
   TContentWatchedState,
@@ -128,18 +140,17 @@ const contentWatchedSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getRecentlyWatched.pending, (state) => {
-        state.contentWatchedView = {};
+        // state.contentWatchedView = {};
       })
       .addCase(getRecentlyWatched.fulfilled, (state, action) => {
         const data = action.payload.userContents.map((i) => ({
           contentId: i.content.id,
           episodeId: i.episode.id,
           contentInfo: i.content,
-          // contentInfo: {
-          //   id: i.content.id,
-          //   title: i.content.title,
-          //   imagePc: i.content.imagePc,
-          // },
+          lastReadTime:
+            i.updatedAt instanceof Date
+              ? i.updatedAt.toISOString()
+              : new Date(i.updatedAt).toISOString(),
         }));
         data.forEach((item) => updateWatchedItem(state, item));
       })

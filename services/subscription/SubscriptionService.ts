@@ -9,13 +9,9 @@ import {
 import { TRequestPage } from "../type";
 
 export const SubscriptionService = {
-  getAllSubscriptionByCurrency: (
-    currency: string,
-    config?: AxiosRequestConfig
-  ) => {
+  getAllSubscriptionByCurrency: (config?: AxiosRequestConfig) => {
     return axiosInstance.get<TSubscriptionResponse>("/subscription/plans", {
       ...config,
-      params: { currency },
     });
   },
   registerSubscription: (

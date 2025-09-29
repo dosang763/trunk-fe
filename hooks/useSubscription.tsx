@@ -36,9 +36,7 @@ const useSubscription = () => {
   const getAllSubscription = useCallback(() => {
     if (languageCurrency) {
       setIsLoadingFetch(true);
-      dispatch(
-        subscriptionAsyncActions.getAllSubscriptionByCurrency(languageCurrency)
-      )
+      dispatch(subscriptionAsyncActions.getAllSubscriptionByCurrency())
         .unwrap()
         .finally(() => setIsLoadingFetch(false));
     }

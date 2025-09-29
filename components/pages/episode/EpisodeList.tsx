@@ -83,13 +83,27 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   };
 
   const isRecentlyReadEpisode = (id: number) => {
-    if (!contentWatchedViewByContentId) return false;
-    return contentWatchedViewByContentId.lastReadEpisode?.episodeId === id;
+    if (
+      !contentDetail?.recentlyContents ||
+      contentDetail.recentlyContents.length === 0
+    ) {
+      return false;
+    }
+    const firstUserContent = contentDetail.recentlyContents[0];
+    return firstUserContent?.episode?.id === id;
   };
 
   const isReadEpisode = (id: number) => {
-    if (!contentWatchedViewByContentId) return false;
-    return contentWatchedViewByContentId.idsEpisodeRead?.includes(id);
+    if (
+      !contentDetail?.recentlyContents ||
+      contentDetail.recentlyContents.length === 0
+    ) {
+      return false;
+    }
+    const readedContents = contentDetail.recentlyContents;
+    return readedContents.some(
+      (readedContent, index) => index > 0 && readedContent?.episode?.id === id
+    );
   };
 
   const getPaidType = useCallback(
@@ -101,8 +115,6 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
       if (isReadEpisode(id)) {
         return t("episode.read");
       }
-
-      // Check for Free After Log-in episodes
 
       if (
         episode &&
@@ -116,7 +128,6 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
         }
       }
 
-      // Check if episode is paid and user doesn't have active plan
       if (
         episode &&
         episode.paymentType === PAYMENT_TYPE.PAID &&

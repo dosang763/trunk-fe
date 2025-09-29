@@ -18,7 +18,6 @@ const RecentlyRead = () => {
   );
 
   const isAdultVerified = localStorage.getItem("x-safe-mode");
-  console.log(isAdultVerified, "isAdultVerified");
 
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
@@ -44,12 +43,15 @@ const RecentlyRead = () => {
       }
     })
     .sort((a, b) => {
-      const timeA = new Date(a?.lastUpdateTime || 0).getTime();
-      const timeB = new Date(b?.lastUpdateTime || 0).getTime();
+      const timeA = new Date(
+        a?.lastReadTime || a?.lastUpdateTime || 0
+      ).getTime();
+      const timeB = new Date(
+        b?.lastReadTime || b?.lastUpdateTime || 0
+      ).getTime();
       return timeB - timeA;
     })
     .map((i) => {
-      console.log(i, "totalEpisodeCount");
       return {
         ...i.contentInfo,
         imageUrl: i.contentInfo?.imagePc,

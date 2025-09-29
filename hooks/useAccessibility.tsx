@@ -139,7 +139,6 @@ const useAccessibility = () => {
   useEffect(() => {
     const savedTheme = themeLocalStorage.get();
     if (savedTheme === ThemeMode.SYSTEM) {
-      console.log("Initializing system theme on mount");
       applyTheme(ThemeMode.SYSTEM);
     }
   }, [applyTheme]);

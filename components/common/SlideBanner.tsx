@@ -240,13 +240,22 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         </div>
       ) : (
         <div className="sm:pt-[30px] flex justify-center items-center">
-          <Image
-            src={images[0].imageUrl}
-            alt={`Slide ${1}`}
-            width={800}
-            height={400}
-            className="max-w-[800px] max-h-[185px] sm:max-h-[230px] min-md:max-h-[400px] object-cover"
-          />
+          <Link
+            passHref
+            href={`/episode/${images[0].id}`}
+            className="block w-[800px] h-full"
+          >
+            <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">
+              <Image
+                src={images[0].imageUrl}
+                alt={`Slide ${1}`}
+                fill
+                priority
+                unoptimized
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </Link>
         </div>
       )}
     </>

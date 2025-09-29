@@ -57,8 +57,14 @@ export const ContentService = {
   },
   getContentGenreList: (config?: AxiosRequestConfig) => {
     return axiosInstance.get<TResContentGenreList>(
-      "/content/genre-home-list",
-      config
+      "/content/grouped-by-genre",
+      {
+        params: {
+          type: "display",
+          limit: 5,
+        },
+        ...config,
+      }
     );
   },
   getEpisodeDetail: (

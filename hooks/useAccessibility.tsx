@@ -23,7 +23,7 @@ const useAccessibility = () => {
 
   const languageName = languageDisplayList.find(
     (i) => i.code.toLowerCase().replace(/_/g, "-") === localeI18n
-  )?.label;
+  )?.name;
   const languageCurrency = languageDisplayList
     .find((i) => i.code.toLowerCase().replace(/_/g, "-") === localeI18n)
     ?.currency?.toUpperCase();
@@ -76,7 +76,7 @@ const useAccessibility = () => {
           list: languageDisplayList.map((i, index) => ({
             id: i.id,
             value: i.code.toLowerCase().replace(/_/g, "-"),
-            label: i.label,
+            label: i.name,
           })) as IFilterOption[],
           checked: localeI18n,
           onCloseHandler: () => {
@@ -114,10 +114,7 @@ const useAccessibility = () => {
   }, [setThemeMode]);
   const getLanguageSupportList = useCallback(async () => {
     return dispatch(
-      accessibilityAsyncActions.getlanguageSupportList({
-        group: SettingGroup.LANGUAGE,
-        status: STATUS.ACTIVE,
-      })
+      accessibilityAsyncActions.getlanguageSupportList()
     ).unwrap();
   }, [dispatch]);
 

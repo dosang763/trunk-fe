@@ -2,7 +2,10 @@ import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { ThemeMode } from "@/constants/enum";
 import { routing } from "@/i18n/routing";
 import { SettingService } from "@/services/setting/SettingService";
-import { IReqSetting } from "@/services/setting/SettingService.type";
+import {
+  IReqSetting,
+  TLanguageSupportData,
+} from "@/services/setting/SettingService.type";
 import {
   CaseReducer,
   createAsyncThunk,
@@ -34,7 +37,7 @@ export type TAccessibilityState = {
   isLoading?: boolean;
 
   isExpandQuickPanel: boolean;
-  languageDisplayList: Ilanguage[];
+  languageDisplayList: TLanguageSupportData[];
 };
 
 const initialState: TAccessibilityState = {
@@ -48,11 +51,21 @@ const initialState: TAccessibilityState = {
   isExpandQuickPanel: false,
   languageDisplayList: [
     {
-      id: -1,
-      code: routing.defaultLocale,
-      label: "English",
-      currency: "usd",
+      id: 1,
+      createdAt: "",
+      updatedAt: "",
+      deletedAt: null,
+      code: "en",
+      name: "English",
       locale: "en-US",
+      currency: "USD",
+      currencySymbol: "$",
+      currencyName: "US Dollar",
+      isSubscription: true,
+      isCoins: true,
+      isDefault: true,
+      status: "active",
+      order: 1,
     },
   ],
 };
@@ -132,22 +145,15 @@ const _setIsExpandQuickPanel: CaseReducer<
 };
 const _setlanguageDisplayList: CaseReducer<
   TAccessibilityState,
-  PayloadAction<Ilanguage[]>
+  PayloadAction<TLanguageSupportData[]>
 > = (state, action) => {
   state.languageDisplayList = action.payload;
 };
 const getlanguageSupportList = createAsyncThunk(
   "accessibility/getListSupportlist",
-  async (params: IReqSetting, { rejectWithValue }) => {
-    try {
-      const response = await SettingService.getSettings(params);
-      return response.data.data;
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        return rejectWithValue(err.response?.data);
-      }
-      return rejectWithValue(err);
-    }
+  async () => {
+    const response = await SettingService.getLanguages();
+    return response.data.data;
   }
 );
 
@@ -173,17 +179,11 @@ const accessibilitySlice = createSlice({
     builder
       .addCase(getlanguageSupportList.pending, () => {})
       .addCase(getlanguageSupportList.fulfilled, (state, action) => {
-        state.languageDisplayList =
-          action.payload?.map((i) => ({
-            id: i.id,
-            code: i?.key?.toLowerCase(),
-            label: i.value,
-            locale: i?.locale?.toLowerCase(),
-            currency:
-              i.metadata?.filter((i) => i.key === "currency")[0]?.value || "",
-          })) || [];
+        state.languageDisplayList = action.payload;
       })
-      .addCase(getlanguageSupportList.rejected, (state) => {});
+      .addCase(getlanguageSupportList.rejected, (state) => {
+        state.languageDisplayList = [];
+      });
   },
 });
 const { actions, reducer } = accessibilitySlice;

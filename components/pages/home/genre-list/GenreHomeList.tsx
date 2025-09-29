@@ -32,7 +32,7 @@ const GenreHomeList = () => {
         </>
       }
     >
-      {contentGenreList.map((genre) => (
+      {contentGenreList?.map((genre) => (
         <div
           key={genre.id}
           className="container max-w-7xl mx-auto px-5 mt-[60px]"

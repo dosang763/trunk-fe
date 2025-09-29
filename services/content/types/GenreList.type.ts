@@ -1,26 +1,41 @@
 import { IResponseData } from "../../type";
 
-export interface IGenreContent {
+export interface Author {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
-  deletedAt: null;
   name: string;
-  displays: Display[];
 }
 
-export interface Display {
+export interface Language {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
-  deletedAt: null;
-  type: string;
-  status: string;
-  order: number;
-  content: Content;
+  key: string;
+  value: string;
+}
 
-  countEpisode: number;
-  countUserContent: number;
+export interface Content {
+  id: number;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  author: Author;
+  isAdult: boolean;
+  viewCount: number;
+  likeCount: number;
+  episodeCount: number;
+  contentGenreOrder: number;
+  expectedReleaseDate: string;
+  haveNewEpisode: boolean;
+  isLiked: boolean;
+  language: Language;
+}
+
+export interface IGenreContent {
+  id: number;
+  name: string;
+  type: "display" | "content" | string;
+  order: number;
+  totalContentCount: number;
+  contents: Content[];
 }
 
 export interface Content {
@@ -39,6 +54,4 @@ export interface Content {
   isAdult: boolean;
 }
 
-export type TResContentGenreList = IResponseData<{
-  genres: IGenreContent[];
-}>;
+export type TResContentGenreList = IResponseData<IGenreContent[]>;

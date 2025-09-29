@@ -30,9 +30,7 @@ const GenreFilter = ({
     (async () => {
       await ContentService.getContentGenreList()
         .then((res) => {
-          setList(
-            res.data.data.genres.map((i) => ({ value: i.id, label: i.name }))
-          );
+          setList(res.data.data.map((i) => ({ value: i.id, label: i.name })));
         })
         .finally(() => setIsLoading(false));
     })();

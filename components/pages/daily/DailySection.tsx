@@ -84,7 +84,7 @@ const DailySection = () => {
           /> */}
         </div>
       </div>
-      <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-[30px]">
+      <div className="container max-w-6xl1 mx-auto  pt-2 sm:pt-[30px]">
         {/* <NoticeSection
           title={t("daily.daily-calendar")}
           description={t("daily.daily-calendar-description")}

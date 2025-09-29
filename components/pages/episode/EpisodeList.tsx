@@ -95,18 +95,10 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   const getPaidType = useCallback(
     (id: number, fallback: string = "FREE") => {
       const episode = list.find((ep) => ep.id === id);
-      if (
-        isRecentlyReadEpisode(id) &&
-        episode &&
-        episode.paymentType === PAYMENT_TYPE.FREE
-      ) {
+      if (isRecentlyReadEpisode(id)) {
         return t("episode.recently-read");
       }
-      if (
-        isReadEpisode(id) &&
-        episode &&
-        episode.paymentType === PAYMENT_TYPE.FREE
-      ) {
+      if (isReadEpisode(id)) {
         return t("episode.read");
       }
 

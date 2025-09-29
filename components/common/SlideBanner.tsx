@@ -245,7 +245,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
             alt={`Slide ${1}`}
             width={800}
             height={400}
-            className="max-w-[800px] max-h-[400px] object-cover"
+            className="max-w-[800px] max-h-[185px] sm:max-h-[230px] min-md:max-h-[400px] object-cover"
           />
         </div>
       )}

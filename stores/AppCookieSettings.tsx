@@ -62,6 +62,13 @@ const AppCookieSettings = () => {
       )}
     >
       <div className="relative bg-[#2C2C2C] border border-neutral-gray8/16 rounded-lg p-[30px]">
+        <button
+          aria-label="Close cookie banner"
+          className="absolute top-[10px] right-[10px] w-[28px] h-[28px] rounded-md bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A]"
+          onClick={() => setIsFirstVisit(false)}
+        >
+          <CloseIcon className="w-[16px] h-[16px] text-neutral-gray8/60 relative top-[2px] -right-[2px]" />
+        </button>
         <div className="font-extrabold text-tiny text-white">
           {t("modal-cookie-settings.title")}
         </div>
@@ -84,12 +91,21 @@ const AppCookieSettings = () => {
           </Link>{" "}
           {t("modal-cookie-settings.note-us")}
         </div>
-        <div className="flex flex-row items-center gap-[5px] mt-[5px]">
+        <div className="flex flex-row items-center gap-[8px] mt-[10px]">
           <AppButton
             variant="outlined"
             color="tertiary"
             size="s"
-            className="text-white border border-neutral-gray8/16! hover:text-white! w-full bg-[#2C2C2C]!  "
+            className="text-white border border-neutral-gray8/16! hover:text-white! flex-[1] bg-[#2C2C2C]!"
+            onClick={onHandleAction.bind(null, false)}
+          >
+            {t("modal-cookie-settings.reject-all")}
+          </AppButton>
+          <AppButton
+            variant="outlined"
+            color="tertiary"
+            size="s"
+            className="text-white border border-neutral-gray8/16! hover:text-white! flex-[3] bg-[#2C2C2C]!"
             onClick={onHandleAction.bind(null, true)}
           >
             {t("modal-cookie-settings.accept-all")}

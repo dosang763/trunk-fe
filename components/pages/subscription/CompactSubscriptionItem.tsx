@@ -127,7 +127,10 @@ const CompactSubcriptionItem = ({
                 </Tooltip>
               ) : (
                 <span className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
-                  {subheader}
+                  {subheader}{" "}
+                  {duration > 1
+                    ? t("modal-subscription.months")
+                    : t("modal-subscription.month")}
                 </span>
               )}
             </div>

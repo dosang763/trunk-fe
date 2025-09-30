@@ -240,6 +240,9 @@ export interface IDevice {
   lastUpdateTimestamp: string;
   os: string;
   user: IProfile;
+  city: string;
+  country: string;
+  region: string;
 }
 
 export type TResDevices = IResponseData<IDataWithPage<IDevice[]>>;

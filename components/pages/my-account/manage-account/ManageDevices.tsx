@@ -120,9 +120,11 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     platform,
     updatedAt: date,
     uuid,
+    city,
+    country,
   } = data || {};
   const isCurrent = false;
-  const locale = "Seoul, South Korea";
+  const locale = `${city}, ${country}`;
   const renderDevice = () => {
     return isCurrent ? (
       <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">

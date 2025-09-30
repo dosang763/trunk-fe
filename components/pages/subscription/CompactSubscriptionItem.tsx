@@ -9,6 +9,10 @@ import useAccessibility from "@/hooks/useAccessibility";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
 import useSubscription from "@/hooks/useSubscription";
 import { useAppSelector } from "@/stores/hook";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import Tooltip from "@/components/base/Tooltip";
+import { useState } from "react";
 
 type Props = ISubscriptionItemProps & {
   className?: string;
@@ -26,19 +30,24 @@ const CompactSubcriptionItem = ({
   isPopular,
   subheader,
   className,
+  duration,
   onHandleClickSelectPlan,
 }: Props) => {
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(768);
   const { languageCurrency } = useAccessibility();
   const { isLoading, subscriptionPlanId } = useSubscription();
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
   const isCurrent = subscriptionPlanId === id;
+  const [showTooltip, setShowTooltip] = useState(false);
+  const [showNameTooltip, setShowNameTooltip] = useState(false);
+  const [showSubheaderTooltip, setShowSubheaderTooltip] = useState(false);
 
-  const discountText = isThreeMonths
-    ? "33% OFF"
-    : period === 6
-    ? "50% OFF"
-    : "";
+  // const discountText = isThreeMonths
+  //   ? "33% OFF"
+  //   : period === 6
+  //   ? "50% OFF"
+  //   : "";
   const periodText =
     periodType === "D"
       ? `${period} ${t("subscription.day")}${
@@ -59,23 +68,48 @@ const CompactSubcriptionItem = ({
         disabled && "opacity-60 cursor-not-allowed",
         className
       )}
+      onClick={() =>
+        !disabled &&
+        onHandleClickSelectPlan &&
+        onHandleClickSelectPlan(id, currency)
+      }
     >
       {isThreeMonths && (
         <span className="absolute -top-2 left-3 z-[2] text-[12px] font-bold leading-full border border-primary2 rounded-sm bg-gradient text-[#0C0C0D] px-2 py-[2px]">
           {t("subscription.popular")}
         </span>
       )}
-
       <div className="flex items-center">
         <div className="flex-1 px-5 py-4">
-          <div className="font-semibold text-[16px] text-gray-900 dark:text-white">
-            {name || periodText}
-          </div>
+          <Tooltip message={name || periodText} visible={showNameTooltip}>
+            <div
+              className="font-semibold text-[16px] text-gray-900 dark:text-white relative"
+              style={isMobile ? getTitleTruncationStyles(1) : undefined}
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowNameTooltip(!showNameTooltip);
+              }}
+            >
+              <span className="cursor-pointer">{name || periodText}</span>
+            </div>
+          </Tooltip>
           {subheader && (
-            <div className="mt-2">
-              <span className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium">
-                {subheader} {t("modal-subscription.months")}
-              </span>
+            <div className="mt-2 relative">
+              <Tooltip message={subheader} visible={showSubheaderTooltip}>
+                <span
+                  style={isMobile ? getTitleTruncationStyles(1) : undefined}
+                  className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowSubheaderTooltip(!showSubheaderTooltip);
+                  }}
+                >
+                  {subheader}{" "}
+                  {duration > 1
+                    ? t("modal-subscription.months")
+                    : t("modal-subscription.month")}
+                </span>
+              </Tooltip>
             </div>
           )}
         </div>
@@ -88,21 +122,20 @@ const CompactSubcriptionItem = ({
           )}
         >
           <div className="text-right">
-            {discountText && (
+            {discountRate && (
               <div className="bg-red-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded mb-1 inline-block">
-                {discountText}
+                {discountRate}% OFF
               </div>
             )}
             <div className="text-red-500 font-semibold text-sm">
               {getCurrencySymbol(languageCurrency as Currency)}{" "}
-              {formatSmartNumber(monthlyPrice)}/month
+              {formatSmartNumber(monthlyPrice / duration)}/month
             </div>
           </div>
         </div>
       </div>
-
       {/* Full-row click, same behavior contract as SubscriptionItem */}
-      <button
+      {/* <button
         className="absolute inset-0 z-[1] outline-none focus:ring-0 cursor-pointer"
         onClick={() =>
           !disabled &&
@@ -111,7 +144,7 @@ const CompactSubcriptionItem = ({
         }
         disabled={disabled}
         aria-label={t("subscription.select-plan")}
-      />
+      /> */}
     </div>
   );
 };

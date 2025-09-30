@@ -92,7 +92,7 @@ const AppCookieSettings = () => {
           {t("modal-cookie-settings.note-us")}
         </div>
         <div className="flex flex-row items-center gap-[8px] mt-[10px]">
-          <AppButton
+          {/* <AppButton
             variant="outlined"
             color="tertiary"
             size="s"
@@ -100,7 +100,7 @@ const AppCookieSettings = () => {
             onClick={onHandleAction.bind(null, false)}
           >
             {t("modal-cookie-settings.reject-all")}
-          </AppButton>
+          </AppButton> */}
           <AppButton
             variant="outlined"
             color="tertiary"

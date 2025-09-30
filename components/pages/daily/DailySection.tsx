@@ -77,7 +77,7 @@ const DailySection = () => {
   return (
     <>
       <div>
-        <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-5">
+        <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-0">
           {/* <DayOfWeekFilter
             selectedDay={dataFilter.dayFilter}
             onClick={(dayFilter) => updateQuery({ dayFilter })}
@@ -101,7 +101,7 @@ const DailySection = () => {
             </div>
           }
         >
-          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[0px]">
             {list?.length
               ? list.map((e, i) => (
                   <Link href={`/episode/${e.id}`} passHref key={i} className="">

@@ -5,14 +5,9 @@ import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useAppSelector } from "@/stores/hook";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-// import { useState } from "react";
 import { IDataRecentlyItem } from "./DisplayItem";
-import useManageAccount from "../../my-account/hooks/useManageAccount";
 
 const RecentlyRead = () => {
-  // const dispatch = useAppDispatch();
-  // const [isLoading, setIsLoading] = useState(false);
-
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );

@@ -96,11 +96,23 @@ const EpisodeItem = ({
       </div>
       <div className="flex justify-between items-center w-full">
         <div className="flex flex-col lg:flex-row justify-start items-start lg:items-center px-5 lg:px-0 gap-[5px] lg:gap-0">
-          <div className="px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center text-huge leading-[26px] text-primary2 font-bold dark:text-white">
+          <div
+            className={classNames(
+              "px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center  text-primary2 font-bold dark:text-white",
+              isMobile
+                ? "text-[16px] leading-[22px]"
+                : "text-[20px] leading-[26px]"
+            )}
+          >
             {episodeNumber}
           </div>
           <div
-            className="px-0 lg:px-2.5 dark:text-white min-w-0"
+            className={classNames(
+              "px-0 lg:px-2.5 dark:text-white min-w-0",
+              isMobile
+                ? "text-[14px] leading-[20px]"
+                : "text-[20px] leading-[24px]"
+            )}
             style={isMobile ? getTitleTruncationStyles(1) : undefined}
           >
             {title}
@@ -112,7 +124,14 @@ const EpisodeItem = ({
           </div>
         </div>
         {paidType && (
-          <div className="flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white">
+          <div
+            className={classNames(
+              "flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white",
+              isMobile
+                ? "text-[14px] leading-[20px]"
+                : "text-[18px] leading-[24px]"
+            )}
+          >
             {/* {paidType === "FREE" ? (
               t("episode.free")
             ) : paidType === "PAID" ? (

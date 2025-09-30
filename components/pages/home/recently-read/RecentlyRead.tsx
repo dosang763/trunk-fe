@@ -33,7 +33,7 @@ const RecentlyRead = () => {
     })
     .filter((item) => {
       const itemIsAdult =
-        item?.lastReadEpisode?.contentInfo?.isAdult ||
+        item?.lastReadEpisode?.contentInfo?.isAdult ??
         item?.lastReadEpisode?.isAdult;
 
       if (isAdultVerified === "active") {
@@ -59,6 +59,9 @@ const RecentlyRead = () => {
         totalEpisodes: i.lastReadEpisode?.totalEpisodeCount,
       };
     });
+
+  console.log(list, "list");
+  console.log(contentWatchedView, "contentWatchedView");
 
   return (
     <>

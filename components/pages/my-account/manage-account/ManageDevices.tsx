@@ -124,7 +124,6 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     country,
   } = data || {};
   const isCurrent = false;
-  const locale = `${city}, ${country}`;
   const renderDevice = () => {
     return isCurrent ? (
       <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">
@@ -168,7 +167,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
         </div>
         <div className="flex flex-col w-full">
           <div className="text-sm leading-5 text-primary2 dark:text-white">
-            {locale}
+            {city && country && `${city}, ${country}`}
           </div>
           <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
             {ipAddress}

@@ -1,11 +1,13 @@
 "use client";
 
+import { BROADCAST_CHANNELS, PAYMENT_MESSAGE_TYPES } from "@/constants/broadcast_channels";
 import {
   IResponsePayment,
   useListentPaymentCompleted,
 } from "@/hooks/useListentPaymentCompleted";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 
 export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
@@ -19,6 +21,18 @@ export default function SubscriptionSuccessPage() {
       }, 500);
     }
   });
+
+  useEffect(() => {
+    const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
+    channel.postMessage({
+      type: PAYMENT_MESSAGE_TYPES.SUCCESS,
+      timestamp: Date.now(),
+    });
+
+    return () => {
+      channel.close();
+    };
+  }, []);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-green-50">

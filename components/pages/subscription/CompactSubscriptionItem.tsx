@@ -81,7 +81,20 @@ const CompactSubcriptionItem = ({
       )}
       <div className="flex items-center">
         <div className="flex-1 px-5 py-4">
-          <Tooltip message={name || periodText} visible={showNameTooltip}>
+          {isMobile ? (
+            <Tooltip message={name || periodText} visible={showNameTooltip}>
+              <div
+                className="font-semibold text-[16px] text-gray-900 dark:text-white relative"
+                style={isMobile ? getTitleTruncationStyles(1) : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowNameTooltip(!showNameTooltip);
+                }}
+              >
+                <span className="cursor-pointer">{name || periodText}</span>
+              </div>
+            </Tooltip>
+          ) : (
             <div
               className="font-semibold text-[16px] text-gray-900 dark:text-white relative"
               style={isMobile ? getTitleTruncationStyles(1) : undefined}
@@ -92,24 +105,31 @@ const CompactSubcriptionItem = ({
             >
               <span className="cursor-pointer">{name || periodText}</span>
             </div>
-          </Tooltip>
+          )}
+
           {subheader && (
             <div className="mt-2 relative">
-              <Tooltip message={subheader} visible={showSubheaderTooltip}>
-                <span
-                  style={isMobile ? getTitleTruncationStyles(1) : undefined}
-                  className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setShowSubheaderTooltip(!showSubheaderTooltip);
-                  }}
-                >
-                  {subheader}{" "}
-                  {duration > 1
-                    ? t("modal-subscription.months")
-                    : t("modal-subscription.month")}
+              {isMobile ? (
+                <Tooltip message={subheader} visible={showSubheaderTooltip}>
+                  <span
+                    style={isMobile ? getTitleTruncationStyles(1) : undefined}
+                    className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowSubheaderTooltip(!showSubheaderTooltip);
+                    }}
+                  >
+                    {subheader}{" "}
+                    {duration > 1
+                      ? t("modal-subscription.months")
+                      : t("modal-subscription.month")}
+                  </span>
+                </Tooltip>
+              ) : (
+                <span className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
+                  {subheader}
                 </span>
-              </Tooltip>
+              )}
             </div>
           )}
         </div>

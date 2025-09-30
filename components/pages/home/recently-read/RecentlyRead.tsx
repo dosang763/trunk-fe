@@ -60,9 +60,6 @@ const RecentlyRead = () => {
       };
     });
 
-  console.log(list, "list");
-  console.log(contentWatchedView, "contentWatchedView");
-
   return (
     <>
       {list.length > 0 && (

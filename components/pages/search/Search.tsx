@@ -113,7 +113,7 @@ const Search = () => {
                 key: (chunks) => <span className="text-red-500">{chunks}</span>,
               })}
             </div>
-            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
+            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12.5px] gap-y-[20px]">
               {listResult.map((content) => (
                 <Link href={`/episode/${content.id}`} passHref key={content.id}>
                   <ItemCard
@@ -129,6 +129,7 @@ const Search = () => {
                     isEnd={isEnd(content)}
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
+                    classNameCard="!w-[238px] !h-[338px]"
                   />
                 </Link>
               ))}

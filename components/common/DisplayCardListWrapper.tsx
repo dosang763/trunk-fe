@@ -33,7 +33,7 @@ const DisplayCardListWrapper = ({
       >
         <div>
           <div className="flex justify-start gap-[5px]">
-            <div className="text-huge text-primary2 font-bold dark:text-white">
+            <div className="text-[24px] leading-[28px] text-primary2 font-bold dark:text-white">
               {title}
             </div>
           </div>

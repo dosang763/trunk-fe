@@ -138,7 +138,7 @@ const CompactSubcriptionItem = ({
         </div>
         <div
           className={classNames(
-            "relative w-[165px] h-[90px] flex items-center justify-end pr-4 rounded-r-[12px]",
+            "relative w-[165px] h-[90px] flex items-center pr-4 rounded-r-[12px] justify-center",
             isThreeMonths
               ? "bg-[#FFE9E9] dark:bg-tertiary/18"
               : "bg-tertiary/8 dark:bg-tertiary/18"

@@ -29,24 +29,24 @@ const DailyCalendar = () => {
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
         ? dailyCalendarPreview.contents?.map((item) => ({
-            imageUrl: item.imagePc,
-            title: item.title,
-            id: item.id,
-            totalEpisode: item.episodeCount,
-            readPageEpisode: getReadTime(item.id),
-            isNew:
-              item.contentSettings.findIndex(
-                (i) => i.setting?.key === SETTING_KEY.NEW
-              ) > -1,
-            isEnd:
-              item.contentSettings.findIndex(
-                (i) => i.setting?.key === SETTING_KEY.COMPLETED
-              ) > -1,
-            isFifteen: item.isFifteen,
-            isAdult: item.isAdult,
-            isLike: item.isLiked,
-            haveNewEpisode: item.haveNewEpisode,
-          }))
+          imageUrl: item.imagePc,
+          title: item.title,
+          id: item.id,
+          totalEpisode: item.episodeCount,
+          readPageEpisode: getReadTime(item.id),
+          isNew:
+            item.contentSettings.findIndex(
+              (i) => i.setting?.key === SETTING_KEY.NEW
+            ) > -1,
+          isEnd:
+            item.contentSettings.findIndex(
+              (i) => i.setting?.key === SETTING_KEY.COMPLETED
+            ) > -1,
+          isFifteen: item.isFifteen,
+          isAdult: item.isAdult,
+          isLike: item.isLiked,
+          haveNewEpisode: item.haveNewEpisode,
+        }))
         : [],
     [dailyCalendarPreview, getReadTime]
   );

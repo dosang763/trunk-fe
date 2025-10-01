@@ -15,12 +15,12 @@ const Home = () => {
       <RecentlyRead />
       {/* <RealTimeRankings /> */}
       <DailyCalendar />
-      <NewRelease />
-      <BestCompletedSeries />
+      {/* <NewRelease /> */}
+      {/* <BestCompletedSeries /> */}
       {/* <NotifiedBanner /> */}
 
       <GenreHomeList />
-      <MoreSeries />
+      {/* <MoreSeries /> */}
       {/* <SaleNow /> */}
     </div>
   );

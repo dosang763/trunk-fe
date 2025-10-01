@@ -14,6 +14,7 @@ import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import TopBingedSeries from "./TopBingedSeries";
 import { SETTING_KEY } from "@/constants/enum";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -27,6 +28,7 @@ const Search = () => {
     totalPages: 0,
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [isMobile] = useWindowResizeMobile(1100);
 
   const reset = useCallback(() => {
     setQuery("");
@@ -97,8 +99,8 @@ const Search = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            <DisplayEmptyItems lengthItem={8} className="h-[455px]" />
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[30px]">
+            <DisplayEmptyItems lengthItem={10} className="h-[455px]" />
           </div>
         }
       >
@@ -129,7 +131,9 @@ const Search = () => {
                     isEnd={isEnd(content)}
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
-                    // classNameCard="!w-[238px] !h-[338px]"
+                    classNameCard={
+                      !isMobile ? "sm:h-[340px] sm:w-[240px]" : "sm:w-full"
+                    }
                   />
                 </Link>
               ))}

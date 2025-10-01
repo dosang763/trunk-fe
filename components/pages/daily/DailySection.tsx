@@ -120,6 +120,7 @@ const DailySection = () => {
                       isLike={e.isLiked}
                       author={e.author.name}
                       haveNewEpisode={e.haveNewEpisode}
+                      classNameCard="sm:h-[427px]"
                     />
                   </Link>
                 ))

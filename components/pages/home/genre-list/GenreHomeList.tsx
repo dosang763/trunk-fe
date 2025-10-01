@@ -64,6 +64,7 @@ const GenreHomeList = () => {
                   isLike: item.isLiked,
                   haveNewEpisode: item.haveNewEpisode,
                 }))}
+                customClassNameCard="sm:h-[427px]"
               />
             </DisplayCardListWrapper>
           </div>

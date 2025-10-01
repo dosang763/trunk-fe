@@ -6,6 +6,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { IContentContent } from "@/services/content/ContentService.type";
 import {
   contentActions,
@@ -24,6 +25,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
   const [genreFilter, setGenreFilter] = useState<number>(-1);
+  const [isMobile] = useWindowResizeMobile(1100);
 
   useLayoutEffect(() => {
     setIsLoading(true);
@@ -115,8 +117,9 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          // customClassNameCard="sm:h-[340px] sm:w-[240px]"
-          // className="h-[230px] sm:h-[455px]"
+          customClassNameCard={
+            !isMobile ? "sm:h-[338px] sm:w-[238px]" : "sm:w-full"
+          }
         />
       </Skeleton>
     </DisplayCardListWrapper>

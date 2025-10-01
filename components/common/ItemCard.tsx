@@ -132,8 +132,8 @@ const ItemCard = ({
     >
       <div
         className={classNames(
-          "w-full h-[230px] sm:h-[427px] relative rounded-[inherit] border border-black/6",
-          classNameCard
+          classNameCard,
+          "w-full h-[230px] relative rounded-[inherit] border border-black/6"
         )}
       >
         <div className="relative w-full h-full">

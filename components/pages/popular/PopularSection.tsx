@@ -97,6 +97,7 @@ const PopularSection = () => {
                   genres={e.genre}
                   isFifteen={e.isFifteen}
                   isAdult={e.isAdult}
+                  classNameCard="sm:h-[427px]"
                 />
               </Link>
             );

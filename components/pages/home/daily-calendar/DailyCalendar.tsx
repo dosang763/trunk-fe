@@ -83,7 +83,7 @@ const DailyCalendar = () => {
             </div>
           }
         >
-          <DisplayCardList data={contents} />
+          <DisplayCardList data={contents} customClassNameCard="sm:h-[427px]"/>
         </Skeleton>
       </DisplayCardListWrapper>
     </div>

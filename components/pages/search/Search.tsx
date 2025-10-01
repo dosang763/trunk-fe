@@ -129,7 +129,7 @@ const Search = () => {
                     isEnd={isEnd(content)}
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
-                    classNameCard="!w-[238px] !h-[338px]"
+                    // classNameCard="!w-[238px] !h-[338px]"
                   />
                 </Link>
               ))}

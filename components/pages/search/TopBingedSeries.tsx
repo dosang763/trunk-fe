@@ -115,7 +115,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          customClassNameCard="!h-[340px] !w-[240px]"
+          // customClassNameCard="sm:h-[340px] sm:w-[240px]"
+          // className="h-[230px] sm:h-[455px]"
         />
       </Skeleton>
     </DisplayCardListWrapper>

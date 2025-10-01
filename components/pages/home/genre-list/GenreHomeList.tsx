@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
 import useContent from "@/hooks/useContent";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { SETTING_KEY } from "@/constants/enum";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
@@ -21,6 +22,8 @@ const GenreHomeList = () => {
       setIsLoading(false)
     );
   }, [dispatch]);
+
+
 
   return (
     <Skeleton
@@ -40,16 +43,26 @@ const GenreHomeList = () => {
           <div className="container max-w-7xl mx-auto mt-[60px]">
             <DisplayCardListWrapper title={genre.name}>
               <DisplayCardList
-                data={genre.contents.map((i) => ({
-                  imageUrl: i.imagePc,
-                  title: i.title,
-                  id: i.id,
-                  totalEpisode: i.episodeCount,
-                  readPageEpisode: getReadTime(i.id),
-                  isFifteen: i.isFifteen,
-                  isAdult: i.isAdult,
-                  // isEnd: i.content.isEnd,
-                  // isNew: i.content.isNew,
+                data={genre?.contents?.map((item) => ({
+                  imageUrl: item.imagePc,
+                  title: item.title,
+                  id: item.id,
+                  totalEpisode: item.episodeCount,
+                  readPageEpisode: getReadTime(item.id),
+                  isNew:
+                    Array.isArray(item?.contentSettings) &&
+                    item.contentSettings.findIndex(
+                      (i) => i?.setting?.key === SETTING_KEY.NEW
+                    ) > -1 || false,
+                  isEnd:
+                    Array.isArray(item?.contentSettings) &&
+                    item.contentSettings.findIndex(
+                      (i) => i?.setting?.key === SETTING_KEY.COMPLETED
+                    ) > -1 || false,
+                  isFifteen: item.isFifteen,
+                  isAdult: item.isAdult,
+                  isLike: item.isLiked,
+                  haveNewEpisode: item.haveNewEpisode,
                 }))}
               />
             </DisplayCardListWrapper>

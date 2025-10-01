@@ -61,7 +61,7 @@ export const ContentService = {
       {
         params: {
           type: "display",
-          limit: 100,
+          limit: 5,
         },
         ...config,
       }

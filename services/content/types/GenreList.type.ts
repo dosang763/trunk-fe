@@ -1,4 +1,5 @@
 import { IResponseData } from "../../type";
+import { ContentSettingInfo } from "../ContentService.type";
 
 export interface Author {
   id: number;
@@ -52,6 +53,7 @@ export interface Content {
   viewCount: number;
   isFifteen: boolean;
   isAdult: boolean;
+  contentSettings?: ContentSettingInfo[];
 }
 
 export type TResContentGenreList = IResponseData<IGenreContent[]>;

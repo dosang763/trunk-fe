@@ -80,11 +80,11 @@ const CompactSubcriptionItem = ({
         </span>
       )}
       <div className="flex items-center">
-        <div className="flex-1 px-5 py-4">
+        <div className="flex-1 px-5 py-4 justify-center">
           {isMobile ? (
             <Tooltip message={name || periodText} visible={showNameTooltip}>
               <div
-                className="font-semibold text-[16px] text-gray-900 dark:text-white relative"
+                className="font-semibold text-[16px] text-gray-900 dark:text-white relative text-center"
                 style={isMobile ? getTitleTruncationStyles(1) : undefined}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -96,7 +96,7 @@ const CompactSubcriptionItem = ({
             </Tooltip>
           ) : (
             <div
-              className="font-semibold text-[16px] text-gray-900 dark:text-white relative"
+              className="font-semibold text-[16px] text-gray-900 dark:text-white relative text-center"
               style={isMobile ? getTitleTruncationStyles(1) : undefined}
               onClick={(e) => {
                 e.stopPropagation();
@@ -108,12 +108,12 @@ const CompactSubcriptionItem = ({
           )}
 
           {subheader && (
-            <div className="mt-2 relative">
+            <div className="mt-2 relative text-center">
               {isMobile ? (
                 <Tooltip message={subheader} visible={showSubheaderTooltip}>
                   <span
                     style={isMobile ? getTitleTruncationStyles(1) : undefined}
-                    className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
+                    className="inline-flex justify-center items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowSubheaderTooltip(!showSubheaderTooltip);
@@ -126,7 +126,7 @@ const CompactSubcriptionItem = ({
                   </span>
                 </Tooltip>
               ) : (
-                <span className="inline-flex items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
+                <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
                   {subheader}{" "}
                   {duration > 1
                     ? t("modal-subscription.months")

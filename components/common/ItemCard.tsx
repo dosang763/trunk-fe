@@ -1,14 +1,13 @@
 "use client";
 
+import { useTheme } from "@/hooks/useTheme";
+import Heart24Icon from "@/public/icons/heart24.svg";
+import { Genre } from "@/services/content/ContentService.type";
+import { getTitleTruncationStyles } from "@/utils/titleTruncation";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { IDataCardItem } from "./DisplayCardList";
-import { useTranslations } from "next-intl";
-import { getTitleTruncationStyles } from "@/utils/titleTruncation";
-import Heart24Icon from "@/public/icons/heart24.svg";
-import LabelUpIcon from "@/public/icons/label-up.svg";
-import LabelUpDarkIcon from "@/public/icons/label-up-dark.svg";
-import { Genre } from "@/services/content/ContentService.type";
 
 export type ItemCardProps = IDataCardItem & {
   className?: string;
@@ -42,6 +41,7 @@ const ItemCard = ({
   genres,
 }: ItemCardProps) => {
   const t = useTranslations("common");
+  const { isDarkMode } = useTheme();
 
   const renderCategory = () => {
     const renderColorTextCategory = (category: string) => {
@@ -103,7 +103,11 @@ const ItemCard = ({
       <div className="flex flex-wrap gap-1 text-[12px] md:text-[12px] font-normal md:font-medium">
         {genres.map((genre, index) => (
           <div key={genre?.id} className="flex items-center gap-1">
-            <span className="text-secondary/60 dark:text-white">
+            <span
+              style={{
+                color: isDarkMode ? genre?.darkColor : genre?.lightColor,
+              }}
+            >
               {genre?.name}
             </span>
             {index < genres.length - 1 && (
@@ -243,7 +247,7 @@ const ItemCard = ({
       <div className="mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white">
         {author}
       </div>
-      <div className="mt-[2px]">{renderCategory()}</div>
+      {/* <div className="mt-[2px]">{renderCategory()}</div> */}
       {/* Thêm render genres */}
       <div className="mt-[2px]">{renderGenres()}</div>
       <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">

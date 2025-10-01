@@ -24,6 +24,7 @@ import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import EpisodeList from "./EpisodeList";
 import { ContentGenre } from "@/services/content/types/ContentDetail.type";
+import { useTheme } from "@/hooks/useTheme";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
@@ -34,6 +35,7 @@ const EpisodeInfo = () => {
   );
   const { openModal } = useModal();
   const { loginInfo } = useAuth();
+  const { isDarkMode } = useTheme();
 
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
@@ -98,9 +100,9 @@ const EpisodeInfo = () => {
       <span key={item?.id} className="inline-flex items-center">
         <span
           style={{
-            color: isMobile
-              ? item?.genre?.darkColor || "white"
-              : item?.genre?.lightColor || "currentColor",
+            color: isDarkMode
+              ? item?.genre?.darkColor
+              : item?.genre?.lightColor,
           }}
         >
           {item?.genre?.name}

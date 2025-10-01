@@ -56,8 +56,8 @@ export interface Genre {
   name: string;
   type: string;
   order: number;
-  lightColor: null;
-  darkColor: null;
+  lightColor: string;
+  darkColor: string;
 }
 
 export interface ContentLanguage {

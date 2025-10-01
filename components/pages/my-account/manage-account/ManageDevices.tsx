@@ -8,7 +8,7 @@ import { AuthService } from "@/stores/auth/AuthService";
 import { IDevice } from "@/stores/auth/AuthService.type";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { formatDate } from "@/utils/formatDate";
+import { formatDate, formatDateByTimestamp } from "@/utils/formatDate";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
@@ -118,7 +118,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     os,
     ipAddress,
     platform,
-    updatedAt: date,
+    lastUpdateTimestamp: date,
     uuid,
     city,
     country,
@@ -174,7 +174,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
           </div>
         </div>
         <div className="text-sm leading-5 text-primary2 w-full dark:text-white">
-          {formatDate(date, "MMM D, YYYY h:mm A")}
+          {formatDateByTimestamp(Number(date) / 1000, "MMM D, YYYY h:mm A")}
         </div>
         {renderDevice()}
       </div>

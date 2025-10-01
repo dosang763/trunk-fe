@@ -82,26 +82,43 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
 
   const isRecentlyReadEpisode = (id: number) => {
     if (
-      !contentDetail?.recentlyContents ||
-      contentDetail.recentlyContents.length === 0
+      contentDetail?.recentlyContents &&
+      contentDetail.recentlyContents.length > 0
     ) {
-      return false;
+      const firstUserContent = contentDetail.recentlyContents[0];
+      return firstUserContent?.episode?.id === id;
     }
-    const firstUserContent = contentDetail.recentlyContents[0];
-    return firstUserContent?.episode?.id === id;
+
+    // Fallback to contentWatchedView if recentlyContents is null
+    if (contentWatchedViewByContentId?.lastReadEpisode) {
+      return contentWatchedViewByContentId.lastReadEpisode.episodeId === id;
+    }
+
+    return false;
   };
 
   const isReadEpisode = (id: number) => {
     if (
-      !contentDetail?.recentlyContents ||
-      contentDetail.recentlyContents.length === 0
+      contentDetail?.recentlyContents &&
+      contentDetail.recentlyContents.length > 0
     ) {
-      return false;
+      const readedContents = contentDetail.recentlyContents;
+      return readedContents.some(
+        (readedContent, index) => index > 0 && readedContent?.episode?.id === id
+      );
     }
-    const readedContents = contentDetail.recentlyContents;
-    return readedContents.some(
-      (readedContent, index) => index > 0 && readedContent?.episode?.id === id
-    );
+
+    // Fallback to contentWatchedView if recentlyContents is null
+    if (contentWatchedViewByContentId?.idsEpisodeRead) {
+      const isInReadList =
+        contentWatchedViewByContentId.idsEpisodeRead.includes(id);
+      const isLastRead =
+        contentWatchedViewByContentId.lastReadEpisode?.episodeId === id;
+      // Only return true if it's in the read list but NOT the last read episode
+      return isInReadList && !isLastRead;
+    }
+
+    return false;
   };
 
   const getPaidType = useCallback(

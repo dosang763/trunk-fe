@@ -4,7 +4,7 @@ export interface IResponsePayment {
   userId: number;
 }
 
-export const useListentPaymentCompleted = (
+export const useListenPaymentCompleted = (
   onMergedReceived: (data: IResponsePayment) => void
 ) => {
   const socket = useContext(SocketContext);

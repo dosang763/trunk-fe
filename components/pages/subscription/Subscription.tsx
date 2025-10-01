@@ -13,8 +13,8 @@ import AppLoading from "@/components/common/AppLoading";
 import useAuth from "@/hooks/useAuth";
 import {
   IResponsePayment,
-  useListentPaymentCompleted,
-} from "@/hooks/useListentPaymentCompleted";
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
@@ -28,6 +28,7 @@ import {
   BROADCAST_CHANNELS,
   PAYMENT_MESSAGE_TYPES,
 } from "@/constants/broadcast_channels";
+import useManageAccount from "../my-account/hooks/useManageAccount";
 
 const Subscription = () => {
   const {
@@ -36,6 +37,7 @@ const Subscription = () => {
     registerSubscription,
     setIsLoading,
   } = useSubscription();
+  const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
@@ -83,8 +85,8 @@ const Subscription = () => {
     }
   };
 
-  useListentPaymentCompleted((data: IResponsePayment) => {
-    if (data) {
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
       setIsPaying(false);
       dispatch(authAsyncActions.getProfile());
       dispatch(modalSliceActions.shiftFromQueue());

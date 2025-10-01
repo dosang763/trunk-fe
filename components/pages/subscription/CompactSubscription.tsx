@@ -2,10 +2,6 @@
 
 import { toastError, toastSuccess } from "@/components/base/Toast";
 import useAuth from "@/hooks/useAuth";
-import {
-  IResponsePayment,
-  useListentPaymentCompleted,
-} from "@/hooks/useListentPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
@@ -18,6 +14,8 @@ import {
 } from "@/constants/broadcast_channels";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
+import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
+import useManageAccount from "../my-account/hooks/useManageAccount";
 
 const CompactSubscription = () => {
   const {
@@ -26,6 +24,7 @@ const CompactSubscription = () => {
     registerSubscription,
     setIsLoading,
   } = useSubscription();
+  const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
@@ -79,8 +78,8 @@ const CompactSubscription = () => {
     }
   };
 
-  useListentPaymentCompleted((data: IResponsePayment) => {
-    if (data) {
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
       setIsPaying(false);
       dispatch(authAsyncActions.getProfile());
       dispatch(modalSliceActions.shiftFromQueue());

@@ -3,18 +3,20 @@
 import { BROADCAST_CHANNELS, PAYMENT_MESSAGE_TYPES } from "@/constants/broadcast_channels";
 import {
   IResponsePayment,
-  useListentPaymentCompleted,
-} from "@/hooks/useListentPaymentCompleted";
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
+import useManageAccount from "../../my-account/hooks/useManageAccount";
 
 export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
+  const { profile } = useManageAccount();
   const t = useTranslations("common");
 
-  useListentPaymentCompleted((data: IResponsePayment) => {
-    if (data) {
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
       shift();
       setTimeout(() => {
         window.close();

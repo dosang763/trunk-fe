@@ -20,6 +20,8 @@ export type ItemCardProps = IDataCardItem & {
   ageRating?: string;
   classNameCard?: string;
   genres?: Genre[];
+  cssTitle?: string;
+  cssReadPageEpisode?: string;
 };
 const ItemCard = ({
   imageUrl,
@@ -39,6 +41,8 @@ const ItemCard = ({
   haveNewEpisode,
   classNameCard,
   genres,
+  cssTitle,
+  cssReadPageEpisode,
 }: ItemCardProps) => {
   const t = useTranslations("common");
   const { isDarkMode } = useTheme();
@@ -100,7 +104,7 @@ const ItemCard = ({
     }
 
     return (
-      <div className="flex flex-wrap gap-1 text-[12px] md:text-[12px] font-normal md:font-medium">
+      <div className="flex flex-wrap gap-1 text-[12px] md:text-[16px] font-normal md:font-medium">
         {genres.map((genre, index) => (
           <div key={genre?.id} className="flex items-center gap-1">
             <span
@@ -229,7 +233,10 @@ const ItemCard = ({
       </div>
       <div className="mt-3">
         <div
-          className="text-sm md:text-huge text-primary2 font-bold dark:text-white flex items-center"
+          className={classNames(
+            "text-sm md:text-huge text-primary2 font-bold dark:text-white flex items-center",
+            cssTitle
+          )}
           style={getTitleTruncationStyles()}
         >
           {haveNewEpisode === true && (
@@ -250,7 +257,12 @@ const ItemCard = ({
       {/* <div className="mt-[2px]">{renderCategory()}</div> */}
       {/* Thêm render genres */}
       <div className="mt-[2px]">{renderGenres()}</div>
-      <div className="mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] md:text-base bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]">
+      <div
+        className={classNames(
+          "mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] font-medium  bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]",
+          cssReadPageEpisode
+        )}
+      >
         {readPageEpisode === 0 ? (
           totalEpisode
         ) : (
@@ -258,7 +270,7 @@ const ItemCard = ({
             <span className="text-primary2 dark:text-white">
               {readPageEpisode}
             </span>
-            <span className="text-secondary/60 dark:text-neutral-gray8/60 text-[14px]">
+            <span className="text-secondary/60 dark:text-neutral-gray8/60">
               / {totalEpisode}
             </span>
           </div>

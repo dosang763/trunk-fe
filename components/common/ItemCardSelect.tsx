@@ -4,6 +4,7 @@ import classNames from "classnames";
 import ItemCard, { ItemCardProps } from "./ItemCard";
 import AppCheckbox from "../base/AppCheckbox";
 import { Link } from "@/i18n/routing";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 type ItemCardSelectProps = ItemCardProps & {
   isEdit?: boolean;
@@ -17,6 +18,7 @@ const ItemCardSelect = ({
   onChange,
   ...rest
 }: ItemCardSelectProps) => {
+  const [isMobile] = useWindowResizeMobile(768);
   return (
     <div className="relative">
       {isEdit && (
@@ -39,6 +41,11 @@ const ItemCardSelect = ({
             },
             rest.className
           )}
+          cssTitle="!text-[14px]"
+          cssReadPageEpisode={
+            isMobile ? "!text-[12px] !mt-[5px]" : "!text-[14px] !mt-[8px]"
+          }
+          classNameCard="w-full h-[230px] sm:h-[338px] border-none"
         />
       </Link>
     </div>

@@ -121,7 +121,7 @@ const MyLibrary = () => {
         {contentRecentlyReads?.length === 0 ? (
           <LibraryEmpty className="mt-[30px]" />
         ) : (
-          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12px] gap-y-[50px] mt-[30px]">
             {contentRecentlyReads.map((e) => (
               <ItemCardSelect
                 key={e.content.id}

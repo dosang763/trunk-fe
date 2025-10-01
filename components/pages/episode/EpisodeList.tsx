@@ -1,9 +1,7 @@
 "use client";
 
 import SortVerticalIcon from "@/public/icons/sort-vertical18.svg";
-
 import { useAppSelector } from "@/stores/hook";
-import BossterPassSection from "./BossterPass";
 import EpisodeItem from "./EpisodeItem";
 import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { PAYMENT_TYPE } from "@/constants/enum";
@@ -181,7 +179,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
       >
         {list.map((episode, index) => (
           <React.Fragment key={episode.id}>
-            {indexFirstEpisodeHasPaid === index && <BossterPassSection />}
+            {/* {indexFirstEpisodeHasPaid === index && <BossterPassSection />} */}
             <div data-episode-item>
               <EpisodeItem
                 id={episode.id}

@@ -126,7 +126,7 @@ const EpisodeItem = ({
         {paidType && (
           <div
             className={classNames(
-              "flex items-center px-3.5 lg:px-[55px] text-end text-secondary/60 dark:text-white",
+              "flex items-center lg:px-[55px] text-end text-secondary/60 dark:text-white",
               isMobile
                 ? "text-[14px] leading-[20px]"
                 : "text-[18px] leading-[24px]"
@@ -141,26 +141,36 @@ const EpisodeItem = ({
             ) : (
               paidType
             )} */}
-            {paidType === "Free" && t("episode.free")}
+            {paidType === "Free" && <span className="px-3.5">{t("episode.free")}</span>}
             {paidType === "Paid" ||
               (paidType === "VIP Only" && (
-                <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] min-w-[102px] text-primary">
+                <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] text-primary">
                   <IconSmile />
-                  <span className="text-center">{t("episode.vip")}</span>
+                  {isMobile ? (
+                    <span className="text-center">VIP</span>
+                  ) : (
+                    <span className="text-center">{t("episode.vip")}</span>
+                  )}
                 </div>
               ))}
             {paidType === "Free After Log-in" && (
               <span
                 className={classNames(
                   "text-right",
-                  isMobile ? "inline-block w-[102px] leading-tight" : undefined
+                  isMobile ? "inline-block w-[70px] leading-tight !text-center" : undefined
                 )}
               >
                 {t("episode.free-after-log-in")}
               </span>
             )}
-            {paidType === "Recently Read" && t("episode.recently-read")}
-            {paidType === "Read" && t("episode.read")}
+            {paidType === "Recently Read" && (
+              <span className="w-[62px] sm:w-auto text-center">
+                {t("episode.recently-read")}
+              </span>
+            )}
+            {paidType === "Read" && (
+              <span className="px-3.5">{t("episode.read")}</span>
+            )}
           </div>
         )}
       </div>

@@ -182,7 +182,7 @@ const CompactSubscription = () => {
 
       <div className="px-6 pb-2 pt-3 text-center pr-8">
         <button
-          className="text-primary2 dark:text-white  underline text-sm"
+          className="text-primary2 dark:text-white  underline text-sm font-medium"
           onClick={handleOpenSubscriptionModal}
         >
           {t("modal-subscription.modal-explore-subscription")}

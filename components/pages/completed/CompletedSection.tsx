@@ -36,7 +36,7 @@ const CompletedSection = () => {
   // }, [dispatch, genreFilter]);
 
   return (
-    <div className="container max-w-6xl1 mx-auto px-5 pt-2 sm:pt-[30px]">
+    <div className="container max-w-6xl1 mx-auto px-5 sm:pt-[30px]">
       <NoticeSection
         title={t("recents.recents-title")}
         description={t("recents.recents-description")}

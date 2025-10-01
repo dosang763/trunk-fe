@@ -74,7 +74,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       ) > -1
     );
   };
-  
+
   const content = useMemo(() => {
     // Tìm content có key là "popular" thay vì lấy item đầu tiên
     const popularContent = contentClassification?.find(
@@ -115,7 +115,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          // className="h-[230px] sm:h-[455px]"
+          customClassNameCard="!h-[340px] !w-[240px]"
         />
       </Skeleton>
     </DisplayCardListWrapper>

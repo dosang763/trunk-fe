@@ -21,6 +21,7 @@ export interface IDataCardItem {
   isAdult?: boolean;
   isLike?: boolean;
   haveNewEpisode?: boolean;
+  customClassNameCard?: string;
 }
 
 interface IDisplayCardListProps {
@@ -29,6 +30,7 @@ interface IDisplayCardListProps {
   itemLength?: number;
   withTopRank?: boolean;
   className?: string;
+  customClassNameCard?: string;
 }
 
 const DisplayCardList = ({
@@ -36,6 +38,7 @@ const DisplayCardList = ({
   itemLength = 4,
   withTopRank,
   className,
+  customClassNameCard,
 }: IDisplayCardListProps) => {
   const list = data && data.length ? data.slice(0, itemLength) : [];
   const iterationsLength =
@@ -52,7 +55,7 @@ const DisplayCardList = ({
             <ItemCard
               {...item}
               topRank={withTopRank ? index + 1 : undefined}
-              classNameCard="!h-[340px] !w-[240px]"
+              classNameCard={customClassNameCard}
             />
           </Link>
         );

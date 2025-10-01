@@ -201,9 +201,8 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
               <EpisodeItem
                 id={episode.id}
                 imageUrl={episode.thumbnail}
-                episodeNumber={`${
-                  episode.episodeNumber ?? episode.episodeString
-                }`}
+                episodeNumber={`${!episode?.enableEpisodeString ? Number(episode?.episodeNumber) : episode?.episodeString
+                  }`}
                 title={episode.title}
                 paidType={getPaidType(
                   episode.id,

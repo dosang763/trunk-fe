@@ -309,6 +309,7 @@ export interface EpisodeInfo {
   paymentUnit: string;
   paymentAmount: null;
   bgColor: string;
+  enableEpisodeString?: boolean;
 }
 
 export interface GenreInfo {

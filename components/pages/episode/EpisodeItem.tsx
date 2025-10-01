@@ -111,7 +111,7 @@ const EpisodeItem = ({
               "px-0 lg:px-2.5 dark:text-white min-w-0",
               isMobile
                 ? "text-[14px] leading-[20px]"
-                : "text-[20px] leading-[24px]"
+                : "text-[20px] leading-[24px] w-[385px]"
             )}
             style={isMobile ? getTitleTruncationStyles(1) : undefined}
           >
@@ -126,7 +126,7 @@ const EpisodeItem = ({
         {paidType && (
           <div
             className={classNames(
-              "flex items-center lg:px-[55px] text-end text-secondary/60 dark:text-white",
+              "flex items-center lg:px-[24px] text-end text-secondary/60 dark:text-white",
               isMobile
                 ? "text-[14px] leading-[20px]"
                 : "text-[18px] leading-[24px]"
@@ -141,10 +141,17 @@ const EpisodeItem = ({
             ) : (
               paidType
             )} */}
-            {paidType === "Free" && <span className="px-3.5">{t("episode.free")}</span>}
+            {paidType === "Free" && (
+              <span className="px-3.5">{t("episode.free")}</span>
+            )}
             {paidType === "Paid" ||
               (paidType === "VIP Only" && (
-                <div className="bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] text-primary">
+                <div
+                  className={classNames(
+                    "bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] text-primary items-center",
+                    !isMobile ? "min-w-[102px]" : undefined
+                  )}
+                >
                   <IconSmile />
                   {isMobile ? (
                     <span className="text-center">VIP</span>
@@ -157,7 +164,9 @@ const EpisodeItem = ({
               <span
                 className={classNames(
                   "text-right",
-                  isMobile ? "inline-block w-[70px] leading-tight !text-center" : undefined
+                  isMobile
+                    ? "inline-block w-[70px] leading-tight !text-center"
+                    : undefined
                 )}
               >
                 {t("episode.free-after-log-in")}

@@ -31,12 +31,50 @@ export interface DataContent {
   isFinish: boolean;
   language: Language;
   totalEpisodeCount: number;
+  contentGenres: ContentGenre[];
+  exclusiveness: string;
+  isFifteen: boolean;
+  mainBanner: string;
+  contentLanguages: ContentLanguage[];
+}
+export interface ContentGenre {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  contentId: number;
+  genreId: number;
+  genre: Genre | null;
+  order: number;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  type: string;
+  order: number;
+  lightColor: null;
+  darkColor: null;
+}
+
+export interface ContentLanguage {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  contentId: number;
+  languageId: number;
+  language: Language | null;
+  order: number;
 }
 
 export interface Author {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   deletedAt: null;
   createdAtTimestamp: string;
   updatedAtTimestamp: string;
@@ -48,8 +86,8 @@ export interface Author {
 
 export interface ContentSetting {
   id: number;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   deletedAt: null;
   createdAtTimestamp: null;
   updatedAtTimestamp: null;
@@ -91,14 +129,6 @@ export interface Episode {
   bgColor: string;
 }
 
-export interface Genre {
-  id: number;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: null;
-  name: string;
-}
-
 export interface UserContent {
   id: number;
   createdAt: string;
@@ -119,17 +149,6 @@ export interface UserContent {
 export interface LikeInfo {
   isLiked: boolean;
   likeCount: number;
-}
-
-export interface Author {
-  id: number;
-  createdAt: Date;
-  updatedAt: Date;
-  deletedAt: null;
-  name: string;
-  email: null;
-  bankNumber: null;
-  memo: null;
 }
 
 export interface ContentSetting {

@@ -92,7 +92,6 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   }, [contentDetail, dispatch, id, idContent]);
 
   console.log(contentDetail, "contentDetail");
-  console.log(contentDetail?.content.episodes.length, "totalEpisodeCount");
 
   useEffect(() => {
     if (

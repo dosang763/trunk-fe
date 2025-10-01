@@ -23,6 +23,7 @@ import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import EpisodeList from "./EpisodeList";
+import { ContentGenre } from "@/services/content/types/ContentDetail.type";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
@@ -62,15 +63,57 @@ const EpisodeInfo = () => {
         .join(", "),
     [content?.contentSettings]
   );
-  const genreNames = useMemo(
-    () =>
-      (
-        ((content as any)?.contentGenres
-          ?.map((g: any) => g?.genre?.name)
-          .filter(Boolean) ?? []) as string[]
-      ).join(", ") || content?.genre?.name || "",
-    [(content as any)?.contentGenres]
-  );
+
+  // const renderGenres = () => {
+  //   if (!content?.contentGenres || content?.contentGenres.length === 0) {
+  //     return null;
+  //   }
+
+  //   return (
+  //     <div className="flex flex-wrap gap-1 text-[12px] md:text-[12px] font-normal md:font-medium">
+  //       {content?.contentGenres.map((genre, index) => (
+  //         <div key={genre?.id} className="flex items-center gap-1">
+  //           <span className="text-secondary/60 dark:text-white">
+  //             {genre?.genre?.name}
+  //           </span>
+  //           {index < content?.contentGenres.length - 1 && (
+  //             <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full dark:bg-neutral-gray8/60" />
+  //           )}
+  //         </div>
+  //       ))}
+  //     </div>
+  //   );
+  // };
+
+  const renderGenres = () => {
+    if (!content?.contentGenres || content?.contentGenres.length === 0) {
+      return content?.genre?.name || null;
+    }
+
+    const validGenres = content?.contentGenres.filter(
+      (item: ContentGenre) => item?.genre?.name
+    );
+
+    return validGenres.map((item: ContentGenre, index: number) => (
+      <span key={item?.id} className="inline-flex items-center">
+        <span
+          style={{
+            color: isMobile
+              ? item?.genre?.darkColor || "white"
+              : item?.genre?.lightColor || "currentColor",
+          }}
+        >
+          {item?.genre?.name}
+        </span>
+        {index < validGenres.length - 1 && (
+          <span className="mx-1.5 text-secondary/60 dark:text-neutral-gray8/60">
+            •
+          </span>
+        )}
+      </span>
+    ));
+  };
+
   const contentWatchedLastByContentId = contentDetail?.content.id
     ? contentWatchedView[contentDetail?.content.id]?.lastReadEpisode
     : null;
@@ -239,7 +282,7 @@ const EpisodeInfo = () => {
   return (
     <div
       className={classNames("shrink-0 w-full lg:w-[375px]", {
-        "bg-white dark:bg-[#0C0C0D] pb-[20px]": isMobile,
+        "bg-[#0C0C0D] pb-[20px]": isMobile,
       })}
     >
       <div
@@ -268,7 +311,7 @@ const EpisodeInfo = () => {
         <div
           className={classNames(
             {
-              "bg-episode-detail-top-white dark:bg-episode-detail-top-black w-full h-[130px] absolute top-[250px] left-0 z-0":
+              "bg-episode-detail-top-black w-full h-[197px] absolute top-[200px] left-0 z-0":
                 isMobile,
             },
             {
@@ -278,42 +321,75 @@ const EpisodeInfo = () => {
         ></div>
         <div
           className={classNames("py-5 px-5 w-full  lg:bg-none lg:static", {
-            "mt-[-150px] relative z-1": isMobile,
+            "mt-[-150px] relative z-1 pb-0": isMobile,
           })}
         >
           {classification && (
             <>
-              <div className="inline text-sm font-bold text-primary2 dark:text-white">
+              <div
+                className={classNames("inline text-sm font-bold  ", {
+                  "text-white": isMobile,
+                  "text-primary2 dark:text-white": !isMobile,
+                })}
+              >
                 {classification}
               </div>
               <div
                 className={classNames(
-              "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-black/20 dark:bg-white/30"
+                  "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-black/20 dark:bg-white/30"
                 )}
               />
             </>
           )}
           {days && (
-            <div className="inline text-sm font-bold text-primary2 dark:text-white">
+            <div
+              className={classNames("inline text-sm font-bold  ", {
+                "text-white": isMobile,
+                "text-primary2 dark:text-white": !isMobile,
+              })}
+            >
               {t("episode.every")} {days}
             </div>
           )}
-          <h2 className="font-bold text-primary2 mt-2 dark:text-white">
+          <h2
+            className={classNames("font-bold  mt-2 ", {
+              "text-white": isMobile,
+              "text-primary2 dark:text-white": !isMobile,
+            })}
+          >
             {content?.title}
           </h2>
-          {genreNames && (
-            <div className="mt-1.5 text-sm font-semibold text-primary">
-              {genreNames}
+          {content?.contentGenres && content?.contentGenres.length > 0 && (
+            <div
+              className={classNames("mt-1.5 text-sm font-semibold  ", {
+                "text-white": isMobile,
+                "text-primary dark:text-white": !isMobile,
+              })}
+            >
+              {renderGenres()}
             </div>
           )}
-          <div className="mt-1.5 font-medium text-tiny leading-[130%] text-secondary/60 dark:text-neutral-gray8/60">
+          <div
+            className={classNames(
+              "mt-1.5 font-medium text-tiny leading-[130%] ",
+              {
+                "text-neutral-gray8/60": isMobile,
+                "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
+              }
+            )}
+          >
             {content?.author.name}
           </div>
-          <div className="mt-4 text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60 pb-[10px]">
+          <div
+            className={classNames("mt-4 text-sm leading-5  pb-[10px]", {
+              "text-neutral-gray8/60": isMobile,
+              "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
+            })}
+          >
             {content?.description}
           </div>
           <div className="px-5 lg:px-0">
-            <div className="flex items-center gap-3 mt-4">
+            <div className="flex items-center gap-3 ">
               <button
                 type="button"
                 aria-label="Like"

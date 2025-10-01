@@ -134,6 +134,8 @@ const Search = () => {
                     classNameCard={
                       !isMobile ? "sm:h-[340px] sm:w-[240px]" : "sm:w-full"
                     }
+                    cssTitle={"!text-[14px] !leading-[18.2px]"}
+                    cssAuthor={"!text-[12px] !leading-[15.6px]"}
                   />
                 </Link>
               ))}

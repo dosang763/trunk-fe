@@ -22,6 +22,7 @@ export type ItemCardProps = IDataCardItem & {
   genres?: Genre[];
   cssTitle?: string;
   cssReadPageEpisode?: string;
+  cssAuthor?: string;
 };
 const ItemCard = ({
   imageUrl,
@@ -43,6 +44,7 @@ const ItemCard = ({
   genres,
   cssTitle,
   cssReadPageEpisode,
+  cssAuthor,
 }: ItemCardProps) => {
   const t = useTranslations("common");
   const { isDarkMode } = useTheme();
@@ -251,7 +253,12 @@ const ItemCard = ({
           {description}
         </div>
       </div>
-      <div className="mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white">
+      <div
+        className={classNames(
+          "mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white",
+          cssAuthor
+        )}
+      >
         {author}
       </div>
       {/* <div className="mt-[2px]">{renderCategory()}</div> */}

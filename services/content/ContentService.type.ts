@@ -152,6 +152,7 @@ export interface IContentBanner {
   expectedReleaseDate: string;
   status: string;
   viewCount: number;
+  mainBanner: string;
 }
 
 export type TResContentBanner = IResponseData<{

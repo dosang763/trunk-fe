@@ -68,6 +68,9 @@ const EpisodeItem = ({
         {
           "bg-tertiary/8 dark:bg-tertiary/24": isRead,
         },
+        {
+          "py-[10px]": isMobile,
+        },
         className
       )}
       onClick={handleClick}
@@ -75,9 +78,7 @@ const EpisodeItem = ({
       <div
         className={classNames(
           "w-full relative rounded-base overflow-hidden",
-          isMobile
-            ? "max-w-[90px] h-[54px] mt-[10px]"
-            : "max-w-[160px] h-[125px] mt-0"
+          isMobile ? "max-w-[90px] h-[54px]" : "max-w-[160px] h-[125px] mt-0"
         )}
       >
         <Image

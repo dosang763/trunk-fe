@@ -167,7 +167,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
         </div>
         <div className="flex flex-col w-full">
           <div className="text-sm leading-5 text-primary2 dark:text-white">
-            {city && country && `${city}, ${country}`}
+            {`${city ? `${city}, ` : ""}${country ? country : ""}`}
           </div>
           <div className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
             {ipAddress}

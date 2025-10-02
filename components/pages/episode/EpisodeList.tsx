@@ -190,9 +190,12 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
 
       <div
         ref={episodeListRef}
-        className={classNames("flex flex-col", {
-          "flex-col-reverse": direction === "DESC",
-        })}
+        className={classNames(
+          "flex flex-col  border-secondary/14 dark:border-neutral-gray8/16 last:border-b",
+          {
+            "flex-col-reverse": direction === "DESC",
+          }
+        )}
       >
         {list.map((episode, index) => (
           <React.Fragment key={episode.id}>
@@ -201,8 +204,11 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
               <EpisodeItem
                 id={episode.id}
                 imageUrl={episode.thumbnail}
-                episodeNumber={`${!episode?.enableEpisodeString ? Number(episode?.episodeNumber) : episode?.episodeString
-                  }`}
+                episodeNumber={`${
+                  !episode?.enableEpisodeString
+                    ? Number(episode?.episodeNumber)
+                    : episode?.episodeString
+                }`}
                 title={episode.title}
                 paidType={getPaidType(
                   episode.id,
@@ -214,10 +220,6 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
                 isRead={
                   isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
                 }
-                className={classNames({
-                  "last:border-b": direction !== "DESC",
-                  "first:border-b": direction === "DESC",
-                })}
                 onClick={() => goViewEpisode(episode)}
               />
             </div>

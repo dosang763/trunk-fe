@@ -8,7 +8,7 @@ import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface SlideBannerProps {
-  images: { imageUrl: string; id: number }[];
+  images: { mainBanner: string; id: number }[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
   const sliderRef = useRef<Slider>(null);
@@ -109,7 +109,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 >
                   <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
                     <Image
-                      src={image.imageUrl}
+                      src={image.mainBanner}
                       alt={`Slide ${index + 1}`}
                       fill
                       priority
@@ -247,7 +247,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           >
             <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">
               <Image
-                src={images[0].imageUrl}
+                src={images[0].mainBanner}
                 alt={`Slide ${1}`}
                 fill
                 priority

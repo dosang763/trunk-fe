@@ -399,7 +399,7 @@ const EpisodeInfo = () => {
                 className={classNames(
                   "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
                   {
-                    "dark:bg-[#0C0C0D]": isMobile,
+                    "!bg-[#0C0C0D] !border-[#ebebf529]": isMobile,
                     "dark:bg-primary2": !isMobile,
                   }
                 )}

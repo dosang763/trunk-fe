@@ -363,7 +363,7 @@ const EpisodeInfo = () => {
           </h2>
           {content?.contentGenres && content?.contentGenres.length > 0 && (
             <div
-              className={classNames("mt-1.5 text-base font-semibold  ", {
+              className={classNames("mt-1.5 text-sm font-semibold  ", {
                 "text-white": isMobile,
                 "text-primary dark:text-white": !isMobile,
               })}

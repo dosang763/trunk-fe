@@ -243,7 +243,7 @@ a {
 }
 
 @utility bg-episode-detail-top-black {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 45.23%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 37.86%);
 }
 
 @utility title-truncate-2 {

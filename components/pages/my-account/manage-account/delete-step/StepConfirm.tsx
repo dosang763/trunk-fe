@@ -11,6 +11,7 @@ import useManageAccount from "../../hooks/useManageAccount";
 import { AuthService } from "@/stores/auth/AuthService";
 import { toastError } from "@/components/base/Toast";
 import { useTranslations } from "next-intl";
+import { AxiosError } from "axios";
 
 interface StepConfirmProps {
   password: string;
@@ -40,8 +41,13 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
                 dispatch(authActions.logout());
                 router.push("/");
               })
-              .catch(() => {
-                toastError("Password is incorrect");
+              .catch((e: AxiosError) => {
+                console.log(e);
+                if (e.response?.data) {
+                  toastError((e.response.data as any).message);
+                } else {
+                  toastError(e.message);
+                }
               });
           },
         },
@@ -51,14 +57,14 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
   return (
     <div className="flex flex-col items-start gap-2.5 flex-1">
       <div className="flex flex-col gap-2.5">
-        <div className="text-base leading-[22px] text-primary2 font-bold">
+        <div className="text-base leading-[22px] text-primary2 font-bold dark:text-white">
           {t("manage-account.are-you-sure")}
         </div>
-        <div className="text-base font-medium text-primary2">
+        <div className="text-base font-medium text-primary2 dark:text-white">
           {t("manage-account.delete-account-note-1")}
         </div>
       </div>
-      <div className="mt-5 text-secondary/60">
+      <div className="mt-5 text-secondary/60 dark:text-neutral-gray8/60">
         <ul className="list-disc list-inside">
           <li className="flex items-start gap-2 text-base">
             <span className="text-secondary/60 text-[24px]">•</span>
@@ -84,7 +90,7 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
       <div className="flex flex-col md:flex-row gap-2.5 items-start w-full mt-5">
         <AppButton
           variant="contained"
-          className="max-w-[300px] w-full"
+          className="max-w-[300px] w-full h-[52px]"
           onClick={setIsDeleteAccount.bind(null, false)}
         >
           {t("manage-account.keep-account")}
@@ -92,9 +98,9 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
         <div className="max-w-[300px] w-full">
           <AppButton
             disabled={!checked}
-            variant="contained"
+            variant="custom"
             color="secondary"
-            className="max-w-[300px] w-full"
+            className="max-w-[300px] w-full h-[52px]"
             onClick={onHandleDelete}
           >
             {t("manage-account.button-delete-account")}

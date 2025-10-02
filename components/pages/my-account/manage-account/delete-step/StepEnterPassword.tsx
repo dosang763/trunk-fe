@@ -34,19 +34,21 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row items-start gap-2.5 flex-1">
-      <div className="text-base font-medium w-[200px]">
+    <div className="flex flex-col md:flex-row gap-2.5 flex-1">
+      <div className="text-base font-medium w-[200px] dark:text-white text-primary2 h-[48px] flex items-center">
         {t("manage-account.current-password")}
       </div>
       <div className="max-w-[400px] w-full">
         <AppInput
           classNameRoot="w-full"
+          classNameInput="h-[48px]"
           variant="outlined"
           placeholder={t("manage-account.current-password")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading}
+          bgColor="bg-white dark:bg-primary2"
         />
         <AppButtonLoading
           className="w-full mt-2.5"

@@ -24,7 +24,7 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("manage-account.goodbye-modal.title")}
           </h2>
-          <div className="text-base font-medium text-secondary/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
+          <div className="text-base font-medium text-secondary/60 dark:text-neutral-gray8/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
             {t("manage-account.goodbye-modal.note")}
           </div>
           <AppButton
@@ -32,7 +32,7 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
             variant="contained"
             color="secondary"
             size="m"
-            className="mx-auto w-full"
+            className="mx-auto w-full !dark:text-primary2"
           >
             {t("button.ok")}
           </AppButton>

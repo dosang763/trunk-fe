@@ -60,7 +60,8 @@ const AppButton: React.FC<AppButtonProps> = ({
         "bg-transparent border border-primary2 hover:border-primary2 text-primary2 hover:text-primary2 disabled:border-secondary/30 disabled:text-secondary/30",
       plain:
         "bg-white border border-transparent text-primary2 hover:text-primary2 disabled:bg-white disabled:text-secondary/30",
-      custom: "",
+      custom:
+        "bg-disabled/12  dark:bg-disabled/25 text-secondary/30 dark:text-neutral-gray8/30 text-[18px] font-semibold",
     },
     tertiary: {
       contained:

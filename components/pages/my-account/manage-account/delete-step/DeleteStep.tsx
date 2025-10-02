@@ -6,8 +6,10 @@ import StepEnterPassword from "./StepEnterPassword";
 import StepConfirm from "./StepConfirm";
 import SectionGrid from "../../components/SectionGrid";
 import { useAppSelector } from "@/stores/hook";
+import { useTranslations } from "next-intl";
 
 const DeleteStep = () => {
+  const t = useTranslations("common");
   const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
   const isSNS = loginMethod !== "email";
   const [step, setStep] = useState<DELETE_STEP>(
@@ -21,7 +23,7 @@ const DeleteStep = () => {
   };
 
   return (
-    <SectionGrid title="Account Delete">
+    <SectionGrid title={t("manage-account.account-delete")}>
       {step === DELETE_STEP.ENTER_PASSWORD && (
         <StepEnterPassword onHandleSubmit={handlePasswordSubmit} />
       )}

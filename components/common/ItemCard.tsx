@@ -23,6 +23,7 @@ export type ItemCardProps = IDataCardItem & {
   cssTitle?: string;
   cssReadPageEpisode?: string;
   cssAuthor?: string;
+  classNameEmptyItems?: string;
 };
 const ItemCard = ({
   imageUrl,
@@ -45,6 +46,7 @@ const ItemCard = ({
   cssTitle,
   cssReadPageEpisode,
   cssAuthor,
+  classNameEmptyItems,
 }: ItemCardProps) => {
   const t = useTranslations("common");
   const { isDarkMode } = useTheme();
@@ -135,6 +137,7 @@ const ItemCard = ({
       <div
         className={classNames(
           classNameCard,
+          classNameEmptyItems,
           "w-full h-[230px] relative rounded-[inherit] border border-black/6"
         )}
       >

@@ -8,6 +8,7 @@ import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { formatSmartNumber } from "@/utils/FormatNumber";
+import classNames from "classnames";
 
 const PaymentHistoryTable = () => {
   const t = useTranslations("common");
@@ -25,10 +26,10 @@ const PaymentHistoryTable = () => {
 
   const columns: Array<IColumn<IHistorySubscription>> = [
     {
-      title: t("manage-subscription.status"),
+      title: t("manage-subscription.subscription-period"),
       key: "status",
       rowProps: {
-        className: "min-w-[249px] max-w-[249px] truncate ",
+        className: "min-w-[300px] max-w-[300px] truncate ",
       },
       render(_, rowData) {
         const startDate = formatDate(
@@ -41,9 +42,6 @@ const PaymentHistoryTable = () => {
         );
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            <span className="text-primary font-medium">
-              {t("manage-subscription.active")}
-            </span>
             <span className="text-secondary/60 dark:text-neutral-gray8/60">
               {`${startDate} ~ ${endDate}`}
             </span>
@@ -55,21 +53,42 @@ const PaymentHistoryTable = () => {
       },
     },
     {
-      title: t("manage-subscription.details"),
+      title: t("manage-subscription.plan"),
       key: "id",
       rowProps: {
-        className: "min-w-[249px] max-w-[249px] truncate",
+        className: "min-w-[470px] max-w-[470px] truncate",
+      },
+      render(_, rowData) {
+        return (
+          <div className="flex flex-col items-start gap-1 text-sm leading-5 capitalize">
+            <span className="font-bold dark:text-white">
+              {rowData.subscription.subscriptionPlan.duration}-{t("modal-subscription.month")} ({rowData.subscription.subscriptionPlan.subheader} {t("modal-subscription.months")})
+            </span>
+            {/* <span className="dark:text-white">
+              ${formatSmartNumber(rowData.amount)} / {rowData.method}
+            </span> */}
+            {/* <span className="text-secondary/60">Next Billing Date</span> */}
+          </div>
+        );
+      },
+      headerProps: {
+        className: "dark:text-neutral-gray8/60",
+      },
+    },
+    {
+      title: t("manage-subscription.status"),
+      key: "status",
+      rowProps: {
+        className: "min-w-[130px] max-w-[130px] truncate ",
       },
       render(_, rowData) {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            <span className="font-bold dark:text-white">
-              {rowData.subscription.subscriptionPlan.name}
+            <span className={classNames(`text-[#5FCF64] font-medium capitalize`, {
+              "text-[#F44336]": rowData.status === "cancelled"
+            })}>
+              {rowData.status}
             </span>
-            <span className="dark:text-white">
-              ${formatSmartNumber(rowData.amount)} / {rowData.method}
-            </span>
-            {/* <span className="text-secondary/60">Next Billing Date</span> */}
           </div>
         );
       },

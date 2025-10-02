@@ -33,6 +33,7 @@ interface IDisplayCardListProps {
   customClassNameCard?: string;
   cssTitle?: string;
   cssAuthor?: string;
+  classNameEmptyItems?: string;
 }
 
 const DisplayCardList = ({
@@ -43,6 +44,7 @@ const DisplayCardList = ({
   customClassNameCard,
   cssTitle,
   cssAuthor,
+  classNameEmptyItems,
 }: IDisplayCardListProps) => {
   const list = data && data.length ? data.slice(0, itemLength) : [];
   const iterationsLength =
@@ -62,6 +64,7 @@ const DisplayCardList = ({
               classNameCard={customClassNameCard}
               cssTitle={cssTitle}
               cssAuthor={cssAuthor}
+              classNameEmptyItems={classNameEmptyItems}
             />
           </Link>
         );

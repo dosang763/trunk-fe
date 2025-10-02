@@ -20,7 +20,7 @@ const LibraryEmpty = ({ className }: LibraryEmptyProps) => {
           <div className="text-huge font-bold text-primary2 dark:text-white">
             Well, This Looks Empty
           </div>
-          <div className="text-sm leading-5 font-medium mt-[5px] text-secondary/60">
+          <div className="text-sm leading-5 font-medium mt-[5px] text-secondary/60 dark:text-neutral-gray8/60">
             Go on, find something to read
           </div>
           <AppButton

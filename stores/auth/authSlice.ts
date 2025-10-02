@@ -414,7 +414,7 @@ const authSlice = createSlice({
       .addCase(getProfile.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
-        state.isActiveMyPlan = action.payload.myPlan?.status === "active";
+        state.isActiveMyPlan = !!action.payload.myPlan;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
@@ -423,7 +423,7 @@ const authSlice = createSlice({
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
-        state.isActiveMyPlan = action.payload.myPlan?.status === "active";
+        state.isActiveMyPlan = !!action.payload.myPlan;
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;

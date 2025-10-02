@@ -68,8 +68,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           data={content}
           itemLength={5}
           withTopRank
-          className="min-lg:grid-cols-5"
-          // className="h-[230px] sm:h-[455px]"
+          className="min-lg:grid-cols-5 "
+          classNameEmptyItems="h-[230px] sm:h-[340px] sm:w-[240px]"
         />
       </Skeleton>
     </DisplayCardListWrapper>

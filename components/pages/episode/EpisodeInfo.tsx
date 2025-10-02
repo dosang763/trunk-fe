@@ -310,7 +310,7 @@ const EpisodeInfo = () => {
             )}
           </Skeleton>
         </div>
-        <div
+        {/* <div
           className={classNames(
             {
               "bg-episode-detail-top-black w-full h-[197px] absolute top-[200px] left-0 z-0":
@@ -320,125 +320,142 @@ const EpisodeInfo = () => {
               hidden: !isMobile,
             }
           )}
-        ></div>
+        ></div> */}
         <div
-          className={classNames("py-5 px-5 w-full  lg:bg-none lg:static", {
-            "mt-[-150px] relative z-1 pb-0": isMobile,
+          className={classNames("", {
+            "mt-[-150px] relative z-1": isMobile,
           })}
         >
-          {classification && (
-            <>
-              <div
-                className={classNames("inline text-sm font-bold  ", {
+          <div
+            className={classNames("w-full lg:bg-none lg:static", {
+              "bg-episode-detail-top-black min-h-[150px] rounded-b-[inherit]":
+                isMobile,
+            })}
+          >
+            <div
+              className={classNames("py-5 px-5 z-10 relative", {
+                "pb-0": isMobile,
+              })}
+            >
+              {classification && (
+                <>
+                  <div
+                    className={classNames("inline text-sm font-bold  ", {
+                      "text-white": isMobile,
+                      "text-primary2 dark:text-white": !isMobile,
+                    })}
+                  >
+                    {classification}
+                  </div>
+                  <div
+                    className={classNames(
+                      "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-black/20 dark:bg-white/30"
+                    )}
+                  />
+                </>
+              )}
+              {days && (
+                <div
+                  className={classNames("inline text-sm font-bold  ", {
+                    "text-white": isMobile,
+                    "text-primary2 dark:text-white": !isMobile,
+                  })}
+                >
+                  {t("episode.every")} {days}
+                </div>
+              )}
+              <h2
+                className={classNames("font-bold  mt-2 ", {
                   "text-white": isMobile,
                   "text-primary2 dark:text-white": !isMobile,
                 })}
               >
-                {classification}
-              </div>
+                {content?.title}
+              </h2>
+              {content?.contentGenres && content?.contentGenres.length > 0 && (
+                <div
+                  className={classNames("mt-1.5 text-sm font-semibold  ", {
+                    "text-white": isMobile,
+                    "text-primary dark:text-white": !isMobile,
+                  })}
+                >
+                  {renderGenres()}
+                </div>
+              )}
               <div
                 className={classNames(
-                  "inline-block h-3 mx-2 w-px self-stretch border-t-0 bg-black/20 dark:bg-white/30"
-                )}
-              />
-            </>
-          )}
-          {days && (
-            <div
-              className={classNames("inline text-sm font-bold  ", {
-                "text-white": isMobile,
-                "text-primary2 dark:text-white": !isMobile,
-              })}
-            >
-              {t("episode.every")} {days}
-            </div>
-          )}
-          <h2
-            className={classNames("font-bold  mt-2 ", {
-              "text-white": isMobile,
-              "text-primary2 dark:text-white": !isMobile,
-            })}
-          >
-            {content?.title}
-          </h2>
-          {content?.contentGenres && content?.contentGenres.length > 0 && (
-            <div
-              className={classNames("mt-1.5 text-base font-semibold  ", {
-                "text-white": isMobile,
-                "text-primary dark:text-white": !isMobile,
-              })}
-            >
-              {renderGenres()}
-            </div>
-          )}
-          <div
-            className={classNames(
-              "mt-1.5 font-medium text-tiny leading-[130%] ",
-              {
-                "text-neutral-gray8/60": isMobile,
-                "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
-              }
-            )}
-          >
-            {content?.author.name}
-          </div>
-          <div
-            className={classNames("mt-4 text-sm leading-5  pb-[10px]", {
-              "text-neutral-gray8/60": isMobile,
-              "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
-            })}
-          >
-            {content?.description}
-          </div>
-          <div className="px-5 lg:px-0">
-            <div className="flex items-center gap-3 ">
-              <button
-                type="button"
-                aria-label="Like"
-                aria-pressed={isLiked}
-                className={classNames(
-                  "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
+                  "mt-1.5 font-medium text-tiny leading-[130%] ",
                   {
-                    "!bg-[#0C0C0D] !border-[#ebebf529]": isMobile,
-                    "dark:bg-primary2": !isMobile,
+                    "text-neutral-gray8/60": isMobile,
+                    "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
                   }
                 )}
-                onClick={isLiked ? handleUnlike : handleLike}
               >
-                <Heart24Icon
-                  className={`block flex-none w-6 h-6 transition-all duration-200 ${
-                    isLiked
-                      ? "fill-[#f44336] text-[#f44336]"
-                      : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-                  }`}
-                  style={{
-                    fill: isLiked ? "#f44336" : "none",
-                    stroke: isLiked ? "#f44336" : "currentColor",
-                    strokeWidth: "2",
-                  }}
-                />
-              </button>
-              <AppButton
-                variant="contained"
-                color="primary"
-                className="w-full rounded-base relative"
-                onClick={handleRedirectEpisode}
+                {content?.author.name}
+              </div>
+              <div
+                className={classNames("mt-4 text-sm leading-5  pb-[10px]", {
+                  "text-neutral-gray8/60": isMobile,
+                  "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
+                })}
               >
-                <div>
-                  {contentWatchedLastByContentId
-                    ? t("episode.continue-reading")
-                    : t("episode.first-episode")}
-                </div>
-                <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
-                {/* {comic?.recentlyReadEpisodeId
-                ? "Continue Reading"
-                : "First Episode"} */}
-              </AppButton>
+                {content?.description}
+              </div>
+
+              {/* Episode List */}
+              {/* <EpisodeList className={isMobile ? "block" : "hidden"} /> */}
             </div>
           </div>
-
-          {/* Episode List */}
-          {/* <EpisodeList className={isMobile ? "block" : "hidden"} /> */}
+        </div>
+      </div>
+      <div
+        className={classNames("px-5 lg:px-0", {
+          "pt-[20px]": !isMobile,
+        })}
+      >
+        <div className="flex items-center gap-3 ">
+          <button
+            type="button"
+            aria-label="Like"
+            aria-pressed={isLiked}
+            className={classNames(
+              "w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-base border border-black/12 bg-white  dark:border-neutral-gray8/16 hover:shadow-2 transition-all duration-200 hover:scale-105 relative z-10",
+              {
+                "!bg-[#0C0C0D] !border-[#ebebf529]": isMobile,
+                "dark:bg-primary2": !isMobile,
+              }
+            )}
+            onClick={isLiked ? handleUnlike : handleLike}
+          >
+            <Heart24Icon
+              className={`block flex-none w-6 h-6 transition-all duration-200 ${
+                isLiked
+                  ? "fill-[#f44336] text-[#f44336]"
+                  : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+              }`}
+              style={{
+                fill: isLiked ? "#f44336" : "none",
+                stroke: isLiked ? "#f44336" : "currentColor",
+                strokeWidth: "2",
+              }}
+            />
+          </button>
+          <AppButton
+            variant="contained"
+            color="primary"
+            className="w-full rounded-base relative"
+            onClick={handleRedirectEpisode}
+          >
+            <div>
+              {contentWatchedLastByContentId
+                ? t("episode.continue-reading")
+                : t("episode.first-episode")}
+            </div>
+            <ChevronRight24Icon className="absolute right-[9px] top-1/2 -translate-y-1/2" />
+            {/* {comic?.recentlyReadEpisodeId
+                ? "Continue Reading"
+                : "First Episode"} */}
+          </AppButton>
         </div>
       </div>
     </div>

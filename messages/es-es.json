@@ -417,6 +417,10 @@
 
     "item-card": {
       "up": "UP"
+    },
+
+    "theme-switcher": {
+      "family-safe": "Family Safe"
     }
   }
 }

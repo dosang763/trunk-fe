@@ -88,11 +88,11 @@ const MyPlan = () => {
             </div>
             <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 flex-1">
               <span className="py-0.5 px-2.5 bg-primary text-white rounded-base">
-                {mySubscriptionPlan?.discountPrice || 0}%{" "}
+                {mySubscriptionPlan?.discountRate || 0}%{" "}
                 {t("manage-subscription.off")}
               </span>
               <span className="text-primary text-sm font-bold dark:text-white">
-                $ {formatSmartNumber(mySubscriptionPlan?.price || 0)}/
+                $ {formatSmartNumber(mySubscriptionPlan?.paypalPrice || 0)}/
                 {t("manage-subscription.month")}
               </span>
             </div>

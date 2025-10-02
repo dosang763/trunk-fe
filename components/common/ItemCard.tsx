@@ -51,56 +51,56 @@ const ItemCard = ({
   const t = useTranslations("common");
   const { isDarkMode } = useTheme();
 
-  const renderCategory = () => {
-    const renderColorTextCategory = (category: string) => {
-      switch (category) {
-        case "drama":
-          return <span className="text-[#FF804E]">Drama</span>;
-        case "romance":
-          return <span className="text-[#FF78AC]">Romance</span>;
-        case "bl":
-          return <span className="text-[#F14FF4]">BL</span>;
-        case "action":
-          return <span className="text-[#0660FC]">Action</span>;
-        case "school-life":
-          return <span className="text-[#43BCD4]">School life</span>;
-        case "historical":
-          return <span className="text-[#AF7A51]">Historical</span>;
-        case "horror":
-          return <span className="text-[#B22020]">Horror</span>;
-        case "thriller":
-          return <span className="text-[#809030]">Thriller</span>;
-        case "fantasy":
-          return <span className="text-[#A549EF]">Fantasy</span>;
-        case "sci-fi":
-          return <span className="text-[#45C7A9]">Sci-Fi</span>;
+  // const renderCategory = () => {
+  //   const renderColorTextCategory = (category: string) => {
+  //     switch (category) {
+  //       case "drama":
+  //         return <span className="text-[#FF804E]">Drama</span>;
+  //       case "romance":
+  //         return <span className="text-[#FF78AC]">Romance</span>;
+  //       case "bl":
+  //         return <span className="text-[#F14FF4]">BL</span>;
+  //       case "action":
+  //         return <span className="text-[#0660FC]">Action</span>;
+  //       case "school-life":
+  //         return <span className="text-[#43BCD4]">School life</span>;
+  //       case "historical":
+  //         return <span className="text-[#AF7A51]">Historical</span>;
+  //       case "horror":
+  //         return <span className="text-[#B22020]">Horror</span>;
+  //       case "thriller":
+  //         return <span className="text-[#809030]">Thriller</span>;
+  //       case "fantasy":
+  //         return <span className="text-[#A549EF]">Fantasy</span>;
+  //       case "sci-fi":
+  //         return <span className="text-[#45C7A9]">Sci-Fi</span>;
 
-        default:
-          return (
-            <span className="text-secondary/60 dark:text-white">
-              {category}
-            </span>
-          );
-      }
-    };
+  //       default:
+  //         return (
+  //           <span className="text-secondary/60 dark:text-white">
+  //             {category}
+  //           </span>
+  //         );
+  //     }
+  //   };
 
-    if (!categories || categories.length === 0) {
-      return null;
-    }
+  //   if (!categories || categories.length === 0) {
+  //     return null;
+  //   }
 
-    return (
-      <div className="flex flex-wrap gap-1 text-tiny md:text-sm font-normal md:font-medium">
-        {categories.map((category, index) => (
-          <div key={index} className="flex items-center gap-1">
-            {renderColorTextCategory(category)}
-            {index < categories.length - 1 && (
-              <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full " />
-            )}
-          </div>
-        ))}
-      </div>
-    );
-  };
+  //   return (
+  //     <div className="flex flex-wrap gap-1 text-tiny md:text-sm font-normal md:font-medium">
+  //       {categories.map((category, index) => (
+  //         <div key={index} className="flex items-center gap-1">
+  //           {renderColorTextCategory(category)}
+  //           {index < categories.length - 1 && (
+  //             <div className="min-w-[2px] max-w-[2px] min-h-[2px] max-h-[2px] bg-secondary/60 rounded-full " />
+  //           )}
+  //         </div>
+  //       ))}
+  //     </div>
+  //   );
+  // };
 
   const renderGenres = () => {
     if (!genres || genres.length === 0) {
@@ -245,7 +245,7 @@ const ItemCard = ({
           style={getTitleTruncationStyles()}
         >
           {haveNewEpisode === true && (
-            <span className="top-[-3px] relative mr-[5px] bg-primary2 dark:bg-white text-white dark:text-[#0C0C0D] px-[4px] py-[2px] rounded-[4px] text-[11px] flex-shrink-0">
+            <span className="mr-[5px] bg-primary2 dark:bg-white text-white dark:text-[#0C0C0D] px-[3.65px] py-[2.6px] rounded-[4px] text-[11px] leading-[20px]">
               {t("item-card.up")}
             </span>
           )}

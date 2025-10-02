@@ -101,7 +101,7 @@ const EpisodeItem = ({
             className={classNames(
               "px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center  text-primary2 font-bold dark:text-white",
               isMobile
-                ? "text-[16px] leading-[22px]"
+                ? "text-[16px] leading-[22px] select-none"
                 : "text-[20px] leading-[26px]"
             )}
           >
@@ -111,7 +111,7 @@ const EpisodeItem = ({
             className={classNames(
               "px-0 lg:px-2.5 dark:text-white min-w-0",
               isMobile
-                ? "text-[14px] leading-[20px]"
+                ? "text-[14px] leading-[20px] select-none"
                 : "text-[18px] leading-[24px] w-[385px]"
             )}
             style={isMobile ? getTitleTruncationStyles(1) : undefined}
@@ -129,7 +129,7 @@ const EpisodeItem = ({
             className={classNames(
               "flex items-center lg:px-[24px] text-end text-secondary/60 dark:text-white",
               isMobile
-                ? "text-[14px] leading-[20px]"
+                ? "text-[14px] leading-[20px] select-none"
                 : "text-[18px] leading-[24px]"
             )}
           >

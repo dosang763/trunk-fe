@@ -89,7 +89,6 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       title: item.title || "",
       totalEpisode: item.episodeCount,
       readPageEpisode: getReadTime(item.id),
-      author: item.author.name,
       isNew: isNew(item),
       isEnd: isEnd(item),
       isFifteen: item.isFifteen,

@@ -124,7 +124,6 @@ const Search = () => {
                     title={content.title}
                     totalEpisode={content.episodeCount}
                     readPageEpisode={getReadTime(content.id)}
-                    author={content.author.name}
                     isFifteen={content.isFifteen}
                     isAdult={content.isAdult}
                     isNew={isNew(content)}

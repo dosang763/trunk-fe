@@ -31,6 +31,8 @@ interface IDisplayCardListProps {
   withTopRank?: boolean;
   className?: string;
   customClassNameCard?: string;
+  cssTitle?: string;
+  cssAuthor?: string;
 }
 
 const DisplayCardList = ({
@@ -39,6 +41,8 @@ const DisplayCardList = ({
   withTopRank,
   className,
   customClassNameCard,
+  cssTitle,
+  cssAuthor,
 }: IDisplayCardListProps) => {
   const list = data && data.length ? data.slice(0, itemLength) : [];
   const iterationsLength =
@@ -56,6 +60,8 @@ const DisplayCardList = ({
               {...item}
               topRank={withTopRank ? index + 1 : undefined}
               classNameCard={customClassNameCard}
+              cssTitle={cssTitle}
+              cssAuthor={cssAuthor}
             />
           </Link>
         );

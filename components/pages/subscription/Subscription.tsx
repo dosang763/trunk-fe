@@ -51,7 +51,7 @@ const Subscription = () => {
       periodType: "M",
       period: i.duration,
       descriptionList: i.description.split("\n"),
-      isPopular: i.duration === 3 || i.isPopular, // Set popular for 3 months (90 days)
+      isPopular: i.duration === 3, // Set popular for 3 months (90 days)
       isThreeMonths: i.duration === 3, // Add flag for 3 months
       isSaleOff: i.duration === 3,
     })) as ISubscriptionItemProps[];

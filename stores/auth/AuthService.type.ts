@@ -159,11 +159,13 @@ export interface SubscriptionPlan {
   name: string;
   description: string;
   price: string;
-  discountPrice: string;
+  discountPrice: number;
   isPopular: boolean;
   durationDays: number;
   currency: string;
   status: string;
+  discountRate: number;
+  paypalPrice: number;
 }
 
 export interface ISubscriptionProfile {

@@ -22,7 +22,7 @@ const CompactSubscription = () => {
   const {
     subscriptionPlansData,
     isLoadingSubscriptionPlans,
-    getAllSubscription,
+    // getAllSubscription,
     registerSubscription,
     setIsLoading,
   } = useSubscription();
@@ -51,9 +51,9 @@ const CompactSubscription = () => {
     [subscriptionPlansData]
   );
 
-  useEffect(() => {
-    getAllSubscription();
-  }, [getAllSubscription]);
+  // useEffect(() => {
+  //   getAllSubscription();
+  // }, [getAllSubscription]);
 
   const openPopup = (url: string) => {
     setIsPaying(true);

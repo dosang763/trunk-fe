@@ -97,15 +97,18 @@ const MyPlan = () => {
               </span>
             </div>
           </div>
-          <AppButton
-            className="mt-5  w-[140px]"
-            size="s"
-            variant="outlined"
-            color="tertiary"
-            onClick={onHandleCancelSubscription}
-          >
-            {t("manage-subscription.cancel-plan")}
-          </AppButton>
+          {
+            profile?.myPlan?.status === "active" && <AppButton
+              className="mt-5  w-[140px]"
+              size="s"
+              variant="outlined"
+              color="tertiary"
+              onClick={onHandleCancelSubscription}
+            >
+              {t("manage-subscription.cancel-plan")}
+            </AppButton>
+          }
+
         </>
       ) : (
         <SubscriptionEmpty className="!h-[110px]" />

@@ -4,11 +4,10 @@ import AppTable, { IColumn } from "@/components/common/AppTable";
 import useSubscription from "@/hooks/useSubscription";
 import { IHistorySubscription } from "@/services/subscription/SubscriptionService.type";
 import { formatDate } from "@/utils/formatDate";
-import dayjs from "dayjs";
-import { useEffect } from "react";
-import { useTranslations } from "next-intl";
-import { formatSmartNumber } from "@/utils/FormatNumber";
 import classNames from "classnames";
+import dayjs from "dayjs";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 
 const PaymentHistoryTable = () => {
   const t = useTranslations("common");
@@ -23,6 +22,7 @@ const PaymentHistoryTable = () => {
   useEffect(() => {
     getPaymentHistory();
   }, [getPaymentHistory]);
+
 
   const columns: Array<IColumn<IHistorySubscription>> = [
     {
@@ -40,8 +40,14 @@ const PaymentHistoryTable = () => {
           dayjs(Number(rowData.subscription.expiresAt)).toISOString(),
           "MMM D, YYYY"
         );
+        const now = Date.now();
+        const isActive = Number(rowData.subscription.expiresAt) > now;
+
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
+            {isActive && <span className={classNames(`text-[#F44336] font-medium capitalize`)}>
+              {t("manage-subscription.active")}
+            </span>}
             <span className="text-secondary/60 dark:text-neutral-gray8/60">
               {`${startDate} ~ ${endDate}`}
             </span>
@@ -61,6 +67,7 @@ const PaymentHistoryTable = () => {
       render(_, rowData) {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5 capitalize">
+
             <span className="font-bold dark:text-white">
               {rowData.subscription.subscriptionPlan.duration}-{t("modal-subscription.month")} ({rowData.subscription.subscriptionPlan.subheader} {t("modal-subscription.months")})
             </span>

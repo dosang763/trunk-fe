@@ -323,7 +323,7 @@ const EpisodeInfo = () => {
         ></div> */}
         <div
           className={classNames("", {
-            "mt-[-150px] relative z-1 pb-0": isMobile,
+            "mt-[-150px] relative z-1": isMobile,
           })}
         >
           <div
@@ -332,7 +332,11 @@ const EpisodeInfo = () => {
                 isMobile,
             })}
           >
-            <div className="py-5 px-5">
+            <div
+              className={classNames("py-5 px-5 z-10 relative", {
+                "pb-0": isMobile,
+              })}
+            >
               {classification && (
                 <>
                   <div

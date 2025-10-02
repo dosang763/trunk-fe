@@ -16,10 +16,12 @@ import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
 import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
 import useManageAccount from "../my-account/hooks/useManageAccount";
+import Skeleton from "@/components/common/Skeleton";
 
 const CompactSubscription = () => {
   const {
     subscriptionPlansData,
+    isLoadingSubscriptionPlans,
     getAllSubscription,
     registerSubscription,
     setIsLoading,
@@ -160,6 +162,7 @@ const CompactSubscription = () => {
     );
   };
 
+
   return (
     <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
       <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
@@ -169,14 +172,29 @@ const CompactSubscription = () => {
       </div>
 
       <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">
-        {list.slice(0, 3).map((i) => (
-          <CompactSubcriptionItem
-            key={i.id}
-            {...i}
-            className="rounded-[12px]"
-            onHandleClickSelectPlan={onHandleClickSelectPlan}
-          />
-        ))}
+        <Skeleton
+          loading={isLoadingSubscriptionPlans}
+          items={
+            <>
+              <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">{
+                [0, 1, 2].map(() => <div className="w-full relative border bg-neutral-gray4  dark:bg-secondary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30 rounded-[12px] h-[95px]"></div>)}</div>
+            </>
+
+          }
+        >
+          {
+            list.slice(0, 3).map((i) => (
+              <CompactSubcriptionItem
+                key={i.id}
+                {...i}
+                className="rounded-[12px]"
+                onHandleClickSelectPlan={onHandleClickSelectPlan}
+              />
+            ))
+          }
+        </Skeleton>
+
+
       </div>
 
       <div className="px-6 pb-2 pt-3 text-center pr-8">

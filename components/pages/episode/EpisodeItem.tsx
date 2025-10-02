@@ -112,7 +112,7 @@ const EpisodeItem = ({
               "px-0 lg:px-2.5 dark:text-white min-w-0",
               isMobile
                 ? "text-[14px] leading-[20px]"
-                : "text-[20px] leading-[24px] w-[385px]"
+                : "text-[18px] leading-[24px] w-[385px]"
             )}
             style={isMobile ? getTitleTruncationStyles(1) : undefined}
           >
@@ -164,7 +164,7 @@ const EpisodeItem = ({
             {paidType === "Free After Log-in" && (
               <span
                 className={classNames(
-                  "text-right",
+                  "text-center",
                   isMobile
                     ? "inline-block w-[70px] leading-tight !text-center"
                     : undefined

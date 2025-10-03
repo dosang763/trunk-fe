@@ -14,13 +14,18 @@ import {
 } from "@/constants/broadcast_channels";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
-import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
 import useManageAccount from "../my-account/hooks/useManageAccount";
+import Skeleton from "@/components/common/Skeleton";
 
 const CompactSubscription = () => {
   const {
     subscriptionPlansData,
-    getAllSubscription,
+    isLoadingSubscriptionPlans,
+    // getAllSubscription,
     registerSubscription,
     setIsLoading,
   } = useSubscription();
@@ -49,9 +54,9 @@ const CompactSubscription = () => {
     [subscriptionPlansData]
   );
 
-  useEffect(() => {
-    getAllSubscription();
-  }, [getAllSubscription]);
+  // useEffect(() => {
+  //   getAllSubscription();
+  // }, [getAllSubscription]);
 
   const openPopup = (url: string) => {
     setIsPaying(true);
@@ -168,15 +173,28 @@ const CompactSubscription = () => {
         </h2>
       </div>
 
-      <div className="px-[14px] pt-1 pb-2 flex flex-col gap-3">
-        {list.slice(0, 3).map((i) => (
-          <CompactSubcriptionItem
-            key={i.id}
-            {...i}
-            className="rounded-[12px]"
-            onHandleClickSelectPlan={onHandleClickSelectPlan}
-          />
-        ))}
+      <div className="pt-1 pb-2 flex flex-col gap-3">
+        <Skeleton
+          loading={isLoadingSubscriptionPlans}
+          items={
+            <>
+              <div className="pt-1 pb-2 flex flex-col gap-3">
+                {[0, 1, 2].map(() => (
+                  <div className="w-full relative border bg-neutral-gray4  dark:bg-secondary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30 rounded-[12px] h-[95px]"></div>
+                ))}
+              </div>
+            </>
+          }
+        >
+          {list.slice(0, 3).map((i) => (
+            <CompactSubcriptionItem
+              key={i.id}
+              {...i}
+              className="rounded-[12px]"
+              onHandleClickSelectPlan={onHandleClickSelectPlan}
+            />
+          ))}
+        </Skeleton>
       </div>
 
       <div className="px-6 pb-2 pt-3 text-center pr-8">

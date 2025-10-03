@@ -9,11 +9,13 @@ import { TRequestPage } from "@/services/type";
 
 export type TSubscriptionState = {
   subscriptionPlans: ISubscriptionPlan[];
+  isLoadingSubscriptionPlans: boolean;
   historySubscriptions: IHistorySubscription[];
 };
 
 const initialState: TSubscriptionState = {
   subscriptionPlans: [],
+  isLoadingSubscriptionPlans: false,
   historySubscriptions: [],
 };
 
@@ -58,11 +60,16 @@ const subscriptionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getAllSubscriptionByCurrency.pending, () => {})
+      .addCase(getAllSubscriptionByCurrency.pending, (state) => {
+        state.isLoadingSubscriptionPlans = true;
+      })
       .addCase(getAllSubscriptionByCurrency.fulfilled, (state, action) => {
+        state.isLoadingSubscriptionPlans = false;
         state.subscriptionPlans = action.payload;
       })
-      .addCase(getAllSubscriptionByCurrency.rejected, () => {});
+      .addCase(getAllSubscriptionByCurrency.rejected, (state) => {
+        state.isLoadingSubscriptionPlans = false;
+      });
     builder
       .addCase(getHistorySubscription.pending, () => {})
       .addCase(getHistorySubscription.fulfilled, (state, action) => {

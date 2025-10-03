@@ -5,11 +5,11 @@ import locales from "../locales.json";
 export const routing = defineRouting({
   locales: [
     "en",
-    ...new Set(
-      locales
-        .map((i) => i.code.toLowerCase().replace(/_/g, "-"))
-        .filter((i) => i !== "en")
-    ),
+    // ...new Set(
+    //   locales
+    //     .map((i) => i.code.toLowerCase().replace(/_/g, "-"))
+    //     .filter((i) => i !== "en")
+    // ),
   ],
   defaultLocale: "en",
   localePrefix: "always", //as-needed

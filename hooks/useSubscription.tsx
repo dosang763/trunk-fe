@@ -14,7 +14,7 @@ import { toastError } from "@/components/base/Toast";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
-  const { subscriptionPlans, ...subscriptionState } = useAppSelector(
+  const { subscriptionPlans, isLoadingSubscriptionPlans, ...subscriptionState } = useAppSelector(
     (state) => state.subscription
   );
   const { isAuth, subscriptions } = useAuth();
@@ -79,6 +79,7 @@ const useSubscription = () => {
   return {
     ...subscriptionState,
     subscriptionPlansData,
+    isLoadingSubscriptionPlans,
     isLoading,
     setIsLoading,
     isLoadingFetch,

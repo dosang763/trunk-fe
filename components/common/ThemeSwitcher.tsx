@@ -1,13 +1,15 @@
 "use client";
 
-import AppButton from "@/components/base/AppButton";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import IconCheckAdult from "@/public/icons/icon-check-adult.svg";
+import { countryAsyncActions } from "@/stores/auth/countrySlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import classNames from "classnames";
-import React, { useCallback, useEffect, useState, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // Constants for localStorage keys
 const SAFE_MODE_KEY = "x-safe-mode";
@@ -17,17 +19,23 @@ const INACTIVE_COUNT_KEY = "inactiveCount";
 export const ThemeSwitcher = ({
   className,
 }: React.BaseHTMLAttributes<HTMLDivElement>): React.ReactElement => {
+  const router = useRouter();
+
   const { openModal, shift } = useModal();
   const t = useTranslations("common");
   const [isAdultVerified, setIsAdultVerified] = useState(false);
   const [activeCount, setActiveCount] = useState(0);
   const [inactiveCount, setInactiveCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useAppDispatch();
   const { isAuth } = useAuth();
   const { profile } = useManageAccount();
   const { onHandleSubmit } = useManageAccount();
+  const { disableSafeMode } = useAppSelector((state) => state.country);
 
   const isProcessingRef = useRef(false);
+  const isInitializedRef = useRef(false);
+  const isManualChangeRef = useRef(false);
 
   const onHandleChange = useCallback(
     async (checked: boolean) => {
@@ -36,7 +44,13 @@ export const ThemeSwitcher = ({
         return;
       }
 
+      // If user is from Korea and safe mode is not disabled, prevent switching to inactive
+      if (disableSafeMode === true && checked) {
+        return;
+      }
+
       isProcessingRef.current = true;
+      isManualChangeRef.current = true;
       setIsLoading(true);
 
       try {
@@ -49,7 +63,10 @@ export const ThemeSwitcher = ({
               // Đã verify trước đó, chuyển trực tiếp
               setIsAdultVerified(true);
               localStorage.setItem(SAFE_MODE_KEY, "inactive");
-              window.location.reload();
+              // Delay reload to ensure state is properly set
+              setTimeout(() => {
+                window.location.reload();
+              }, 50);
               return;
             }
 
@@ -70,7 +87,10 @@ export const ThemeSwitcher = ({
                   );
 
                   shift();
-                  window.location.reload();
+                  // Delay reload to ensure state is properly set
+                  setTimeout(() => {
+                    window.location.reload();
+                  }, 50);
                 },
               },
             });
@@ -79,7 +99,10 @@ export const ThemeSwitcher = ({
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
               localStorage.setItem(SAFE_MODE_KEY, "active");
-              window.location.reload();
+              // Delay reload to ensure state is properly set
+              setTimeout(() => {
+                window.location.reload();
+              }, 50);
             }
           }
           return;
@@ -101,7 +124,10 @@ export const ThemeSwitcher = ({
               isAdultVerified: false,
               isMatureContent: false,
             });
-            window.location.reload();
+            // Delay reload to ensure state is properly set
+            setTimeout(() => {
+              window.location.reload();
+            }, 50);
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
             // Reset state on error
@@ -118,7 +144,10 @@ export const ThemeSwitcher = ({
                 isAdultVerified: true,
                 isMatureContent: true,
               });
-              window.location.reload();
+              // Delay reload to ensure state is properly set
+              setTimeout(() => {
+                window.location.reload();
+              }, 50);
             } catch (error) {
               console.error(
                 "Failed to update adult verification status:",
@@ -152,7 +181,10 @@ export const ThemeSwitcher = ({
                     isAdultVerified: true,
                     isMatureContent: true,
                   });
-                  window.location.reload();
+                  // Delay reload to ensure state is properly set
+                  setTimeout(() => {
+                    window.location.reload();
+                  }, 50);
                 } catch (error) {
                   console.error(
                     "Failed to update adult verification status:",
@@ -169,13 +201,27 @@ export const ThemeSwitcher = ({
       } finally {
         isProcessingRef.current = false;
         setIsLoading(false);
+        // Reset manual change flag after a short delay to allow profile sync to complete
+        setTimeout(() => {
+          isManualChangeRef.current = false;
+        }, 100);
       }
     },
-    [openModal, shift, isAuth, onHandleSubmit, inactiveCount, isLoading]
+    [
+      openModal,
+      shift,
+      isAuth,
+      onHandleSubmit,
+      inactiveCount,
+      isLoading,
+      disableSafeMode,
+    ]
   );
 
-  // Initialize from localStorage on mount
+  // Initialize from localStorage on mount - only run once
   useEffect(() => {
+    if (isInitializedRef.current) return;
+
     const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
     const savedActiveCount = localStorage.getItem(ACTIVE_COUNT_KEY);
     const savedInactiveCount = localStorage.getItem(INACTIVE_COUNT_KEY);
@@ -184,7 +230,13 @@ export const ThemeSwitcher = ({
       localStorage.setItem(SAFE_MODE_KEY, "active");
       setIsAdultVerified(false);
     } else {
-      setIsAdultVerified(savedSafeMode === "inactive");
+      // If user is from Korea and safe mode is not disabled, force active mode
+      if (disableSafeMode === true) {
+        setIsAdultVerified(false);
+        localStorage.setItem(SAFE_MODE_KEY, "active");
+      } else {
+        setIsAdultVerified(savedSafeMode === "inactive");
+      }
     }
 
     if (savedActiveCount) {
@@ -193,13 +245,21 @@ export const ThemeSwitcher = ({
     if (savedInactiveCount) {
       setInactiveCount(parseInt(savedInactiveCount, 10));
     }
-  }, []);
 
-  // Update localStorage when isAdultVerified changes (but not during profile sync)
+    isInitializedRef.current = true;
+  }, [disableSafeMode]);
+
+  // Update localStorage when isAdultVerified changes (but not during profile sync or manual changes)
   const isProfileSyncing = useRef(false);
   useEffect(() => {
-    if (isProfileSyncing.current) {
-      isProfileSyncing.current = false;
+    if (
+      isProfileSyncing.current ||
+      isManualChangeRef.current ||
+      !isInitializedRef.current
+    ) {
+      if (isProfileSyncing.current) {
+        isProfileSyncing.current = false;
+      }
       return;
     }
 
@@ -210,11 +270,21 @@ export const ThemeSwitcher = ({
     }
   }, [isAdultVerified]);
 
-  // Sync with profile when logged in
+  // Sync with profile when logged in - but not during manual changes
   useEffect(() => {
-    if (isAuth && profile?.isAdultVerified !== undefined) {
+    if (
+      isAuth &&
+      profile?.isAdultVerified !== undefined &&
+      !isManualChangeRef.current
+    ) {
       isProfileSyncing.current = true;
-      const profileStatus = profile?.isAdultVerified;
+      let profileStatus = profile?.isAdultVerified;
+      console.log("profileStatus", profileStatus);
+
+      if (profile?.safeModeAvailable === false) {
+        profileStatus = false;
+      }
+
       setIsAdultVerified(profileStatus);
 
       localStorage.setItem(
@@ -222,7 +292,19 @@ export const ThemeSwitcher = ({
         profileStatus === false ? "active" : "inactive"
       );
     }
-  }, [isAuth, profile?.isAdultVerified]);
+  }, [isAuth, profile?.isAdultVerified, disableSafeMode]);
+
+  useEffect(() => {
+    dispatch(countryAsyncActions.detectCountry());
+  }, [disableSafeMode]);
+
+  const handleChange = () => {
+    if (profile?.safeModeAvailable === false) {
+      router.push("/restrict");
+      return;
+    }
+    onHandleChange(!isAdultVerified);
+  };
 
   return (
     <button
@@ -231,12 +313,15 @@ export const ThemeSwitcher = ({
         isAdultVerified === false
           ? " border-text-safe text-text-safe "
           : " border-family-safe text-white ",
-        (isLoading || isProcessingRef.current) &&
-          "opacity-50 cursor-not-allowed",
+        (isLoading || isProcessingRef.current) && "scursor-not-allowed",
+        // Disable button if user is from Korea and safe mode is not disabled
+        disableSafeMode === true && "cursor-not-allowed",
         className
       )}
-      onClick={() => onHandleChange(!isAdultVerified)}
-      disabled={isLoading || isProcessingRef.current}
+      onClick={handleChange}
+      disabled={
+        isLoading || isProcessingRef.current || disableSafeMode === true
+      }
     >
       {isAdultVerified === false && <IconCheckAdult />}
       <span className="font-medium">{t("theme-switcher.family-safe")}</span>

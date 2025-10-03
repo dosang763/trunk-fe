@@ -102,6 +102,7 @@ export interface IProfile {
   initialRef: string;
   countAdultVerified: number;
   payments: Payment[];
+  safeModeAvailable: boolean;
 }
 
 export interface Payment {
@@ -283,3 +284,10 @@ export interface IReqTrackingAccessPage {
 export type IResTrackingAccessPage = IResponseData<{
   success: true;
 }>;
+
+export interface IResDetectCountry {
+  countryName: string;
+  disableSafeMode: boolean;
+}
+
+export type TResDetectCountry = IResponseData<IResDetectCountry>;

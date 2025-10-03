@@ -17,6 +17,7 @@ import {
   IResRegister,
   IResResetPassword,
   IResTrackingAccessPage,
+  TResDetectCountry,
   TResDevices,
   TResProfile,
   TResUserInfo,
@@ -125,5 +126,10 @@ export const AuthService = {
       data,
       config
     );
+  },
+  detectCountry: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResDetectCountry>("/setting/detect-country", {
+      ...config,
+    });
   },
 };

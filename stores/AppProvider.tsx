@@ -22,6 +22,7 @@ import { authAsyncActions } from "./auth/authSlice";
 import { useAppDispatch, useAppSelector } from "./hook";
 import { store } from "./store";
 import AppRefHandler from "./AppRefHandler";
+import AppDetectCounty from "./AppDetectCounty";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -140,6 +141,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppCookieSettings />
       <AppNotificationIndividual />
       <AppTrackingAccessPage />
+      <AppDetectCounty />
       <AppCheckLoginBySNS />
       <AppRefHandler />
       <AppLoading open={isLoading} className="backdrop-brightness-50" />

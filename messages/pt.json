@@ -421,6 +421,12 @@
 
     "theme-switcher": {
       "family-safe": "Family Safe"
+    },
+
+    "restricted-access": {
+      "title": "Family Safe Mode Locked",
+      "description": "We apologize. ‘Family Safe’ mode can't be turned off in your area. Thank you for understanding.",
+      "button": "Return to Homepage"
     }
   }
 }

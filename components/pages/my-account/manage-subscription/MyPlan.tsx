@@ -73,6 +73,11 @@ const MyPlan = () => {
     );
   };
 
+  const priceFerMonth =
+    (Number(mySubscriptionPlan?.price) -
+      Number(mySubscriptionPlan?.discountPrice)) /
+    Number(mySubscriptionPlan?.duration);
+
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>
       {isActiveMyPlan ? (
@@ -92,13 +97,13 @@ const MyPlan = () => {
                 {t("manage-subscription.off")}
               </span>
               <span className="text-primary text-sm font-bold dark:text-white">
-                $ {formatSmartNumber(mySubscriptionPlan?.paypalPrice || 0)}/
+                $ {formatSmartNumber(priceFerMonth)}/
                 {t("manage-subscription.month")}
               </span>
             </div>
           </div>
-          {
-            profile?.myPlan?.status === "active" && <AppButton
+          {profile?.myPlan?.status === "active" && (
+            <AppButton
               className="mt-5  w-[140px]"
               size="s"
               variant="outlined"
@@ -107,8 +112,7 @@ const MyPlan = () => {
             >
               {t("manage-subscription.cancel-plan")}
             </AppButton>
-          }
-
+          )}
         </>
       ) : (
         <SubscriptionEmpty className="!h-[110px]" />

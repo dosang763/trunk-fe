@@ -102,6 +102,7 @@ export interface IProfile {
   initialRef: string;
   countAdultVerified: number;
   payments: Payment[];
+  safeModeAvailable: boolean;
 }
 
 export interface Payment {
@@ -158,7 +159,7 @@ export interface SubscriptionPlan {
   deletedAt: null;
   name: string;
   description: string;
-  price: string;
+  price: number;
   discountPrice: number;
   isPopular: boolean;
   durationDays: number;
@@ -166,6 +167,7 @@ export interface SubscriptionPlan {
   status: string;
   discountRate: number;
   paypalPrice: number;
+  duration: number;
 }
 
 export interface ISubscriptionProfile {
@@ -283,3 +285,10 @@ export interface IReqTrackingAccessPage {
 export type IResTrackingAccessPage = IResponseData<{
   success: true;
 }>;
+
+export interface IResDetectCountry {
+  countryName: string;
+  disableSafeMode: boolean;
+}
+
+export type TResDetectCountry = IResponseData<IResDetectCountry>;

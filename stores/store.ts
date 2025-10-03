@@ -16,6 +16,7 @@ import subscription from "./subscription/subscriptionSlice";
 import notification from "./notifications/notificationsSlice";
 import questionAnswer from "./question-answer/questionAnswerSlice";
 import cookieSettings from "./cookie-settings/cookieSettingsSlice";
+import country from "./auth/countrySlice";
 import {
   persistReducer,
   persistStore,
@@ -39,6 +40,7 @@ const rootReducer = combineReducers({
   notification,
   questionAnswer,
   cookieSettings,
+  country,
 });
 
 const persistConfig = {

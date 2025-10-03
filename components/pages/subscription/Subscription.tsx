@@ -115,7 +115,7 @@ const Subscription = () => {
         setIsPaying(false);
         dispatch(authAsyncActions.getProfile());
         setPopup(null);
-        toastError(t("payment.payment-cancel"));
+        // toastError(t("payment.payment-cancel"));
         if (popup && !popup.closed) {
           popup.close();
         }

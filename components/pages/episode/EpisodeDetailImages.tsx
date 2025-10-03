@@ -84,6 +84,20 @@ const EpisodeDetailImages = ({
     goViewEpisode(episodeNext);
   };
 
+  const handleOpenSubscriptionModal = () => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/compactSubscription",
+        propsState: {
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
+      })
+    );
+  };
+
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
@@ -99,9 +113,7 @@ const EpisodeDetailImages = ({
           return;
         }
         if (!isActiveMyPlan) {
-          dispatch(
-            modalSliceActions.addToQueue({ type: "popup/subscription" })
-          );
+          handleOpenSubscriptionModal();
         } else {
           router.push(episodeDetailUrl);
         }

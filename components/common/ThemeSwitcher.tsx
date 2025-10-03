@@ -8,7 +8,7 @@ import { countryAsyncActions } from "@/stores/auth/countrySlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // Constants for localStorage keys
@@ -20,7 +20,7 @@ export const ThemeSwitcher = ({
   className,
 }: React.BaseHTMLAttributes<HTMLDivElement>): React.ReactElement => {
   const router = useRouter();
-
+  const pathname = usePathname();
   const { openModal, shift } = useModal();
   const t = useTranslations("common");
   const [isAdultVerified, setIsAdultVerified] = useState(false);
@@ -43,9 +43,7 @@ export const ThemeSwitcher = ({
       if (isProcessingRef.current || isLoading) {
         return;
       }
-
-      // If user is from Korea and safe mode is not disabled, prevent switching to inactive
-      if (disableSafeMode === true && checked) {
+      if (checked) {
         return;
       }
 
@@ -58,12 +56,9 @@ export const ThemeSwitcher = ({
           const currentMode = localStorage.getItem(SAFE_MODE_KEY);
 
           if (currentMode === "active") {
-            // Chuyển từ active sang inactive
             if (inactiveCount >= 1) {
-              // Đã verify trước đó, chuyển trực tiếp
               setIsAdultVerified(true);
               localStorage.setItem(SAFE_MODE_KEY, "inactive");
-              // Delay reload to ensure state is properly set
               setTimeout(() => {
                 window.location.reload();
               }, 50);
@@ -78,7 +73,6 @@ export const ThemeSwitcher = ({
                   setIsAdultVerified(true);
                   localStorage.setItem(SAFE_MODE_KEY, "inactive");
 
-                  // Tăng inactiveCount
                   const newInactiveCount = inactiveCount + 1;
                   setInactiveCount(newInactiveCount);
                   localStorage.setItem(
@@ -87,7 +81,7 @@ export const ThemeSwitcher = ({
                   );
 
                   shift();
-                  // Delay reload to ensure state is properly set
+
                   setTimeout(() => {
                     window.location.reload();
                   }, 50);
@@ -99,10 +93,19 @@ export const ThemeSwitcher = ({
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
               localStorage.setItem(SAFE_MODE_KEY, "active");
-              // Delay reload to ensure state is properly set
-              setTimeout(() => {
-                window.location.reload();
-              }, 50);
+
+              // Check if current path contains '/episode' and redirect to home
+              if (pathname && pathname.includes("/episode")) {
+                // Delay redirect to ensure state is properly set
+                setTimeout(() => {
+                  router.push("/");
+                }, 50);
+              } else {
+                // Delay reload to ensure state is properly set
+                setTimeout(() => {
+                  window.location.reload();
+                }, 50);
+              }
             }
           }
           return;
@@ -124,10 +127,19 @@ export const ThemeSwitcher = ({
               isAdultVerified: false,
               isMatureContent: false,
             });
-            // Delay reload to ensure state is properly set
-            setTimeout(() => {
-              window.location.reload();
-            }, 50);
+
+            // Check if current path contains '/episode' and redirect to home
+            if (pathname && pathname.includes("/episode")) {
+              // Delay redirect to ensure state is properly set
+              setTimeout(() => {
+                router.push("/");
+              }, 50);
+            } else {
+              // Delay reload to ensure state is properly set
+              setTimeout(() => {
+                window.location.reload();
+              }, 50);
+            }
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
             // Reset state on error
@@ -299,6 +311,10 @@ export const ThemeSwitcher = ({
   }, [disableSafeMode]);
 
   const handleChange = () => {
+    if (disableSafeMode === true) {
+      router.push("/restrict");
+      return;
+    }
     if (profile?.safeModeAvailable === false) {
       router.push("/restrict");
       return;

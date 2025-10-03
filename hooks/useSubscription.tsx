@@ -14,16 +14,16 @@ import { toastError } from "@/components/base/Toast";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
-  const { subscriptionPlans, isLoadingSubscriptionPlans, ...subscriptionState } = useAppSelector(
-    (state) => state.subscription
-  );
+  const {
+    subscriptionPlans,
+    isLoadingSubscriptionPlans,
+    ...subscriptionState
+  } = useAppSelector((state) => state.subscription);
   const { isAuth, subscriptions } = useAuth();
   const { openModal } = useModal();
   const { languageCurrency } = useAccessibility();
   const subscriptionPlansData = useMemo(() => {
-    return subscriptionPlans.filter(
-      (i) => i.currency.toLowerCase() === languageCurrency?.toLowerCase()
-    );
+    return subscriptionPlans.filter((i) => i.status === "active");
   }, [languageCurrency, subscriptionPlans]);
   const [isLoadingFetch, setIsLoadingFetch] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

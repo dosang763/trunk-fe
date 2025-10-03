@@ -7,15 +7,23 @@ export interface ISubscriptionPlan {
   updatedAt: string;
   deletedAt: null;
   name: string;
+  subheader: string;
   description: string;
   price: number;
-  discountPrice: null;
-  discountRate: number;
-  isPopular: boolean;
   currency: string;
-  status: string;
+  paypalPrice: number;
+  paypalCurrency: string;
+  discountRate: number;
+  discountPrice: number;
   duration: number;
-  subheader: string;
+  isPopular: boolean;
+  status: string;
+  type: string;
+  liveProductId: null | string;
+  livePlanId: null | string;
+  sanboxProductId: string;
+  sanboxPlanId: string;
+  language: Language;
 }
 export interface IRegisterSubscriptionRes {
   paymentId: number;

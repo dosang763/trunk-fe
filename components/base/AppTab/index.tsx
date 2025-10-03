@@ -24,7 +24,7 @@ const AppTab = ({
   return (
     <div
       className={classNames(
-        "flex flex-col same-xs:flex-row justify-start items-start gap-4 md:gap-[60px] border-b border-black/6 dark:border-neutral-gray8/16",
+        "flex flex-row justify-between xs:justify-start items-start gap-1 xs:gap-4 md:gap-[60px] border-b border-black/6 dark:border-neutral-gray8/16",
         className
       )}
     >
@@ -41,7 +41,7 @@ const AppTab = ({
               }
             }}
             className={classNames(
-              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide dark:text-white",
+              "min-h-[51px] h-full w-fit pt-2.5 text-[15px] xs:text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide dark:text-white",
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {

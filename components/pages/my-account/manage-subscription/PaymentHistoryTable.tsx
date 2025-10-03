@@ -23,6 +23,16 @@ const PaymentHistoryTable = () => {
     getPaymentHistory();
   }, [getPaymentHistory]);
 
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case "success":
+        return t("subscribed");
+      case "cancelled":
+        return t("cancelled");
+      default:
+        return t("pending");
+    }
+  };
 
   const columns: Array<IColumn<IHistorySubscription>> = [
     {
@@ -45,9 +55,13 @@ const PaymentHistoryTable = () => {
 
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            {isActive && <span className={classNames(`text-[#F44336] font-medium capitalize`)}>
-              {t("manage-subscription.active")}
-            </span>}
+            {isActive && (
+              <span
+                className={classNames(`text-[#F44336] font-medium capitalize`)}
+              >
+                {t("manage-subscription.active")}
+              </span>
+            )}
             <span className="text-secondary/60 dark:text-neutral-gray8/60">
               {`${startDate} ~ ${endDate}`}
             </span>
@@ -67,9 +81,11 @@ const PaymentHistoryTable = () => {
       render(_, rowData) {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5 capitalize">
-
             <span className="font-bold dark:text-white">
-              {rowData.subscription.subscriptionPlan.duration}-{t("modal-subscription.month")} ({rowData.subscription.subscriptionPlan.subheader} {t("modal-subscription.months")})
+              {rowData.subscription.subscriptionPlan.duration}-
+              {t("modal-subscription.month")} (
+              {rowData.subscription.subscriptionPlan.subheader}{" "}
+              {t("modal-subscription.months")})
             </span>
             {/* <span className="dark:text-white">
               ${formatSmartNumber(rowData.amount)} / {rowData.method}
@@ -91,10 +107,12 @@ const PaymentHistoryTable = () => {
       render(_, rowData) {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            <span className={classNames(`text-[#5FCF64] font-medium capitalize`, {
-              "text-[#F44336]": rowData.status === "cancelled"
-            })}>
-              {rowData.status}
+            <span
+              className={classNames(`text-[#5FCF64] font-medium capitalize`, {
+                "text-[#F44336]": rowData.status === "cancelled",
+              })}
+            >
+              {getStatusText(rowData.status)}
             </span>
           </div>
         );

@@ -43,9 +43,6 @@ export const ThemeSwitcher = ({
       if (isProcessingRef.current || isLoading) {
         return;
       }
-      if (checked) {
-        return;
-      }
 
       isProcessingRef.current = true;
       isManualChangeRef.current = true;
@@ -311,14 +308,18 @@ export const ThemeSwitcher = ({
   }, [disableSafeMode]);
 
   const handleChange = () => {
-    if (disableSafeMode === true) {
+    // If user is not logged in and disableSafeMode is true, don't allow change
+    if (!isAuth && disableSafeMode === true) {
       router.push("/restrict");
       return;
     }
-    if (profile?.safeModeAvailable === false) {
+
+    // If user is logged in, prioritize safeModeAvailable over disableSafeMode
+    if (isAuth && profile?.safeModeAvailable === false) {
       router.push("/restrict");
       return;
     }
+
     onHandleChange(!isAdultVerified);
   };
 
@@ -329,15 +330,12 @@ export const ThemeSwitcher = ({
         isAdultVerified === false
           ? " border-text-safe text-text-safe "
           : " border-family-safe text-white ",
-        (isLoading || isProcessingRef.current) && "scursor-not-allowed",
-        // Disable button if user is from Korea and safe mode is not disabled
-        disableSafeMode === true && "cursor-not-allowed",
+        (isLoading || isProcessingRef.current) && "cursor-not-allowed",
+
         className
       )}
       onClick={handleChange}
-      disabled={
-        isLoading || isProcessingRef.current || disableSafeMode === true
-      }
+      disabled={isLoading || isProcessingRef.current}
     >
       {isAdultVerified === false && <IconCheckAdult />}
       <span className="font-medium">{t("theme-switcher.family-safe")}</span>

@@ -6,7 +6,7 @@ import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form";
 import classNames from "classnames";
 import { mergeRef } from "@/utils/mergeRef";
 
-export type InputVariant = "contained" | "outlined" | "text";
+export type InputVariant = "contained" | "outlined" | "text" | "outlinedQA";
 
 export interface AppInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: React.ReactNode | string;
@@ -86,6 +86,8 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
     outlined:
       "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:placeholder:text-neutral-gray8/60 dark:border-neutral-gray8/30",
     text: "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent",
+    outlinedQA:
+      "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:border-neutral-gray8/30"
   };
 
   return (
@@ -94,7 +96,11 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
         <label
           htmlFor={`${name}${genId}`}
           className={classNames(
-            "text-btn-sm font-semibold text-primary2 mb-2 leading-5 normal-case -tracking-wide dark:text-white",
+            "text-btn-sm font-semibold mb-2 leading-5 normal-case -tracking-wide",
+            {
+              "text-primary2 dark:text-white": variant !== "outlinedQA",
+              "text-primary2": variant === "outlinedQA"
+            },
             classNameLabel
           )}
         >
@@ -111,6 +117,8 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
               disabled,
             "border-secondary/30 dark:border-neutral-gray8/30 focus-within:border-primary2 dark:focus-within:border-white":
               variant === "outlined" && !error,
+            "border-secondary/30 focus-within:border-primary2":
+              variant === "outlinedQA" && !error,
             "text-text-primary border-error focus:border-error": error,
           },
           className
@@ -139,8 +147,12 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           placeholder={placeholder}
           className={classNames(
             "row-start-1 col-start-1",
-            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium dark:text-white ${bgColor} 
+            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium ${bgColor} 
               placeholder:text-secondary/60`,
+            {
+              "dark:text-white": variant !== "outlinedQA",
+              "dark:text-primary2": variant === "outlinedQA"
+            },
             inputClasses[variant],
             {
               // "text-text-primary border-error focus:border-error": error,

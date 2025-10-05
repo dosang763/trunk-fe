@@ -148,7 +148,7 @@ const AppUploadFileSection = ({
   return (
     <div>
       {label && (
-        <div className="font-semibold text-btn-sm mb-2 text-primary2 dark:text-white">
+        <div className="font-semibold text-btn-sm mb-2 text-primary2 dark:text-primary2">
           {label} {required && <span className="text-error">*</span>}
         </div>
       )}
@@ -198,11 +198,11 @@ const AppUploadFileSection = ({
         />
         <div
           className={classNames(
-            "border border-secondary/30 rounded-base flex flex-col justify-center items-center px-4 dark:border-neutral-gray8/30"
+            "border border-secondary/30 rounded-base flex flex-col justify-center items-center px-4 dark:border-secondary/30"
           )}
         >
           <div className="flex flex-col justify-center items-center py-[15px] px-12">
-            <div className="text-btn-sm font-semibold text-secondary/30 dark:text-neutral-gray8/30">
+            <div className="text-btn-sm font-semibold text-secondary/30 dark:text-secondary/30">
               {isDragging
                 ? t("release-to-upload-your-image")
                 : t("add-file-or-drop-files-here")}
@@ -307,8 +307,8 @@ const UploadFile = ({
             <div
               key={index}
               className="bg-[#000000]/[10%] flex items-center 
-              dark:bg-[#ffffff]/[10%] py-[2px] px-[10px] 
-                text-[12px] font-normal dark:text-[#ffffff]/[70%] text-[#000000]/[70%]
+              dark:bg-[#000000]/[10%] py-[2px] px-[10px] 
+                text-[12px] font-normal dark:text-[#000000]/[70%] text-[#000000]/[70%]
                 justify-between gap-[20px] rounded-[5px] w-auto"
               onClick={(e) => e.stopPropagation()}
             >

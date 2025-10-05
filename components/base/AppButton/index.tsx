@@ -6,7 +6,7 @@ import classNames from "classnames";
 type Size = "s" | "m" | "l";
 type Color = "primary" | "secondary" | "tertiary";
 //  | "secondary" | "info" | "error";
-type variant = "contained" | "outlined" | "plain" | "custom" | "outlinedNotifications";
+type variant = "contained" | "outlined" | "plain" | "custom" | "outlinedNotifications" | "outlinedFAQ";
 
 const sizeClasses: {
   [key in Size]: React.HTMLAttributes<HTMLButtonElement>["className"];
@@ -53,6 +53,7 @@ const AppButton: React.FC<AppButtonProps> = ({
         "bg-white border border-transparent text-primary hover:text-primary disabled:bg-white disabled:text-secondary/30",
       custom: "",
       outlinedNotifications: "",
+      outlinedFAQ:"bg-transparent border border-secondary/30 text-primary2 disabled:border-secondary/30 disabled:text-secondary/30",
     },
     secondary: {
       contained:
@@ -64,6 +65,7 @@ const AppButton: React.FC<AppButtonProps> = ({
       custom:
         "bg-disabled/12  dark:bg-disabled/25 text-secondary/30 dark:text-neutral-gray8/30 text-[18px] font-semibold",
       outlinedNotifications: "",
+      outlinedFAQ:"bg-transparent border border-secondary/30 text-primary2 disabled:border-secondary/30 disabled:text-secondary/30",
     },
     tertiary: {
       contained:
@@ -75,6 +77,7 @@ const AppButton: React.FC<AppButtonProps> = ({
       plain:
         "bg-white border border-transparent text-primary2 hover:text-primary2 disabled:bg-white disabled:text-secondary/30",
       custom: "",
+      outlinedFAQ:"bg-transparent border border-secondary/30 text-primary2 disabled:border-secondary/30 disabled:text-secondary/30",
     },
   };
   const styles = colorMap[color];

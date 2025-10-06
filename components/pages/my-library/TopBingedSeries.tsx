@@ -70,6 +70,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           withTopRank
           className="min-lg:grid-cols-5 "
           classNameEmptyItems="h-[230px] sm:h-[340px] sm:w-[240px]"
+          cssTitle="!text-[14px]"
         />
       </Skeleton>
     </DisplayCardListWrapper>

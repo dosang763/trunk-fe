@@ -55,6 +55,8 @@ const Help = ({ tab }: HelpProps) => {
             label: t(`help.${i.value}`),
           }))}
           tab={tabSelected}
+          customTextHelp="text-primary2"
+          customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
             if (
               (tab === tabList[1].value || tab === tabList[2].value) &&

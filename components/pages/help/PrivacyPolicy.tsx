@@ -43,7 +43,7 @@ const PrivacyPolicy = () => {
             {isUpdated && `, ${t("notifications.updated-at")}`}
           </div>
           <div
-            className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60 mt-[30px] whitespace-pre-line dark:text-primary2"
+            className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-primary2 mt-[30px] whitespace-pre-line dark:text-primary2"
             dangerouslySetInnerHTML={{ __html: privacy.content }}
           ></div>
         </div>

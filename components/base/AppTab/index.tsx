@@ -12,6 +12,8 @@ interface AppTabProps {
   withLink?: boolean;
   setTab?: React.Dispatch<React.SetStateAction<string>>;
   allowChangeTab?: (tab: string) => boolean;
+  customTextHelp?: string;
+  customBorderHelp?: string;
 }
 const AppTab = ({
   tab,
@@ -20,6 +22,8 @@ const AppTab = ({
   className,
   withLink,
   allowChangeTab,
+  customTextHelp,
+  customBorderHelp,
 }: AppTabProps) => {
   return (
     <div
@@ -41,11 +45,12 @@ const AppTab = ({
               }
             }}
             className={classNames(
-              "min-h-[51px] h-full w-fit pt-2.5 text-[15px] xs:text-base font-medium text-primary2 select-none cursor-pointer -tracking-wide dark:text-white",
+              "min-h-[51px] h-full w-fit pt-2.5 text-[15px] xs:text-base font-medium select-none cursor-pointer -tracking-wide",
+              customTextHelp || "text-primary2 dark:text-white",
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                "font-bold! border-primary2! dark:border-white!":
+                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
                   tab == t.value,
               }
             )}
@@ -56,11 +61,12 @@ const AppTab = ({
           <div
             key={t.value}
             className={classNames(
-              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium text-primary2 select-none cursor-pointer dark:text-white",
+              "min-h-[51px] h-full w-fit pt-2.5 text-base font-medium select-none cursor-pointer",
+              customTextHelp || "text-primary2 dark:text-white",
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-black/6 dark:border-neutral-gray8/16",
               {
-                "font-bold! border-primary2! dark:border-white!":
+                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
                   tab == t.value,
               }
             )}

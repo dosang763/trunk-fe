@@ -24,7 +24,7 @@ const NotificationsDetail = ({ info }: { info: INotificationSystem }) => {
       </div>
       <div className="bg-tertiary/8 px-10 pt-10 pb-[60px]">
         <span
-          className="font-medium text-base text-secondary/60 -tracking-wider whitespace-pre-line dark:text-primary2"
+          className="font-medium text-base text-primary2 -tracking-wider whitespace-pre-line dark:text-primary2"
           dangerouslySetInnerHTML={{ __html: info.content }}
         ></span>
       </div>

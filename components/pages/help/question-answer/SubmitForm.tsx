@@ -83,7 +83,7 @@ const SubmitForm = () => {
               <AppInput
                 label={t("qa.subject")}
                 required
-                variant="outlined"
+                variant="outlinedQA"
                 placeholder={t("qa.please-enter-a-title")}
                 className="w-full"
                 classNameInput="py-3 leading-6"
@@ -98,7 +98,7 @@ const SubmitForm = () => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <AppInputTextArea
-                label={t("qa.please-enter-your-question")}
+                label={t("qa.description")}
                 required
                 placeholder={t("qa.please-enter-your-question")}
                 hintMessage={t("qa.hint-message")}
@@ -124,7 +124,7 @@ const SubmitForm = () => {
           <AppButtonLoading
             loading={isLoading}
             type="submit"
-            className="dark:bg-disabled dark:text-neutral-gray8/30"
+            className=""
           >
             {t("button.submit")}
           </AppButtonLoading>

@@ -58,7 +58,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
         {label && (
           <label
             htmlFor={`textarea-${label}`}
-            className={`text-sm leading-[18px] mb-2 normal-case text-neutral font-semibold -tracking-wide dark:text-white ${classNameLabel}`}
+            className={`text-sm leading-[18px] mb-2 normal-case text-neutral font-semibold -tracking-wide dark:text-primary2 ${classNameLabel}`}
           >
             {label} {required && <span className="text-error">*</span>}
           </label>
@@ -74,12 +74,12 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
           maxLength={maxLength}
           className={classNames(
             "w-full px-4 py-2",
-            `border border-secondary1 rounded-[inherit] text-btn-base placeholder:text-secondary/60 dark:placeholder:text-neutral-gray8/30 focus:ring-0`,
-            "dark:text-white",
+            `border border-secondary1 rounded-[inherit] text-btn-base placeholder:text-secondary/60 dark:placeholder:text-secondary/60 focus:ring-0`,
+            "dark:text-primary2",
             height,
             {
               "border-error!": error,
-              "border-neutral-gray5 focus:border-primary2 dark:border-neutral-gray8/30":
+              "border-neutral-gray8/30 focus:border-primary2 dark:border-neutral-gray5":
                 !error,
             }
           )}
@@ -88,7 +88,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
         {typeof error === "string" ? (
           <p className="text-base mt-2 text-error ">{error}</p>
         ) : hintMessage ? (
-          <p className="text-base mt-2 text-secondary/60 dark:text-neutral-gray8/60">
+          <p className="text-base mt-2 text-secondary/60 dark:text-secondary/60">
             {hintMessage}
           </p>
         ) : null}

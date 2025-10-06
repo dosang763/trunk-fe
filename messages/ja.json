@@ -297,6 +297,7 @@
       "submit-button": "Submit",
       "please-enter-a-title": "Please enter a title",
       "please-enter-your-question": "Please enter your question",
+      "description": "Description",
       "attachments-optional": "Attachments (optional)",
       "hint-message": "In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages.",
       "completion": "Completion",

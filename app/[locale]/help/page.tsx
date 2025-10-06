@@ -16,7 +16,7 @@ const Page = async ({
   const { tab } = await searchParams;
 
   return (
-    <UserLayout hideFooter>
+    <UserLayout>
       <Help tab={tab} />
     </UserLayout>
   );

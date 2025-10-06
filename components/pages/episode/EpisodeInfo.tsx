@@ -189,7 +189,13 @@ const EpisodeInfo = () => {
       }
     }
 
-    if (!getNextEpisode) return showNoEpisodeToast();
+    if (!getNextEpisode)
+      return openModal({
+        type: "popup/last-episode",
+        propsState: {
+          description: t("episode.last-episode-description-2"),
+        },
+      });
 
     const isPaid = getNextEpisode.paymentType === PAYMENT_TYPE.PAID;
 

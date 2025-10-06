@@ -28,8 +28,8 @@ const Notifications = () => {
     }
   }, [fetchNotificationsSystemDetail, isViewDetail]);
   return (
-    <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px] min-h-[50vh] bg-white dark:bg-primary2">
-      <h1 className="font-extrabold text-primary2 dark:text-white">
+    <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px] min-h-[50vh] bg-white dark:bg-white">
+      <h1 className="font-extrabold text-primary2 dark:text-primary2">
         {t("notifications.title")}
       </h1>
       {!isViewDetail && (
@@ -42,7 +42,7 @@ const Notifications = () => {
             className="w-[85px]! ml-auto"
             size="s"
             color="tertiary"
-            variant="outlined"
+            variant="outlinedNotifications"
             onClick={() => setIsViewDetail(undefined)}
           >
             {t("notifications.list")}

@@ -78,7 +78,7 @@ const EpisodeItem = ({
       <div
         className={classNames(
           "w-full relative rounded-base overflow-hidden",
-          isMobile ? "max-w-[90px] h-[54px]" : "max-w-[160px] h-[125px] mt-0"
+          isMobile ? "max-w-[90px] h-[54px]" : "max-w-[160px] h-[96px] mt-0"
         )}
       >
         <Image

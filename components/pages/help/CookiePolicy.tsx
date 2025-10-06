@@ -23,7 +23,7 @@ const CookiePolicy = () => {
     cookie.updatedAt !== cookie.createdAt;
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
-      <h1 className="font-extrabold text-primary2 dark:text-white">
+      <h1 className="font-extrabold text-primary2 dark:text-primary2">
         {t("help.cookie")}
       </h1>
       {isLoading ? (
@@ -43,7 +43,7 @@ const CookiePolicy = () => {
             {isUpdated && `, ${t("notifications.updated-at")}`}
           </div>
           <div
-            className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60 mt-[30px] whitespace-pre-line dark:text-neutral-gray8/60"
+            className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60 mt-[30px] whitespace-pre-line dark:text-secondary/60"
             dangerouslySetInnerHTML={{ __html: cookie.content }}
           ></div>
         </div>

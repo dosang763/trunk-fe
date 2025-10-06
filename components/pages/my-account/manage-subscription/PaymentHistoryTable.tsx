@@ -39,7 +39,7 @@ const PaymentHistoryTable = () => {
       title: t("manage-subscription.subscription-period"),
       key: "status",
       rowProps: {
-        className: "min-w-[300px] max-w-[300px] truncate ",
+        className: "truncate",
       },
       render(_, rowData) {
         const startDate = formatDate(
@@ -76,7 +76,7 @@ const PaymentHistoryTable = () => {
       title: t("manage-subscription.plan"),
       key: "id",
       rowProps: {
-        className: "min-w-[470px] max-w-[470px] truncate",
+        className: "w-[470px] truncate",
       },
       render(_, rowData) {
         return (
@@ -102,7 +102,7 @@ const PaymentHistoryTable = () => {
       title: t("manage-subscription.status"),
       key: "status",
       rowProps: {
-        className: "min-w-[130px] max-w-[130px] truncate ",
+        className: "w-[130px] truncate ",
       },
       render(_, rowData) {
         return (
@@ -124,14 +124,73 @@ const PaymentHistoryTable = () => {
   ];
 
   return (
-    <AppTable
-      columns={columns}
-      data={historySubscriptions}
-      currentPage={page}
-      onPageChange={setPage}
-      itemsPerPage={limit}
-      totalItems={total}
-    />
+    <>
+      <div className="hidden sm:block">
+        <AppTable
+          columns={columns}
+          data={historySubscriptions}
+          currentPage={page}
+          onPageChange={setPage}
+          itemsPerPage={limit}
+          totalItems={total}
+        />
+      </div>
+
+      <div className="block sm:hidden space-y-4">
+        {historySubscriptions.map((rowData) => {
+          const startDate = formatDate(
+            dayjs(Number(rowData.subscription.startedAt)).toISOString(),
+            "MMM D, YYYY"
+          );
+          const endDate = formatDate(
+            dayjs(Number(rowData.subscription.expiresAt)).toISOString(),
+            "MMM D, YYYY"
+          );
+          const now = Date.now();
+          const isActive = Number(rowData.subscription.expiresAt) > now;
+
+          return (
+            <div
+              key={rowData.id}
+              className="flex flex-col gap-[10px] rounded-[10px] border border-secondary/30 dark:border-neutral-gray8/30 p-[15px] text-[14px]"
+            >
+              <div className="flex flex-col">
+                {isActive && (
+                  <span
+                    className={classNames(
+                      `text-[#F44336] font-medium capitalize`
+                    )}
+                  >
+                    {t("manage-subscription.active")}
+                  </span>
+                )}
+                <span className="text-secondary/60 dark:text-neutral-gray8/60">
+                  {`${startDate} ~ ${endDate}`}
+                </span>
+              </div>
+
+              <span className="font-bold dark:text-white">
+                {rowData.subscription.subscriptionPlan.duration}-
+                {t("modal-subscription.month")} (
+                {rowData.subscription.subscriptionPlan.subheader}{" "}
+                {t("modal-subscription.months")})
+              </span>
+              <span
+                className={classNames(
+                  `text-[#5FCF64] font-medium capitalize ml-auto`,
+                  {
+                    "text-[#F44336] !font-[400]":
+                      rowData.status === "cancelled",
+                  }
+                )}
+              >
+                {getStatusText(rowData.status)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 };
 

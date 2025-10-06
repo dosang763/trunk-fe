@@ -82,7 +82,7 @@ const MyPlan = () => {
     <SectionGrid title={t("manage-subscription.my-plan")}>
       {isActiveMyPlan ? (
         <>
-          <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-[526px] w-full h-[90px]">
+          <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-full md:max-w-[526px] w-full h-[90px]">
             <div className="flex flex-col justify-center gap-1 items-center flex-1">
               <span className="text-lg text-primary2 font-bold dark:text-white">
                 {mySubscriptionPlan?.name}
@@ -104,7 +104,7 @@ const MyPlan = () => {
           </div>
           {profile?.myPlan?.status === "active" && (
             <AppButton
-              className="mt-5  w-[140px]"
+              className="mt-5 w-full md:w-[140px]"
               size="s"
               variant="outlined"
               color="tertiary"

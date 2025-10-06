@@ -25,7 +25,7 @@ const NotificationsTable = ({
           <div
             key={i.id}
             className={classNames(
-              "flex  rounded-lg border border-secondary/18 bg-white p-5 dark:bg-primary2 dark:text-white dark:border-neutral-gray8/16",
+              "flex  rounded-lg border border-secondary/18 bg-white p-5 dark:bg-white dark:text-primary2 dark:border-secondary/18",
               {
                 "flex-col gap-2 p-0": isMobile,
                 "flex-row items-center justify-between gap-[30px]": !isMobile,
@@ -34,7 +34,7 @@ const NotificationsTable = ({
             onClick={() => setIsViewDetail(i.id)}
           >
             <div className="flex-1 font-medium text-base">{i.title}</div>
-            <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-neutral-gray8/60">
+            <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-secondary60">
               {getTimeAgo(i.updatedAt)}, {t("notifications.updated-at")}
             </div>
           </div>

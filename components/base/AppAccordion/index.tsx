@@ -129,7 +129,7 @@ const AccordionItem = ({
     }
   }, []);
   return (
-    <div className="w-full border border-secondary/18 rounded-lg dark:border-neutral-gray8/16">
+    <div className="w-full border border-secondary/18 rounded-lg dark:border-secondary/18">
       <button
         onClick={() => onToggle(!open)}
         className="w-full flex justify-between items-center p-5 cursor-pointer"
@@ -139,12 +139,12 @@ const AccordionItem = ({
             {t("notifications.q")}
           </span>
           <div className="flex flex-col items-start gap-[5px]">
-            <span className="font-medium text-base text-primary2 dark:text-white">
+            <span className="font-medium text-base text-primary2 dark:text-primary2">
               {title}
             </span>
 
             {time && (
-              <span className="text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/60">
+              <span className="text-tiny leading-[130%] font-medium text-secondary/60 dark:text-text-secondary/60">
                 {time}
               </span>
             )}
@@ -154,7 +154,7 @@ const AccordionItem = ({
           {renderStatus(status)}
           <ChevronDown24Icon
             className={classNames(
-              "transition-transform duration-300 rotate-0 dark:text-white",
+              "transition-transform duration-300 rotate-0 dark:text-primary2",
               `${open ? "rotate-180" : ""}`
             )}
           />
@@ -180,7 +180,7 @@ const AccordionItem = ({
             {t("notifications.a")}
           </div>
           <div className="flex flex-col items-start gap-[5px]">
-            <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-neutral-gray8/60">
+            <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-primary2">
               {content}
             </div>
             {files && files.length > 0 && (
@@ -204,11 +204,11 @@ const AccordionItem = ({
             {replies.map((item) => (
               <div
                 key={item.id}
-                className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18 dark:border-neutral-gray8/30"
+                className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18 dark:border-secondary/18"
               >
                 <LabelReply40Icon className="shrink-0" />
                 <div className="flex flex-col items-start gap-[5px]">
-                  <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-neutral-gray8/60">
+                  <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-primary2">
                     {item.content}
                   </div>
                   {item.attachments && item.attachments.length > 0 && (

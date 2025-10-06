@@ -112,7 +112,7 @@ const LoginLogout = () => {
         <AccessibilityMore />
         {isAuth && (
           <>
-            <div className="h-px bg-secondary/18" />
+            <div className="h-px bg-secondary/18 dark:bg-neutral-gray8/16" />
             <AppButton
               variant="plain"
               color="secondary"

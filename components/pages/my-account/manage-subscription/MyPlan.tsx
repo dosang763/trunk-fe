@@ -82,7 +82,7 @@ const MyPlan = () => {
     <SectionGrid title={t("manage-subscription.my-plan")}>
       {isActiveMyPlan ? (
         <>
-          <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-full md:max-w-[526px] w-full h-[90px]">
+          <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-full md:max-w-[526px] w-full h-[90px] bg-white dark:bg-primary2">
             <div className="flex flex-col justify-center gap-1 items-center flex-1">
               <span className="text-lg text-primary2 font-bold dark:text-white">
                 {mySubscriptionPlan?.name}
@@ -91,7 +91,7 @@ const MyPlan = () => {
             3+3 months
           </span> */}
             </div>
-            <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 flex-1">
+            <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 dark:bg-tertiary/18 flex-1">
               <span className="py-0.5 px-2.5 bg-primary text-white rounded-base">
                 {mySubscriptionPlan?.discountRate || 0}%{" "}
                 {t("manage-subscription.off")}

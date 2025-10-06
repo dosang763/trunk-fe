@@ -3,13 +3,12 @@
 import AppButton from "@/components/base/AppButton";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
-import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
-import PickYourPlan from "@/public/images/pick-your-plan.png";
-import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
+import PickYourPlan from "@/public/images/pick-your-plan.png";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 const Subscription = () => {
   const dispatch = useAppDispatch();
@@ -18,13 +17,18 @@ const Subscription = () => {
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
   const { setIsExpandQuickPanel } = useAccessibility();
+
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/subscription",
-      })
-    );
+    if (!isAuth) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    } else {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/subscription",
+        })
+      );
+    }
   };
   const redirectToSubscription = () => {
     setIsExpandQuickPanel();
@@ -39,18 +43,18 @@ const Subscription = () => {
   return (
     <div>
       {isAuth && mySubscriptionPlan && (
-        <div 
+        <div
           className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg "
-          // onClick={redirectToSubscription}
+        // onClick={redirectToSubscription}
         >
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-              <span className="text-sm leading-5 font-medium dark:text-white">
-                {t("my-profile.my-subscription")}:
-              </span>
-              <span className="text-base leading-[22px] font-bold dark:text-white">
-                {getPeriodSubscription(mySubscriptionPlan.durationDays) || mySubscriptionPlan.name} Plan
-              </span>
-            </div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
+            <span className="text-sm leading-5 font-medium dark:text-white">
+              {t("my-profile.my-subscription")}:
+            </span>
+            <span className="text-base leading-[22px] font-bold dark:text-white">
+              {getPeriodSubscription(mySubscriptionPlan.durationDays) || mySubscriptionPlan.name} Plan
+            </span>
+          </div>
         </div>
       )}
       {!isActiveMyPlan && (

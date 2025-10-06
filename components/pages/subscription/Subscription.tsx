@@ -103,7 +103,14 @@ const Subscription = () => {
       BROADCAST_CHANNELS.PAYMENT.FAILURE
     );
     failureChannel.onmessage = (event) => {
-      if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.SUCCESS) {
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastSuccess(t("payment.payment-is-being-verified"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      } else if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
         setIsPaying(false);
         dispatch(authAsyncActions.getProfile());
         setPopup(null);

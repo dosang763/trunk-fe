@@ -11,15 +11,19 @@ import { useTranslations } from "next-intl";
 
 export default function RightHeader() {
   const dispatch = useAppDispatch();
-  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isActiveMyPlan, isAuth } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/subscription",
-      })
-    );
+    if (!isAuth) {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    } else {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/subscription",
+        })
+      );
+    }
   };
   return (
     <div>

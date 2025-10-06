@@ -39,7 +39,7 @@ const SignUpModal = ({ container }: ISignUpModalProps) => {
       )}
     >
       <div className="flex w-full items-stretch">
-        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/sign-up-banner.png)] bg-right-top bg-size-[69%]">
+        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/sign-up-banner.png)] bg-right-top bg-size-[69%] bg-white">
           <div
             className={classNames(
               "top-[24px] left-[38px] absolute text-[30px] text-Label-Primary",

@@ -25,7 +25,7 @@ const CategoryTabs = ({
         <AppButton
           key={item.id}
           size="s"
-          variant={tab === item.id ? "contained" : "outlined"}
+          variant={tab === item.id ? "contained" : "outlinedFAQ"}
           color={tab === item.id ? "primary" : "tertiary"}
           onClick={() => {
             setTab(item.id);

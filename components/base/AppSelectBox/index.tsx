@@ -98,7 +98,7 @@ const AppSelectBox = ({
   return (
     <div className={classNames("relative inline-block", className)}>
       {label && (
-        <div className="text-btn-sm font-semibold text-primary2 mb-2 dark:text-white">
+        <div className="text-btn-sm font-semibold text-primary2 mb-2 dark:text-primary2">
           {label}
         </div>
       )}
@@ -108,7 +108,7 @@ const AppSelectBox = ({
         onClick={() => setOpen((prev) => !prev)}
         className={classNames(
           "relative px-4 py-3 flex items-center cursor-pointer",
-          "border border-black/10 rounded-lg dark:border-neutral-gray8/30 !outline-none",
+          "border border-black/10 rounded-lg dark:border-black/10 !outline-none",
           "transition-all ease-in-out duration-300",
           "min-w-[120px] w-full",
           {
@@ -123,7 +123,7 @@ const AppSelectBox = ({
       >
         <div
           className={classNames(
-            "text-primary2 dark:text-white text-btn-base mr-5 flex flex-row items-center font-medium",
+            "text-primary2 dark:text-primary2 text-btn-base mr-5 flex flex-row items-center font-medium",
             textClassName
           )}
         >
@@ -139,7 +139,7 @@ const AppSelectBox = ({
             }
           )}
         >
-          <ArrowFillDown24Icon className=" dark:text-white" />
+          <ArrowFillDown24Icon className=" dark:text-primary2" />
         </div>
       </button>
 
@@ -149,7 +149,7 @@ const AppSelectBox = ({
           style={styles.popper}
           {...attributes.popper}
           className={classNames(
-            "z-10 bg-white py-[8px] rounded-md drop-shadow-[0px_5px_20px_rgba(0,0,0,0.1)] min-w-[120px] w-full dark:bg-primary2 dark:border dark:border-neutral-gray8/30"
+            "z-10 bg-white py-[8px] rounded-md drop-shadow-[0px_5px_20px_rgba(0,0,0,0.1)] min-w-[120px] w-full dark:bg-white dark:border dark:border-neutral-gray8/30"
           )}
         >
           {/* <div
@@ -181,7 +181,7 @@ const AppSelectBox = ({
               className={classNames(
                 "px-4 py-3 text-base",
                 "hover:bg-neutral-100",
-                "hover:dark:bg-black/20 dark:text-white ",
+                "hover:dark:bg-black/20 dark:text-primary2 ",
                 "flex flex-row items-center",
                 // option.value === selected.value &&
                 //   showSelected &&

@@ -13,18 +13,18 @@ const NotificationsDetail = ({ info }: { info: INotificationSystem }) => {
     };
   }, [resetNotificationSystemDetailState]);
   return (
-    <div className="rounded-lg border border-secondary/18 dark:border-neutral-gray8/16">
+    <div className="rounded-lg border border-secondary/18 dark:border-secondary/18">
       <div className="px-10 pt-10 pb-5">
-        <h2 className="font-bold text-primary2 dark:text-white">
+        <h2 className="font-bold text-primary2 dark:text-primary2">
           {info.title}
         </h2>
-        <div className="text-tiny leading-[130%] text-secondary/60 font-medium mt-2.5 dark:text-neutral-gray8/60">
+        <div className="text-tiny leading-[130%] text-secondary/60 font-medium mt-2.5 dark:text-secondary/60">
           {getTimeAgo(info.updatedAt)}, Updated
         </div>
       </div>
       <div className="bg-tertiary/8 px-10 pt-10 pb-[60px]">
         <span
-          className="font-medium text-base text-secondary/60 -tracking-wider whitespace-pre-line dark:text-neutral-gray8/60"
+          className="font-medium text-base text-secondary/60 -tracking-wider whitespace-pre-line dark:text-primary2"
           dangerouslySetInnerHTML={{ __html: info.content }}
         ></span>
       </div>

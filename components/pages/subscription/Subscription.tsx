@@ -111,6 +111,7 @@ const Subscription = () => {
         // dispatch(authAsyncActions.getProfile());
         setPopup(null);
         toastSuccess(t("payment.payment-is-being-verified"));
+        setIsPaying(true);
         if (popup && !popup.closed) {
           popup.close();
         }

@@ -43,11 +43,11 @@ const PaymentHistoryTable = () => {
       },
       render(_, rowData) {
         const startDate = formatDate(
-          dayjs(Number(rowData.subscription.startedAt)).toISOString(),
+          dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
           "MMM D, YYYY"
         );
         const endDate = formatDate(
-          dayjs(Number(rowData.subscription.expiresAt)).toISOString(),
+          dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
           "MMM D, YYYY"
         );
         const now = Date.now();

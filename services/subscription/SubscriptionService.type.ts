@@ -77,6 +77,8 @@ export interface IHistorySubscription {
   reversalAmount: null;
   reversalCurrency: null;
   reversalId: null;
+  endSubscriptionPeriod?: string | null;
+  startSubscriptionPeriod?: string | null;
 }
 
 export interface Metadata {

@@ -111,13 +111,11 @@ const Subscription = () => {
         // dispatch(authAsyncActions.getProfile());
         setPopup(null);
         toastSuccess(t("payment.payment-is-being-verified"));
-        if (popup && !popup.closed) {
-          popup.close();
-        }
         setIsPaying(true);
         return
       }
     }
+
     failureChannel.onmessage = (event) => {
       if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
         setIsPaying(false);
@@ -131,7 +129,6 @@ const Subscription = () => {
         setIsPaying(false);
         dispatch(authAsyncActions.getProfile());
         setPopup(null);
-        // toastError(t("payment.payment-cancel"));
         if (popup && !popup.closed) {
           popup.close();
         }

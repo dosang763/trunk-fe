@@ -42,11 +42,11 @@ const PaymentHistoryTable = () => {
         className: "truncate",
       },
       render(_, rowData) {
-        const startDate = formatDate(
+        const startDate = rowData.startSubscriptionPeriod && formatDate(
           dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
           "MMM D, YYYY"
         );
-        const endDate = formatDate(
+        const endDate = rowData.endSubscriptionPeriod && formatDate(
           dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
           "MMM D, YYYY"
         );
@@ -63,7 +63,7 @@ const PaymentHistoryTable = () => {
               </span>
             )}
             <span className="text-secondary/60 dark:text-neutral-gray8/60">
-              {`${startDate} ~ ${endDate}`}
+              {rowData.startSubscriptionPeriod && rowData.endSubscriptionPeriod && `${startDate} ~ ${endDate}`}
             </span>
           </div>
         );

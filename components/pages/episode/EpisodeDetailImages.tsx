@@ -84,7 +84,7 @@ const EpisodeDetailImages = ({
     goViewEpisode(episodeNext);
   };
 
-  const handleOpenSubscriptionModal = () => {
+  const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
     dispatch(
       modalSliceActions.addToQueue({
@@ -96,7 +96,7 @@ const EpisodeDetailImages = ({
         },
       })
     );
-  };
+  }, [dispatch]);
 
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
@@ -114,6 +114,7 @@ const EpisodeDetailImages = ({
         }
         if (!isActiveMyPlan) {
           handleOpenSubscriptionModal();
+          return
         } else {
           router.push(episodeDetailUrl);
         }

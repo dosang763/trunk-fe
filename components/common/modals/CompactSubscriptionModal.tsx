@@ -26,7 +26,7 @@ const CompactSubscriptionModal = ({
   }, [getAllSubscription, resetSubsccriptionPlan]);
 
   return (
-    <AppModal container={container} className="!w-[460px]">
+    <AppModal onCloseHandler={propsState.onCloseHandler} container={container} className="!w-[460px]">
       <div className="w-full h-full dark:bg-primary2 bg-white">
         <CompactSubscription />
       </div>

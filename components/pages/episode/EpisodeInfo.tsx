@@ -7,7 +7,7 @@ import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import Image from "next/image";
 import classNames from "classnames";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
 import { useRouter } from "@/i18n/routing";
 import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
@@ -146,14 +146,26 @@ const EpisodeInfo = () => {
     }
   }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan]);
 
-  const handleRedirectEpisode = () => {
+
+  const handleOpenSubscriptionModal = useCallback(() => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/compactSubscription",
+        propsState: {
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
+      })
+    );
+  }, [dispatch]);
+
+  const handleRedirectEpisode = useCallback(() => {
     const contentId = contentDetail?.content?.id;
     const episodes = contentDetail?.content?.episodes || [];
     const isUnauthenticated = !isAuth && !user;
 
-    const showSubscriptionPopup = () => {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
-    };
 
     const showNoEpisodeToast = () => {
       const message = "There is no next episode.";
@@ -183,7 +195,7 @@ const EpisodeInfo = () => {
 
         return firstEpisode.paymentType === PAYMENT_TYPE.FREE
           ? router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`)
-          : showSubscriptionPopup();
+          : handleOpenSubscriptionModal();
       } else {
         return showNoEpisodeToast();
       }
@@ -207,7 +219,7 @@ const EpisodeInfo = () => {
         return;
       }
       if (!isActiveMyPlan) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+        handleOpenSubscriptionModal()
       } else {
         setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
       }
@@ -234,11 +246,14 @@ const EpisodeInfo = () => {
           `/episode-detail/${getNextEpisode.id}?id=${contentId}`
         );
       case PAYMENT_TYPE.PAID:
-        return showSubscriptionPopup();
+        return handleOpenSubscriptionModal();
       default:
         return showNoEpisodeToast();
     }
-  };
+  }, [dispatch, isActiveMyPlan, getNextEpisode, contentDetail, isAuth, user]);
+
+
+
 
   const handleLike = async () => {
     if (!isAuth) {
@@ -434,11 +449,10 @@ const EpisodeInfo = () => {
             onClick={isLiked ? handleUnlike : handleLike}
           >
             <Heart24Icon
-              className={`block flex-none w-6 h-6 transition-all duration-200 ${
-                isLiked
-                  ? "fill-[#f44336] text-[#f44336]"
-                  : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-              }`}
+              className={`block flex-none w-6 h-6 transition-all duration-200 ${isLiked
+                ? "fill-[#f44336] text-[#f44336]"
+                : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                }`}
               style={{
                 fill: isLiked ? "#f44336" : "none",
                 stroke: isLiked ? "#f44336" : "currentColor",

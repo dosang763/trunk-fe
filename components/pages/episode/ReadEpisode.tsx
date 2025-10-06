@@ -91,7 +91,6 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     }
   }, [contentDetail, dispatch, id, idContent]);
 
-  console.log(contentDetail, "contentDetail");
 
   useEffect(() => {
     if (

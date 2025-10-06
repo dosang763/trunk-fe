@@ -26,6 +26,7 @@ export interface AppSelectBoxProps {
   value?: string | number;
   defaultValue?: string | number;
   onChange?: (value: string | number) => void;
+  customOpacityQA?: string;
 }
 const AppSelectBox = ({
   label,
@@ -38,6 +39,7 @@ const AppSelectBox = ({
   value,
   defaultValue,
   onChange,
+  customOpacityQA,
 }: AppSelectBoxProps) => {
   const [referenceElement, setReferenceElement] =
     useState<HTMLButtonElement | null>(null);
@@ -98,7 +100,10 @@ const AppSelectBox = ({
   return (
     <div className={classNames("relative inline-block", className)}>
       {label && (
-        <div className="text-btn-sm font-semibold text-primary2 mb-2 dark:text-primary2">
+        <div className={classNames(
+          "text-btn-sm font-semibold text-primary2 mb-2 dark:text-primary2",
+          customOpacityQA
+        )}>
           {label}
         </div>
       )}
@@ -124,6 +129,7 @@ const AppSelectBox = ({
         <div
           className={classNames(
             "text-primary2 dark:text-primary2 text-btn-base mr-5 flex flex-row items-center font-medium",
+            customOpacityQA,
             textClassName
           )}
         >
@@ -139,7 +145,7 @@ const AppSelectBox = ({
             }
           )}
         >
-          <ArrowFillDown24Icon className=" dark:text-primary2" />
+          <ArrowFillDown24Icon className={classNames("dark:text-primary2", customOpacityQA)} />
         </div>
       </button>
 

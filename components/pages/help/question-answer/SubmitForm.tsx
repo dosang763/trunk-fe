@@ -73,6 +73,7 @@ const SubmitForm = () => {
                 error={error?.message}
                 value={value}
                 onChange={onChange}
+                customOpacityQA="opacity-10"
               />
             )}
           />

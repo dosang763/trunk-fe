@@ -180,7 +180,7 @@ const AccordionItem = ({
             {t("notifications.a")}
           </div>
           <div className="flex flex-col items-start gap-[5px]">
-            <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-primary2">
+            <div className="text-base font-medium text-primary2 whitespace-pre-line dark:text-primary2">
               {content}
             </div>
             {files && files.length > 0 && (
@@ -208,7 +208,7 @@ const AccordionItem = ({
               >
                 <LabelReply40Icon className="shrink-0" />
                 <div className="flex flex-col items-start gap-[5px]">
-                  <div className="text-base font-medium text-secondary/60 whitespace-pre-line dark:text-primary2">
+                  <div className="text-base font-medium text-primary2 whitespace-pre-line dark:text-primary2">
                     {item.content}
                   </div>
                   {item.attachments && item.attachments.length > 0 && (

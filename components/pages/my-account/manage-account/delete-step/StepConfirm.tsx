@@ -90,17 +90,17 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
       <div className="flex flex-col md:flex-row gap-2.5 items-start w-full mt-5">
         <AppButton
           variant="contained"
-          className="max-w-[300px] w-full h-[52px]"
+          className="w-full h-[52px] md:max-w-[300px] w-full"
           onClick={setIsDeleteAccount.bind(null, false)}
         >
           {t("manage-account.keep-account")}
         </AppButton>
-        <div className="max-w-[300px] w-full">
+        <div className="w-full md:max-w-[300px]">
           <AppButton
             disabled={!checked}
             variant="custom"
             color="secondary"
-            className="max-w-[300px] w-full h-[52px]"
+            className="w-full h-[52px] md:max-w-[300px]"
             onClick={onHandleDelete}
           >
             {t("manage-account.button-delete-account")}

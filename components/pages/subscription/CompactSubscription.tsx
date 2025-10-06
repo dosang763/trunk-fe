@@ -179,14 +179,17 @@ const CompactSubscription = () => {
           items={
             <>
               <div className="pt-1 pb-2 flex flex-col gap-3">
-                {[0, 1, 2].map(() => (
-                  <div className="w-full relative border bg-neutral-gray4  dark:bg-secondary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30 rounded-[12px] h-[95px]"></div>
+                {[0, 1, 2].map((_, index) => (
+                  <div
+                    key={index}
+                    className="w-full relative border bg-neutral-gray4  dark:bg-secondary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30 rounded-[12px] h-[95px]"
+                  ></div>
                 ))}
               </div>
             </>
           }
         >
-          {list.slice(0, 3).map((i) => (
+          {list.slice(0, 3).map((i, index) => (
             <CompactSubcriptionItem
               key={i.id}
               {...i}

@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 type Props = {
   children: React.ReactNode;
@@ -29,6 +30,7 @@ export default function AppModal({
 }: Props): React.ReactElement {
   const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
+  const isMobile = useWindowResizeMobile(768);
 
   const handleOnCloseBtnClicked = useCallback(() => {
     onCloseHandler?.();
@@ -69,7 +71,7 @@ export default function AppModal({
       ></div>
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 p-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full",
+          "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full lg:rounded-[20px] px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",
           visible ? "scale-100" : "scale-95",
           className
         )}
@@ -78,7 +80,7 @@ export default function AppModal({
           <div
             onClick={handleOnCloseBtnClicked}
             className={cn(
-              "absolute top-5 right-5 z-10",
+              "absolute z-10 lg:top-[15px] lg:right-[15px] top-[10px] right-[10px]",
               "w-[30px] h-[30px] rounded-[8px]",
               "flex items-center justify-center cursor-pointer",
               "bg-tertiary/12 dark:bg-tertiary/24",

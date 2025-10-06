@@ -1,6 +1,7 @@
 "use client";
 
 import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
+import SmileyHappyBlackIcon from "@/public/icons/smile-dark.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
 import { useTheme } from "@/hooks/useTheme";
@@ -34,7 +35,7 @@ const Account = () => {
   };
   const renderUserIcon = () => {
     if (!isAuth) {
-      return <SmileyHappyIcon />;
+      return isDarkMode ? <SmileyHappyBlackIcon /> : <SmileyHappyIcon />;
     }
 
     return profile?.loginWithSocial ? (
@@ -49,7 +50,7 @@ const Account = () => {
 
   return (
     <div className="flex flex-row items-center gap-3">
-      <div className="border border-secondary/30 rounded-[10px] p-2.5">
+      <div className="border border-secondary/30 dark:border-neutral-gray8/30 rounded-[10px] p-2.5">
         {renderUserIcon()}
       </div>
       {isAuth ? (

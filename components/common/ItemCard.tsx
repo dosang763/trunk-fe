@@ -179,8 +179,8 @@ const ItemCard = ({
             )}
           </div>
         )} */}
-        <div className="absolute top-2.5 flex flex-row w-full">
-          <div className="flex gap-[2px] ml-2.5">
+        <div className="absolute top-[5px] md:top-[10px] flex flex-row w-full">
+          <div className="flex gap-[2px] ml-[7px] md:ml-[10px]">
             {isNew && (
               <Image
                 src="/images/lable-NEW.png"
@@ -200,7 +200,7 @@ const ItemCard = ({
               />
             )}
           </div>
-          <div className="absolute right-2.5">
+          <div className="absolute right-[5px] md:right-[10px]">
             {/* {renderAgeRating(isFifteen || false, isAdult || false)}
             {} */}
             {isFifteen && (
@@ -251,25 +251,31 @@ const ItemCard = ({
           )}
           {title}
         </div>
-
-        <div className="text-tiny md:text-base font-medium text-secondary/60 dark:text-white">
-          {description}
-        </div>
-      </div>
-      <div
-        className={classNames(
-          "mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white",
-          cssAuthor
+        {description && (
+          <div className="text-tiny md:text-base font-medium text-secondary/60 dark:text-white">
+            {description}
+          </div>
         )}
-      >
-        {author}
       </div>
+
+      {author && (
+        <div
+          className={classNames(
+            "mt-[2px] text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-secondary/30 dark:text-white",
+            cssAuthor
+          )}
+        >
+          {author}
+        </div>
+      )}
       {/* <div className="mt-[2px]">{renderCategory()}</div> */}
       {/* Thêm render genres */}
-      <div className="mt-[2px]">{renderGenres()}</div>
+      {genres && genres.length > 0 && (
+        <div className="mt-[2px]">{renderGenres()}</div>
+      )}
       <div
         className={classNames(
-          "mt-3 py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] font-medium  bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]",
+          "mt-[5px] md:mt-[12px] py-0.5 md:py-1 px-2 md:px-2.5 text-[14px] font-medium  bg-tertiary/8 text-secondary/30 dark:bg-tertiary/18 dark:text-neutral-gray8/30 rounded-base md:rounded-[10px]",
           cssReadPageEpisode
         )}
       >

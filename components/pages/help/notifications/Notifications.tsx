@@ -39,7 +39,7 @@ const Notifications = () => {
         <>
           <NotificationsDetail info={notificationSystemDetail} />
           <AppButton
-            className="w-[85px]! ml-auto"
+            className="w-[85px]! ml-auto text-[16px]"
             size="s"
             color="tertiary"
             variant="outlinedNotifications"

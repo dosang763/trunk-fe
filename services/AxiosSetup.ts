@@ -46,7 +46,7 @@ function isUnauthorizedError(error: AxiosError<unknown>) {
 
 const axiosInstance = axios.create({
   baseURL,
-  withCredentials: false, // chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
+  withCredentials: false,
   headers: {
     "Content-Type": "application/json",
   },

@@ -39,6 +39,7 @@ const Subscription = () => {
   } = useSubscription();
   const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
+  const [isSynPaying, setIsSynPaying] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
@@ -88,6 +89,7 @@ const Subscription = () => {
   useListenPaymentCompleted((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       setIsPaying(false);
+      setIsSynPaying(false);
       dispatch(authAsyncActions.getProfile());
       dispatch(modalSliceActions.shiftFromQueue());
       setPopup(null);
@@ -109,9 +111,12 @@ const Subscription = () => {
     successChannel.onmessage = (event) => {
       if (event.data?.type === PAYMENT_MESSAGE_TYPES.SUCCESS) {
         // dispatch(authAsyncActions.getProfile());
+        setIsSynPaying(true);
         setPopup(null);
+        if (popup && !popup.closed) {
+          popup.close();
+        }
         toastSuccess(t("payment.payment-is-being-verified"));
-        setIsPaying(true);
         return
       }
     }
@@ -178,7 +183,7 @@ const Subscription = () => {
         "overflow-hidden h-full": isPaying,
       })}
     >
-      <AppLoading open={isPaying} className="backdrop-brightness-50" />
+      <AppLoading open={isPaying || isSynPaying} className="backdrop-brightness-50" />
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />

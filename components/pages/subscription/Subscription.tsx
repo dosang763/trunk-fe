@@ -102,7 +102,11 @@ const Subscription = () => {
     const failureChannel = new BroadcastChannel(
       BROADCAST_CHANNELS.PAYMENT.FAILURE
     );
-    failureChannel.onmessage = (event) => {
+    const successChannel = new BroadcastChannel(
+      BROADCAST_CHANNELS.PAYMENT.SUCCESS
+    );
+
+    successChannel.onmessage = (event) => {
       if (event.data?.type === PAYMENT_MESSAGE_TYPES.SUCCESS) {
         dispatch(authAsyncActions.getProfile());
         setPopup(null);
@@ -110,7 +114,10 @@ const Subscription = () => {
         if (popup && !popup.closed) {
           popup.close();
         }
-      } else if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
+      }
+    }
+    failureChannel.onmessage = (event) => {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
         setIsPaying(false);
         dispatch(authAsyncActions.getProfile());
         setPopup(null);
@@ -131,6 +138,7 @@ const Subscription = () => {
 
     return () => {
       failureChannel.close();
+      successChannel.close()
     };
   }, [dispatch, popup, t]);
 

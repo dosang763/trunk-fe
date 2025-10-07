@@ -12,20 +12,20 @@ const RestrictedSection = () => {
   const router = useRouter();
 
   return (
-    <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[50px]">
-      <div className="relative w-full h-full border border-neutral-gray8/16  rounded-[40px] px-[23px] flex items-center gap-[80px]">
+    <div className="container max-w-6xl1 mx-auto md:px-5 md:pt-5 sm:pt-[50px]">
+      <div className="relative w-full h-full border-none md:border-neutral-gray8/16 md:border  rounded-[40px] md:rounded-[40px] md:px-[23px] flex flex-col md:flex-row items-center gap-[50px] md:gap-[80px]">
         <Image
           src={RestrictedImage.src}
           alt=""
           width={RestrictedImage.width}
           height={RestrictedImage.height}
         />
-        <div className="flex flex-col items-center justify-center w-full md:w-[444px] h-full ">
+        <div className="flex flex-col items-center justify-center w-full md:w-[444px] h-full px-[20px] md:px-0">
           <LogoSmiletoon />
-          <p className="text-[24px] font-bold text-white mt-[30px]">
+          <p className="text-[20px] md:text-[24px] font-bold text-white mt-[30px]">
             {t("restricted-access.title")}
           </p>
-          <p className="text-[16px] font-medium text-neutral-gray8/60 tracking-[-2%] text-center mt-[5px] ">
+          <p className="text-[14px] md:text-[16px] font-medium text-neutral-gray8/60 tracking-[-2%] text-center mt-[5px] ">
             {t("restricted-access.description")}
           </p>
 

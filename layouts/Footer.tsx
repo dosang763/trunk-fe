@@ -10,18 +10,22 @@ import FooterLink from "./FooterLink";
 import SwitchLocale from "./SwitchLocale";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTheme } from "@/hooks/useTheme";
+import { usePathname } from "next/navigation";
 
 export default function Footer(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
 ) {
   const [isMobile] = useWindowResizeMobile(768);
   const { isDarkMode } = useTheme();
+  const pathname = usePathname();
+  const isRestrictPage = pathname.includes("/restrict");
   return (
     <footer
       {...props}
       className={classNames(
         "border-t border-neutral-gray3/25  bg-white  dark:bg-primary2",
-        props.className
+        props.className,
+        isRestrictPage && "hidden md:block"
       )}
     >
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">

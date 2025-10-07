@@ -12,6 +12,7 @@ import { AuthService } from "@/stores/auth/AuthService";
 import { toastError } from "@/components/base/Toast";
 import { useTranslations } from "next-intl";
 import { AxiosError } from "axios";
+import classNames from "classnames";
 
 interface StepConfirmProps {
   password: string;
@@ -67,19 +68,27 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
       <div className="mt-5 text-secondary/60 dark:text-neutral-gray8/60">
         <ul className="list-disc list-inside">
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60  text-[24px]">
+              •
+            </span>
             {t("manage-account.delete-account-note-2")}
           </li>
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60  text-[24px]">
+              •
+            </span>
             {t("manage-account.delete-account-note-3")}
           </li>
           <li className="flex items-start gap-2 text-base">
-            <span className="text-secondary/60 text-[24px]">•</span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60  text-[24px]">
+              •
+            </span>
             {t("manage-account.delete-account-note-4")}
           </li>
           <li className="flex items-start gap-2 text-base whitespace-pre-line">
-            <span className="text-secondary/60 text-[24px]">•</span>
+            <span className="text-secondary/60 dark:text-neutral-gray8/60  text-[24px]">
+              •
+            </span>
             {t("manage-account.delete-account-note-5")}
           </li>
         </ul>
@@ -90,7 +99,7 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
       <div className="flex flex-col md:flex-row gap-2.5 items-start w-full mt-5">
         <AppButton
           variant="contained"
-          className="w-full h-[52px] md:max-w-[300px] w-full"
+          className="w-full h-[52px] md:max-w-[300px]"
           onClick={setIsDeleteAccount.bind(null, false)}
         >
           {t("manage-account.keep-account")}
@@ -100,7 +109,10 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
             disabled={!checked}
             variant="custom"
             color="secondary"
-            className="w-full h-[52px] md:max-w-[300px]"
+            className={classNames(
+              "w-full h-[52px] md:max-w-[300px]",
+              checked && "!bg-white !text-primary2"
+            )}
             onClick={onHandleDelete}
           >
             {t("manage-account.button-delete-account")}

@@ -314,6 +314,12 @@ export const ThemeSwitcher = ({
       return;
     }
 
+    // If user is logged in and disableSafeMode is false, allow change regardless of safeModeAvailable
+    if (isAuth && disableSafeMode === false) {
+      onHandleChange(!isAdultVerified);
+      return;
+    }
+
     // If user is logged in, prioritize safeModeAvailable over disableSafeMode
     if (isAuth && profile?.safeModeAvailable === false) {
       router.push("/restrict");

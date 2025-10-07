@@ -33,6 +33,8 @@ export default function Header({
   useEffect(() => {
     getMenu();
   }, []);
+
+  const isRestrictPage = pathname.includes("/restrict");
   return (
     <div>
       <header
@@ -51,7 +53,12 @@ export default function Header({
           <RightHeader />
         </div>
       </header>
-      <div className="flex flex-row lg:hidden min-h-[50px] bg-secondary2 justify-around items-center gap-4 3lg:gap-[30px] text-white font-medium">
+      <div
+        className={classNames(
+          "flex flex-row lg:hidden min-h-[50px] bg-secondary2 justify-around items-center gap-4 3lg:gap-[30px] text-white font-medium",
+          isRestrictPage && "hidden lg:block"
+        )}
+      >
         {menu.map((nav, i) => {
           const urlPath =
             nav.key === "" ? "/" : `/${nav.key.replace(/_/g, "-")}`;

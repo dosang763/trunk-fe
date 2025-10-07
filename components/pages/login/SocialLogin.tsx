@@ -56,19 +56,25 @@ const SocialLogin = ({ title }: Props) => {
 
   const handleLoginWithSNS = useCallback(
     (url: string) => {
-      const left = window.innerWidth / 2 - 250;
-      const top = window.innerHeight / 2 - 250;
+      const loginUrl = `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${refStorage ?? ""}`;
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-      window.open(
-        `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${
-          refStorage ? refStorage : ""
-        }`,
-        "",
-        `width=500,height=500,top=${top},left=${left}`
-      );
+      if (isMobile) {
+        window.location.href = loginUrl;
+      } else {
+        const left = window.innerWidth / 2 - 250;
+        const top = window.innerHeight / 2 - 250;
+
+        window.open(
+          loginUrl,
+          "_blank",
+          `width=500,height=500,top=${top},left=${left},noopener,noreferrer`
+        );
+      }
     },
     [refStorage]
   );
+
 
   return (
     <div>

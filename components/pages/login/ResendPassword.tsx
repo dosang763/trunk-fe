@@ -20,22 +20,22 @@ const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col">
           <div className="flex items-center gap-[15px]">
-            <div className="w-[44px] h-[44px] bg-blue1 rounded-[10px] flex justify-center items-center">
+            <div className="w-[44px] h-[44px] bg-blue1 rounded-[10px] flex justify-center items-center dark:bg-[#263957]">
               <EmailIcon className="text-[#2196F3]" />
             </div>
 
-            <h2 className="font-bold">Check your email! </h2>
+            <h2 className="font-bold dark:text-white">Check your email! </h2>
           </div>
-          <div className="title-sm text-primary2 font-medium mt-[30px]">
+          <div className="title-sm text-primary2 font-medium mt-[30px] dark:text-white">
             {t("resend-password.note")}
             <div className="text-huge leading-[150%] text-blue font-semibold">
               {email}
             </div>
           </div>
-          <div className="title-sm leading-[20px] text-secondary/60 mt-[15px]">
+          <div className="title-sm leading-[20px] text-secondary/60 mt-[15px] dark:text-neutral-gray8/60">
             {t("resend-password.check-spam")}
           </div>
-          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[50px]">
+          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[50px] dark:text-white">
             {t("resend-password.did-not-get-email")}{" "}
             <span
               className="text-blue cursor-pointer underline"
@@ -44,7 +44,7 @@ const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
               {t("resend-password.resend-link")}
             </span>
           </div>
-          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[5px]">
+          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[5px] dark:text-white">
             {t("resend-password.wrong-email-address")}{" "}
             <span
               className="text-blue cursor-pointer underline"

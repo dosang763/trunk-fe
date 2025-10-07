@@ -80,10 +80,10 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
           <div className="text-left">
-            <div className="text-lg text-primary2 font-bold lg:mt-[9px]">
+            <div className="text-lg text-primary2 font-bold lg:mt-[9px] dark:text-white">
               {t("forgot-password.title")}
             </div>
-            <div className="title-sm leading-5 text-secondary/60 mt-[5px]">
+            <div className="title-sm leading-5 text-secondary/60 mt-[5px] dark:text-neutral-gray8/60">
               {t("forgot-password.note")}
             </div>
           </div>
@@ -119,7 +119,7 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
               {t("forgot-password.reset-password")}
             </AppButton>
             <div className="flex justify-end mt-5">
-              <div className="text-sm leading-[100%] font-medium">
+              <div className="text-sm leading-[100%] font-medium dark:text-white">
                 {t("forgot-password.go-back-to-login")}
                 <div
                   className="ml-1 inline-block cursor-pointer text-blue underline"

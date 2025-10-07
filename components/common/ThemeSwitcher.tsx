@@ -320,8 +320,6 @@ export const ThemeSwitcher = ({
 
     onHandleChange(!isAdultVerified);
   };
-  console.log("isAdultVerified", isAdultVerified);
-  console.log("SAFE_MODE_KEY", localStorage.getItem(SAFE_MODE_KEY));
 
   return (
     <button

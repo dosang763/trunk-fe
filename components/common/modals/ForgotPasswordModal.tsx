@@ -48,7 +48,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
       )}
     >
       <div className="flex w-full items-stretch">
-        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/welcome-login.png)] bg-top-left bg-size-[113%]">
+        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/welcome-login.png)] bg-top-left bg-size-[113%] bg-white">
           <div
             className={classNames(
               "top-[24px] left-[38px] absolute text-[30px] text-Label-Primary",

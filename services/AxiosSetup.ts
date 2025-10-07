@@ -46,7 +46,7 @@ function isUnauthorizedError(error: AxiosError<unknown>) {
 
 const axiosInstance = axios.create({
   baseURL,
-  withCredentials: false,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },

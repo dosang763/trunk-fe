@@ -58,7 +58,7 @@ export const ThemeSwitcher = ({
               localStorage.setItem(SAFE_MODE_KEY, "inactive");
               setTimeout(() => {
                 window.location.reload();
-              }, 50);
+              }, 10);
               return;
             }
 
@@ -81,7 +81,7 @@ export const ThemeSwitcher = ({
 
                   setTimeout(() => {
                     window.location.reload();
-                  }, 50);
+                  }, 10);
                 },
               },
             });
@@ -96,12 +96,12 @@ export const ThemeSwitcher = ({
                 // Delay redirect to ensure state is properly set
                 setTimeout(() => {
                   router.push("/");
-                }, 50);
+                }, 10);
               } else {
                 // Delay reload to ensure state is properly set
                 setTimeout(() => {
                   window.location.reload();
-                }, 50);
+                }, 10);
               }
             }
           }
@@ -130,12 +130,12 @@ export const ThemeSwitcher = ({
               // Delay redirect to ensure state is properly set
               setTimeout(() => {
                 router.push("/");
-              }, 50);
+              }, 10);
             } else {
               // Delay reload to ensure state is properly set
               setTimeout(() => {
                 window.location.reload();
-              }, 50);
+              }, 10);
             }
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
@@ -144,7 +144,7 @@ export const ThemeSwitcher = ({
           }
         } else {
           // Turn on adult mode
-          if (inactiveCount >= 1) {
+          if (profile?.countAdultVerified && profile?.countAdultVerified >= 1) {
             setIsAdultVerified(true);
             localStorage.setItem(SAFE_MODE_KEY, "inactive");
 
@@ -156,7 +156,7 @@ export const ThemeSwitcher = ({
               // Delay reload to ensure state is properly set
               setTimeout(() => {
                 window.location.reload();
-              }, 50);
+              }, 10);
             } catch (error) {
               console.error(
                 "Failed to update adult verification status:",
@@ -177,14 +177,6 @@ export const ThemeSwitcher = ({
                 setIsAdultVerified(true);
                 localStorage.setItem(SAFE_MODE_KEY, "inactive");
 
-                // Increment inactiveCount and save to localStorage
-                const newInactiveCount = inactiveCount + 1;
-                setInactiveCount(newInactiveCount);
-                localStorage.setItem(
-                  INACTIVE_COUNT_KEY,
-                  newInactiveCount.toString()
-                );
-
                 try {
                   await onHandleSubmit({
                     isAdultVerified: true,
@@ -193,7 +185,7 @@ export const ThemeSwitcher = ({
                   // Delay reload to ensure state is properly set
                   setTimeout(() => {
                     window.location.reload();
-                  }, 50);
+                  }, 10);
                 } catch (error) {
                   console.error(
                     "Failed to update adult verification status:",
@@ -290,7 +282,7 @@ export const ThemeSwitcher = ({
       let profileStatus = profile?.isAdultVerified;
       console.log("profileStatus", profileStatus);
 
-      if (profile?.safeModeAvailable === false) {
+      if (profile?.safeModeAvailable === false && disableSafeMode === true) {
         profileStatus = false;
       }
 
@@ -328,6 +320,8 @@ export const ThemeSwitcher = ({
 
     onHandleChange(!isAdultVerified);
   };
+  console.log("isAdultVerified", isAdultVerified);
+  console.log("SAFE_MODE_KEY", localStorage.getItem(SAFE_MODE_KEY));
 
   return (
     <button

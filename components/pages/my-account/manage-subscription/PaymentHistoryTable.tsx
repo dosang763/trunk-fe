@@ -1,6 +1,7 @@
 "use client";
 
 import AppTable, { IColumn } from "@/components/common/AppTable";
+import { PaymentStatus } from "@/constants/enum";
 import useSubscription from "@/hooks/useSubscription";
 import { IHistorySubscription } from "@/services/subscription/SubscriptionService.type";
 import { formatDate } from "@/utils/formatDate";
@@ -23,12 +24,14 @@ const PaymentHistoryTable = () => {
     getPaymentHistory();
   }, [getPaymentHistory]);
 
-  const getStatusText = (status: string) => {
+  const getStatusText = (status: PaymentStatus) => {
     switch (status) {
-      case "success":
+      case PaymentStatus.SUCCESS:
         return t("subscribed");
-      case "cancelled":
+      case PaymentStatus.CANCELLED:
         return t("cancelled");
+      case PaymentStatus.REFUNDED:
+        return t("refunded");
       default:
         return t("pending");
     }
@@ -57,7 +60,7 @@ const PaymentHistoryTable = () => {
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
             {isActive && (
               <span
-                className={classNames(`text-[#F44336] font-medium capitalize`)}
+                className={classNames(`text-primary font-medium capitalize`)}
               >
                 {t("manage-subscription.active")}
               </span>
@@ -108,9 +111,11 @@ const PaymentHistoryTable = () => {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
             <span
-              className={classNames(`text-[#5FCF64] font-medium capitalize`, {
-                "text-[#F44336]": rowData.status === "cancelled",
-              })}
+              className={classNames(`text-primary font-[400] capitalize`,
+                {
+                  "text-text-safe !font-medium":
+                    rowData.status === PaymentStatus.SUCCESS,
+                })}
             >
               {getStatusText(rowData.status)}
             </span>
@@ -158,7 +163,7 @@ const PaymentHistoryTable = () => {
                 {isActive && (
                   <span
                     className={classNames(
-                      `text-[#F44336] font-medium capitalize`
+                      `text-primary font-medium capitalize`
                     )}
                   >
                     {t("manage-subscription.active")}
@@ -177,10 +182,10 @@ const PaymentHistoryTable = () => {
               </span>
               <span
                 className={classNames(
-                  `text-[#5FCF64] font-medium capitalize ml-auto`,
+                  `text-primary font-[400] capitalize ml-auto`,
                   {
-                    "text-[#F44336] !font-[400]":
-                      rowData.status === "cancelled",
+                    "text-text-safe !font-medium":
+                      rowData.status === PaymentStatus.SUCCESS,
                   }
                 )}
               >

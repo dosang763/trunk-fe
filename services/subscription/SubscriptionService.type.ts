@@ -1,5 +1,6 @@
 import { ISubscriptionProfile } from "@/stores/auth/AuthService.type";
 import { IData, IDataWithPage, IResponseData } from "../type";
+import { PaymentStatus } from "@/constants/enum";
 
 export interface ISubscriptionPlan {
   id: number;
@@ -49,7 +50,7 @@ export interface IHistorySubscription {
   deletedAt: null;
   amount: string;
   currency: string;
-  status: string;
+  status: PaymentStatus;
   method: string;
   idempotencyKey: string;
   providerTransactionId: null;

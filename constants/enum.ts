@@ -140,3 +140,9 @@ export enum Currency {
   TH = "THB", // ภาษาไทย → Thailand
   KO = "KRW", // 한국어 → Korea
 }
+
+export enum PaymentStatus {
+  SUCCESS = "success",
+  CANCELLED = "cancelled",
+  REFUNDED = "refunded",
+}

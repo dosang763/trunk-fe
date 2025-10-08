@@ -16,6 +16,7 @@
     "subscribed": "Subscribed",
     "cancelled": "Cancelled",
     "pending": "Pending",
+    "refunded": "Refunded",
 
     "menu-header": {
       "daily": "Daily",

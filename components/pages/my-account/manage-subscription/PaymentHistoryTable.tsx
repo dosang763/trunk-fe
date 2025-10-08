@@ -138,12 +138,12 @@ const PaymentHistoryTable = () => {
 
       <div className="block sm:hidden space-y-4">
         {historySubscriptions.map((rowData) => {
-          const startDate = formatDate(
-            dayjs(Number(rowData.subscription.startedAt)).toISOString(),
+          const startDate = rowData.startSubscriptionPeriod && formatDate(
+            dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
             "MMM D, YYYY"
           );
-          const endDate = formatDate(
-            dayjs(Number(rowData.subscription.expiresAt)).toISOString(),
+          const endDate = rowData.endSubscriptionPeriod && formatDate(
+            dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
             "MMM D, YYYY"
           );
           const now = Date.now();
@@ -165,7 +165,7 @@ const PaymentHistoryTable = () => {
                   </span>
                 )}
                 <span className="text-secondary/60 dark:text-neutral-gray8/60">
-                  {`${startDate} ~ ${endDate}`}
+                  {rowData.startSubscriptionPeriod && rowData.endSubscriptionPeriod && `${startDate} ~ ${endDate}`}
                 </span>
               </div>
 

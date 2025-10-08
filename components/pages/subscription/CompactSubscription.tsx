@@ -20,6 +20,7 @@ import {
 } from "@/hooks/useListenPaymentCompleted";
 import useManageAccount from "../my-account/hooks/useManageAccount";
 import Skeleton from "@/components/common/Skeleton";
+import AppLoading from "@/components/common/AppLoading";
 
 const CompactSubscription = () => {
   const {
@@ -31,6 +32,7 @@ const CompactSubscription = () => {
   } = useSubscription();
   const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
+  const [isSynPaying, setIsSynPaying] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
@@ -57,6 +59,7 @@ const CompactSubscription = () => {
   // useEffect(() => {
   //   getAllSubscription();
   // }, [getAllSubscription]);
+
 
   const openPopup = (url: string) => {
     setIsPaying(true);
@@ -125,6 +128,67 @@ const CompactSubscription = () => {
     };
   }, [dispatch, popup, t]);
 
+
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      setIsPaying(false);
+      setIsSynPaying(false);
+      dispatch(authAsyncActions.getProfile());
+      dispatch(modalSliceActions.shiftFromQueue());
+      setPopup(null);
+      toastSuccess(t("payment.payment-successful"));
+      if (popup && !popup.closed) {
+        popup.close();
+      }
+    }
+  });
+
+  useEffect(() => {
+    const failureChannel = new BroadcastChannel(
+      BROADCAST_CHANNELS.PAYMENT.FAILURE
+    );
+    const successChannel = new BroadcastChannel(
+      BROADCAST_CHANNELS.PAYMENT.SUCCESS
+    );
+
+    successChannel.onmessage = (event) => {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.SUCCESS) {
+        // dispatch(authAsyncActions.getProfile());
+        setIsSynPaying(true);
+        setPopup(null);
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+        toastSuccess(t("payment.payment-is-being-verified"));
+        return
+      }
+    }
+
+    failureChannel.onmessage = (event) => {
+      if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        toastError(t("payment.payment-failed"));
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      } else if (event.data?.type === PAYMENT_MESSAGE_TYPES.CANCELLED) {
+        setIsPaying(false);
+        dispatch(authAsyncActions.getProfile());
+        setPopup(null);
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      }
+    };
+
+    return () => {
+      failureChannel.close();
+      successChannel.close()
+    };
+  }, [dispatch, popup, t]);
+
   const onHandleClickSelectPlan = useCallback(
     async (id: number, currency: string) => {
       try {
@@ -167,6 +231,8 @@ const CompactSubscription = () => {
 
   return (
     <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
+
+      <AppLoading open={isPaying || isSynPaying} className="backdrop-brightness-50" />
       <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
         <h2 className="text-[20px] font-bold text-gray-900 dark:text-white">
           {t("modal-subscription.modal-select-plan")}

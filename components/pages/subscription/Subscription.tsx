@@ -57,7 +57,7 @@ const Subscription = () => {
       isSaleOff: i.duration === 3,
     })) as ISubscriptionItemProps[];
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     getAllSubscription();
   }, [getAllSubscription]);
 

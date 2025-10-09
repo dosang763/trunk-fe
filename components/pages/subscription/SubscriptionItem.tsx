@@ -53,7 +53,7 @@ const SubscriptionItem = ({
         className
       )}
     >
-      <div className="flex flex-row items-start justify-between px-[30px] py-[26px] border-b border-neutral-gray3/25">
+      <div className="flex flex-row items-start justify-between px-[15px] py-[15px] lg:px-[30px] lg:py-[26px] border-b border-neutral-gray3/25">
         <h2 className="font-bold">{name}</h2>
         {isThreeMonths && (
           <div className="px-2.5 py-[5px] text-[13px] font-bold leading-full border border-primary2 rounded-sm bg-gradient text-[#0C0C0D]">
@@ -61,7 +61,7 @@ const SubscriptionItem = ({
           </div>
         )}
       </div>
-      <div className="px-[30px] py-[30px]">
+      <div className="px-[15px] py-[15px] lg:px-[30px] lg:py-[30px]">
         <div className="flex flex-row items-start justify-between">
           <div>
             <div

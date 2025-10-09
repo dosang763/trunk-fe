@@ -88,7 +88,10 @@ const MyPlan = () => {
                 {mySubscriptionPlan?.name}
               </span>
               <span className="bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 rounded-full text-tiny leading-[130%] font-medium max-w-[120px] w-full py-1 text-center">
-                {mySubscriptionPlan?.subheader} ̣{t("modal-subscription.months")}
+                {mySubscriptionPlan?.subheader}{" "}
+                {mySubscriptionPlan?.subheader === "1"
+                  ? t("manage-subscription.month")
+                  : t("modal-subscription.months")}
               </span>
             </div>
             <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 dark:bg-tertiary/18 flex-1">

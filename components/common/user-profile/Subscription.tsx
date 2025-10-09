@@ -19,6 +19,7 @@ const Subscription = () => {
   const { setIsExpandQuickPanel } = useAccessibility();
 
   const handleOpenSubscriptionModal = () => {
+    setIsExpandQuickPanel();
     dispatch(modalSliceActions.shiftFromQueue());
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
@@ -45,14 +46,16 @@ const Subscription = () => {
       {isAuth && mySubscriptionPlan && (
         <div
           className="flex flex-row items-center justify-between bg-neutral-gray4 dark:bg-secondary2 p-4 rounded-lg "
-        // onClick={redirectToSubscription}
+          // onClick={redirectToSubscription}
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
             <span className="text-sm leading-5 font-medium dark:text-white">
               {t("my-profile.my-subscription")}:
             </span>
             <span className="text-base leading-[22px] font-bold dark:text-white">
-              {getPeriodSubscription(mySubscriptionPlan.durationDays) || mySubscriptionPlan.name} Plan
+              {getPeriodSubscription(mySubscriptionPlan.durationDays) ||
+                mySubscriptionPlan.name}{" "}
+              Plan
             </span>
           </div>
         </div>

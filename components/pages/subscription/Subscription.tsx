@@ -117,9 +117,9 @@ const Subscription = () => {
           popup.close();
         }
         toastSuccess(t("payment.payment-is-being-verified"));
-        return
+        return;
       }
-    }
+    };
 
     failureChannel.onmessage = (event) => {
       if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
@@ -142,7 +142,7 @@ const Subscription = () => {
 
     return () => {
       failureChannel.close();
-      successChannel.close()
+      successChannel.close();
     };
   }, [dispatch, popup, t]);
 
@@ -183,7 +183,10 @@ const Subscription = () => {
         "overflow-hidden h-full": isPaying,
       })}
     >
-      <AppLoading open={isPaying || isSynPaying} className="backdrop-brightness-50" />
+      <AppLoading
+        open={isPaying || isSynPaying}
+        className="backdrop-brightness-50"
+      />
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />
@@ -240,7 +243,7 @@ const Subscription = () => {
           </div>
           <div
             className={classNames(
-              "px-5 pt-0 sm:pt-[30px] pb-5 md:pb-10 flex flex-row justify-start flex-wrap gap-x-[30px] gap-y-5",
+              "lg:px-5 pt-0 sm:pt-[30px] pb-5 md:pb-10 flex flex-row justify-start flex-wrap gap-x-[30px] gap-y-5",
               {
                 hidden: !list?.length,
                 "justify-center!": list?.length < 4,
@@ -257,8 +260,8 @@ const Subscription = () => {
               />
             ))}
           </div>
-          <div className="px-5 pt-5 pb-[100px]">
-            <div className="bg-tertiary/8 text-white/40 p-[30px] rounded-[20px]">
+          <div className="lg:px-5 pt-5 pb-[30px] lg:pb-[100px]">
+            <div className="bg-tertiary/8 text-white/40 p-[10px] lg:p-[30px] rounded-[20px]">
               <ul className="list-disc list-inside">
                 <li className="flex items-start gap-2 text-sm leading-5">
                   <span className="text-white/40">•</span>

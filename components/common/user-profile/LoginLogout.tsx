@@ -24,9 +24,11 @@ import { useTranslations } from "next-intl";
 import { JSX } from "react";
 import useAuth from "@/hooks/useAuth";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const LoginLogout = () => {
   const t = useTranslations("common");
+  const [isMobile] = useWindowResizeMobile(380);
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
@@ -174,7 +176,13 @@ const LoginLogout = () => {
         <div
           className={classNames(
             "pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
-            "min-w-[360px] flex flex-col gap-5"
+            " flex flex-col gap-5",
+            {
+              "max-w-[360px]": isMobile,
+            },
+            {
+              "min-w-[360px]": !isMobile,
+            }
           )}
         >
           <Menu />

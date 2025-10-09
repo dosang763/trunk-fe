@@ -24,7 +24,8 @@ const listTab: ICategoryTab[] = [
 const QuestionAnswer = () => {
   const t = useTranslations("common");
   const [tab, setTab] = useState(listTab[0].id);
-  const { qaList, fetchQuestionAnswerList, hasLocalNew } = useQuestionAnswer() as any;
+  const { qaList, fetchQuestionAnswerList, hasLocalNew } =
+    useQuestionAnswer() as any;
 
   useEffect(() => {
     // Fetch list to determine unread state for the "N" badge
@@ -34,12 +35,14 @@ const QuestionAnswer = () => {
   const hasUnread = useMemo(
     () =>
       hasLocalNew ||
-      qaList.some((i: IQuestionAnswer) => i.status === QAA_STATUS.COMPLETE && !i.isRead),
+      qaList.some(
+        (i: IQuestionAnswer) => i.status === QAA_STATUS.COMPLETE && !i.isRead
+      ),
     [qaList, hasLocalNew]
   );
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
-      <h1 className="font-extrabold text-primary2 dark:text-white">
+      <h1 className="font-extrabold text-[20px] sm:text-[28px] text-primary2 dark:text-primary2">
         {t("qa.title")}
       </h1>
       <CategoryTabs

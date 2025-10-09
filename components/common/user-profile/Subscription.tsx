@@ -62,7 +62,7 @@ const Subscription = () => {
       )}
       {!isActiveMyPlan && (
         <div
-          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer"
+          className="flex flex-row items-center justify-between mt-2.5 bg-primary p-4 rounded-lg text-white cursor-pointer gap-1 sm:gap-0"
           onClick={handleOpenSubscriptionModal}
         >
           <div className="flex flex-col gap-1">
@@ -72,7 +72,7 @@ const Subscription = () => {
               width={PickYourPlan.width}
               height={PickYourPlan.height}
             />
-            <div className="font-medium text-tiny leading-[110%]">
+            <div className="font-medium text-[11px] leading-[110%]">
               {t("my-profile.pick-plan-note")}
             </div>
             {/* <AppButton className="uppercase bg-btn-subscribe py-[5px]! px-2.5! rounded-sm border border-white text-[10px] leading-[100%] font-bold">

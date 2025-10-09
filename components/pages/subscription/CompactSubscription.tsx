@@ -271,12 +271,12 @@ const CompactSubscription = () => {
         </h2>
       </div>
 
-      <div className="pt-1 pb-2 flex flex-col gap-3">
+      <div className="pt-1 pb-2 flex flex-col gap-[15px]">
         <Skeleton
           loading={isLoadingSubscriptionPlans}
           items={
             <>
-              <div className="pt-1 pb-2 flex flex-col gap-3">
+              <div className="pt-1 pb-2 flex flex-col gap-[15px]">
                 {[0, 1, 2].map((_, index) => (
                   <div
                     key={index}

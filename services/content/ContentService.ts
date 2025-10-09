@@ -20,6 +20,7 @@ import {
   TResContentDetail,
 } from "./types/ContentDetail.type";
 import { IReqEpisodeDetail, TResEpisodeDetail } from "./types/Episode.type";
+import { TResGenreList } from "./types/Genre.type";
 
 export const ContentService = {
   getContentBanner: (
@@ -66,6 +67,14 @@ export const ContentService = {
         ...config,
       }
     );
+  },
+  getContentGenreListPopular: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResGenreList>("/content/genres", {
+      params: {
+        type: "content",
+      },
+      ...config,
+    });
   },
   getEpisodeDetail: (
     params: IReqEpisodeDetail,

@@ -60,9 +60,40 @@ const CompactSubscription = () => {
   //   getAllSubscription();
   // }, [getAllSubscription]);
 
-
   const openPopup = (url: string) => {
     setIsPaying(true);
+
+    const userAgent = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+    const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
+
+    if (isIOS && isSafari) {
+      window.location.href = url;
+      return;
+    }
+
+    if (isIOS) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const focusHandler = () => {
+        setIsPaying(false);
+        setIsLoading(false);
+        window.removeEventListener("focus", focusHandler);
+      };
+
+      setTimeout(() => {
+        window.addEventListener("focus", focusHandler);
+      }, 2000);
+
+      return;
+    }
+
     const left = window.innerWidth / 2 - 250;
     const top = window.innerHeight / 2 - 250;
 
@@ -128,7 +159,6 @@ const CompactSubscription = () => {
     };
   }, [dispatch, popup, t]);
 
-
   useListenPaymentCompleted((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       setIsPaying(false);
@@ -160,9 +190,9 @@ const CompactSubscription = () => {
           popup.close();
         }
         toastSuccess(t("payment.payment-is-being-verified"));
-        return
+        return;
       }
-    }
+    };
 
     failureChannel.onmessage = (event) => {
       if (event.data?.type === PAYMENT_MESSAGE_TYPES.FAILURE) {
@@ -185,7 +215,7 @@ const CompactSubscription = () => {
 
     return () => {
       failureChannel.close();
-      successChannel.close()
+      successChannel.close();
     };
   }, [dispatch, popup, t]);
 
@@ -231,8 +261,10 @@ const CompactSubscription = () => {
 
   return (
     <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
-
-      <AppLoading open={isPaying || isSynPaying} className="backdrop-brightness-50" />
+      <AppLoading
+        open={isPaying || isSynPaying}
+        className="backdrop-brightness-50"
+      />
       <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
         <h2 className="text-[20px] font-bold text-gray-900 dark:text-white">
           {t("modal-subscription.modal-select-plan")}

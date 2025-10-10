@@ -69,16 +69,13 @@ const AppCheckLoginBySNS = () => {
         localStorage.setItem(KEY_STORAGE.REF, refFromUrl);
       }
 
-      // Lưu thông tin social vào localStorage
       if (social) {
         localStorage.setItem(KEY_STORAGE.SOCIAL, social);
       }
 
-      // Kiểm tra xem có phải là mobile không
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
+      // on mobile
       if (isMobile) {
-        // Trên mobile: Lưu token trực tiếp và redirect về trang chủ
         accessTokenStorage.set(access_token);
         if (refresh_token) {
           refreshTokenStorage.set(refresh_token);
@@ -87,12 +84,10 @@ const AppCheckLoginBySNS = () => {
         setToken(access_token);
         await setCookieToServer(KEY_STORAGE.SESSION, access_token);
 
-        // Save ref to localStorage if exists in URL
         if (refFromUrl) {
           await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
         }
 
-        // Get user profile to save email for welcome back modal
         try {
           const profileRes = await dispatch(
             authAsyncActions.getProfile()
@@ -110,11 +105,10 @@ const AppCheckLoginBySNS = () => {
           console.error("Failed to get profile after social login:", error);
         }
 
-        // Redirect về trang chủ với locale
         const locale = window.location.pathname.split("/")[1] || "en";
         window.location.href = `/${locale}`;
       } else {
-        // Trên desktop (popup): Sử dụng BroadcastChannel
+        // on desktop
         setTimeout(() => {
           postMessage({
             message: "Login success!",

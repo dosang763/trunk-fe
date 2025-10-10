@@ -46,7 +46,7 @@ const Help = ({ tab }: HelpProps) => {
   }, [tabSelected]);
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-white dark:bg-white">
+    <div className="min-h-[calc(100vh-64px-276px)] bg-white dark:bg-white">
       <div className="border-b border-secondary/18 bg-white dark:bg-white">
         <AppTab
           withLink

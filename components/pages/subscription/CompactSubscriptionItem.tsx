@@ -132,7 +132,7 @@ const CompactSubcriptionItem = ({
                     style={
                       isMobile ? getTitleTruncationStylesMobile(1) : undefined
                     }
-                    className="flex justify-center items-center px-5 h-[24px] py-[4px]  rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
+                    className="flex justify-center items-center px-4 h-[24px] py-[4px]  rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowSubheaderTooltip(!showSubheaderTooltip);

@@ -35,7 +35,7 @@ const ResetPasswordSuccessModal = ({
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("create-new-password.reset-password-success")}
           </h2>
-          <div className="mt-2.5 text-base leading-[22px] text-secondary/60 font-medium">
+          <div className="mt-2.5 text-base leading-[22px] text-secondary/60 dark:text-neutral-gray8/60 font-medium">
             {t("create-new-password.reset-password-success-note")}
           </div>
           <div className="flex flex-row mt-[50px] text-base leading-[22px] font-[600] gap-2.5">

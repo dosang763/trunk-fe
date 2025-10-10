@@ -18,12 +18,13 @@ export interface IResetPasswordModalProps
   container: HTMLElement;
   propsState: {
     token: string;
+    email: string;
   };
 }
 
 const ResetPasswordModal = ({
   container,
-  propsState: { token },
+  propsState: { token, email },
 }: IResetPasswordModalProps) => {
   const [isLoading] = useState(false);
   return (
@@ -42,7 +43,7 @@ const ResetPasswordModal = ({
       )}
     >
       <div className="flex w-full h-full items-stretch">
-        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/welcome-login.png)] bg-left">
+        <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/welcome-login.png)] bg-left bg-white">
           <div
             className={classNames(
               "top-[24px] left-[38px] absolute text-[30px] text-Label-Primary",
@@ -60,7 +61,7 @@ const ResetPasswordModal = ({
           </div>
         ) : (
           <div className="flex-1 flex-col justify-center items-center grow shrink">
-            <ResetPasswordForm token={token} />
+            <ResetPasswordForm token={token} email={email} />
           </div>
         )}
       </div>

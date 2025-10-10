@@ -115,7 +115,7 @@
     },
     "create-new-password": {
       "title": "Create New Password",
-      "note": "Omkar, please choose a new password that you haven’t used before.",
+      "note": "{email}, please choose a new password that you haven’t used before.",
       "new-password": "New Password",
       "enter-password": "Enter Password",
       "re-enter-password": "Re-enter Password",

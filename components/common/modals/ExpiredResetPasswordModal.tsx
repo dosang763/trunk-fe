@@ -33,7 +33,7 @@ const ExpiredResetPasswordModal = ({
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("create-new-password.expired-reset-password-modal.title")}
           </h2>
-          <div className="text-base font-medium text-secondary/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
+          <div className="text-base font-medium text-secondary/60 dark:text-neutral-gray8/60 mt-[15px] flex flex-col gap-4 mb-[50px]">
             {t("create-new-password.expired-reset-password-modal.note")}
           </div>
           <AppButton

@@ -265,6 +265,31 @@ export interface IReqResetPasswordToken {
   password: string;
 }
 
+export interface ICheckTokenResetPassword {
+  agreeUseInfomation: boolean;
+  agreeUseInfomationAt: null;
+  countAdultVerified: number;
+  createdAt: string;
+  deletedAt: null;
+  email: string;
+  gender: string;
+  id: number;
+  initialRef: string;
+  isAdultVerified: boolean;
+  isMatureContent: boolean;
+  language: string;
+  platform: string;
+  ref: string;
+  safeModeAvailable: boolean;
+  signUpIp: string;
+  status: string;
+  totalPurchases: number;
+  updatedAt: string;
+  verifiedAt: null;
+  verificationIp: null;
+}
+export type TResCheckTokenResetPassword = IData<ICheckTokenResetPassword>;
+
 export interface IReqDeleteAccount {
   currentPassword: string;
   reason?: string;

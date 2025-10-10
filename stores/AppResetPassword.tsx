@@ -13,11 +13,13 @@ const AppResetPassword = () => {
     const validateToken = async () => {
       if (!token) return;
       try {
-        await AuthService.checkTokenResetPassword(token);
+        const response = await AuthService.checkTokenResetPassword(token);
+        const email = response.data?.data?.email || "";
         openModal({
           type: "popup/reset-password",
           propsState: {
             token,
+            email,
           },
         });
       } catch (e) {

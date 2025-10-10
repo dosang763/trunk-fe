@@ -1,4 +1,5 @@
-import { AxiosRequestConfig } from "axios";
+import axiosInstance from "@/services/AxiosSetup";
+import { IResponseData, TRequestPage } from "@/services/type";
 import {
   IReqCheckPassword,
   IReqDeleteAccount,
@@ -17,13 +18,13 @@ import {
   IResRegister,
   IResResetPassword,
   IResTrackingAccessPage,
+  TResCheckTokenResetPassword,
   TResDetectCountry,
   TResDevices,
   TResProfile,
   TResUserInfo,
 } from "@/stores/auth/AuthService.type";
-import axiosInstance from "@/services/AxiosSetup";
-import { IResponseData, TRequestPage } from "@/services/type";
+import { AxiosRequestConfig } from "axios";
 
 export const AuthService = {
   login: (data: IReqLogin, config?: AxiosRequestConfig) => {
@@ -43,10 +44,13 @@ export const AuthService = {
     );
   },
   checkTokenResetPassword(token: string, config?: AxiosRequestConfig) {
-    return axiosInstance.get<boolean>("/auth/check-forgot-password-token", {
-      ...config,
-      params: { token },
-    });
+    return axiosInstance.get<TResCheckTokenResetPassword>(
+      "/auth/check-forgot-password-token",
+      {
+        ...config,
+        params: { token },
+      }
+    );
   },
   resetPassword: (
     body: Partial<IReqResetPasswordToken>,

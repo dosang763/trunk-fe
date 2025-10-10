@@ -25,11 +25,13 @@ const defaultValues: FormData = {
 export interface IResetPasswordFormProps {
   className?: string;
   token: string;
+  email: string;
 }
 
 const ResetPasswordForm = ({
   className,
   token,
+  email,
 }: IResetPasswordFormProps): React.ReactElement => {
   const t = useTranslations("common");
   const { shift, openModal } = useModal();
@@ -83,11 +85,11 @@ const ResetPasswordForm = ({
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[30px]">
           <div className="flex flex-col gap-1">
-            <div className="text-lg font-bold text-primary2">
+            <div className="text-lg font-bold text-primary2 dark:text-white">
               {t("create-new-password.title")}
             </div>
-            <span className="text-sm leading-5 text-secondary/60">
-              {t("create-new-password.note")}
+            <span className="text-sm leading-5 text-secondary/60 dark:text-neutral-gray8/60">
+              {t("create-new-password.note", { email })}
             </span>
           </div>
           <div className="flex flex-col justify-start items-stretch">
@@ -106,11 +108,11 @@ const ResetPasswordForm = ({
                 register("newPassword").onChange(e);
               }}
               error={errors.newPassword?.message}
-              hintMessage={
-                <span className="text-tiny text-blue mt-2">
-                  {t("validation.min-8-characters")}
-                </span>
-              }
+              // hintMessage={
+              //   <span className="text-tiny text-blue mt-2">
+              //     {t("validation.min-8-characters")}
+              //   </span>
+              // }
             />
             <AppInput
               label={t("log-in.password-label")}

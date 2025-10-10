@@ -25,6 +25,8 @@ interface FilterLibraryProps {
   onHandleCancel?: () => void;
   onHandleDelete?: () => void;
   onHandleEditLibrary?: () => void;
+  searchTitle?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 const FilterLibrary = ({
@@ -36,6 +38,8 @@ const FilterLibrary = ({
   onHandleCancel,
   onHandleDelete,
   onHandleEditLibrary,
+  searchTitle = "",
+  onSearchChange,
 }: FilterLibraryProps) => {
   const dispatch = useAppDispatch();
   const { sortBy } = useAppSelector((state) => state.content);
@@ -121,6 +125,8 @@ const FilterLibrary = ({
               classNamePrefixInput="not-sm:pl-2.5"
               classNameInput="max-h-[36px] dark:text-white"
               placeholder="Search Titles"
+              value={searchTitle}
+              onChange={(e) => onSearchChange?.(e.target.value)}
               renderPrefixInput={
                 <>
                   <Search24Icon className="hidden sm:block text-secondary/60 dark:text-neutral-gray8/60" />

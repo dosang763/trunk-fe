@@ -162,6 +162,7 @@ export type TResContentBanner = IResponseData<{
 export interface IReqRecentlyWatched extends Partial<TRequestPage> {
   sortBy?: SORT_BY;
   sortOrder?: SORT_DIRECTION;
+  searchTitle?: string;
 }
 
 export interface IRecentlyWatched {

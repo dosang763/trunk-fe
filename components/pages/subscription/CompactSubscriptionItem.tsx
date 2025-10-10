@@ -9,7 +9,10 @@ import useAccessibility from "@/hooks/useAccessibility";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
 import useSubscription from "@/hooks/useSubscription";
 import { useAppSelector } from "@/stores/hook";
-import { getTitleTruncationStyles } from "@/utils/titleTruncation";
+import {
+  getTitleTruncationStyles,
+  getTitleTruncationStylesMobile,
+} from "@/utils/titleTruncation";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import Tooltip from "@/components/base/Tooltip";
 import { useState } from "react";
@@ -80,27 +83,27 @@ const CompactSubcriptionItem = ({
         </span>
       )}
       <div className="flex items-center">
-        <div className="flex-1 px-[13px] sm:px-5 py-4 justify-center">
+        <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px]">
           {isMobile ? (
             <Tooltip
               message={name || periodText}
               visible={showNameTooltip}
-              containerClassName="flex justify-center items-center"
+              containerClassName="!flex justify-center items-center"
             >
               <div
-                className="font-semibold text-[18px] text-gray-900 dark:text-white relative text-center"
+                className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center leading-[24px]"
                 style={isMobile ? getTitleTruncationStyles(1) : undefined}
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowNameTooltip(!showNameTooltip);
                 }}
               >
-                <span className="cursor-pointer">{name || periodText}</span>
+                {name || periodText}
               </div>
             </Tooltip>
           ) : (
             <div
-              className="font-semibold text-[18px] text-gray-900 dark:text-white relative text-center"
+              className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center"
               style={isMobile ? getTitleTruncationStyles(1) : undefined}
               onClick={(e) => {
                 e.stopPropagation();
@@ -123,10 +126,13 @@ const CompactSubcriptionItem = ({
                       : t("modal-subscription.month"))
                   }
                   visible={showSubheaderTooltip}
+                  containerClassName="!flex justify-center items-center mt-[4px]"
                 >
-                  <span
-                    style={isMobile ? getTitleTruncationStyles(1) : undefined}
-                    className="inline-flex justify-center items-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
+                  <div
+                    style={
+                      isMobile ? getTitleTruncationStylesMobile(1) : undefined
+                    }
+                    className="flex justify-center items-center px-5 h-[24px] py-[4px]  rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowSubheaderTooltip(!showSubheaderTooltip);
@@ -136,7 +142,7 @@ const CompactSubcriptionItem = ({
                     {duration > 1
                       ? t("modal-subscription.months")
                       : t("modal-subscription.month")}
-                  </span>
+                  </div>
                 </Tooltip>
               ) : (
                 <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
@@ -151,7 +157,7 @@ const CompactSubcriptionItem = ({
         </div>
         <div
           className={classNames(
-            "relative w-[165px] h-[90px] flex items-center  rounded-r-[12px] justify-center",
+            "relative w-1/2 sm:w-[165px] h-[90px] flex items-center  rounded-r-[12px] justify-center",
             isThreeMonths
               ? "bg-[#FFE9E9] dark:bg-tertiary/18"
               : "bg-tertiary/8 dark:bg-tertiary/18"
@@ -159,11 +165,11 @@ const CompactSubcriptionItem = ({
         >
           <div className="text-center">
             {discountRate && (
-              <div className="bg-red-500 text-white text-[16px] font-extrabold px-2 py-0.5 rounded mb-1 inline-block">
+              <div className="bg-red-500 text-white text-[16px] font-extrabold px-2 py-0.5 rounded inline-block">
                 {discountRate}% OFF
               </div>
             )}
-            <div className="text-red-500 font-semibold text-[14px]">
+            <div className="text-red-500 font-semibold text-[14px] mt-[4px]">
               {getCurrencySymbol(languageCurrency as Currency)}{" "}
               {formatSmartNumber(monthlyPrice / duration)}/month
             </div>

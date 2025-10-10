@@ -5,6 +5,7 @@ import NoticeSection from "@/components/common/NoticeSection";
 import Skeleton from "@/components/common/Skeleton";
 import { useCallback, useLayoutEffect, useState } from "react";
 import LibraryEmpty from "./LibraryEmpty";
+import useDebounce from "@/hooks/useDebounce";
 
 import ItemCardSelect from "@/components/common/ItemCardSelect";
 import FilterLibrary from "./FilterLibrary";
@@ -30,6 +31,7 @@ const MyLibrary = () => {
   const [tab, setTab] = useState<string>(tabList[0].value);
   const [isLoading, setIsLoading] = useState(false);
   const [isUnderSm] = useWindowResizeMobile(640);
+  const [searchTitle, setSearchTitle] = useState("");
 
   const fetchContent = useCallback(async () => {
     setIsLoading(true);
@@ -38,9 +40,10 @@ const MyLibrary = () => {
       contentAsyncActions.getRecentlyReads({
         sortBy: sort as SORT_BY,
         sortOrder: sortOrder as SORT_DIRECTION,
+        searchTitle: searchTitle || undefined,
       })
     ).finally(() => setIsLoading(false));
-  }, [dispatch, setIsLoading, sortBy]);
+  }, [dispatch, setIsLoading, sortBy, searchTitle]);
 
   const handleEditLibrary = () => {
     setIsEditLibrary((isEditLibrary) => !isEditLibrary);
@@ -94,6 +97,8 @@ const MyLibrary = () => {
         isEditLibrary={isEditLibrary}
         totalSelected={selected.length}
         total={contentRecentlyReads?.length}
+        searchTitle={searchTitle}
+        onSearchChange={setSearchTitle}
         onHandleCheckAll={(checked) => {
           if (checked) {
             setSelected(

@@ -11,6 +11,15 @@ export const getTitleTruncationStyles = (lines: number = 2) => ({
   maxHeight: `calc(1.3em * ${lines})`,
 });
 
+export const getTitleTruncationStylesMobile = (lines: number = 2) => ({
+  display: "-webkit-box",
+  WebkitLineClamp: lines,
+  WebkitBoxOrient: "vertical" as const,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  // maxHeight: `calc(1.5em * ${lines})`,
+});
+
 /**
  * CSS class name for title truncation
  * Can be used with Tailwind CSS if line-clamp utilities are available

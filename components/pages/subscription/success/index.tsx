@@ -1,6 +1,9 @@
 "use client";
 
-import { BROADCAST_CHANNELS, PAYMENT_MESSAGE_TYPES } from "@/constants/broadcast_channels";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 import {
   IResponsePayment,
   useListenPaymentCompleted,
@@ -9,6 +12,7 @@ import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import useManageAccount from "../../my-account/hooks/useManageAccount";
+import AppButton from "@/components/base/AppButton";
 
 export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
@@ -42,6 +46,9 @@ export default function SubscriptionSuccessPage() {
         {t("payment.payment-successful")} 🎉
       </h1>
       <p className="text-gray-700">{t("payment.thanks-for-your-purchase")}</p>
+      <AppButton onClick={() => window.history.back()}>
+        {t("payment.go-back")}
+      </AppButton>
     </div>
   );
 }

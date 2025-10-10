@@ -345,6 +345,7 @@
 
     "payment": {
       "go-home-now": "Go Home Now",
+      "go-back": "Go Back",
       "payment-failed": "Payment Failed",
       "payment-cancelled": "Payment Cancelled",
       "payment-successful": "Payment Successfully",

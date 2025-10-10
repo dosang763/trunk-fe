@@ -1,5 +1,6 @@
 "use client";
 
+import AppButton from "@/components/base/AppButton";
 import {
   BROADCAST_CHANNELS,
   PAYMENT_MESSAGE_TYPES,
@@ -28,6 +29,10 @@ export default function SubscriptionErrorPage() {
         {t("payment.payment-failed")}
       </h1>
       <p className="text-gray-700">{t("payment.payment-wrong-des")}</p>
+
+      <AppButton onClick={() => window.history.back()}>
+        {t("payment.go-back")}
+      </AppButton>
     </div>
   );
 }

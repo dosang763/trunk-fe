@@ -1,5 +1,6 @@
 "use client";
 
+import AppButton from "@/components/base/AppButton";
 import {
   BROADCAST_CHANNELS,
   PAYMENT_MESSAGE_TYPES,
@@ -27,6 +28,9 @@ export default function SubscriptionCancelledPage() {
       <h1 className="text-2xl font-bold text-warning mb-4">
         {t("payment.payment-cancelled")}
       </h1>
+      <AppButton onClick={() => window.history.back()}>
+        {t("payment.go-back")}
+      </AppButton>
     </div>
   );
 }

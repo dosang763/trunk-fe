@@ -1,7 +1,7 @@
 "use client";
 
 import AppButton from "@/components/base/AppButton";
-import { toastError } from "@/components/base/Toast";
+import { toastError, toastSuccess } from "@/components/base/Toast";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import { SubscriptionService } from "@/services/subscription/SubscriptionService";
@@ -9,17 +9,22 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { formatSmartNumber } from "@/utils/FormatNumber";
 import { AxiosError } from "axios";
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
 import SubscriptionEmpty from "./SubscriptionEmpty";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
+import { IResponsePayment } from "@/hooks/useListenPaymentCompleted";
+import AppLoading from "@/components/common/AppLoading";
 
 const MyPlan = () => {
   const dispatch = useDispatch();
   const { shift } = useModal();
   const t = useTranslations("common");
   const { mySubscriptionPlan, profile, isActiveMyPlan } = useAuth();
+  const [isCancelingRefunding, setIsCancelingRefunding] = useState(false);
   const { getProfile } = useManageAccount();
 
   const onConfirmCancelSubscription = useCallback(async () => {
@@ -30,6 +35,7 @@ const MyPlan = () => {
       );
 
       if (data) {
+        toastSuccess(t("payment.cancellation-confirmed"));
         dispatch(
           modalSliceActions.addToQueue({
             type: "popup/cancel-subscription-success",
@@ -60,12 +66,20 @@ const MyPlan = () => {
       getProfile();
     }
   }, [mySubscriptionPlan, dispatch]);
+
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getProfile();
+      setIsCancelingRefunding(false);
+    }
+  });
   const onHandleCancelSubscription = () => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/cancel-subscription",
         propsState: {
           onConfirmHandler: () => {
+            setIsCancelingRefunding(true);
             onConfirmCancelSubscription();
           },
         },
@@ -80,6 +94,10 @@ const MyPlan = () => {
 
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>
+      <AppLoading
+        open={isCancelingRefunding}
+        className="backdrop-brightness-50"
+      />
       {isActiveMyPlan ? (
         <>
           <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-full md:max-w-[526px] w-full h-[90px] bg-white dark:bg-primary2">

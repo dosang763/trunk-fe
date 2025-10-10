@@ -2,6 +2,9 @@
 
 import AppTable, { IColumn } from "@/components/common/AppTable";
 import { PaymentStatus } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
+import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
+import { IResponsePayment } from "@/hooks/useListenPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
 import { IHistorySubscription } from "@/services/subscription/SubscriptionService.type";
 import { formatDate } from "@/utils/formatDate";
@@ -12,6 +15,7 @@ import { useEffect } from "react";
 
 const PaymentHistoryTable = () => {
   const t = useTranslations("common");
+  const { profile } = useAuth();
   const {
     historySubscriptions,
     page,
@@ -20,9 +24,16 @@ const PaymentHistoryTable = () => {
     setPage,
     getPaymentHistory,
   } = useSubscription();
+
   useEffect(() => {
     getPaymentHistory();
   }, [getPaymentHistory]);
+
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getPaymentHistory();
+    }
+  });
 
   const getStatusText = (status: PaymentStatus) => {
     switch (status) {
@@ -45,14 +56,18 @@ const PaymentHistoryTable = () => {
         className: "truncate",
       },
       render(_, rowData) {
-        const startDate = rowData.startSubscriptionPeriod && formatDate(
-          dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
-          "MMM D, YYYY"
-        );
-        const endDate = rowData.endSubscriptionPeriod && formatDate(
-          dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
-          "MMM D, YYYY"
-        );
+        const startDate =
+          rowData.startSubscriptionPeriod &&
+          formatDate(
+            dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
+            "MMM D, YYYY"
+          );
+        const endDate =
+          rowData.endSubscriptionPeriod &&
+          formatDate(
+            dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
+            "MMM D, YYYY"
+          );
         const now = Date.now();
         const isActive = Number(rowData.subscription.expiresAt) > now;
 
@@ -66,7 +81,9 @@ const PaymentHistoryTable = () => {
               </span>
             )}
             <span className="text-secondary/60 dark:text-neutral-gray8/60">
-              {rowData.startSubscriptionPeriod && rowData.endSubscriptionPeriod && `${startDate} ~ ${endDate}`}
+              {rowData.startSubscriptionPeriod &&
+                rowData.endSubscriptionPeriod &&
+                `${startDate} ~ ${endDate}`}
             </span>
           </div>
         );
@@ -111,11 +128,10 @@ const PaymentHistoryTable = () => {
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
             <span
-              className={classNames(`text-primary font-[400] capitalize`,
-                {
-                  "text-text-safe !font-medium":
-                    rowData.status === PaymentStatus.SUCCESS,
-                })}
+              className={classNames(`text-primary font-[400] capitalize`, {
+                "text-text-safe !font-medium":
+                  rowData.status === PaymentStatus.SUCCESS,
+              })}
             >
               {getStatusText(rowData.status)}
             </span>
@@ -143,14 +159,18 @@ const PaymentHistoryTable = () => {
 
       <div className="block sm:hidden space-y-4">
         {historySubscriptions.map((rowData) => {
-          const startDate = rowData.startSubscriptionPeriod && formatDate(
-            dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
-            "MMM D, YYYY"
-          );
-          const endDate = rowData.endSubscriptionPeriod && formatDate(
-            dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
-            "MMM D, YYYY"
-          );
+          const startDate =
+            rowData.startSubscriptionPeriod &&
+            formatDate(
+              dayjs(Number(rowData.startSubscriptionPeriod)).toISOString(),
+              "MMM D, YYYY"
+            );
+          const endDate =
+            rowData.endSubscriptionPeriod &&
+            formatDate(
+              dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
+              "MMM D, YYYY"
+            );
           const now = Date.now();
           const isActive = Number(rowData.subscription.expiresAt) > now;
 
@@ -170,7 +190,9 @@ const PaymentHistoryTable = () => {
                   </span>
                 )}
                 <span className="text-secondary/60 dark:text-neutral-gray8/60">
-                  {rowData.startSubscriptionPeriod && rowData.endSubscriptionPeriod && `${startDate} ~ ${endDate}`}
+                  {rowData.startSubscriptionPeriod &&
+                    rowData.endSubscriptionPeriod &&
+                    `${startDate} ~ ${endDate}`}
                 </span>
               </div>
 

@@ -36,7 +36,7 @@ export default function MiddleHeader({ menu }: { menu: IMenuHeaderItem[] }) {
                 isActive ? "text-primary" : "text-white"
               )}
             >
-              {t(`menu-header.${nav.value}`)}
+              {t(`menu-header.${nav.key || nav.value}`)}
             </AppLink>
           );
         })}

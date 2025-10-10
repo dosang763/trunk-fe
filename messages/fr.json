@@ -20,19 +20,25 @@
 
     "menu-header": {
       "daily": "Daily",
+      "Daily": "Daily",
       "new": "New",
+      "New": "New",
       "Popular": "Popular",
+      "popular": "Popular",
       "completed": "Completed",
+      "Completed": "Completed",
       "subscribe": "Subscribe",
       "home": "Home",
+      "Home": "Home",
       "search": "Search",
       "notifications": "Notifications",
       "my-library": "My Library",
       "settings": "Settings",
       "my-subscription": "My Subscription",
       "For you": "For You",
+      "for_you": "For You",
       "Recents": "Recents",
-      "Home": "Home"
+      "recents": "Recents"
     },
     "menu-footer": {
       "help ": "About",

@@ -38,7 +38,7 @@ const CookiePolicy = () => {
             }
           )}
         >
-          <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right">
+          <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right dark:text-primary2">
             {cookie.createdAt && getTimeAgo(cookie.createdAt)}
             {isUpdated && `, ${t("notifications.updated-at")}`}
           </div>

@@ -302,7 +302,9 @@
       "attachments-optional": "Attachments (optional)",
       "hint-message": "In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages.",
       "completion": "Completion",
-      "waiting": "Waiting"
+      "waiting": "Waiting",
+      "no-queries-title": "아직 1:1 Q&A가 없습니다",
+      "no-queries-description": "대화를 시작해보세요"
     },
 
     "adult-verification-modal": {

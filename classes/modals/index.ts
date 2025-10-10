@@ -254,6 +254,7 @@ class Modal implements IModal {
             container,
             propsState: this._propsState as {
               token: string;
+              email: string;
             },
           }
         );

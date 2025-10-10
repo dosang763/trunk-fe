@@ -8,7 +8,11 @@ import { setCookieToServer } from "./actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
-import { authActions, authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import {
+  authActions,
+  authAsyncActions,
+  EUserLoginMethod,
+} from "@/stores/auth/authSlice";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -25,7 +29,6 @@ const AppCheckLoginBySNS = () => {
       accessTokenStorage.set(token);
       if (refresh_token) {
         refreshTokenStorage.set(refresh_token);
-        // ensure logout API has refresh token in Redux state
         dispatch(authActions.setRefreshToken(refresh_token));
       }
       setToken(token);
@@ -71,16 +74,58 @@ const AppCheckLoginBySNS = () => {
         localStorage.setItem(KEY_STORAGE.SOCIAL, social);
       }
 
-      setTimeout(() => {
-        postMessage({
-          message: "Login success!",
-          token: access_token,
-          refresh_token,
+      // Kiểm tra xem có phải là mobile không
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        // Trên mobile: Lưu token trực tiếp và redirect về trang chủ
+        accessTokenStorage.set(access_token);
+        if (refresh_token) {
+          refreshTokenStorage.set(refresh_token);
+          dispatch(authActions.setRefreshToken(refresh_token));
+        }
+        setToken(access_token);
+        await setCookieToServer(KEY_STORAGE.SESSION, access_token);
+
+        // Save ref to localStorage if exists in URL
+        if (refFromUrl) {
+          await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
+        }
+
+        // Get user profile to save email for welcome back modal
+        try {
+          const profileRes = await dispatch(
+            authAsyncActions.getProfile()
+          ).unwrap();
+          if (profileRes?.email) {
+            const socialMethod = profileRes.loginWithSocial || "other";
+
+            setLoginInfo({
+              method: socialMethod as EUserLoginMethod,
+              email: profileRes.email,
+              showSignBackInModal: false,
+            });
+          }
+        } catch (error) {
+          console.error("Failed to get profile after social login:", error);
+        }
+
+        // Redirect về trang chủ với locale
+        const locale = window.location.pathname.split("/")[1] || "en";
+        window.location.href = `/${locale}`;
+      } else {
+        // Trên desktop (popup): Sử dụng BroadcastChannel
+        setTimeout(() => {
+          postMessage({
+            message: "Login success!",
+            token: access_token,
+            refresh_token,
+          });
+          window.close();
         });
-        window.close();
-      });
+      }
     },
-    [postMessage, searchParams]
+    [postMessage, searchParams, dispatch, setToken, setLoginInfo]
   );
 
   useEffect(() => {

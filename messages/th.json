@@ -346,7 +346,8 @@
       "thanks-for-your-purchase": "Thanks for your purchase.",
       "redirecting": "You will be redirected to the home page in a few seconds..",
       "payment-wrong-des": "Something went wrong with your payment. Please try again later.",
-      "payment-is-being-verified": "Your payment is being verified, please wait a moment"
+      "payment-is-being-verified": "Your payment is being verified, please wait a moment",
+      "cancellation-confirmed": "Your cancellation request has been confirmed. Please wait a moment."
     },
 
     "episode": {

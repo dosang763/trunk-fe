@@ -280,7 +280,6 @@ export const ThemeSwitcher = ({
     ) {
       isProfileSyncing.current = true;
       let profileStatus = profile?.isAdultVerified;
-      console.log("profileStatus", profileStatus);
 
       if (profile?.safeModeAvailable === false && disableSafeMode === true) {
         profileStatus = false;

@@ -58,7 +58,7 @@ const SubmitForm = () => {
     <>
       <form onSubmit={handleSubmit(onHandleSubmit)}>
         <div className="max-w-full lg:max-w-2/3 flex flex-col gap-[30px]">
-          <Controller
+          {/* <Controller
             name="customerServiceCategoryId"
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
@@ -76,7 +76,7 @@ const SubmitForm = () => {
                 customOpacityQA="opacity-10"
               />
             )}
-          />
+          /> */}
           <Controller
             name="title"
             control={control}

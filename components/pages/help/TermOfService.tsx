@@ -21,7 +21,7 @@ const TermOfService = () => {
     term.updatedAt && term.createdAt && term.updatedAt !== term.createdAt;
 
   return (
-    <div className="container max-w-6xl1 mx-auto px-5 pb-[100px] mt-[30px] flex flex-col gap-[30px]">
+    <div className="container max-w-6xl1 mx-auto px-5 pb-[0px] mt-[30px] flex flex-col gap-[30px]">
       <h1 className="font-extrabold text-[20px] sm:text-[28px] text-primary2 dark:text-primary2">
         {t("help.terms")}
       </h1>
@@ -37,7 +37,7 @@ const TermOfService = () => {
             }
           )}
         >
-          <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right">
+          <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right dark:text-primary2">
             {term.createdAt && getTimeAgo(term.createdAt)}
             {isUpdated && `, ${t("notifications.updated-at")}`}
           </div>

@@ -202,7 +202,7 @@ const AppUploadFileSection = ({
           )}
         >
           <div className="flex flex-col justify-center items-center py-[15px] px-12">
-            <div className="text-btn-sm font-semibold text-secondary/30 dark:text-secondary/30">
+            <div className="text-btn-sm font-semibold text-secondary/30 dark:text-secondary/30 w-full truncate text-center">
               {isDragging
                 ? t("release-to-upload-your-image")
                 : t("add-file-or-drop-files-here")}
@@ -309,11 +309,11 @@ const UploadFile = ({
               className="bg-[#000000]/[10%] flex items-center 
               dark:bg-[#000000]/[10%] py-[2px] px-[10px] 
                 text-[12px] font-normal dark:text-[#000000]/[70%] text-[#000000]/[70%]
-                justify-between gap-[20px] rounded-[5px] w-auto"
+                justify-between gap-[20px] rounded-[5px] w-full md:w-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div>
-                {file.name}
+              <div className="flex-1 min-w-0 whitespace-normal break-words break-all">
+                <span>{file.name}</span>
                 <span className="text-primary">
                   {!!file.isSuccess ? "" : "(Failed)"}
                 </span>

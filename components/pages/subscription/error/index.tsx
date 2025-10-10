@@ -30,8 +30,8 @@ export default function SubscriptionErrorPage() {
       </h1>
       <p className="text-gray-700">{t("payment.payment-wrong-des")}</p>
 
-      <AppButton onClick={() => window.history.back()}>
-        {t("payment.go-back")}
+      <AppButton onClick={() => (window.location.href = "/")} className="mt-2">
+        {t("payment.go-home-now")}
       </AppButton>
     </div>
   );

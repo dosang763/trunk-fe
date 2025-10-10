@@ -46,8 +46,8 @@ export default function SubscriptionSuccessPage() {
         {t("payment.payment-successful")} 🎉
       </h1>
       <p className="text-gray-700">{t("payment.thanks-for-your-purchase")}</p>
-      <AppButton onClick={() => window.history.back()}>
-        {t("payment.go-back")}
+      <AppButton onClick={() => (window.location.href = "/")} className="mt-2">
+        {t("payment.go-home-now")}
       </AppButton>
     </div>
   );

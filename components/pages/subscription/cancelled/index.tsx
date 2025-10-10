@@ -28,8 +28,8 @@ export default function SubscriptionCancelledPage() {
       <h1 className="text-2xl font-bold text-warning mb-4">
         {t("payment.payment-cancelled")}
       </h1>
-      <AppButton onClick={() => window.history.back()}>
-        {t("payment.go-back")}
+      <AppButton onClick={() => (window.location.href = "/")} className="mt-2">
+        {t("payment.go-home-now")}
       </AppButton>
     </div>
   );

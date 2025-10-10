@@ -7,5 +7,5 @@ export default async function Page(props: { params: Params }) {
 
   const localeStr = locale ?? "en";
 
-  redirect(`/${localeStr}?reset-password=${token}`);
+  redirect(`/${localeStr}/reset-password?token=${token}`);
 }

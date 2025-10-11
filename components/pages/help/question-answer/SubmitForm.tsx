@@ -19,9 +19,11 @@ import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 import { toastError, toastSuccess } from "@/components/base/Toast";
 import { useTranslations } from "next-intl";
+import { useAppSelector } from "@/stores/hook";
 
 const SubmitForm = () => {
   const { categoryList, fetchCategoryList } = useFaq();
+  const { isAuth } = useAppSelector((state) => state.auth);
   const { isLoading, createQA } = useQuestionAnswer();
   const t = useTranslations("common");
   const { control, reset, handleSubmit } = useForm<FormQuestionAnswer>({
@@ -52,13 +54,13 @@ const SubmitForm = () => {
   );
 
   useEffect(() => {
-    fetchCategoryList();
-  }, [fetchCategoryList]);
+    if (isAuth) fetchCategoryList();
+  }, [fetchCategoryList, isAuth]);
   return (
     <>
       <form onSubmit={handleSubmit(onHandleSubmit)}>
         <div className="max-w-full lg:max-w-2/3 flex flex-col gap-[30px]">
-          {/* <Controller
+          <Controller
             name="customerServiceCategoryId"
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
@@ -76,7 +78,7 @@ const SubmitForm = () => {
                 customOpacityQA="opacity-10"
               />
             )}
-          /> */}
+          />
           <Controller
             name="title"
             control={control}

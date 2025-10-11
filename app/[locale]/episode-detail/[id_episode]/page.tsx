@@ -15,7 +15,7 @@ export async function generateMetadata(props: {
     });
     const episodeDetail = resEpisodeDetail.data.data;
     return {
-      title: `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeNumber ?? episodeDetail?.episodeString} - SmileToon`,
+      title: `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeString ?? episodeDetail?.episodeNumber} - SmileToon`,
     };
   } catch {
     return {

@@ -32,6 +32,16 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const t = useTranslations("common");
   const [isLastEpisode, setIsLastEpisode] = useState(false);
 
+
+  useLayoutEffect(() => {
+    if (!episodeDetail || !contentDetail) return;
+
+    const title = `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeString ?? episodeDetail?.episodeNumber
+      } - SmileToon`;
+
+    document.title = title;
+  }, [episodeDetail, contentDetail]);
+
   useLayoutEffect(() => {
     (async () => {
       if (id && idContent) {

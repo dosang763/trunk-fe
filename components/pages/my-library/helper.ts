@@ -31,7 +31,7 @@ export const sortByList: IFilterOption[] = [
 
 export const tabList: ITab[] = [
   {
-    label: "Current Reads",
+    label: "Recently Reads",
     value: "current-reads",
   },
 ];

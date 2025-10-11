@@ -51,7 +51,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
             />
             <div className="text-neutral-gray8/60 font-bold lg:font-normal">
               {t("episode.episode")}{" "}
-              {episodeDetail?.episodeString ?? episodeDetail?.episodeNumber}
+              {episodeDetail?.episodeString || episodeDetail?.episodeNumber}
             </div>
           </div>
         </div>

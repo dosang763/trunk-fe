@@ -36,7 +36,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   useLayoutEffect(() => {
     if (!episodeDetail || !contentDetail) return;
 
-    const title = `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeString ?? episodeDetail?.episodeNumber
+    const title = `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeString || episodeDetail?.episodeNumber
       } - SmileToon`;
 
     document.title = title;

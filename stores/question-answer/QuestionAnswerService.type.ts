@@ -66,13 +66,13 @@ export interface IAdmin {
 }
 
 export interface FormQuestionAnswer {
-  customerServiceCategoryId: number;
+  // customerServiceCategoryId: number;
   title: string;
   description: string;
   files: TFilePitch[];
 }
 export interface FormQuestionAnswerParams {
-  customerServiceCategoryId: number;
+  // customerServiceCategoryId: number;
   title: string;
   description: string;
   files: string[];

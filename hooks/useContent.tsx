@@ -31,6 +31,21 @@ const useContent = () => {
     }
   }, [isAuth, pendingUrl, router, isShowChaperPaid]);
 
+
+  const handleOpenSubscriptionModal = useCallback(() => {
+    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/compactSubscription",
+        propsState: {
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+        },
+      })
+    );
+  }, [dispatch]);
+
   const goViewEpisode = useCallback(
     (episode: EpisodeInfo) => {
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
@@ -46,9 +61,7 @@ const useContent = () => {
           return;
         }
         if (!isActiveMyPlan) {
-          dispatch(
-            modalSliceActions.addToQueue({ type: "popup/subscription" })
-          );
+          handleOpenSubscriptionModal();
         } else {
           router.push(episodeDetailUrl);
         }

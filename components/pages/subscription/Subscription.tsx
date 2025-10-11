@@ -40,6 +40,7 @@ const Subscription = () => {
   const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
   const [isSynPaying, setIsSynPaying] = useState(false);
+  const [isCallingPopup, setIsCallingPopup] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
@@ -180,6 +181,7 @@ const Subscription = () => {
 
   const onHandleClickSelectPlan = useCallback(
     async (id: number, currency: string) => {
+      setIsCallingPopup(true);
       try {
         if (!isAuth) {
           dispatch(modalSliceActions.shiftFromQueue());
@@ -204,6 +206,8 @@ const Subscription = () => {
         }
       } catch (error) {
         console.error("Error registering subscription:", error);
+      } finally {
+        setIsCallingPopup(false);
       }
     },
     [isAuth, registerSubscription, dispatch]
@@ -289,6 +293,7 @@ const Subscription = () => {
                 className="w-full md:w-[calc(100%/2-20px)] lg:w-[calc(100%/3-20px)]"
                 isPopular={i.isPopular}
                 onHandleClickSelectPlan={onHandleClickSelectPlan}
+                isCallingPopup={isCallingPopup}
               />
             ))}
           </div>

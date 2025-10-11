@@ -21,13 +21,14 @@ export interface ISubscriptionItemProps extends ISubscriptionPlan {
   isSaleOff?: boolean;
   className?: string;
   isPopular: boolean;
-  isThreeMonths?: boolean; // Add this prop
+  isThreeMonths?: boolean;
   onHandleClickSelectPlan?: (id: number, currency: string) => void;
+  isCallingPopup?: boolean;
 }
 
 const SubscriptionItem = ({
   isPopular,
-  isThreeMonths, // Add this prop
+  isThreeMonths,
   descriptionList,
   name,
   periodType,
@@ -37,6 +38,7 @@ const SubscriptionItem = ({
   isSaleOff,
   className,
   onHandleClickSelectPlan,
+  isCallingPopup = false,
   ...rest
 }: ISubscriptionItemProps) => {
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
@@ -78,11 +80,10 @@ const SubscriptionItem = ({
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
               {t("subscription.billed-every")}{" "}
-              {`${period} ${
-                periodType === "D"
-                  ? t("subscription.day")
-                  : t("subscription.month")
-              }${period > 1 ? t("subscription.s") : ""}`}
+              {`${period} ${periodType === "D"
+                ? t("subscription.day")
+                : t("subscription.month")
+                }${period > 1 ? t("subscription.s") : ""}`}
             </div>
           </div>
           {isSaleOff && (
@@ -124,7 +125,7 @@ const SubscriptionItem = ({
           })}
           variant={isPopular || isCurrent ? "contained" : "plain"}
           color={isPopular && !isCurrent ? "primary" : "tertiary"}
-          disabled={isCurrent || isLoading || isActiveMyPlan}
+          disabled={isCurrent || isLoading || isActiveMyPlan || isCallingPopup}
           onClick={() =>
             onHandleClickSelectPlan &&
             onHandleClickSelectPlan(rest.id, rest.currency)

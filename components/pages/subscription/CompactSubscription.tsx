@@ -33,6 +33,7 @@ const CompactSubscription = () => {
   const { profile } = useManageAccount();
   const [isPaying, setIsPaying] = useState(false);
   const [isSynPaying, setIsSynPaying] = useState(false);
+  const [isCallingPopup, setIsCallingPopup] = useState(false);
   const { isAuth } = useAuth();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
@@ -221,6 +222,7 @@ const CompactSubscription = () => {
 
   const onHandleClickSelectPlan = useCallback(
     async (id: number, currency: string) => {
+      setIsCallingPopup(true);
       try {
         if (!isAuth) {
           dispatch(modalSliceActions.shiftFromQueue());
@@ -245,6 +247,8 @@ const CompactSubscription = () => {
         }
       } catch (error) {
         console.error("Error registering subscription:", error);
+      } finally {
+        setIsCallingPopup(false);
       }
     },
     [isAuth, registerSubscription, dispatch]
@@ -293,6 +297,7 @@ const CompactSubscription = () => {
               {...i}
               className="rounded-[12px]"
               onHandleClickSelectPlan={onHandleClickSelectPlan}
+              isCallingPopup={isCallingPopup}
             />
           ))}
         </Skeleton>

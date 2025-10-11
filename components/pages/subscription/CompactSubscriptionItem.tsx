@@ -34,6 +34,7 @@ const CompactSubcriptionItem = ({
   subheader,
   className,
   duration,
+  isCallingPopup = false,
   onHandleClickSelectPlan,
 }: Props) => {
   const t = useTranslations("common");
@@ -53,12 +54,10 @@ const CompactSubcriptionItem = ({
   //   : "";
   const periodText =
     periodType === "D"
-      ? `${period} ${t("subscription.day")}${
-          period > 1 ? t("subscription.s") : ""
-        }`
-      : `${period} ${t("subscription.month")}${
-          period > 1 ? t("subscription.s") : ""
-        }`;
+      ? `${period} ${t("subscription.day")}${period > 1 ? t("subscription.s") : ""
+      }`
+      : `${period} ${t("subscription.month")}${period > 1 ? t("subscription.s") : ""
+      }`;
   const monthlyPrice = price - (price * discountRate) / 100;
 
   const disabled = isCurrent || isLoading || isActiveMyPlan;
@@ -68,11 +67,11 @@ const CompactSubcriptionItem = ({
       className={classNames(
         "relative rounded-[12px] border bg-white dark:bg-primary2 cursor-pointer border-secondary/30 dark:border-neutral-gray8/30",
         isThreeMonths && "!border-red-500 !border-[2px]",
-        disabled && "opacity-60 cursor-not-allowed",
+        (disabled || isCallingPopup) && "opacity-60 !cursor-not-allowed",
         className
       )}
       onClick={() =>
-        !disabled &&
+        (!disabled || isCallingPopup) &&
         onHandleClickSelectPlan &&
         onHandleClickSelectPlan(id, currency)
       }

@@ -1,22 +1,23 @@
 "use client";
 
-import classNames from "classnames";
-import React, { useEffect, useState } from "react";
-import { TermsAgreement } from "./TermsAgreement";
-import { useAppDispatch } from "@/stores/hook";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
-import SocialLogin from "./SocialLogin";
+import AppButton from "@/components/base/AppButton";
 import AppDivider from "@/components/base/AppDivider";
 import AppInput from "@/components/base/AppInput";
-import { useForm, useWatch } from "react-hook-form";
-import { authAsyncActions } from "@/stores/auth/authSlice";
 import AppInputPassword from "@/components/base/AppInputPassword";
-import AppButton from "@/components/base/AppButton";
-import { IErrorResponse } from "@/services/type";
-import { useLocale, useTranslations } from "next-intl";
-import { routing } from "@/i18n/routing";
-import { getCookie, setCookieToServer } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
+import { ERROR_SOMETHING_WRONG } from "@/constants/error";
+import { routing } from "@/i18n/routing";
+import { IErrorResponse } from "@/services/type";
+import { getCookie, setCookieToServer } from "@/stores/actions";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import classNames from "classnames";
+import { useLocale, useTranslations } from "next-intl";
+import React, { useEffect, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import SocialLogin from "./SocialLogin";
+import { TermsAgreement } from "./TermsAgreement";
 
 type FormData = {
   email: string;
@@ -88,12 +89,19 @@ export const RegisterForm = (): React.ReactElement => {
       //   })
       // );
     } catch (error) {
-      console.log(error);
+      console.error(error);
+
       const apiError = error as IErrorResponse | undefined;
+
       if (apiError && (apiError.statusCode === 409 || /already/i.test(apiError?.message))) {
         setErrorSignIn(t("validation.email-exists"));
+      } else if (
+        apiError?.message?.includes("Server Action") ||
+        apiError?.message?.includes("not found on the server")
+      ) {
+        setErrorSignIn(ERROR_SOMETHING_WRONG);
       } else {
-        setErrorSignIn(apiError?.message || "");
+        setErrorSignIn(apiError?.message || ERROR_SOMETHING_WRONG);
       }
     } finally {
       setIsLoading(false);
@@ -199,8 +207,8 @@ export const RegisterForm = (): React.ReactElement => {
               <span className="mt-2 text-sm leading-5 text-error">
                 {String(
                   (errors.password?.message as string) ||
-                    (errors.confirmPassword?.message as string) ||
-                    errorSignIn
+                  (errors.confirmPassword?.message as string) ||
+                  errorSignIn
                 )}
               </span>
             )}

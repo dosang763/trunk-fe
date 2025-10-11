@@ -3,19 +3,19 @@ import { ContentService } from "@/services/content/ContentService";
 import { Metadata } from "next";
 
 type Params = Promise<{ id_episode: string }>;
-type SearchParams = Promise<{ id: string }>;
+type SearchParams = Promise<{ id: string, }>;
 export async function generateMetadata(props: {
   searchParams: SearchParams;
+  params: Params;
 }): Promise<Metadata> {
   try {
-    const { id: idContent } = await props.searchParams;
-    const res = await ContentService.getContentDetail({
-      id: Number(idContent),
+    const { id_episode } = await props.params;
+    const resEpisodeDetail = await ContentService.getEpisodeDetail({
+      id: Number(id_episode),
     });
-    const content = res.data.data.content;
-    const episode = content.episodes.find((i) => i.id === Number(idContent));
+    const episodeDetail = resEpisodeDetail.data.data;
     return {
-      title: `${content.title} | Episode ${episode?.title} - SmileToon`,
+      title: `${episodeDetail.content.title} | Episode ${episodeDetail?.episodeNumber ?? episodeDetail?.episodeString} - SmileToon`,
     };
   } catch {
     return {

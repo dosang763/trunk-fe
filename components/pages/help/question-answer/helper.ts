@@ -3,7 +3,7 @@ import * as yup from "yup";
 
 export const schema = () =>
   yup.object().shape({
-    customerServiceCategoryId: yup.number().required("Category is required"),
+    // customerServiceCategoryId: yup.number().required("Category is required"),
     title: yup.string().required("Title is required").trim(),
     description: yup.string().required("Description is required").trim(),
     files: yup

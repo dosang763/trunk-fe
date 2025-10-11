@@ -56,7 +56,7 @@ const SocialLogin = ({ title }: Props) => {
 
   const handleLoginWithSNS = useCallback(
     (url: string) => {
-      const loginUrl = `${process.env.NEXT_PUBLIC_LOGIN_SOCIAL_URL}${url}?ref=${refStorage ?? ""}`;
+      const loginUrl = `${process.env.NEXT_PUBLIC_API_URL}/auth/social${url}?ref=${refStorage ?? ""}`;
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {

@@ -104,7 +104,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 <Link
                   passHref
                   href={`/episode/${image.id}`}
-                  className="block w-[800px] h-full "
+                  className="block w-[800px] h-full max-w-[100vw]"
                   onClick={(e) => handleLinkClick(e, image.id)}
                 >
                   <div className="relative w-full h-[185px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
@@ -114,7 +114,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                       fill
                       priority
                       unoptimized
-                      className="w-full h-full object-cover px-[5px]"
+                      className="w-full h-full object-cover lg:px-[5px]"
                     />
                   </div>
                 </Link>

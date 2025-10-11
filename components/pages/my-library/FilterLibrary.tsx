@@ -83,13 +83,13 @@ const FilterLibrary = ({
             />
             <div className="inline-block">
               <span
-                className={classNames("text-base leading-[22px] font-bold", {
+                className={classNames("text-base leading-[22px] font-bold text-primary2 dark:text-white", {
                   "text-error": totalSelected > 0,
                 })}
               >
                 {totalSelected}
               </span>
-              <span className="hidden sm:inline ml-1 text-secondary/60 text-base">
+              <span className="hidden sm:inline ml-1 text-secondary/60 dark:text-neutral-gray8/60 text-base">
                 Title Selected
               </span>
             </div>

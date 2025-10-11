@@ -14,7 +14,7 @@ const AppButtonLoading = ({
   ...rest
 }: AppButtonLoadingProps) => {
   return (
-    <AppButton {...rest} disabled={loading} className={className}>
+    <AppButton type={"submit"} {...rest} disabled={loading} className={className}>
       {loading ? loadingText : children}
     </AppButton>
   );

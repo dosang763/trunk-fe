@@ -32,14 +32,14 @@ const ResetPasswordModal = ({
       container={container}
       className={classNames(
         "!p-0",
-        "mx-0 lg:mx-6",
+        "!mx-0 !lg:mx-6",
         "w-full lg:w-[800px]",
         "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
-        "lg:max-h-[80vh] lg:h-[550px]",
+        "lg:max-h-[80vh] lg:h-[auto]",
         "absolute lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-[20px]"
+        "rounded-none lg:rounded-[20px]",
       )}
     >
       <div className="flex w-full h-full items-stretch">

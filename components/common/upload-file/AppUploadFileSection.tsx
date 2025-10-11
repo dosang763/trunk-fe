@@ -115,19 +115,19 @@ const AppUploadFileSection = ({
   const onHandleDeleteFile = useCallback((file: TFilePitch) => {
     setFilesPitch((prev) => prev.filter((f) => f.url !== file.url));
   }, []);
+
   const onUploadCompleted = useCallback(
     (listPath: TFilePitch[]) => {
-      debugger;
       const newArr = [...filesPitch].map((fw) => {
         const file = listPath.find((file) => file.file === fw.file);
         return file
           ? {
-              ...fw,
-              url: file.url,
-              isSuccess: file.isSuccess,
-              name: file.name,
-              file: file.file,
-            }
+            ...fw,
+            url: file.url,
+            isSuccess: file.isSuccess,
+            name: file.name,
+            file: file.file,
+          }
           : { ...fw };
       });
       setFilesPitch(newArr);
@@ -293,11 +293,10 @@ const UploadFile = ({
       }
     }
   }, [currentLengthOfFile, filesPitch, onUploadCompleted, setIsUpload]);
+
   useEffect(() => {
     handleUploadFile();
   }, [filesPitch, handleUploadFile]);
-
-  console.log(filesPitch);
 
   return (
     <div className="flex flex-wrap items-center flex-row gap-[5px] pt-[8px]">

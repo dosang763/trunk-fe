@@ -95,12 +95,14 @@ const ManageDevices = () => {
             />
           ))}
         </div>
-        <AppPagination
-          className="mx-auto flex-wrap"
-          defaultPage={page}
-          count={totalPage}
-          onPageChange={setPage}
-        />
+        {totalPage > 1 && (
+          <AppPagination
+            className="mx-auto flex-wrap"
+            defaultPage={page}
+            count={totalPage}
+            onPageChange={setPage}
+          />
+        )}
       </div>
     </SectionGrid>
   );

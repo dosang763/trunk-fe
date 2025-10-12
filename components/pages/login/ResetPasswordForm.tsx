@@ -79,7 +79,7 @@ const ResetPasswordForm = ({
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
         className={classNames(
-          "reset-password-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto",
+          "reset-password-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto min-h-[550px]",
           className
         )}
       >
@@ -108,11 +108,11 @@ const ResetPasswordForm = ({
                 register("newPassword").onChange(e);
               }}
               error={errors.newPassword?.message}
-              // hintMessage={
-              //   <span className="text-tiny text-blue mt-2">
-              //     {t("validation.min-8-characters")}
-              //   </span>
-              // }
+            // hintMessage={
+            //   <span className="text-tiny text-blue mt-2">
+            //     {t("validation.min-8-characters")}
+            //   </span>
+            // }
             />
             <AppInput
               label={t("log-in.password-label")}

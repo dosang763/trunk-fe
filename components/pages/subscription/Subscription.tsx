@@ -29,6 +29,7 @@ import {
   PAYMENT_MESSAGE_TYPES,
 } from "@/constants/broadcast_channels";
 import useManageAccount from "../my-account/hooks/useManageAccount";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 
 const Subscription = () => {
   const {
@@ -213,16 +214,21 @@ const Subscription = () => {
     [isAuth, registerSubscription, dispatch]
   );
 
+  useEffect(() => {
+    if (isPaying || isSynPaying) {
+      dispatch(accessibilityActions.setLoading(true))
+    } else {
+      dispatch(accessibilityActions.setLoading(false))
+    }
+  }, [isPaying || isSynPaying]);
+
   return (
     <div
       className={classNames("min-h-screen bg-primary2 text-white", {
         "overflow-hidden h-full": isPaying,
       })}
     >
-      <AppLoading
-        open={isPaying || isSynPaying}
-        className="backdrop-brightness-50"
-      />
+
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />

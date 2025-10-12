@@ -9,7 +9,7 @@ const AppLoading = ({ open, className }: AppLoadingProps) => {
   return (
     <div
       className={classNames(
-        "fixed top-0 left-0 flex flex-col flex-grow justify-center items-center w-full h-full mt-10 lg:mt-0 backdrop-brightness-50 z-50",
+        "fixed top-0 left-0 flex flex-col flex-grow justify-center items-center w-[100vw] h-[100vh] backdrop-brightness-50 z-100",
         className
       )}
     >

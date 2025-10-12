@@ -1,9 +1,9 @@
 "use client";
 
-import AppLoading from "@/components/common/AppLoading";
 import { BACKGROUND_COLOR, SETTING_KEY } from "@/constants/enum";
 import useContent from "@/hooks/useContent";
 import useModal from "@/hooks/useModal";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 import {
   contentActions,
   contentAsyncActions,
@@ -22,7 +22,6 @@ interface ReadEpisodeProps {
   idContent?: string;
 }
 const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
-  const [isLoading, setIsLoading] = useState(false);
   const { isAuth } = useAppSelector((state) => state.auth);
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const dispatch = useAppDispatch();
@@ -45,7 +44,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   useLayoutEffect(() => {
     (async () => {
       if (id && idContent) {
-        setIsLoading(true);
+        dispatch(accessibilityActions.setLoading(true))
         await Promise.all([
           dispatch(contentAsyncActions.getEpisodeDetail({ id: Number(id) })),
           dispatch(
@@ -53,7 +52,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
           ),
         ]);
         dispatch(contentActions.setIsReadEpisode(Number(id)));
-        setIsLoading(false);
+        dispatch(accessibilityActions.setLoading(false))
         //if not access > redirect to comic detail
       }
     })();
@@ -114,7 +113,6 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
 
   return (
     <>
-      <AppLoading open={isLoading} className="backdrop-brightness-50" />
       <div
         className={classNames(
           "relative mx-auto w-full min-h-screen h-fit",

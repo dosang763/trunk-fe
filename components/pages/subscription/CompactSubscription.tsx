@@ -1,26 +1,26 @@
 "use client";
 
 import { toastError, toastSuccess } from "@/components/base/Toast";
+import Skeleton from "@/components/common/Skeleton";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 import useAuth from "@/hooks/useAuth";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  BROADCAST_CHANNELS,
-  PAYMENT_MESSAGE_TYPES,
-} from "@/constants/broadcast_channels";
+import useManageAccount from "../my-account/hooks/useManageAccount";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
-import {
-  IResponsePayment,
-  useListenPaymentCompleted,
-} from "@/hooks/useListenPaymentCompleted";
-import useManageAccount from "../my-account/hooks/useManageAccount";
-import Skeleton from "@/components/common/Skeleton";
-import AppLoading from "@/components/common/AppLoading";
 
 const CompactSubscription = () => {
   const {
@@ -263,12 +263,17 @@ const CompactSubscription = () => {
     );
   };
 
+
+  useEffect(() => {
+    if (isPaying || isSynPaying) {
+      dispatch(accessibilityActions.setLoading(true))
+    } else {
+      dispatch(accessibilityActions.setLoading(false))
+    }
+  }, [isPaying || isSynPaying]);
+
   return (
     <div className="w-full bg-white dark:bg-primary2 rounded-[16px] overflow-hidden">
-      <AppLoading
-        open={isPaying || isSynPaying}
-        className="backdrop-brightness-50"
-      />
       <div className="flex items-center justify-center px-6 pt-5 pb-4 pr-8">
         <h2 className="text-[20px] font-bold text-gray-900 dark:text-white">
           {t("modal-subscription.modal-select-plan")}

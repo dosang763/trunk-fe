@@ -1,33 +1,30 @@
 "use client";
 
+import useContent from "@/hooks/useContent";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch } from "@/stores/hook";
-import { useLayoutEffect, useState } from "react";
-import EpisodeList from "./EpisodeList";
-import AppLoading from "@/components/common/AppLoading";
+import { useLayoutEffect } from "react";
 import EpisodeInfo from "./EpisodeInfo";
-import useContent from "@/hooks/useContent";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import EpisodeList from "./EpisodeList";
 
 interface ComicDetailProps {
   id: string;
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
-  const [isMobile] = useWindowResizeMobile(768);
-  const [isLoading, setIsLoading] = useState(true);
   const { resetEpisodeList } = useContent();
 
   useLayoutEffect(() => {
     (async () => {
       if (id) {
-        setIsLoading(true);
+        dispatch(accessibilityActions.setLoading(true))
         await dispatch(
           contentAsyncActions.getContentDetail({ id: Number(id) })
-        ).finally(() => setIsLoading(false));
+        ).finally(() => dispatch(accessibilityActions.setLoading(false)));
       }
     })();
 
@@ -39,7 +36,6 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
 
   return (
     <>
-      <AppLoading open={isLoading} className="backdrop-brightness-50" />
       <div className="container max-w-6xl1 mx-auto lg:px-5 lg:pt-[30px] lg:pb-10 md:pb-[60px]">
         <div className="flex flex-col items-center lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <EpisodeInfo />

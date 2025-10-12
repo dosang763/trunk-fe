@@ -81,7 +81,7 @@ const SocialLogin = ({ title }: Props) => {
       {title && (
         <div className="flex justify-center items-center mt-[30px] mb-[20px]">
           <div className="border-t-[1px] flex-1 border-black/10 dark:border-white/10"></div>
-          <div className="px-[10px] text-Label-Secondary/60 dark:text-white/70 title-small-b">
+          <div className="px-[10px] text-Label-Secondary/60 dark:text-white/70 text-sm">
             {title || ""}
           </div>
           <div className="border-t-[1px] flex-1 border-black/10 dark:border-white/10"></div>

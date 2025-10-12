@@ -83,7 +83,7 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
             <div className="text-lg text-primary2 font-bold lg:mt-[9px] dark:text-white">
               {t("forgot-password.title")}
             </div>
-            <div className="title-sm leading-5 text-secondary/60 mt-[5px] dark:text-neutral-gray8/60">
+            <div className="text-sm leading-5 text-secondary/60 mt-[5px] dark:text-neutral-gray8/60">
               {t("forgot-password.note")}
             </div>
           </div>

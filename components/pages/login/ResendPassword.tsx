@@ -27,16 +27,16 @@ const ResendPassword: React.FC<Props> = ({ email, setStep, onResend }) => {
 
             <h2 className="font-bold dark:text-white">Check your email! </h2>
           </div>
-          <div className="title-sm text-primary2 font-medium mt-[30px] dark:text-white">
+          <div className="text-sm text-primary2 font-medium mt-[30px] dark:text-white">
             {t("resend-password.note")}
             <div className="text-huge leading-[150%] text-blue font-semibold">
               {email}
             </div>
           </div>
-          <div className="title-sm leading-[20px] text-secondary/60 mt-[15px] dark:text-neutral-gray8/60">
+          <div className="text-sm leading-[20px] text-secondary/60 mt-[15px] dark:text-neutral-gray8/60">
             {t("resend-password.check-spam")}
           </div>
-          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[50px] dark:text-white">
+          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[50px] dark:text-white tracking-[-0.3px]">
             {t("resend-password.did-not-get-email")}{" "}
             <span
               className="text-blue cursor-pointer underline"
@@ -45,7 +45,7 @@ const ResendPassword: React.FC<Props> = ({ email, setStep, onResend }) => {
               {t("resend-password.resend-link")}
             </span>
           </div>
-          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[5px] dark:text-white">
+          <div className="text-sm leading-[20px] bg-tertiary/8 rounded-[5px] p-[10px] mt-[5px] dark:text-white tracking-[-0.3px]">
             {t("resend-password.wrong-email-address")}{" "}
             <span
               className="text-blue cursor-pointer underline"

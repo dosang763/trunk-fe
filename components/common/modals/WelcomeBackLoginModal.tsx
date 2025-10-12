@@ -37,7 +37,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           showSignBackInModal: false,
         });
       }}
-      className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
+      className="w-[405px] px-3 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex text-center w-full">
         <div className="w-full">
@@ -55,11 +55,11 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             onClick={onHandleLoginAgain}
           >
             {loginInfo?.method !== "email" ? (
-              <GoogleIcon className="mr-2 absolute left-5" />
+              <GoogleIcon className="mr-2 left-5" />
             ) : (
-              <EmailIcon className="mr-2 absolute left-5" />
+              <EmailIcon className="mr-2 left-5" />
             )}
-            <span>{loginInfo?.email}</span>
+            <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">{loginInfo?.email}</span>
           </AppButton>
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">
             <div className="text-sm font-bold text-secondary/60 dark:text-neutral-gray8/60">

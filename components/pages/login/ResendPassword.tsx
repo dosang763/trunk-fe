@@ -7,9 +7,10 @@ import { useTranslations } from "next-intl";
 type Props = {
   email?: string;
   setStep?: (step: number) => void;
+  onResend: () => void;
 };
 
-const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
+const ResendPassword: React.FC<Props> = ({ email, setStep, onResend }) => {
   const t = useTranslations("common");
   return (
     <>
@@ -39,7 +40,7 @@ const ResendPassword: React.FC<Props> = ({ email, setStep }) => {
             {t("resend-password.did-not-get-email")}{" "}
             <span
               className="text-blue cursor-pointer underline"
-              onClick={() => setStep?.(0)}
+              onClick={() => onResend()}
             >
               {t("resend-password.resend-link")}
             </span>

@@ -1,7 +1,11 @@
 import AppModal from "@/components/base/AppModal";
+import { toastSuccess } from "@/components/base/Toast";
 import ForgotPassword from "@/components/pages/login/ForgotPassword";
 import ResendPassword from "@/components/pages/login/ResendPassword";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 import { Rock_Salt } from "next/font/google";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
 
@@ -22,6 +26,8 @@ export interface IForgotPasswordModalProps
 }
 
 const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
+  const t = useTranslations("common");
+  const dispatch = useAppDispatch();
   const [isLoading] = useState(false);
   const [step, setStep] = useState(0);
   const [email, setEmail] = useState<string>("");
@@ -31,6 +37,17 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
       setEmail("");
     };
   }, []);
+
+
+  const onResend = async () => {
+    try {
+      await dispatch(authAsyncActions.resendForgotPassword({ email })).unwrap();
+      toastSuccess(t("resend-password.resend-link-successfully"));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
 
   return (
     <AppModal
@@ -74,7 +91,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
                 setEmail={setEmail}
               />
             ) : (
-              <ResendPassword email={email} setStep={setStep} />
+              <ResendPassword email={email} setStep={setStep} onResend={onResend} />
             )}
           </div>
         )}

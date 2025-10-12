@@ -117,7 +117,8 @@
       "did-not-get-email": "Didn’t get the email?",
       "resend-link": "Resend Link",
       "wrong-email-address": "Wrong email address?",
-      "change-email-address": "Change Email Address"
+      "change-email-address": "Change Email Address",
+      "resend-link-successfully": "Resend Link Successfully"
     },
     "create-new-password": {
       "title": "Create New Password",

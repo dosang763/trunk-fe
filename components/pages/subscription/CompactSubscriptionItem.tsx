@@ -54,10 +54,12 @@ const CompactSubcriptionItem = ({
   //   : "";
   const periodText =
     periodType === "D"
-      ? `${period} ${t("subscription.day")}${period > 1 ? t("subscription.s") : ""
-      }`
-      : `${period} ${t("subscription.month")}${period > 1 ? t("subscription.s") : ""
-      }`;
+      ? `${period} ${t("subscription.day")}${
+          period > 1 ? t("subscription.s") : ""
+        }`
+      : `${period} ${t("subscription.month")}${
+          period > 1 ? t("subscription.s") : ""
+        }`;
   const monthlyPrice = price - (price * discountRate) / 100;
 
   const disabled = isCurrent || isLoading || isActiveMyPlan;
@@ -71,7 +73,7 @@ const CompactSubcriptionItem = ({
         className
       )}
       onClick={() =>
-        (!disabled || isCallingPopup) &&
+        (!disabled || !isCallingPopup) &&
         onHandleClickSelectPlan &&
         onHandleClickSelectPlan(id, currency)
       }

@@ -134,15 +134,17 @@ const EpisodeInfo = () => {
   }, [contentDetail, contentWatchedLastByContentId]);
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
-      router.push(pendingUrl);
-      setPendingUrl(null);
-      setIsShowChaperPaid(false);
-    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
-    } else if (!isShowChaperPaid && pendingUrl) {
-      router.push(pendingUrl);
-      setPendingUrl(null);
+    if (isAuth && pendingUrl) {
+      if (isShowChaperPaid && isActiveMyPlan) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+        setIsShowChaperPaid(false);
+      } else if (isShowChaperPaid && !isActiveMyPlan) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      } else if (!isShowChaperPaid) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+      }
     }
   }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
 

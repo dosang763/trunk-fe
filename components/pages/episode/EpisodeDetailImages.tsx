@@ -59,7 +59,6 @@ const EpisodeDetailImages = ({
       } else if (isShowChaperPaid && !isActiveMyPlan) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
       } else if (!isShowChaperPaid) {
-        // Handle redirect for free episodes after login
         router.push(pendingUrl);
         setPendingUrl(null);
       }
@@ -114,7 +113,7 @@ const EpisodeDetailImages = ({
         }
         if (!isActiveMyPlan) {
           handleOpenSubscriptionModal();
-          return
+          return;
         } else {
           router.push(episodeDetailUrl);
         }

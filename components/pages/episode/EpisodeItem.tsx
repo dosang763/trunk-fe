@@ -19,7 +19,7 @@ interface EpisodeItemProps {
   isUp?: boolean;
   className?: string;
   isRead?: boolean;
-  onClick?: () => void;
+  onClick: () => void;
 }
 
 const EpisodeItem = ({
@@ -52,14 +52,6 @@ const EpisodeItem = ({
     );
   };
 
-  const handleClick = () => {
-    if (locked || paidType === "PAID") {
-      handleOpenSubscriptionModal();
-    } else {
-      onClick?.();
-    }
-  };
-
   return (
     <div
       key={id}
@@ -73,7 +65,7 @@ const EpisodeItem = ({
         },
         className
       )}
-      onClick={handleClick}
+      onClick={() => onClick()}
     >
       <div
         className={classNames(

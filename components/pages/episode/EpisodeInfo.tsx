@@ -144,8 +144,7 @@ const EpisodeInfo = () => {
       router.push(pendingUrl);
       setPendingUrl(null);
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan]);
-
+  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
@@ -165,7 +164,6 @@ const EpisodeInfo = () => {
     const contentId = contentDetail?.content?.id;
     const episodes = contentDetail?.content?.episodes || [];
     const isUnauthenticated = !isAuth && !user;
-
 
     const showNoEpisodeToast = () => {
       const message = "There is no next episode.";
@@ -219,7 +217,7 @@ const EpisodeInfo = () => {
         return;
       }
       if (!isActiveMyPlan) {
-        handleOpenSubscriptionModal()
+        handleOpenSubscriptionModal();
       } else {
         setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
       }
@@ -251,9 +249,6 @@ const EpisodeInfo = () => {
         return showNoEpisodeToast();
     }
   }, [dispatch, isActiveMyPlan, getNextEpisode, contentDetail, isAuth, user]);
-
-
-
 
   const handleLike = async () => {
     if (!isAuth) {
@@ -449,10 +444,11 @@ const EpisodeInfo = () => {
             onClick={isLiked ? handleUnlike : handleLike}
           >
             <Heart24Icon
-              className={`block flex-none w-6 h-6 transition-all duration-200 ${isLiked
-                ? "fill-[#f44336] text-[#f44336]"
-                : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-                }`}
+              className={`block flex-none w-6 h-6 transition-all duration-200 ${
+                isLiked
+                  ? "fill-[#f44336] text-[#f44336]"
+                  : "fill-none text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+              }`}
               style={{
                 fill: isLiked ? "#f44336" : "none",
                 stroke: isLiked ? "#f44336" : "currentColor",

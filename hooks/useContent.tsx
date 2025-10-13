@@ -30,7 +30,7 @@ const useContent = () => {
     } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
+  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
 
   useEffect(() => {
     if (isAuth && urlAfterLogin) {
@@ -38,8 +38,6 @@ const useContent = () => {
       setUrlAfterLogin(null);
     }
   }, [isAuth, urlAfterLogin, router]);
-
-
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());

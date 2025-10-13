@@ -29,6 +29,7 @@ export default function SubscriptionSuccessPage() {
     if (Number(data.userId) === Number(profile?.id)) {
       if (isIOS && isSafari) {
         dispatch(accessibilityActions.setLoading(false));
+        window.location.href = "/";
       }
       shift();
       setTimeout(() => {

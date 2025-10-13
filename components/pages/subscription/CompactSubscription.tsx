@@ -63,35 +63,21 @@ const CompactSubscription = () => {
 
   const openPopup = (url: string) => {
     setIsPaying(true);
-
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
     const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
+    const isChromeIOS = /CriOS/i.test(userAgent);
 
-    if (isIOS && isSafari) {
+    if (isSafari) {
       window.location.href = url;
       return;
     }
 
-    if (isIOS) {
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      const focusHandler = () => {
-        setIsPaying(false);
-        setIsLoading(false);
-        window.removeEventListener("focus", focusHandler);
-      };
-
-      setTimeout(() => {
-        window.addEventListener("focus", focusHandler);
-      }, 2000);
-
+    if (isIOS && isChromeIOS) {
+      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
+      if (!newWindow) {
+        console.warn("Popup bị chặn");
+      }
       return;
     }
 
@@ -263,12 +249,11 @@ const CompactSubscription = () => {
     );
   };
 
-
   useEffect(() => {
     if (isPaying || isSynPaying) {
-      dispatch(accessibilityActions.setLoading(true))
+      dispatch(accessibilityActions.setLoading(true));
     } else {
-      dispatch(accessibilityActions.setLoading(false))
+      dispatch(accessibilityActions.setLoading(false));
     }
   }, [isPaying || isSynPaying]);
 

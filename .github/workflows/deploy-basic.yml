@@ -68,8 +68,8 @@ jobs:
           }"
 
   deploy_web2:
-    name: Deploy on trunk-fe-web-2
-    runs-on: [trunk-fe-web-2]
+    name: Deploy on trunk-fe-web2
+    runs-on: [trunk-fe-web2]
     needs: [deploy_web1]
     timeout-minutes: 30
     env:
@@ -82,7 +82,7 @@ jobs:
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
           -H "Content-Type: application/json" \
           -d '{
-            "text": "🚀 **Server 2 Deployment Started**\n🖥️ Server: trunk-fe-web-2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
+            "text": "🚀 **Server 2 Deployment Started**\n🖥️ Server: trunk-fe-web2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
           }'
       - name: Pull latest code && Deploy
         shell: bash
@@ -107,12 +107,12 @@ jobs:
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
           -H "Content-Type: application/json" \
           -d "{
-            \"text\": \"$EMOJI **Server 2 Deployment $STATUS**\n🖥️ Server: trunk-fe-web-2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
+            \"text\": \"$EMOJI **Server 2 Deployment $STATUS**\n🖥️ Server: trunk-fe-web2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
           }"
 
   deploy_web3:
-    name: Deploy on trunk-fe-web-3
-    runs-on: [trunk-fe-web-3]
+    name: Deploy on trunk-fe-web3
+    runs-on: [trunk-fe-web3]
     needs: [deploy_web2]
     timeout-minutes: 30
     env:
@@ -125,7 +125,7 @@ jobs:
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
           -H "Content-Type: application/json" \
           -d '{
-            "text": "🚀 **Server 3 Deployment Started**\n🖥️ Server: trunk-fe-web-3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
+            "text": "🚀 **Server 3 Deployment Started**\n🖥️ Server: trunk-fe-web3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
           }'
       - name: Pull latest code && Deploy
         shell: bash
@@ -150,5 +150,5 @@ jobs:
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
           -H "Content-Type: application/json" \
           -d "{
-            \"text\": \"$EMOJI **Server 3 Deployment $STATUS**\n🖥️ Server: trunk-fe-web-3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
+            \"text\": \"$EMOJI **Server 3 Deployment $STATUS**\n🖥️ Server: trunk-fe-web3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
           }"

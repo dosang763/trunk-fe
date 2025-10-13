@@ -66,19 +66,24 @@ const Subscription = () => {
     setIsPaying(true);
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
-    const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
-    const isChromeIOS = /CriOS/i.test(userAgent); // Chrome trên iOS
+    const isSafari =
+      /Safari/i.test(userAgent) &&
+      !/CriOS/i.test(userAgent) &&
+      !/FxiOS/i.test(userAgent);
 
-    if (isSafari) {
+    if (isSafari && isIOS) {
       window.location.href = url;
       return;
     }
 
-    if (isIOS && isChromeIOS) {
-      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
-      if (!newWindow) {
-        console.warn("Popup bị chặn");
-      }
+    if (isIOS) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       return;
     }
 

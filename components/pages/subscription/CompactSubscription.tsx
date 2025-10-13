@@ -21,6 +21,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import useManageAccount from "../my-account/hooks/useManageAccount";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useRouter } from "@/i18n/routing";
 
 const CompactSubscription = () => {
   const {
@@ -38,6 +40,9 @@ const CompactSubscription = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const [popup, setPopup] = useState<Window | null>(null);
+
+  const router = useRouter();
+  const [isMdDown] = useWindowResizeMobile(1025);
 
   // Build list exactly like Subscription.tsx
   const list = useMemo(
@@ -65,19 +70,24 @@ const CompactSubscription = () => {
     setIsPaying(true);
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
-    const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
-    const isChromeIOS = /CriOS/i.test(userAgent);
+    const isSafari =
+      /Safari/i.test(userAgent) &&
+      !/CriOS/i.test(userAgent) &&
+      !/FxiOS/i.test(userAgent);
 
-    if (isSafari) {
+    if (isSafari && isIOS) {
       window.location.href = url;
       return;
     }
 
-    if (isIOS && isChromeIOS) {
-      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
-      if (!newWindow) {
-        console.warn("Popup bị chặn");
-      }
+    if (isIOS) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       return;
     }
 
@@ -242,11 +252,17 @@ const CompactSubscription = () => {
 
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/subscription",
-      })
-    );
+    if (!isMdDown) {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/subscription",
+        })
+      );
+      return;
+    } else {
+      router.push("/subscription");
+      return;
+    }
   };
 
   useEffect(() => {

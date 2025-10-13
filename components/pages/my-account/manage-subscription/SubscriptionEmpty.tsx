@@ -1,4 +1,6 @@
 import AppButton from "@/components/base/AppButton";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useRouter } from "@/i18n/routing";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
@@ -7,13 +9,21 @@ import { useTranslations } from "next-intl";
 const SubscriptionEmpty = ({ className }: { className?: string }) => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
+  const router = useRouter();
+  const [isMdDown] = useWindowResizeMobile(1025);
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/subscription",
-      })
-    );
+    if (!isMdDown) {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/subscription",
+        })
+      );
+      return;
+    } else {
+      router.push("/subscription");
+      return;
+    }
   };
   return (
     <div>

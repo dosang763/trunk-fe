@@ -40,6 +40,7 @@ const EpisodeInfo = () => {
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 
+  const [isMdDown] = useWindowResizeMobile(1025);
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
   );
@@ -140,7 +141,16 @@ const EpisodeInfo = () => {
         setPendingUrl(null);
         setIsShowChaperPaid(false);
       } else if (isShowChaperPaid && !isActiveMyPlan) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/compactSubscription",
+            propsState: {
+              onCloseHandler: () => {
+                dispatch(modalSliceActions.shiftFromQueue());
+              },
+            },
+          })
+        );
       } else if (!isShowChaperPaid) {
         router.push(pendingUrl);
         setPendingUrl(null);

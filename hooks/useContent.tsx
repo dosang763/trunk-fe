@@ -18,28 +18,23 @@ const useContent = () => {
   const { loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
-  const [urlAfterLogin, setUrlAfterLogin] = useState<string | null>(null);
 
   const router = useRouter();
 
   useEffect(() => {
-    if (isAuth && pendingUrl && isShowChaperPaid && isActiveMyPlan) {
-      router.push(pendingUrl);
-      setPendingUrl(null);
-      setIsShowChaperPaid(false);
-    } else if (isAuth && pendingUrl && isShowChaperPaid && !isActiveMyPlan) {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+    if (isAuth && pendingUrl) {
+      if (isShowChaperPaid && isActiveMyPlan) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+        setIsShowChaperPaid(false);
+      } else if (isShowChaperPaid && !isActiveMyPlan) {
+        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+      } else if (!isShowChaperPaid) {
+        router.push(pendingUrl);
+        setPendingUrl(null);
+      }
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid]);
-
-  useEffect(() => {
-    if (isAuth && urlAfterLogin) {
-      router.push(urlAfterLogin);
-      setUrlAfterLogin(null);
-    }
-  }, [isAuth, urlAfterLogin, router]);
-
-
+  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
@@ -66,7 +61,6 @@ const useContent = () => {
         setPendingUrl(episodeDetailUrl);
         setIsShowChaperPaid(true);
         if (isUnauthenticated) {
-          setUrlAfterLogin(episodeDetailUrl);
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
@@ -80,7 +74,6 @@ const useContent = () => {
 
       if (episode.noneUserViewing === false && !isAuth) {
         setPendingUrl(episodeDetailUrl);
-        setUrlAfterLogin(episodeDetailUrl);
         if (loginInfo?.email && !isAuth) {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           // return;

@@ -216,7 +216,7 @@
       "delete-account-note-1": "Deleting your account will result in the following:",
       "delete-account-note-2": "All active subscriptions will be canceled.",
       "delete-account-note-3": "Please note that refunds are not available.",
-      "delete-account-note-4": "Once deletion is complete, your personal information will be permanently erased, and SmileToon will not be able to recover it.",
+      "delete-account-note-4": "Once deletion is complete, your personal information will be permanently erased, and SMILETOON will not be able to recover it.",
       "delete-account-note-5": "You will lose access to all webtoons, including any unlocked episodes.\nOnce deleted, your access cannot be restored.",
       "delete-check": "I understand and want to delete my account",
       "keep-account": "Keep My Account",
@@ -225,7 +225,7 @@
 
       "goodbye-modal": {
         "title": "Goodbye for Now",
-        "note": "Thank you for using SmileToon. We hope to see you again soon!",
+        "note": "Thank you for using SMILETOON. We hope to see you again soon!",
         "ok": "OK"
       },
 

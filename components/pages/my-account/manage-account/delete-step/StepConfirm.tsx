@@ -111,7 +111,8 @@ const StepConfirm = ({ password }: StepConfirmProps) => {
             color="secondary"
             className={classNames(
               "w-full h-[52px] md:max-w-[300px]",
-              checked && "!bg-white !text-primary2"
+              checked &&
+                "dark:bg-white dark:text-primary2 bg-primary2 text-white "
             )}
             onClick={onHandleDelete}
           >

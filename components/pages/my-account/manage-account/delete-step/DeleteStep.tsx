@@ -23,7 +23,7 @@ const DeleteStep = () => {
   };
 
   return (
-    <SectionGrid title={t("manage-account.account-delete")}>
+    <SectionGrid title={t("manage-account.delete-account")}>
       {step === DELETE_STEP.ENTER_PASSWORD && (
         <StepEnterPassword onHandleSubmit={handlePasswordSubmit} />
       )}

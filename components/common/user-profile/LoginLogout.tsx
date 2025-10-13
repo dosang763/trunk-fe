@@ -160,7 +160,7 @@ const LoginLogout = () => {
           }
         )}
       >
-        <div className="mt-[30px] mb-5 px-5 ml-auto">
+        <div className="mt-[30px] px-5 ml-auto">
           <div
             className={classNames(
               "ml-auto",
@@ -175,10 +175,10 @@ const LoginLogout = () => {
         </div>
         <div
           className={classNames(
-            "pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
+            "pt-[20px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
             " flex flex-col gap-5",
             {
-              "max-w-[360px]": isMobile,
+              "max-w-[360px] ": isMobile,
             },
             {
               "min-w-[360px]": !isMobile,

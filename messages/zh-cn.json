@@ -50,7 +50,7 @@
     },
     "my-profile": {
       "no-account": "No Account",
-      "no-account-description": "Sign in to unlock more features",
+      "no-account-description": "More features? Log in",
       "login": "Login",
       "no-subscribe": "No subscription in use.",
       "no-subscribe-note": "Activate subscription",

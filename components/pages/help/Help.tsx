@@ -58,10 +58,7 @@ const Help = ({ tab }: HelpProps) => {
           customTextHelp="text-primary2"
           customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
-            if (
-              (tab === tabList[1].value || tab === tabList[2].value) &&
-              (!isAuth || !token)
-            ) {
+            if (tab === tabList[2].value && (!isAuth || !token)) {
               openModal({
                 type: "popup/login",
               });

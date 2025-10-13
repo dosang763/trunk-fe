@@ -5,13 +5,17 @@ import {
   BROADCAST_CHANNELS,
   PAYMENT_MESSAGE_TYPES,
 } from "@/constants/broadcast_channels";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
+import { useAppDispatch } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 export default function SubscriptionErrorPage() {
   const t = useTranslations("common");
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
+    dispatch(accessibilityActions.setLoading(false));
     const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.FAILURE);
     channel.postMessage({
       type: PAYMENT_MESSAGE_TYPES.FAILURE,

@@ -36,21 +36,6 @@ const EpisodeItem = ({
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(768);
-  const dispatch = useAppDispatch();
-
-  const handleOpenSubscriptionModal = () => {
-    dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/compactSubscription",
-        propsState: {
-          onCloseHandler: () => {
-            dispatch(modalSliceActions.shiftFromQueue());
-          },
-        },
-      })
-    );
-  };
 
   return (
     <div

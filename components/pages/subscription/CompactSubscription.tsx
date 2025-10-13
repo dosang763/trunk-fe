@@ -21,6 +21,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import useManageAccount from "../my-account/hooks/useManageAccount";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useRouter } from "@/i18n/routing";
 
 const CompactSubscription = () => {
   const {
@@ -38,6 +40,9 @@ const CompactSubscription = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const [popup, setPopup] = useState<Window | null>(null);
+
+  const router = useRouter();
+  const [isMdDown] = useWindowResizeMobile(1025);
 
   // Build list exactly like Subscription.tsx
   const list = useMemo(
@@ -63,12 +68,14 @@ const CompactSubscription = () => {
 
   const openPopup = (url: string) => {
     setIsPaying(true);
-
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
-    const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
+    const isSafari =
+      /Safari/i.test(userAgent) &&
+      !/CriOS/i.test(userAgent) &&
+      !/FxiOS/i.test(userAgent);
 
-    if (isIOS && isSafari) {
+    if (isSafari && isIOS) {
       window.location.href = url;
       return;
     }
@@ -81,17 +88,6 @@ const CompactSubscription = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
-      const focusHandler = () => {
-        setIsPaying(false);
-        setIsLoading(false);
-        window.removeEventListener("focus", focusHandler);
-      };
-
-      setTimeout(() => {
-        window.addEventListener("focus", focusHandler);
-      }, 2000);
-
       return;
     }
 
@@ -256,19 +252,24 @@ const CompactSubscription = () => {
 
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/subscription",
-      })
-    );
+    if (!isMdDown) {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/subscription",
+        })
+      );
+      return;
+    } else {
+      router.push("/subscription");
+      return;
+    }
   };
-
 
   useEffect(() => {
     if (isPaying || isSynPaying) {
-      dispatch(accessibilityActions.setLoading(true))
+      dispatch(accessibilityActions.setLoading(true));
     } else {
-      dispatch(accessibilityActions.setLoading(false))
+      dispatch(accessibilityActions.setLoading(false));
     }
   }, [isPaying || isSynPaying]);
 

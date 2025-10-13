@@ -14,6 +14,8 @@ import { Link } from "@/i18n/routing";
 import useAccessibility from "@/hooks/useAccessibility";
 import { useTranslations } from "next-intl";
 import { JSX } from "react";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import classNames from "classnames";
 
 const Account = () => {
   const t = useTranslations("common");
@@ -25,6 +27,7 @@ const Account = () => {
     profile?.loginWithSocial === "google";
   const { setIsExpandQuickPanel } = useAccessibility();
   const { isDarkMode } = useTheme();
+  const [isMobile] = useWindowResizeMobile(400);
   const handleOpenLoginModal = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
@@ -85,7 +88,9 @@ const Account = () => {
           variant="outlined"
           color="tertiary"
           size="s"
-          className="rounded-[10px]"
+          className={classNames("rounded-[10px] ", {
+            "!justify-end": isMobile,
+          })}
           onClick={handleOpenLoginModal}
         >
           {t("my-profile.login")}

@@ -4,25 +4,34 @@ import Star1Icon from "@/public/icons/star-1.svg";
 import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import AppButton from "@/components/base/AppButton";
 import LoginLogout from "@/components/common/user-profile/LoginLogout";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 export default function RightHeader() {
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const { isActiveMyPlan, isAuth } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
+  const [isMdDown] = useWindowResizeMobile(1025);
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     } else {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/subscription",
-        })
-      );
+      if (!isMdDown) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/subscription",
+          })
+        );
+        return;
+      } else {
+        router.push("/subscription");
+        return;
+      }
     }
   };
   return (

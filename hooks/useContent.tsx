@@ -6,9 +6,11 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useCallback, useEffect, useState } from "react";
 import useAuth from "./useAuth";
+import { useWindowResizeMobile } from "./useWindowResizeMobile";
 
 const useContent = () => {
   const dispatch = useAppDispatch();
+  const [isMdDown] = useWindowResizeMobile(1025);
   const contentState = useAppSelector((state) => state.content);
   const { user, isAuth, isActiveMyPlan } = useAppSelector(
     (state) => state.auth
@@ -28,7 +30,16 @@ const useContent = () => {
         setPendingUrl(null);
         setIsShowChaperPaid(false);
       } else if (isShowChaperPaid && !isActiveMyPlan) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/compactSubscription",
+            propsState: {
+              onCloseHandler: () => {
+                dispatch(modalSliceActions.shiftFromQueue());
+              },
+            },
+          })
+        );
       } else if (!isShowChaperPaid) {
         router.push(pendingUrl);
         setPendingUrl(null);

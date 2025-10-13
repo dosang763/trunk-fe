@@ -9,27 +9,26 @@ import TPlan from "@/public/images/T-Plan.png";
 import TYour from "@/public/images/T-Your.png";
 
 import { toastError, toastSuccess } from "@/components/base/Toast";
-import AppLoading from "@/components/common/AppLoading";
+import {
+  BROADCAST_CHANNELS,
+  PAYMENT_MESSAGE_TYPES,
+} from "@/constants/broadcast_channels";
 import useAuth from "@/hooks/useAuth";
 import {
   IResponsePayment,
   useListenPaymentCompleted,
 } from "@/hooks/useListenPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
-import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
-import {
-  BROADCAST_CHANNELS,
-  PAYMENT_MESSAGE_TYPES,
-} from "@/constants/broadcast_channels";
+import { useCallback, useEffect, useState } from "react";
 import useManageAccount from "../my-account/hooks/useManageAccount";
-import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
+import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
 
 const Subscription = () => {
   const {
@@ -65,12 +64,14 @@ const Subscription = () => {
 
   const openPopup = (url: string) => {
     setIsPaying(true);
-
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
-    const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
+    const isSafari =
+      /Safari/i.test(userAgent) &&
+      !/CriOS/i.test(userAgent) &&
+      !/FxiOS/i.test(userAgent);
 
-    if (isIOS && isSafari) {
+    if (isSafari && isIOS) {
       window.location.href = url;
       return;
     }
@@ -83,17 +84,6 @@ const Subscription = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
-      const focusHandler = () => {
-        setIsPaying(false);
-        setIsLoading(false);
-        window.removeEventListener("focus", focusHandler);
-      };
-
-      setTimeout(() => {
-        window.addEventListener("focus", focusHandler);
-      }, 2000);
-
       return;
     }
 
@@ -216,9 +206,9 @@ const Subscription = () => {
 
   useEffect(() => {
     if (isPaying || isSynPaying) {
-      dispatch(accessibilityActions.setLoading(true))
+      dispatch(accessibilityActions.setLoading(true));
     } else {
-      dispatch(accessibilityActions.setLoading(false))
+      dispatch(accessibilityActions.setLoading(false));
     }
   }, [isPaying || isSynPaying]);
 
@@ -228,7 +218,6 @@ const Subscription = () => {
         "overflow-hidden h-full": isPaying,
       })}
     >
-
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
         <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />

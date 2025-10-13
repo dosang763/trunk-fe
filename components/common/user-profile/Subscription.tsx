@@ -3,6 +3,7 @@
 import AppButton from "@/components/base/AppButton";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useRouter } from "@/i18n/routing";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -17,6 +18,7 @@ const Subscription = () => {
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();
   const { setIsExpandQuickPanel } = useAccessibility();
+  const [isMdDown] = useWindowResizeMobile(1025);
 
   const handleOpenSubscriptionModal = () => {
     setIsExpandQuickPanel();
@@ -24,11 +26,16 @@ const Subscription = () => {
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     } else {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/subscription",
-        })
-      );
+      if (!isMdDown) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/subscription",
+          })
+        );
+        return;
+      } else {
+        router.push("/subscription");
+      }
     }
   };
   const redirectToSubscription = () => {

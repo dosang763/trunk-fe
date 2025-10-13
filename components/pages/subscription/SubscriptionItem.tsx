@@ -14,6 +14,14 @@ import { useTranslations } from "next-intl";
 import { getCurrencySymbol } from "@/utils/utils";
 import { Currency } from "@/constants/enum";
 
+const calcOriginalPrice = (
+  discountedPrice: number,
+  discountRate: number
+): number => {
+  if (discountRate === 0) return discountedPrice;
+  return discountedPrice / (1 - discountRate / 100);
+};
+
 export interface ISubscriptionItemProps extends ISubscriptionPlan {
   descriptionList?: string[];
   periodType?: "D" | "M";
@@ -72,18 +80,19 @@ const SubscriptionItem = ({
               })}
             >
               {getCurrencySymbol(languageCurrency as Currency)}
-              {formatSmartNumber(price - (price * discountRate) / 100)}
+              {formatSmartNumber(price)}
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
               {getCurrencySymbol(languageCurrency as Currency)}
-              {formatSmartNumber(price)}
+              {formatSmartNumber(calcOriginalPrice(price, discountRate))}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
               {t("subscription.billed-every")}{" "}
-              {`${period} ${periodType === "D"
-                ? t("subscription.day")
-                : t("subscription.month")
-                }${period > 1 ? t("subscription.s") : ""}`}
+              {`${period} ${
+                periodType === "D"
+                  ? t("subscription.day")
+                  : t("subscription.month")
+              }${period > 1 ? t("subscription.s") : ""}`}
             </div>
           </div>
           {isSaleOff && (

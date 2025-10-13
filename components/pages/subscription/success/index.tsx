@@ -13,14 +13,23 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import useManageAccount from "../../my-account/hooks/useManageAccount";
 import AppButton from "@/components/base/AppButton";
+import { useAppDispatch } from "@/stores/hook";
+import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 
 export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
   const { profile } = useManageAccount();
   const t = useTranslations("common");
+  const dispatch = useAppDispatch();
+  const userAgent = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+  const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
 
   useListenPaymentCompleted((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
+      if (isIOS && isSafari) {
+        dispatch(accessibilityActions.setLoading(false));
+      }
       shift();
       setTimeout(() => {
         window.close();
@@ -29,6 +38,10 @@ export default function SubscriptionSuccessPage() {
   });
 
   useEffect(() => {
+    if (isIOS && isSafari) {
+      dispatch(accessibilityActions.setLoading(true));
+    }
+
     const channel = new BroadcastChannel(BROADCAST_CHANNELS.PAYMENT.SUCCESS);
     channel.postMessage({
       type: PAYMENT_MESSAGE_TYPES.SUCCESS,

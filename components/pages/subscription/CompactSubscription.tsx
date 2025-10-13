@@ -83,8 +83,8 @@ const CompactSubscription = () => {
       document.body.removeChild(link);
 
       const focusHandler = () => {
-        setIsPaying(false);
-        setIsLoading(false);
+        // setIsPaying(false);
+        // setIsLoading(false);
         window.removeEventListener("focus", focusHandler);
       };
 
@@ -263,12 +263,11 @@ const CompactSubscription = () => {
     );
   };
 
-
   useEffect(() => {
     if (isPaying || isSynPaying) {
-      dispatch(accessibilityActions.setLoading(true))
+      dispatch(accessibilityActions.setLoading(true));
     } else {
-      dispatch(accessibilityActions.setLoading(false))
+      dispatch(accessibilityActions.setLoading(false));
     }
   }, [isPaying || isSynPaying]);
 

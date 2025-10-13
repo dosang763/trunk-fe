@@ -30,7 +30,14 @@ const Help = ({ tab }: HelpProps) => {
     return tabList.find((i) => i.value === tab)?.value || tabList[0].value;
   }, [tab]);
   const onHandleChange = (value: string | number) => {
-    router.push(`${pathname}?tab=${value}`);
+    if (value === tabList[2].value && (!isAuth || !token)) {
+      openModal({
+        type: "popup/login",
+      });
+      return false;
+    } else {
+      router.push(`${pathname}?tab=${value}`);
+    }
   };
 
   useLayoutEffect(() => {

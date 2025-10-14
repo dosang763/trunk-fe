@@ -52,45 +52,45 @@ const Account = () => {
   };
 
   return (
-    <div className="flex flex-row items-center gap-3">
-      <div className="border border-secondary/30 dark:border-neutral-gray8/30 rounded-[10px] p-2.5">
-        {renderUserIcon()}
-      </div>
-      {isAuth ? (
-        <div className="flex flex-col">
-          <Link
-            href="/my-account"
-            passHref
-            onClick={() => setIsExpandQuickPanel()}
-          >
-            <div className="text-sm font-bold text-black dark:text-white">
-              {profile?.email}
+    <div className="flex flex-row items-center justify-between gap-3">
+      <div className="flex flex-row items-center gap-3">
+        <div className="border border-secondary/30 dark:border-neutral-gray8/30 rounded-[10px] p-2.5">
+          {renderUserIcon()}
+        </div>
+        {isAuth ? (
+          <div className="flex flex-col">
+            <Link
+              href="/my-account"
+              passHref
+              onClick={() => setIsExpandQuickPanel()}
+            >
+              <div className="text-sm font-bold text-black dark:text-white">
+                {profile?.email}
+              </div>
+            </Link>
+            {isLoginGoogle && (
+              <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
+                {t("my-profile.google-account")}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col">
+            <div className="text-sm font-bold text-primary2 dark:text-white">
+              {t("my-profile.no-account")}
             </div>
-          </Link>
-          {isLoginGoogle && (
             <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
-              {t("my-profile.google-account")}
+              {t("my-profile.no-account-description")}
             </div>
-          )}
-        </div>
-      ) : (
-        <div className="flex flex-col">
-          <div className="text-sm font-bold text-primary2 dark:text-white">
-            {t("my-profile.no-account")}
           </div>
-          <div className="text-secondary/60 text-sm leading-[130%] font-medium dark:text-neutral-gray8/60">
-            {t("my-profile.no-account-description")}
-          </div>
-        </div>
-      )}
+        )}
+      </div>
       {isAuth ? null : (
         <AppButton
           variant="outlined"
           color="tertiary"
           size="s"
-          className={classNames("rounded-[10px] ", {
-            "!justify-end": isMobile,
-          })}
+          className="rounded-[10px]"
           onClick={handleOpenLoginModal}
         >
           {t("my-profile.login")}

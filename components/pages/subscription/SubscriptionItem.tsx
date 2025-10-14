@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 import { getCurrencySymbol } from "@/utils/utils";
 import { Currency } from "@/constants/enum";
 
-const calcOriginalPrice = (
+export const calcOriginalPrice = (
   discountedPrice: number,
   discountRate: number
 ): number => {

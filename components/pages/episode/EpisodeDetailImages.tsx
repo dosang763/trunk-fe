@@ -44,6 +44,7 @@ const EpisodeDetailImages = ({
   const { loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
+  const [isMdDown] = useWindowResizeMobile(1025);
 
   const listImage = useMemo(() => {
     if (!episodeDetail || episodeDetail?.images?.length === 0) return [];
@@ -57,7 +58,16 @@ const EpisodeDetailImages = ({
         setPendingUrl(null);
         setIsShowChaperPaid(false);
       } else if (isShowChaperPaid && !isActiveMyPlan) {
-        dispatch(modalSliceActions.addToQueue({ type: "popup/subscription" }));
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/compactSubscription",
+            propsState: {
+              onCloseHandler: () => {
+                dispatch(modalSliceActions.shiftFromQueue());
+              },
+            },
+          })
+        );
       } else if (!isShowChaperPaid) {
         router.push(pendingUrl);
         setPendingUrl(null);

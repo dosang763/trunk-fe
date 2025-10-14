@@ -168,7 +168,7 @@ const CompactSubcriptionItem = ({
             )}
             <div className="text-red-500 font-semibold text-[14px] mt-[4px]">
               {getCurrencySymbol(languageCurrency as Currency)}{" "}
-              {formatSmartNumber(monthlyPrice / duration)}/month
+              {formatSmartNumber(monthlyPrice)}/month
             </div>
           </div>
         </div>

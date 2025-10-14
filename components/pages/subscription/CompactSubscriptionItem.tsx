@@ -16,6 +16,7 @@ import {
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import Tooltip from "@/components/base/Tooltip";
 import { useState } from "react";
+import { calcOriginalPrice } from "./SubscriptionItem";
 
 type Props = ISubscriptionItemProps & {
   className?: string;
@@ -47,11 +48,6 @@ const CompactSubcriptionItem = ({
   const [showNameTooltip, setShowNameTooltip] = useState(false);
   const [showSubheaderTooltip, setShowSubheaderTooltip] = useState(false);
 
-  // const discountText = isThreeMonths
-  //   ? "33% OFF"
-  //   : period === 6
-  //   ? "50% OFF"
-  //   : "";
   const periodText =
     periodType === "D"
       ? `${period} ${t("subscription.day")}${
@@ -60,7 +56,7 @@ const CompactSubcriptionItem = ({
       : `${period} ${t("subscription.month")}${
           period > 1 ? t("subscription.s") : ""
         }`;
-  const monthlyPrice = price - (price * discountRate) / 100;
+  const monthlyPrice = price / duration;
 
   const disabled = isCurrent || isLoading || isActiveMyPlan;
 
@@ -172,7 +168,7 @@ const CompactSubcriptionItem = ({
             )}
             <div className="text-red-500 font-semibold text-[14px] mt-[4px]">
               {getCurrencySymbol(languageCurrency as Currency)}{" "}
-              {formatSmartNumber(monthlyPrice / duration)}/month
+              {formatSmartNumber(monthlyPrice)}/month
             </div>
           </div>
         </div>

@@ -68,7 +68,7 @@ const MyPlan = () => {
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       getProfile();
-      dispatch(accessibilityActions.setLoading(false))
+      dispatch(accessibilityActions.setLoading(false));
     }
   });
   const onHandleCancelSubscription = () => {
@@ -77,7 +77,7 @@ const MyPlan = () => {
         type: "popup/cancel-subscription",
         propsState: {
           onConfirmHandler: () => {
-            dispatch(accessibilityActions.setLoading(true))
+            dispatch(accessibilityActions.setLoading(true));
             onConfirmCancelSubscription();
           },
         },
@@ -86,9 +86,7 @@ const MyPlan = () => {
   };
 
   const priceFerMonth =
-    (Number(mySubscriptionPlan?.price) -
-      Number(mySubscriptionPlan?.discountPrice)) /
-    Number(mySubscriptionPlan?.duration);
+    Number(mySubscriptionPlan?.price) / Number(mySubscriptionPlan?.duration);
 
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>

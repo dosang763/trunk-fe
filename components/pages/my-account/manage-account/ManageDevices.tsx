@@ -57,6 +57,7 @@ const ManageDevices = () => {
                   fetchDevices();
                 });
                 dispatch(modalSliceActions.shiftFromQueue());
+                router.push("/");
               } catch (error) {
                 console.log(error);
               }

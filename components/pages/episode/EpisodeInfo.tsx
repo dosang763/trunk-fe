@@ -28,7 +28,7 @@ import { useTheme } from "@/hooks/useTheme";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
-  const [isMobile] = useWindowResizeMobile(768);
+  const [isMobile] = useWindowResizeMobile(1023);
   const { contentDetail } = useAppSelector((state) => state.content);
   const { isAuth, isActiveMyPlan, user } = useAppSelector(
     (state) => state.auth

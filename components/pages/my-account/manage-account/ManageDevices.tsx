@@ -8,9 +8,8 @@ import { AuthService } from "@/stores/auth/AuthService";
 import { IDevice } from "@/stores/auth/AuthService.type";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { formatDate, formatDateByTimestamp } from "@/utils/formatDate";
+import { formatDateByTimestamp } from "@/utils/formatDate";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
@@ -19,7 +18,6 @@ const ManageDevices = () => {
   const { isAuth } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const router = useRouter();
   const { logoutDevice } = useManageAccount();
   const [devices, setDevices] = useState<IDevice[]>([]);
   const [page, setPage] = useState(1);
@@ -57,7 +55,6 @@ const ManageDevices = () => {
                   fetchDevices();
                 });
                 dispatch(modalSliceActions.shiftFromQueue());
-                router.push("/");
               } catch (error) {
                 console.log(error);
               }

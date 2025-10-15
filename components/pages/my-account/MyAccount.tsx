@@ -27,8 +27,6 @@ const MyAccount = ({ tab }: MyAccountProps) => {
     }
   }, [isAuth]);
 
-  console.log(isAuth)
-
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4 dark:bg-primary2">

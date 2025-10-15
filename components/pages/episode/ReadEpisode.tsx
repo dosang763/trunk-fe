@@ -27,7 +27,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const { openModal } = useModal();
-  const { episodeDetail, contentDetail } = useContent();
+  const { episodeDetail, contentDetail, onHandleBackList } = useContent();
   const { isAuth, isActiveMyPlan } = useAppSelector((state) => state.auth);
 
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
@@ -106,6 +106,9 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
       (isAuth && isPaid && !isActiveMyPlan);
 
     setIsNoAccess(noAccess || false);
+    if (noAccess) {
+      onHandleBackList();
+    }
   }, [episodeDetail, isAuth, isActiveMyPlan]);
 
   // ===================== 📌 SCROLL EVENT =====================

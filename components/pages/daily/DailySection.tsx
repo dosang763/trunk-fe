@@ -4,17 +4,22 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import ItemCard from "@/components/common/ItemCard";
 import Skeleton from "@/components/common/Skeleton";
 import { EDAYS, SETTING_KEY } from "@/constants/enum";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
 import { IContentContent } from "@/services/content/ContentService.type";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
+import { useAppDispatch } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
+
+const ITEMS_PER_PAGE = 10;
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
-  const { contentClassification } = useAppSelector((state) => state.content);
   const searchParams = useSearchParams();
   const dataFilter = Object.fromEntries(searchParams.entries()) as {
     dayFilter: EDAYS | string;
@@ -22,35 +27,107 @@ const DailySection = () => {
   const { getReadTime } = UseRecentlyContentRead();
 
   const [isLoading, setIsLoading] = useState(false);
-  const list = useMemo(() => {
-    const allContents = contentClassification?.reduce((prev, curr) => {
-      return [...prev, ...curr.contents];
-    }, [] as IContentContent[]);
 
-    // Loại bỏ duplicate dựa trên id
-    const uniqueContents = allContents
-      ?.filter(
-        (content, index, self) =>
-          index === self.findIndex((c) => c.id === content.id)
-      )
-      // hot fix
-      .sort((a, b) => b.id - a.id);
-
-    return uniqueContents;
-  }, [contentClassification]);
+  // Pagination states
+  const [content, setContent] = useState<IContentContent[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   useLayoutEffect(() => {
-    (async () => {
-      setIsLoading(true);
-      dispatch(
-        contentAsyncActions.getContentClassification({
-          settingKey: SETTING_KEY.ALL,
-          // hot fix
-          limit: 1000,
-        })
-      ).finally(() => setIsLoading(false));
-    })();
+    setIsLoading(true);
+    setCurrentPage(1);
+    setContent([]);
+    setHasMore(true);
+
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.ALL,
+        page: 1,
+        limit: ITEMS_PER_PAGE,
+      })
+    )
+      .unwrap()
+      .then((data) => {
+        const allContents = data.contents?.reduce((prev, curr) => {
+          return [...prev, ...curr.contents];
+        }, [] as IContentContent[]);
+
+        // Loại bỏ duplicate dựa trên id
+        const uniqueContents = allContents
+          ?.filter(
+            (content, index, self) =>
+              index === self.findIndex((c) => c.id === content.id)
+          )
+          .sort((a, b) => b.id - a.id);
+
+        setContent(uniqueContents || []);
+        setHasMore((uniqueContents?.length || 0) >= ITEMS_PER_PAGE);
+      })
+      .catch((err) => {
+        setContent([]);
+        setHasMore(false);
+      })
+      .finally(() => setIsLoading(false));
+
+    return () => {
+      dispatch(contentActions.resetcontentClassification());
+    };
   }, [dataFilter.dayFilter, dispatch]);
+
+  // Load more function
+  const loadMore = useCallback(() => {
+    if (isLoadingMore || !hasMore) {
+      return;
+    }
+
+    setIsLoadingMore(true);
+    const nextPage = currentPage + 1;
+
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.ALL,
+        page: nextPage,
+        limit: ITEMS_PER_PAGE,
+      })
+    )
+      .unwrap()
+      .then((data) => {
+        const allContents = data.contents?.reduce((prev, curr) => {
+          return [...prev, ...curr.contents];
+        }, [] as IContentContent[]);
+
+        // Loại bỏ duplicate dựa trên id
+        const uniqueContents = allContents
+          ?.filter(
+            (content, index, self) =>
+              index === self.findIndex((c) => c.id === content.id)
+          )
+          .sort((a, b) => b.id - a.id);
+
+        if (uniqueContents && uniqueContents.length > 0) {
+          setContent((prev) => {
+            // Filter out duplicates from previous content
+            const prevIds = new Set(prev.map((item) => item.id));
+            const newItems = uniqueContents.filter(
+              (item) => !prevIds.has(item.id)
+            );
+            return [...prev, ...newItems];
+          });
+          setCurrentPage(nextPage);
+          setHasMore(uniqueContents.length >= ITEMS_PER_PAGE);
+        } else {
+          setHasMore(false);
+        }
+      })
+      .catch((err) => {
+        setHasMore(false);
+      })
+      .finally(() => setIsLoadingMore(false));
+  }, [dispatch, currentPage, hasMore, isLoadingMore, content.length]);
+
+  // Intersection observer for infinite scroll
+  const { ref } = useIntersectionObserver({ loadMore });
 
   const getStatus = (key: SETTING_KEY, content: IContentContent) => {
     return (
@@ -102,31 +179,59 @@ const DailySection = () => {
           }
         >
           <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[0px]">
-            {list?.length
-              ? list.map((e, i) => (
-                  <Link href={`/episode/${e.id}`} passHref key={i} className="">
-                    <ItemCard
-                      id={i}
-                      title={e.title}
-                      imageUrl={e.imagePc}
-                      totalEpisode={e.episodeCount}
-                      readPageEpisode={getReadTime(e.id)}
-                      isNew={isNew(e)}
-                      isPopular={getStatus(SETTING_KEY.POPULAR, e)}
-                      genres={e.genre}
-                      isFifteen={e.isFifteen}
-                      isAdult={e.isAdult}
-                      isEnd={isEnd(e)}
-                      isLike={e.isLiked}
-                      author={e.author.name}
-                      haveNewEpisode={e.haveNewEpisode}
-                      classNameCard="sm:h-[427px]"
-                    />
-                  </Link>
-                ))
-              : null}
+            {content.map((e, i) => (
+              <Link
+                href={`/episode/${e.id}`}
+                passHref
+                key={`${e.id}-${i}`}
+                className=""
+              >
+                <ItemCard
+                  id={i}
+                  title={e.title}
+                  imageUrl={e.imagePc}
+                  totalEpisode={e.episodeCount}
+                  readPageEpisode={getReadTime(e.id)}
+                  isNew={isNew(e)}
+                  isPopular={getStatus(SETTING_KEY.POPULAR, e)}
+                  genres={e.genre}
+                  isFifteen={e.isFifteen}
+                  isAdult={e.isAdult}
+                  isEnd={isEnd(e)}
+                  isLike={e.isLiked}
+                  author={e.author.name}
+                  haveNewEpisode={e.haveNewEpisode}
+                  classNameCard="sm:h-[427px]"
+                />
+              </Link>
+            ))}
+            {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm */}
+            {!isLoading &&
+              hasMore &&
+              content.length > 0 &&
+              content.length % 4 !== 0 && (
+                <DisplayEmptyItems
+                  lengthItem={4 - (content.length % 4)}
+                  className="h-[230px] md:h-[455px]"
+                />
+              )}
           </div>
         </Skeleton>
+
+        {/* Loading more indicator */}
+        {!isLoading && isLoadingMore && (
+          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+            <DisplayEmptyItems
+              lengthItem={4}
+              className="h-[230px] md:h-[455px]"
+            />
+          </div>
+        )}
+
+        {/* Intersection observer trigger element */}
+        {!isLoading && hasMore && !isLoadingMore && (
+          <div ref={ref} className="h-1 w-full"></div>
+        )}
       </div>
     </>
   );

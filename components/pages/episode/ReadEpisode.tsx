@@ -68,7 +68,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
         // console.log(bottom, top);
         setIsHiddenHeaderFooter(false);
       } else {
-        setIsHiddenHeaderFooter(true);
+        setIsHiddenHeaderFooter(false);
       }
       // handleCompleteR2e(true);
     };

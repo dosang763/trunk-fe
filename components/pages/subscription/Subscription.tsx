@@ -47,7 +47,7 @@ const Subscription = () => {
   const [popup, setPopup] = useState<Window | null>(null);
 
   const list = subscriptionPlansData
-    .sort((a, b) => a.duration - b.duration)
+    // .sort((a, b) => a.duration - b.duration)
     .map((i) => ({
       ...i,
       periodType: "M",

@@ -25,12 +25,18 @@ export function useIntersectionObserver({
 
   useEffect(() => {
     const el = ref.current ? ref : { current: stateEl };
+
     const observer = new IntersectionObserver((observerEntry) => {
-      if (observerEntry.length > 0 && observerEntry[0]?.isIntersecting)
+      if (observerEntry.length > 0 && observerEntry[0]?.isIntersecting) {
         loadMore?.();
+      }
     }, options);
 
-    if (el.current) observer.observe(el.current);
+    if (el.current) {
+      observer.observe(el.current);
+    } else {
+      console.log("No element to observe");
+    }
 
     return () => {
       if (el.current) observer.unobserve(el.current);

@@ -2,7 +2,6 @@
 
 import AppTab from "@/components/base/AppTab";
 import useAuth from "@/hooks/useAuth";
-import { useAppDispatch } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { tabList } from "./helper";
@@ -13,6 +12,7 @@ interface MyAccountProps {
   tab: string;
 }
 const MyAccount = ({ tab }: MyAccountProps) => {
+  const { isAuth } = useAuth();
   const { setIsDeleteAccount } = useManageAccount();
   const t = useTranslations("common");
   const tabSelected =
@@ -20,6 +20,14 @@ const MyAccount = ({ tab }: MyAccountProps) => {
   useEffect(() => {
     setIsDeleteAccount(false);
   }, [setIsDeleteAccount, tabSelected]);
+
+  useEffect(() => {
+    if (!isAuth) {
+      window.location.href = `/`;
+    }
+  }, [isAuth]);
+
+  console.log(isAuth)
 
 
   return (

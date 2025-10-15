@@ -2,12 +2,6 @@
 
 import AppTable, { IColumn } from "@/components/common/AppTable";
 import { PaymentStatus } from "@/constants/enum";
-import useAuth from "@/hooks/useAuth";
-import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
-import {
-  IResponsePayment,
-  useListenPaymentCompleted,
-} from "@/hooks/useListenPaymentCompleted";
 import useSubscription from "@/hooks/useSubscription";
 import { IHistorySubscription } from "@/services/subscription/SubscriptionService.type";
 import { formatDate } from "@/utils/formatDate";
@@ -18,7 +12,6 @@ import { useEffect } from "react";
 
 const PaymentHistoryTable = () => {
   const t = useTranslations("common");
-  const { profile } = useAuth();
   const {
     historySubscriptions,
     page,
@@ -32,17 +25,6 @@ const PaymentHistoryTable = () => {
     getPaymentHistory();
   }, [getPaymentHistory]);
 
-  useListenCancelRefundPayment((data: IResponsePayment) => {
-    if (Number(data.userId) === Number(profile?.id)) {
-      getPaymentHistory();
-    }
-  });
-
-  useListenPaymentCompleted((data: IResponsePayment) => {
-    if (Number(data.userId) === Number(profile?.id)) {
-      getPaymentHistory();
-    }
-  });
 
   const getStatusText = (status: PaymentStatus) => {
     switch (status) {

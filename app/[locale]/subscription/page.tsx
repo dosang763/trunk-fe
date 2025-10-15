@@ -1,17 +1,27 @@
 "use client";
 import AppButton from "@/components/base/AppButton";
 import Subscription from "@/components/pages/subscription/Subscription";
+import useAuth from "@/hooks/useAuth";
 import { useRouter } from "@/i18n/routing";
 import UserLayout from "@/layouts";
 import CloseIcon from "@/public/icons/close.svg";
 import classNames from "classnames";
+import { useEffect } from "react";
 
 const Page = () => {
   const router = useRouter();
+  const { isAuth, isActiveMyPlan } = useAuth();
 
   const handleClose = () => {
     router.back();
   };
+
+  useEffect(() => {
+    if (isAuth && isActiveMyPlan) {
+      router.back();
+    }
+  }, [isAuth, isActiveMyPlan]);
+
   return (
     <UserLayout>
       <div

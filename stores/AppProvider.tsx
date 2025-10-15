@@ -23,6 +23,8 @@ import { useAppDispatch, useAppSelector } from "./hook";
 import { store } from "./store";
 import AppRefHandler from "./AppRefHandler";
 import AppDetectCounty from "./AppDetectCounty";
+import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
+import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -116,6 +118,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   //     localStorage.setItem("ref", ref);
   //   }
   // }, [searchParams]);
+
+
+
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getLanguageSupportList();
+      getProfile();
+    }
+  });
+
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getLanguageSupportList();
+      getProfile();
+    }
+  });
 
   if (!isAppReady) return null;
 

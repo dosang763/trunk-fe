@@ -55,10 +55,11 @@ export const ThemeSwitcher = ({
           if (currentMode === "active") {
             if (inactiveCount >= 1) {
               setIsAdultVerified(true);
+              // Use a more reliable way to update localStorage
               localStorage.setItem(SAFE_MODE_KEY, "inactive");
-              setTimeout(() => {
-                window.location.reload();
-              }, 10);
+              // Force a synchronous update and small delay to ensure localStorage is committed
+              await new Promise((resolve) => setTimeout(resolve, 50));
+              window.location.reload();
               return;
             }
 
@@ -79,9 +80,9 @@ export const ThemeSwitcher = ({
 
                   shift();
 
-                  setTimeout(() => {
-                    window.location.reload();
-                  }, 10);
+                  // Ensure localStorage is committed before reload
+                  await new Promise((resolve) => setTimeout(resolve, 50));
+                  window.location.reload();
                 },
               },
             });
@@ -91,17 +92,14 @@ export const ThemeSwitcher = ({
               setIsAdultVerified(false);
               localStorage.setItem(SAFE_MODE_KEY, "active");
 
+              // Ensure localStorage is committed before navigation
+              await new Promise((resolve) => setTimeout(resolve, 50));
+
               // Check if current path contains '/episode' and redirect to home
               if (pathname && pathname.includes("/episode")) {
-                // Delay redirect to ensure state is properly set
-                setTimeout(() => {
-                  router.push("/");
-                }, 10);
+                router.push("/");
               } else {
-                // Delay reload to ensure state is properly set
-                setTimeout(() => {
-                  window.location.reload();
-                }, 10);
+                window.location.reload();
               }
             }
           }
@@ -125,17 +123,13 @@ export const ThemeSwitcher = ({
               isMatureContent: false,
             });
 
-            // Check if current path contains '/episode' and redirect to home
+            // Ensure localStorage is committed before navigation
+            await new Promise((resolve) => setTimeout(resolve, 50));
+
             if (pathname && pathname.includes("/episode")) {
-              // Delay redirect to ensure state is properly set
-              setTimeout(() => {
-                router.push("/");
-              }, 10);
+              router.push("/");
             } else {
-              // Delay reload to ensure state is properly set
-              setTimeout(() => {
-                window.location.reload();
-              }, 10);
+              window.location.reload();
             }
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
@@ -153,10 +147,9 @@ export const ThemeSwitcher = ({
                 isAdultVerified: true,
                 isMatureContent: true,
               });
-              // Delay reload to ensure state is properly set
-              setTimeout(() => {
-                window.location.reload();
-              }, 10);
+              // Ensure localStorage is committed before reload
+              await new Promise((resolve) => setTimeout(resolve, 50));
+              window.location.reload();
             } catch (error) {
               console.error(
                 "Failed to update adult verification status:",
@@ -182,10 +175,9 @@ export const ThemeSwitcher = ({
                     isAdultVerified: true,
                     isMatureContent: true,
                   });
-                  // Delay reload to ensure state is properly set
-                  setTimeout(() => {
-                    window.location.reload();
-                  }, 10);
+                  // Ensure localStorage is committed before reload
+                  await new Promise((resolve) => setTimeout(resolve, 50));
+                  window.location.reload();
                 } catch (error) {
                   console.error(
                     "Failed to update adult verification status:",

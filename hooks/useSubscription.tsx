@@ -11,6 +11,8 @@ import useModal from "./useModal";
 import { TRequestPage } from "@/services/type";
 import useAccessibility from "./useAccessibility";
 import { toastError } from "@/components/base/Toast";
+import { useListenCancelRefundPayment } from "./useListenCancelRefundPayment";
+import { IResponsePayment, useListenPaymentCompleted } from "./useListenPaymentCompleted";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -19,7 +21,7 @@ const useSubscription = () => {
     isLoadingSubscriptionPlans,
     ...subscriptionState
   } = useAppSelector((state) => state.subscription);
-  const { isAuth, subscriptions } = useAuth();
+  const { isAuth, subscriptions, profile } = useAuth();
   const { openModal } = useModal();
   const { languageCurrency } = useAccessibility();
   const subscriptionPlansData = useMemo(() => {
@@ -73,9 +75,23 @@ const useSubscription = () => {
 
     setTotal(data.total);
   }, [dispatch, limit, page]);
+
   const resetSubsccriptionPlan = useCallback(() => {
     dispatch(subscriptionActions.resetSubscriptionPlans());
   }, [dispatch]);
+
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getPaymentHistory();
+    }
+  });
+
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      getPaymentHistory();
+    }
+  });
+
   return {
     ...subscriptionState,
     subscriptionPlansData,

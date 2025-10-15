@@ -63,10 +63,12 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
       const bottom =
         Math.ceil(window.innerHeight + window.scrollY) >=
         document.documentElement.scrollHeight;
-      // const top = window.pageYOffset === 0;
-      if (bottom) {
+      const top = window.pageYOffset === 0;
+      if (top || bottom) {
         // console.log(bottom, top);
         setIsHiddenHeaderFooter(false);
+      } else {
+        setIsHiddenHeaderFooter(true);
       }
       // handleCompleteR2e(true);
     };

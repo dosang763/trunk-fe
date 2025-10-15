@@ -7,17 +7,39 @@ import ManageSubscription from "./manage-subscription/ManageSubscription";
 import { useEffect } from "react";
 import useManageAccount from "./hooks/useManageAccount";
 import { useTranslations } from "next-intl";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
+import { useAppDispatch } from "@/stores/hook";
+import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import useAuth from "@/hooks/useAuth";
 interface MyAccountProps {
   tab: string;
 }
 const MyAccount = ({ tab }: MyAccountProps) => {
+  const dispatch = useAppDispatch();
   const { setIsDeleteAccount } = useManageAccount();
+  const { profile } = useAuth();
   const t = useTranslations("common");
   const tabSelected =
     tab === tabList[1].value ? tabList[1].value : tabList[0].value;
   useEffect(() => {
     setIsDeleteAccount(false);
   }, [setIsDeleteAccount, tabSelected]);
+
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      dispatch(authAsyncActions.getProfile());
+    }
+  });
+
+  useListenPaymentCompleted((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(profile?.id)) {
+      dispatch(authAsyncActions.getProfile());
+    }
+  });
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-neutral-gray4 dark:bg-primary2">

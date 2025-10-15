@@ -1,10 +1,11 @@
 "use client";
 
 import { forwardRef, useRef, useState } from "react";
-import EyesClosedIcon from "@/public/icons/eye-closed.svg";
 import AppInput, { AppInputProps } from "../AppInput";
 import classNames from "classnames";
 import { mergeRef } from "../../../utils/mergeRef";
+import EyeIconClose from "@/components/icons/EyeIconClose";
+import EyeIconOpen from "@/components/icons/EyeIconOpen";
 
 export type InputVariant = "contained" | "outlined";
 
@@ -30,9 +31,9 @@ const AppInputPassword = forwardRef<HTMLInputElement, AppInputPasswordProps>(
             className="cursor-pointer"
           >
             {showPassword ? (
-              <img src="/icons/eye-open.png" alt="" />
+              <EyeIconOpen className="text-secondary dark:text-neutral-gray8" />
             ) : (
-              <EyesClosedIcon />
+              <EyeIconClose className="text-secondary dark:text-neutral-gray8" />
             )}
           </span>
         }

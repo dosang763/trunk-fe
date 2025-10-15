@@ -1,48 +1,104 @@
 "use client";
 
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
-import GenreFilter from "@/components/common/GenreFilter";
 import ItemCard from "@/components/common/ItemCard";
 import NoticeSection from "@/components/common/NoticeSection";
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { Link } from "@/i18n/routing";
+import { IContentContent } from "@/services/content/ContentService.type";
 import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { Link } from "@/i18n/routing";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useAppDispatch } from "@/stores/hook";
 import { useTranslations } from "next-intl";
-import DailySection from "../daily/DailySection";
-import { IContentContent } from "@/services/content/ContentService.type";
+import { useCallback, useLayoutEffect, useState } from "react";
+
+const ITEMS_PER_PAGE = 10;
 
 const PopularSection = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
-  const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
   const { getReadTime } = UseRecentlyContentRead();
 
-  const content = useMemo(
-    () => contentClassification?.[0]?.contents || [],
-    [contentClassification]
-  );
+  // Pagination states
+  const [content, setContent] = useState<IContentContent[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   useLayoutEffect(() => {
     setIsLoading(true);
+    setCurrentPage(1);
+    setContent([]);
+    setHasMore(true);
+
     dispatch(
       contentAsyncActions.getContentClassification({
         settingKey: SETTING_KEY.POPULAR,
-        genreId: genreFilter === -1 ? undefined : genreFilter,
+        // genreId: genreFilter === -1 ? undefined : genreFilter,
+        page: 1,
+        limit: ITEMS_PER_PAGE,
       })
-    ).finally(() => setIsLoading(false));
+    )
+      .unwrap()
+      .then((data) => {
+        const newContent = data.contents?.[0]?.contents || [];
+        setContent(newContent);
+        setHasMore(newContent.length >= ITEMS_PER_PAGE);
+      })
+      .catch((err) => {
+        setContent([]);
+        setHasMore(false);
+      })
+      .finally(() => setIsLoading(false));
+
     return () => {
       dispatch(contentActions.resetcontentClassification());
     };
   }, [dispatch, genreFilter]);
+
+  // Load more function
+  const loadMore = useCallback(() => {
+    if (isLoadingMore || !hasMore) {
+      return;
+    }
+
+    setIsLoadingMore(true);
+
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.POPULAR,
+        // genreId: genreFilter === -1 ? undefined : genreFilter,
+        page: currentPage + 1,
+        limit: ITEMS_PER_PAGE,
+      })
+    )
+      .unwrap()
+      .then((data) => {
+        const newContent = data.contents?.[0]?.contents || [];
+
+        if (newContent.length > 0) {
+          setContent((prev) => [...prev, ...newContent]);
+          setCurrentPage((prev) => prev + 1);
+          setHasMore(newContent.length >= ITEMS_PER_PAGE);
+        } else {
+          setHasMore(false);
+        }
+      })
+      .catch((err) => {
+        setHasMore(false);
+      })
+      .finally(() => setIsLoadingMore(false));
+  }, [dispatch, currentPage, hasMore, isLoadingMore, content.length]);
+
+  // Intersection observer for infinite scroll
+  const { ref } = useIntersectionObserver({ loadMore });
 
   const isEnd = (content: IContentContent) => {
     return (
@@ -59,11 +115,11 @@ const PopularSection = () => {
         description={t("daily.daily-calendar-description")}
         className="hidden sm:flex"
       />
-      <GenreFilter
+      {/* <GenreFilter
         selected={genreFilter}
         onClick={setGenreFilter}
         className="sm:mt-[30px]"
-      />
+      /> */}
       <Skeleton
         loading={isLoading}
         items={
@@ -81,7 +137,12 @@ const PopularSection = () => {
               (i) => i.setting?.key === SETTING_KEY.NEW
             );
             return (
-              <Link href={`/episode/${e.id}`} passHref key={i} className="">
+              <Link
+                href={`/episode/${e.id}`}
+                passHref
+                key={`${e.id}-${i}`}
+                className=""
+              >
                 <ItemCard
                   id={i}
                   title={e.title}
@@ -102,8 +163,33 @@ const PopularSection = () => {
               </Link>
             );
           })}
+          {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm */}
+          {!isLoading &&
+            hasMore &&
+            content.length > 0 &&
+            content.length % 4 !== 0 && (
+              <DisplayEmptyItems
+                lengthItem={4 - (content.length % 4)}
+                className="h-[230px] md:h-[455px]"
+              />
+            )}
         </div>
       </Skeleton>
+
+      {/* Loading more indicator */}
+      {!isLoading && isLoadingMore && (
+        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <DisplayEmptyItems
+            lengthItem={4}
+            className="h-[230px] md:h-[455px]"
+          />
+        </div>
+      )}
+
+      {/* Intersection observer trigger element */}
+      {!isLoading && hasMore && (
+        <div ref={ref} className="h-10 w-full mt-[50px]" />
+      )}
       {/* <DailySection /> */}
     </div>
   );

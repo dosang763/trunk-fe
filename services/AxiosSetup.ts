@@ -98,8 +98,8 @@ axiosInstance.interceptors.request.use(
     if (typeof window !== "undefined") {
       const safeMode = localStorage.getItem("x-safe-mode");
 
-      const validSafeMode = safeMode === "inactive" ? "inactive" : "active";
-      config.headers["x-safe-mode"] = validSafeMode;
+      config.headers["x-safe-mode"] =
+        safeMode === "inactive" ? "inactive" : "active";
     }
 
     return config;

@@ -69,10 +69,7 @@ export const ThemeSwitcher = ({
               propsState: {
                 onConfirmHandler: async () => {
                   setIsAdultVerified(true);
-                  // Update localStorage immediately to prevent race condition
                   localStorage.setItem(SAFE_MODE_KEY, "inactive");
-                  // Force a small delay to ensure localStorage is updated before any API calls
-                  await new Promise((resolve) => setTimeout(resolve, 50));
 
                   const newInactiveCount = inactiveCount + 1;
                   setInactiveCount(newInactiveCount);
@@ -93,10 +90,7 @@ export const ThemeSwitcher = ({
             // Chuyển từ inactive sang active
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
-              // Update localStorage immediately to prevent race condition
               localStorage.setItem(SAFE_MODE_KEY, "active");
-              // Force a small delay to ensure localStorage is updated before any API calls
-              await new Promise((resolve) => setTimeout(resolve, 50));
 
               // Ensure localStorage is committed before navigation
               await new Promise((resolve) => setTimeout(resolve, 50));
@@ -116,10 +110,7 @@ export const ThemeSwitcher = ({
         if (!checked) {
           // Turn off adult mode
           setIsAdultVerified(false);
-          // Update localStorage immediately to prevent race condition
           localStorage.setItem(SAFE_MODE_KEY, "active");
-          // Force a small delay to ensure localStorage is updated before any API calls
-          await new Promise((resolve) => setTimeout(resolve, 50));
 
           // inactiveCount
           const newInactiveCount = inactiveCount + 1;
@@ -144,18 +135,12 @@ export const ThemeSwitcher = ({
             console.error("Failed to update adult verification status:", error);
             // Reset state on error
             setIsAdultVerified(!checked);
-            // Reset localStorage on error
-            localStorage.setItem(
-              SAFE_MODE_KEY,
-              !checked ? "inactive" : "active"
-            );
           }
         } else {
           // Turn on adult mode
           if (profile?.countAdultVerified && profile?.countAdultVerified >= 1) {
             setIsAdultVerified(true);
             localStorage.setItem(SAFE_MODE_KEY, "inactive");
-            await new Promise((resolve) => setTimeout(resolve, 50));
 
             try {
               await onHandleSubmit({
@@ -172,11 +157,6 @@ export const ThemeSwitcher = ({
               );
               // Reset state on error
               setIsAdultVerified(!checked);
-              // Reset localStorage on error
-              localStorage.setItem(
-                SAFE_MODE_KEY,
-                !checked ? "inactive" : "active"
-              );
             }
             return;
           }
@@ -188,10 +168,7 @@ export const ThemeSwitcher = ({
               onConfirmHandler: async () => {
                 // Set adult verified in localStorage
                 setIsAdultVerified(true);
-                // Update localStorage immediately to prevent race condition
                 localStorage.setItem(SAFE_MODE_KEY, "inactive");
-                // Force a small delay to ensure localStorage is updated before any API calls
-                await new Promise((resolve) => setTimeout(resolve, 50));
 
                 try {
                   await onHandleSubmit({
@@ -208,8 +185,6 @@ export const ThemeSwitcher = ({
                   );
                   // Reset state on error
                   setIsAdultVerified(false);
-                  // Reset localStorage on error
-                  localStorage.setItem(SAFE_MODE_KEY, "active");
                 }
                 shift();
               },
@@ -219,6 +194,7 @@ export const ThemeSwitcher = ({
       } finally {
         isProcessingRef.current = false;
         setIsLoading(false);
+        // Reset manual change flag after a short delay to allow profile sync to complete
         setTimeout(() => {
           isManualChangeRef.current = false;
         }, 100);
@@ -280,12 +256,10 @@ export const ThemeSwitcher = ({
       return;
     }
 
-    // Ensure localStorage is always in sync with the current state
-    const currentLocalStorage = localStorage.getItem(SAFE_MODE_KEY);
-    const expectedValue = isAdultVerified === false ? "active" : "inactive";
-
-    if (currentLocalStorage !== expectedValue) {
-      localStorage.setItem(SAFE_MODE_KEY, expectedValue);
+    if (isAdultVerified === false) {
+      localStorage.setItem(SAFE_MODE_KEY, "active");
+    } else {
+      localStorage.setItem(SAFE_MODE_KEY, "inactive");
     }
   }, [isAdultVerified]);
 

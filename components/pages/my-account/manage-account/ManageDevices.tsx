@@ -172,6 +172,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     uuid,
     city,
     country,
+    isCurrentDevice,
   } = data || {};
   const isCurrent = false;
   const renderDevice = () => {
@@ -184,7 +185,7 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
         className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap "
         onClick={logoutDevice?.bind(null, uuid)}
       >
-        {t("log-out.log-out")}
+        {isCurrentDevice ? t("manage-account.current") : t("log-out.log-out")}
       </div>
     );
   };

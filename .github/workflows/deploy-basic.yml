@@ -32,10 +32,14 @@ jobs:
     steps:
       - name: Send start notification
         run: |
-          curl -X POST "https://chat.googleapis.com/v1/spaces/AAQAd8T2i6A/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=EMXwuBpDBbUBwYdgG51PNW6DKrzVm-aPwJTt2id5BUA" \
+          BRANCH="${{ inputs.branch || 'production' }}"
+          COMMIT_SHORT="${{ github.sha }}"
+          COMMIT_SHORT="${COMMIT_SHORT:0:7}"
+
+          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
             -H "Content-Type: application/json" \
             -d "{
-              \"text\": \"🚀 FE: PRODUCTION deployment started!\n\n📋 Details:\n• Branch: production\n• Commit: \`${{ github.sha }}\`\n• Actor: ${{ github.actor }}\n• Servers: Web #1, #2, #3\n•"
+              \"text\": \"🚀 **FE: PRODUCTION Deployment Started**\\n\\n📋 **Details:**\\n• Branch: \`${BRANCH}\`\\n• Commit: \`${COMMIT_SHORT}\`\\n• Actor: ${{ github.actor }}\\n• Servers: trunk-fe-web-1, trunk-fe-web2, trunk-fe-web3\\n• Strategy: Sequential Rolling Deployment\\n• Started: $(date '+%Y-%m-%d %H:%M:%S %Z')\"
             }" || echo "⚠️ Notification failed but continuing deployment"
 
   deploy_web1:
@@ -95,7 +99,7 @@ jobs:
   # JOB 8: Notify Success
   # ==========================================
   notify-success:
-    name: Notify Success
+    name: Notify Deployment Success
     needs: [deploy_web1, deploy_web2, deploy_web3]
     if: success()
     runs-on: [self-hosted, trunk-fe-web-1]
@@ -103,17 +107,22 @@ jobs:
     steps:
       - name: Send success notification
         run: |
+          BRANCH="${{ inputs.branch || 'production' }}"
+          COMMIT_SHORT="${{ github.sha }}"
+          COMMIT_SHORT="${COMMIT_SHORT:0:7}"
+          WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"🎉 **Deployment success on 3 server BE \n Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
-          }"
+            -H "Content-Type: application/json" \
+            -d "{
+              \"text\": \"✅ **FE: PRODUCTION Deployment Successful**\\n\\n📋 **Details:**\\n• Branch: \`${BRANCH}\`\\n• Commit: \`${COMMIT_SHORT}\`\\n• Actor: ${{ github.actor }}\\n• Servers: ✓ trunk-fe-web-1 | ✓ trunk-fe-web2 | ✓ trunk-fe-web3\\n• Completed: $(date '+%Y-%m-%d %H:%M:%S %Z')\\n• Duration: ${{ github.event.repository.updated_at }}\\n\\n🔗 <${WORKFLOW_URL}|View Workflow>\"
+            }"
 
   # ==========================================
   # JOB 9: Notify Failure
   # ==========================================
   notify-failure:
-    name: Notify Failure
+    name: Notify Deployment Failure
     needs: [deploy_web1, deploy_web2, deploy_web3]
     if: failure()
     runs-on: [self-hosted, trunk-fe-web-1]
@@ -121,8 +130,33 @@ jobs:
     steps:
       - name: Send failure notification
         run: |
+          BRANCH="${{ inputs.branch || 'production' }}"
+          COMMIT_SHORT="${{ github.sha }}"
+          COMMIT_SHORT="${COMMIT_SHORT:0:7}"
+          WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          # Determine which servers failed
+          FAILED_JOBS=""
+          if [ "${{ needs.deploy_web1.result }}" = "failure" ]; then
+            FAILED_JOBS="${FAILED_JOBS}\\n• ❌ trunk-fe-web-1"
+          else
+            FAILED_JOBS="${FAILED_JOBS}\\n• ✓ trunk-fe-web-1"
+          fi
+
+          if [ "${{ needs.deploy_web2.result }}" = "failure" ]; then
+            FAILED_JOBS="${FAILED_JOBS}\\n• ❌ trunk-fe-web2"
+          else
+            FAILED_JOBS="${FAILED_JOBS}\\n• ✓ trunk-fe-web2"
+          fi
+
+          if [ "${{ needs.deploy_web3.result }}" = "failure" ]; then
+            FAILED_JOBS="${FAILED_JOBS}\\n• ❌ trunk-fe-web3"
+          else
+            FAILED_JOBS="${FAILED_JOBS}\\n• ✓ trunk-fe-web3"
+          fi
+
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"❌ **Deployment failed on 3 server BE** \n Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
-          }"
+            -H "Content-Type: application/json" \
+            -d "{
+              \"text\": \"❌ **FE: PRODUCTION Deployment Failed**\\n\\n📋 **Details:**\\n• Branch: \`${BRANCH}\`\\n• Commit: \`${COMMIT_SHORT}\`\\n• Actor: ${{ github.actor }}\\n\\n**Server Status:**${FAILED_JOBS}\\n\\n• Failed at: $(date '+%Y-%m-%d %H:%M:%S %Z')\\n\\n🔗 <${WORKFLOW_URL}|View Workflow Logs>\\n⚠️ Please check logs and retry deployment!\"
+            }"

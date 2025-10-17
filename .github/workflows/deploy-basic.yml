@@ -16,7 +16,7 @@ on:
         default: docker-compose-prod.yaml
         required: true
   push:
-    branches: [ production ]
+    branches: [production]
 
 concurrency:
   group: trunk-fe-prod
@@ -25,6 +25,19 @@ concurrency:
 permissions: {}
 
 jobs:
+  notify-start:
+    name: Notify Deployment Start FE
+    runs-on: [self-hosted, trunk-fe-web-1]
+
+    steps:
+      - name: Send start notification
+        run: |
+          curl -X POST "https://chat.googleapis.com/v1/spaces/AAQAd8T2i6A/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=EMXwuBpDBbUBwYdgG51PNW6DKrzVm-aPwJTt2id5BUA" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"text\": \"🚀 FE: PRODUCTION deployment started!\n\n📋 Details:\n• Branch: production\n• Commit: \`${{ github.sha }}\`\n• Actor: ${{ github.actor }}\n• Servers: Web #1, #2, #3\n•"
+            }" || echo "⚠️ Notification failed but continuing deployment"
+
   deploy_web1:
     name: Deploy on trunk-fe-web-1
     runs-on: [trunk-fe-web-1]
@@ -33,14 +46,6 @@ jobs:
       BRANCH: ${{ inputs.branch || 'production' }}
       REPO_DIR: ${{ inputs.repo_dir || '/home/trunk/trunk-fe' }}
     steps:
-      - name: Notify deployment started
-        if: always()
-        run: |
-          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d '{
-            "text": "🚀 **Deployment Started**\n📦 Project: trunk-fe\n🖥️ Server: trunk-fe-web-1\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
-          }'
       - name: Pull latest code && Deploy
         shell: bash
         run: |
@@ -50,40 +55,15 @@ jobs:
           git checkout "$BRANCH"
           git reset --hard "origin/$BRANCH"
           docker compose -f docker-compose-prod.yaml up --build -d
-      
-      - name: Notify Server 1 result
-        if: always()
-        run: |
-          if [ "${{ job.status }}" == "success" ]; then
-            STATUS="✅ SUCCESS"
-            EMOJI="🎉"
-          else
-            STATUS="❌ FAILED"
-            EMOJI="💥"
-          fi
-          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"$EMOJI **Server 1 Deployment $STATUS**\n🖥️ Server: trunk-fe-web-1\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
-          }"
 
   deploy_web2:
     name: Deploy on trunk-fe-web2
     runs-on: [trunk-fe-web2]
-    needs: [deploy_web1]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}
       REPO_DIR: ${{ inputs.repo_dir || '/home/trunk/trunk-fe' }}
     steps:
-      - name: Notify Server 2 started
-        if: always()
-        run: |
-          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d '{
-            "text": "🚀 **Server 2 Deployment Started**\n🖥️ Server: trunk-fe-web2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
-          }'
       - name: Pull latest code && Deploy
         shell: bash
         run: |
@@ -93,40 +73,15 @@ jobs:
           git checkout "$BRANCH"
           git reset --hard "origin/$BRANCH"
           docker compose -f docker-compose-prod.yaml up --build -d
-      
-      - name: Notify Server 2 result
-        if: always()
-        run: |
-          if [ "${{ job.status }}" == "success" ]; then
-            STATUS="✅ SUCCESS"
-            EMOJI="🎉"
-          else
-            STATUS="❌ FAILED"
-            EMOJI="💥"
-          fi
-          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"$EMOJI **Server 2 Deployment $STATUS**\n🖥️ Server: trunk-fe-web2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
-          }"
 
   deploy_web3:
     name: Deploy on trunk-fe-web3
     runs-on: [trunk-fe-web3]
-    needs: [deploy_web2]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}
       REPO_DIR: ${{ inputs.repo_dir || '/home/trunk/trunk-fe' }}
     steps:
-      - name: Notify Server 3 started
-        if: always()
-        run: |
-          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
-          -H "Content-Type: application/json" \
-          -d '{
-            "text": "🚀 **Server 3 Deployment Started**\n🖥️ Server: trunk-fe-web3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
-          }'
       - name: Pull latest code && Deploy
         shell: bash
         run: |
@@ -136,19 +91,38 @@ jobs:
           git checkout "$BRANCH"
           git reset --hard "origin/$BRANCH"
           docker compose -f docker-compose-prod.yaml up --build -d
-      
-      - name: Notify Server 3 result
-        if: always()
+    # ==========================================
+  # JOB 8: Notify Success
+  # ==========================================
+  notify-success:
+    name: Notify Success
+    needs: [deploy_web1, deploy_web2, deploy_web3]
+    if: success()
+    runs-on: [self-hosted, trunk-fe-web-1]
+
+    steps:
+      - name: Send success notification
         run: |
-          if [ "${{ job.status }}" == "success" ]; then
-            STATUS="✅ SUCCESS"
-            EMOJI="🎉"
-          else
-            STATUS="❌ FAILED"
-            EMOJI="💥"
-          fi
           curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
           -H "Content-Type: application/json" \
           -d "{
-            \"text\": \"$EMOJI **Server 3 Deployment $STATUS**\n🖥️ Server: trunk-fe-web3\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
+            \"text\": \"🎉 **Deployment success on 3 server BE \n Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
+          }"
+
+  # ==========================================
+  # JOB 9: Notify Failure
+  # ==========================================
+  notify-failure:
+    name: Notify Failure
+    needs: [deploy_web1, deploy_web2, deploy_web3]
+    if: failure()
+    runs-on: [self-hosted, trunk-fe-web-1]
+
+    steps:
+      - name: Send failure notification
+        run: |
+          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
+          -H "Content-Type: application/json" \
+          -d "{
+            \"text\": \"❌ **Deployment failed on 3 server BE** \n Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
           }"

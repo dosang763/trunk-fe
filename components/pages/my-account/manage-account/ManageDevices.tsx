@@ -17,6 +17,7 @@ import useAuth from "@/hooks/useAuth";
 import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useRouter } from "@/i18n/routing";
+import classNames from "classnames";
 
 const ManageDevices = () => {
   const { isAuth, profile } = useAppSelector((state) => state.auth);
@@ -176,13 +177,14 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
   } = data || {};
   const isCurrent = false;
   const renderDevice = () => {
-    return isCurrent ? (
-      <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">
-        {t("manage-account.current")}
-      </div>
-    ) : (
+    return (
       <div
-        className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap "
+        className={classNames(
+          "text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap",
+          {
+            "text-primary2 dark:text-white": isCurrentDevice,
+          }
+        )}
         onClick={logoutDevice?.bind(null, uuid)}
       >
         {isCurrentDevice ? t("manage-account.current") : t("log-out.log-out")}

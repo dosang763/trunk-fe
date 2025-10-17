@@ -25,7 +25,6 @@ const PaymentHistoryTable = () => {
     getPaymentHistory();
   }, [getPaymentHistory]);
 
-
   const getStatusText = (status: PaymentStatus) => {
     switch (status) {
       case PaymentStatus.SUCCESS:
@@ -60,7 +59,9 @@ const PaymentHistoryTable = () => {
             "MMM D, YYYY"
           );
         const now = Date.now();
-        const isActive = Number(rowData.subscription.expiresAt) > now;
+        const isActive =
+          Number(rowData.subscription.expiresAt) > now &&
+          rowData.status !== PaymentStatus.CANCELLED;
 
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
@@ -163,13 +164,15 @@ const PaymentHistoryTable = () => {
               "MMM D, YYYY"
             );
           const now = Date.now();
-          const isActive = Number(rowData.subscription.expiresAt) > now;
-
+          const isActive =
+            Number(rowData.subscription.expiresAt) > now &&
+            rowData.status !== PaymentStatus.CANCELLED;
           return (
             <div
               key={rowData.id}
               className="flex flex-col gap-[10px] rounded-[10px] border border-secondary/30 dark:border-neutral-gray8/30 p-[15px] text-[14px]"
             >
+              {rowData.status}
               <div className="flex flex-col">
                 {isActive && (
                   <span

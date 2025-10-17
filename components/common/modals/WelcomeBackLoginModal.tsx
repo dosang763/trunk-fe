@@ -24,9 +24,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
       type: "popup/login",
       propsState: {
         email: loginInfo?.email,
+        method: loginInfo?.method,
       },
     });
-  }, [loginInfo?.email, openModal, shift]);
+  }, [loginInfo?.email, loginInfo?.method, openModal, shift]);
 
   return (
     <AppModal
@@ -59,7 +60,9 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             ) : (
               <EmailIcon className="mr-2 left-5" />
             )}
-            <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">{loginInfo?.email}</span>
+            <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
+              {loginInfo?.email}
+            </span>
           </AppButton>
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">
             <div className="text-sm font-bold text-secondary/60 dark:text-neutral-gray8/60">

@@ -37,7 +37,8 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           showSignBackInModal: false,
         });
       }}
-      className="w-[405px] px-3 xs:px-[30px] py-[30px] xs:py-10"
+      className="w-[405px] px-3 xs:px-[30px] py-[30px] xs:py-10 "
+      cssWelcome="!px-[30px] !py-[40px]"
     >
       <div className="flex text-center w-full">
         <div className="w-full">
@@ -54,7 +55,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            {getLoginMethodIcon(loginInfo?.method, "mr-2 left-5")}
+            {getLoginMethodIcon(loginInfo?.method, "mr-2 left-5 absolute  ")}
             <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
               {loginInfo?.email}
             </span>

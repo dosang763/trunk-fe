@@ -5,13 +5,13 @@ import { SORT_BY } from "@/constants/enum";
 export const sortByList: IFilterOption[] = [
   {
     id: 1,
-    label: "Latest",
+    label: "Recently Read",
     value: SORT_BY.LATEST,
     name: "sort-by",
   },
   {
     id: 2,
-    label: "Updated",
+    label: "Recently Updated",
     value: SORT_BY.UPDATED,
     name: "sort-by",
   },

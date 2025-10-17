@@ -248,6 +248,7 @@ export interface IDevice {
   city: string;
   country: string;
   region: string;
+  isCurrentDevice: boolean;
 }
 
 export type TResDevices = IResponseData<IDataWithPage<IDevice[]>>;

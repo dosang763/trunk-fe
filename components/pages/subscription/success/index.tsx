@@ -15,6 +15,8 @@ import useManageAccount from "../../my-account/hooks/useManageAccount";
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch } from "@/stores/hook";
 import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 
 export default function SubscriptionSuccessPage() {
   const { shift } = useModal();
@@ -25,11 +27,14 @@ export default function SubscriptionSuccessPage() {
   const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
   const isSafari = /Safari/i.test(userAgent) && !/Chrome/i.test(userAgent);
 
-  useListenPaymentCompleted((data: IResponsePayment) => {
+  useListenPaymentCompleted(async (data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       if (isIOS && isSafari) {
+        await dispatch(authAsyncActions.getProfile());
+        await dispatch(modalSliceActions.shiftFromQueue());
         dispatch(accessibilityActions.setLoading(false));
-        window.location.href = "/";
+
+        window.location.href = "/?forceReload=1";
       }
       shift();
       setTimeout(() => {

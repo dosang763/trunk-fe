@@ -20,13 +20,11 @@ const AppCheckLoginBySNS = () => {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
-    const { token, refresh_token, social } = (message || {}) as {
+    const { token, refresh_token } = (message || {}) as {
       message: string;
       token: string;
       refresh_token?: string;
-      social?: string;
     };
-    console.log(token, social);
     if (token) {
       accessTokenStorage.set(token);
       if (refresh_token) {
@@ -41,6 +39,7 @@ const AppCheckLoginBySNS = () => {
       if (refFromUrl) {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
       }
+      const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
 
       // Get user profile to save email for welcome back modal
       try {

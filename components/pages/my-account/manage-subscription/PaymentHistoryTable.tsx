@@ -58,14 +58,10 @@ const PaymentHistoryTable = () => {
             dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
             "MMM D, YYYY"
           );
-        const now = Date.now();
-        const isActive =
-          Number(rowData.subscription.expiresAt) > now &&
-          rowData.status !== PaymentStatus.CANCELLED;
 
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            {isActive && (
+            {rowData.isActive && (
               <span
                 className={classNames(`text-primary font-medium capitalize`)}
               >
@@ -163,10 +159,6 @@ const PaymentHistoryTable = () => {
               dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
               "MMM D, YYYY"
             );
-          const now = Date.now();
-          const isActive =
-            Number(rowData.subscription.expiresAt) > now &&
-            rowData.status !== PaymentStatus.CANCELLED;
           return (
             <div
               key={rowData.id}
@@ -174,7 +166,7 @@ const PaymentHistoryTable = () => {
             >
               {rowData.status}
               <div className="flex flex-col">
-                {isActive && (
+                {rowData.isActive && (
                   <span
                     className={classNames(
                       `text-primary font-medium capitalize`

@@ -80,6 +80,7 @@ export interface IHistorySubscription {
   reversalId: null;
   endSubscriptionPeriod?: string | null;
   startSubscriptionPeriod?: string | null;
+  isActive: boolean;
 }
 
 export interface Metadata {

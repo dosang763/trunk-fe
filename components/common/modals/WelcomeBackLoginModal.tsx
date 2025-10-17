@@ -1,5 +1,4 @@
-import EmailIcon from "@/public/icons/email.svg";
-import GoogleIcon from "@/public/icons/icon-gg.svg";
+import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
@@ -55,11 +54,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            {loginInfo?.method !== "email" ? (
-              <GoogleIcon className="mr-2 left-5" />
-            ) : (
-              <EmailIcon className="mr-2 left-5" />
-            )}
+            {getLoginMethodIcon(loginInfo?.method, "mr-2 left-5")}
             <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
               {loginInfo?.email}
             </span>

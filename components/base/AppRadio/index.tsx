@@ -50,7 +50,7 @@ function AppRadio({
         )}
       />
       {children ? (
-        <div className="ml-2.5 dark:text-white">{children}</div>
+        <div className="ml-2.5 dark:text-white cursor-pointer">{children}</div>
       ) : value ? (
         <div className="ml-2.5">{value}</div>
       ) : null}

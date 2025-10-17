@@ -54,7 +54,7 @@ const EpisodeItem = ({
     >
       <div
         className={classNames(
-          "w-full relative rounded-base overflow-hidden",
+          "w-full relative rounded-[10px] overflow-hidden",
           isMobile ? "max-w-[90px] h-[54px]" : "max-w-[160px] h-[96px] mt-0"
         )}
       >
@@ -120,7 +120,11 @@ const EpisodeItem = ({
               paidType
             )} */}
             {paidType === "Free" && (
-              <span className="px-3.5">{t("episode.free")}</span>
+               <span  className={classNames(
+              isMobile
+                ? "px-3.5"
+                : "w-[110px] text-center justify-center"
+            )}>{t("episode.free")}</span>
             )}
             {paidType === "Paid" ||
               (paidType === "VIP Only" && (
@@ -156,7 +160,11 @@ const EpisodeItem = ({
               </span>
             )}
             {paidType === "Read" && (
-              <span className="px-3.5">{t("episode.read")}</span>
+                  <span  className={classNames(
+              isMobile
+                ? "px-3.5"
+                : "w-[110px] text-center justify-center"
+            )}>{t("episode.read")}</span>
             )}
           </div>
         )}

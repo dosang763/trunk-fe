@@ -1,4 +1,4 @@
-name: Deploy trunk-fe (prod, sequential)
+name: Deploy trunk-fe (prod, parallel)
 
 on:
   workflow_dispatch:
@@ -44,6 +44,7 @@ jobs:
 
   deploy_web1:
     name: Deploy on trunk-fe-web-1
+    needs: [notify-start]
     runs-on: [trunk-fe-web-1]
     timeout-minutes: 30
     env:
@@ -63,6 +64,7 @@ jobs:
   deploy_web2:
     name: Deploy on trunk-fe-web2
     runs-on: [trunk-fe-web2]
+    needs: [notify-start]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}
@@ -81,6 +83,7 @@ jobs:
   deploy_web3:
     name: Deploy on trunk-fe-web3
     runs-on: [trunk-fe-web3]
+    needs: [notify-start]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}

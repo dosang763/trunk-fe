@@ -449,8 +449,8 @@ const authSlice = createSlice({
         return {
           ...initialState,
           loginInfo: {
-            method: state.loginInfo?.method || "email",
-            email: state.loginInfo?.email || "",
+            method: state.loginInfo?.method,
+            email: state.loginInfo?.email,
             showSignBackInModal: action.payload?.showSignBackInModal || false,
             id: state.loginInfo?.id,
           },

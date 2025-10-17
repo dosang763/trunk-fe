@@ -13,9 +13,14 @@ import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
+import useAuth from "@/hooks/useAuth";
+import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { useRouter } from "@/i18n/routing";
+import classNames from "classnames";
 
 const ManageDevices = () => {
-  const { isAuth } = useAppSelector((state) => state.auth);
+  const { isAuth, profile } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { logoutDevice } = useManageAccount();
@@ -24,6 +29,10 @@ const ManageDevices = () => {
   const [limit] = useState(5);
   const [total, setTotal] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
+  const { setLoginInfo } = useAuth();
+  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
+  const isSNS = loginMethod !== "email";
+  const router = useRouter();
 
   const fetchDevices = useCallback(async () => {
     const params = {
@@ -66,6 +75,42 @@ const ManageDevices = () => {
     [dispatch, logoutDevice, t, fetchDevices]
   );
 
+  const handleLogout = () => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/confirm",
+        propsState: {
+          title: t("log-out.log-out"),
+          description: t("log-out.log-out-note"),
+          confirmText: t("log-out.log-out"),
+          onCloseHandler: () => {
+            dispatch(modalSliceActions.shiftFromQueue());
+          },
+          onConfirmHandler: async () => {
+            // Set login info with profile email before logout
+            if (profile?.email) {
+              setLoginInfo({
+                method: isSNS ? loginMethod : EUserLoginMethod.NORMAL,
+                email: profile.email,
+                showSignBackInModal: true,
+              });
+            }
+
+            // Call logout API first, then clear tokens
+            dispatch(
+              authAsyncActions.logout({
+                showSignBackInModal: true,
+              })
+            );
+            dispatch(contentWatchedActions.resetContentWatched());
+            dispatch(modalSliceActions.shiftFromQueue());
+            router.push("/");
+          },
+        },
+      })
+    );
+  };
+
   useLayoutEffect(() => {
     if (!isAuth) return;
     fetchDevices();
@@ -89,7 +134,13 @@ const ManageDevices = () => {
             <DeviceItem
               key={index}
               {...device}
-              logoutDevice={(uuid) => handleLogoutDevice(uuid)}
+              logoutDevice={(uuid) => {
+                if (device.isCurrentDevice) {
+                  handleLogout();
+                } else {
+                  handleLogoutDevice(uuid);
+                }
+              }}
             />
           ))}
         </div>
@@ -122,19 +173,21 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     uuid,
     city,
     country,
+    isCurrentDevice,
   } = data || {};
   const isCurrent = false;
   const renderDevice = () => {
-    return isCurrent ? (
-      <div className="text-sm font-bold text-primary2 ml-auto whitespace-nowrap dark:text-white">
-        {t("manage-account.current")}
-      </div>
-    ) : (
+    return (
       <div
-        className="text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap "
+        className={classNames(
+          "text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap",
+          {
+            "text-primary2 dark:text-white": isCurrentDevice,
+          }
+        )}
         onClick={logoutDevice?.bind(null, uuid)}
       >
-        {t("log-out.log-out")}
+        {isCurrentDevice ? t("manage-account.current") : t("log-out.log-out")}
       </div>
     );
   };

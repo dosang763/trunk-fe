@@ -12,7 +12,10 @@ import { TRequestPage } from "@/services/type";
 import useAccessibility from "./useAccessibility";
 import { toastError } from "@/components/base/Toast";
 import { useListenCancelRefundPayment } from "./useListenCancelRefundPayment";
-import { IResponsePayment, useListenPaymentCompleted } from "./useListenPaymentCompleted";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "./useListenPaymentCompleted";
 
 const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -31,7 +34,7 @@ const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [limit] = useState(5);
-  const [total, setTotal] = useState(10);
+  const [total, setTotal] = useState(0);
 
   const subscriptionPlanId = subscriptions?.[0]?.subscriptionPlan?.id;
 

@@ -18,6 +18,7 @@ type Props = {
   bBlockClickBGCloseModal?: boolean;
   onCloseHandler?: () => void;
   classNameClose?: string;
+  cssWelcome?: string;
 };
 export default function AppModal({
   children,
@@ -27,6 +28,7 @@ export default function AppModal({
   bBlockClickBGCloseModal,
   onCloseHandler,
   classNameClose,
+  cssWelcome,
 }: Props): React.ReactElement {
   const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
@@ -73,7 +75,8 @@ export default function AppModal({
         className={cn(
           "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full lg:rounded-[20px] px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",
           visible ? "scale-100" : "scale-95",
-          className
+          className,
+          cssWelcome
         )}
       >
         {bCloseBtn && (

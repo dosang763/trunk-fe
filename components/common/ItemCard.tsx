@@ -130,7 +130,7 @@ const ItemCard = ({
   return (
     <div
       className={classNames(
-        "flex flex-col items-start relative lg:hover:scale-[1.04] transition-all rounded-base",
+        "flex flex-col items-start relative lg:hover:scale-[1.04] transition-all rounded-[10px]",
         className
       )}
     >
@@ -149,10 +149,10 @@ const ItemCard = ({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             unoptimized
             priority
-            className="w-full h-full object-cover rounded-base overflow-hidden"
+            className="w-full h-full object-cover rounded-[10px] overflow-hidden"
           />
           {topRank && (
-            <div className="absolute -bottom-2 -left-2 bg-primary2/75 rounded-[6px] w-[50px] h-[50px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center">
+            <div className="absolute -bottom-2 -left-2 bg-primary2/75 rounded-[6px] w-[40px] h-[40px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center">
               {topRank}
             </div>
           )}
@@ -187,7 +187,7 @@ const ItemCard = ({
                 alt="end"
                 width={34.6}
                 height={20.7}
-                className="md:w-[50px] md:h-[30px]"
+                className="md:w-[40px] md:h-[24px]"
               />
             )}
             {isEnd && (
@@ -196,7 +196,7 @@ const ItemCard = ({
                 alt="end"
                 width={34.6}
                 height={20.7}
-                className="md:w-[50px] md:h-[30px]"
+                className="md:w-[40px] md:h-[24px]"
               />
             )}
           </div>
@@ -209,7 +209,7 @@ const ItemCard = ({
                 alt="end"
                 width={34.6}
                 height={20.7}
-                className="md:w-[50px] md:h-[30px]"
+                className="md:w-[40px] md:h-[24px]"
               />
             )}
             {isAdult && (
@@ -218,7 +218,7 @@ const ItemCard = ({
                 alt="end"
                 width={34.6}
                 height={20.7}
-                className="md:w-[50px] md:h-[30px]"
+                className="md:w-[40px] md:h-[24px]"
               />
             )}
           </div>

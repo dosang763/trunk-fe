@@ -39,6 +39,7 @@ const AppCheckLoginBySNS = () => {
       if (refFromUrl) {
         await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
       }
+      const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
 
       // Get user profile to save email for welcome back modal
       try {
@@ -46,10 +47,8 @@ const AppCheckLoginBySNS = () => {
           authAsyncActions.getProfile()
         ).unwrap();
         if (profileRes?.email) {
-          const socialMethod = profileRes.loginWithSocial || "other";
-
           setLoginInfo({
-            method: socialMethod as EUserLoginMethod,
+            method: social as EUserLoginMethod,
             email: profileRes.email,
             showSignBackInModal: false,
           });
@@ -127,6 +126,55 @@ const AppCheckLoginBySNS = () => {
     const refresh_token =
       searchParams.get("refresh_token") || searchParams.get("refreshToken");
     const social = searchParams.get("social");
+    const error = searchParams.get("error");
+    const errorCode = searchParams.get("error_code");
+    const errorDescription = searchParams.get("error_description");
+    const errorReason = searchParams.get("error_reason");
+
+    // Handle Facebook login error (user cancelled or denied permissions)
+    if (
+      error === "access_denied" &&
+      errorCode === "200" &&
+      errorReason === "user_denied"
+    ) {
+      // Send message to parent window to close popup
+      // if (window.opener) {
+      //   window.opener.postMessage(
+      //     {
+      //       type: "FACEBOOK_LOGIN_CANCELLED",
+      //       data: {
+      //         message: "Facebook login was cancelled by user",
+      //         error: error,
+      //         errorCode: errorCode,
+      //         errorDescription: errorDescription,
+      //         errorReason: errorReason,
+      //       },
+      //     },
+      //     window.location.origin
+      //   );
+      // }
+      // Close the popup
+      window.close();
+      return;
+    }
+
+    // Handle case where Facebook login returns no token
+    if (!access_token && social === "facebook") {
+      // Send message to parent window to close popup
+      // if (window.opener) {
+      //   window.opener.postMessage(
+      //     {
+      //       type: "FACEBOOK_LOGIN_FAILED",
+      //       data: { message: "No token returned from Facebook login" },
+      //     },
+      //     window.location.origin
+      //   );
+      // }
+      // Close the popup
+      window.close();
+      return;
+    }
+
     if (!access_token || !social) return;
 
     handleSetAuth(access_token, social, refresh_token || undefined);

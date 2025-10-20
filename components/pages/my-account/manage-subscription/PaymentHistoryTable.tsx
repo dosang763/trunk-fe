@@ -1,5 +1,6 @@
 "use client";
 
+import AppPagination from "@/components/common/AppPagination";
 import AppTable, { IColumn } from "@/components/common/AppTable";
 import { PaymentStatus } from "@/constants/enum";
 import useSubscription from "@/hooks/useSubscription";
@@ -17,6 +18,7 @@ const PaymentHistoryTable = () => {
     page,
     limit,
     total,
+    totalPages,
     setPage,
     getPaymentHistory,
   } = useSubscription();
@@ -58,14 +60,10 @@ const PaymentHistoryTable = () => {
             dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
             "MMM D, YYYY"
           );
-        const now = Date.now();
-        const isActive =
-          Number(rowData.subscription.expiresAt) > now &&
-          rowData.status !== PaymentStatus.CANCELLED;
 
         return (
           <div className="flex flex-col items-start gap-1 text-sm leading-5">
-            {isActive && (
+            {rowData.isActive && (
               <span
                 className={classNames(`text-primary font-medium capitalize`)}
               >
@@ -163,10 +161,6 @@ const PaymentHistoryTable = () => {
               dayjs(Number(rowData.endSubscriptionPeriod)).toISOString(),
               "MMM D, YYYY"
             );
-          const now = Date.now();
-          const isActive =
-            Number(rowData.subscription.expiresAt) > now &&
-            rowData.status !== PaymentStatus.CANCELLED;
           return (
             <div
               key={rowData.id}
@@ -174,7 +168,7 @@ const PaymentHistoryTable = () => {
             >
               {rowData.status}
               <div className="flex flex-col">
-                {isActive && (
+                {rowData.isActive && (
                   <span
                     className={classNames(
                       `text-primary font-medium capitalize`
@@ -210,6 +204,17 @@ const PaymentHistoryTable = () => {
             </div>
           );
         })}
+
+        {totalPages > 1 && (
+          <div className="flex items-center">
+            <AppPagination
+              className="mx-auto flex-wrap"
+              defaultPage={page}
+              count={totalPages}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
       </div>
     </>
   );

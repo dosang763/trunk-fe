@@ -35,6 +35,7 @@ const useSubscription = () => {
   const [page, setPage] = useState(1);
   const [limit] = useState(5);
   const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
 
   const subscriptionPlanId = subscriptions?.[0]?.subscriptionPlan?.id;
 
@@ -77,6 +78,7 @@ const useSubscription = () => {
     ).unwrap();
 
     setTotal(data.total);
+    setTotalPages(data.totalPages);
   }, [dispatch, limit, page]);
 
   const resetSubsccriptionPlan = useCallback(() => {
@@ -113,6 +115,7 @@ const useSubscription = () => {
     total,
     setPage,
     setTotal,
+    totalPages,
   };
 };
 

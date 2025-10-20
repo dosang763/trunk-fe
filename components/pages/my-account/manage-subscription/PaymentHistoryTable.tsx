@@ -1,5 +1,6 @@
 "use client";
 
+import AppPagination from "@/components/common/AppPagination";
 import AppTable, { IColumn } from "@/components/common/AppTable";
 import { PaymentStatus } from "@/constants/enum";
 import useSubscription from "@/hooks/useSubscription";
@@ -17,6 +18,7 @@ const PaymentHistoryTable = () => {
     page,
     limit,
     total,
+    totalPages,
     setPage,
     getPaymentHistory,
   } = useSubscription();
@@ -202,6 +204,17 @@ const PaymentHistoryTable = () => {
             </div>
           );
         })}
+
+        {totalPages > 1 && (
+          <div className="flex items-center">
+            <AppPagination
+              className="mx-auto flex-wrap"
+              defaultPage={page}
+              count={totalPages}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
       </div>
     </>
   );

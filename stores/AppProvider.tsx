@@ -24,7 +24,10 @@ import { store } from "./store";
 import AppRefHandler from "./AppRefHandler";
 import AppDetectCounty from "./AppDetectCounty";
 import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
-import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -34,7 +37,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const lang = params?.locale;
   const searchParams = useSearchParams();
   const modalState = useModal();
-  const { getProfile } = useAuth();
+  const { getProfile, isAuth } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
@@ -119,8 +122,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   //   }
   // }, [searchParams]);
 
-
-
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       getLanguageSupportList();
@@ -134,6 +135,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
+
+  useEffect(() => {
+    if (!profile?.email && isAuth) {
+      window.location.reload();
+    }
+  }, [profile?.email, isAuth]);
 
   if (!isAppReady) return null;
 

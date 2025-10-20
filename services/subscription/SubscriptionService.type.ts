@@ -25,6 +25,8 @@ export interface ISubscriptionPlan {
   sanboxProductId: string;
   sanboxPlanId: string;
   language: Language;
+  originalPrice: number;
+  pricePerDuration: number;
 }
 export interface IRegisterSubscriptionRes {
   paymentId: number;

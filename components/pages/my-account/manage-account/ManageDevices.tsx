@@ -182,10 +182,10 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
         className={classNames(
           "text-sm font-bold text-primary cursor-pointer ml-auto whitespace-nowrap",
           {
-            "text-primary2 dark:text-white": isCurrentDevice,
+            "text-primary2 dark:text-white !cursor-default": isCurrentDevice,
           }
         )}
-        onClick={logoutDevice?.bind(null, uuid)}
+        onClick={!isCurrentDevice ? logoutDevice?.bind(null, uuid) : undefined}
       >
         {isCurrentDevice ? t("manage-account.current") : t("log-out.log-out")}
       </div>

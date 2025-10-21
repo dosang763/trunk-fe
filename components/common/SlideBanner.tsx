@@ -114,7 +114,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                       fill
                       priority
                       unoptimized
-                      className="w-full h-full object-cover object-top lg:rounded-[10px] overflow-hidden"
+                      className="w-full h-full object-top lg:rounded-[10px] overflow-hidden"
                     />
                   </div>
                 </Link>
@@ -260,7 +260,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 fill
                 priority
                 unoptimized
-                className="w-full h-full object-cover object-top lg:rounded-[10px] overflow-hidden"
+                className="w-full h-full object-top lg:rounded-[10px] overflow-hidden"
               />
             </div>
           </Link>

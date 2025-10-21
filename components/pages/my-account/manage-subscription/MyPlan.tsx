@@ -17,6 +17,7 @@ import { useDispatch } from "react-redux";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
 import SubscriptionEmpty from "./SubscriptionEmpty";
+import Tooltip from "@/components/base/Tooltip";
 
 const MyPlan = () => {
   const dispatch = useDispatch();
@@ -94,9 +95,14 @@ const MyPlan = () => {
         <>
           <div className="flex flex-row items-stretch border border-secondary/30 dark:border-neutral-gray8/30 rounded-lg max-w-full md:max-w-[526px] w-full h-[90px] bg-white dark:bg-primary2">
             <div className="flex flex-col justify-center gap-1 items-center flex-1">
-              <span className="text-lg text-primary2 font-bold dark:text-white">
-                {mySubscriptionPlan?.name}
-              </span>
+              <Tooltip
+                message={`${mySubscriptionPlan?.name}`}
+                containerClassName="!flex justify-center items-center"
+              >
+                <span className="text-lg text-primary2 font-bold dark:text-white max-w-[250px] overflow-hidden whitespace-nowrap text-ellipsis px-1.5">
+                  {mySubscriptionPlan?.name}
+                </span>
+              </Tooltip>
               <span className="bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 rounded-full text-tiny leading-[130%] font-medium max-w-[120px] w-full py-1 text-center">
                 {mySubscriptionPlan?.subheader}{" "}
                 {mySubscriptionPlan?.subheader === "1"
@@ -105,10 +111,13 @@ const MyPlan = () => {
               </span>
             </div>
             <div className="flex flex-col justify-center gap-1 items-center bg-tertiary/8 dark:bg-tertiary/18 flex-1">
-              <span className="py-0.5 px-2.5 bg-primary text-white rounded-base font-bold min-h-7">
-                {mySubscriptionPlan?.discountRate || 0}%{" "}
-                {t("manage-subscription.off")}
-              </span>
+              {mySubscriptionPlan?.discountRate && (
+                <span className="py-0.5 px-2.5 bg-primary text-white rounded-base font-bold min-h-7">
+                  {mySubscriptionPlan?.discountRate || 0}%{" "}
+                  {t("manage-subscription.off")}
+                </span>
+              )}
+
               <span className="text-primary text-sm font-bold dark:text-primary">
                 $ {formatSmartNumber(priceFerMonth)}/
                 {t("manage-subscription.month")}

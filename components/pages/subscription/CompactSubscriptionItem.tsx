@@ -109,16 +109,22 @@ const CompactSubcriptionItem = ({
               </div>
             </Tooltip>
           ) : (
-            <div
-              className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center"
-              style={isMobile ? getTitleTruncationStyles(1) : undefined}
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowNameTooltip(!showNameTooltip);
-              }}
+            <Tooltip
+              message={`${name || periodText}`}
+              visible={showNameTooltip}
+              containerClassName="!flex justify-center items-center"
             >
-              <span className="cursor-pointer">{name || periodText}</span>
-            </div>
+              <div
+                className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center cursor-pointer max-w-[172px] overflow-hidden whitespace-nowrap text-ellipsis"
+                style={isMobile ? getTitleTruncationStyles(1) : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowNameTooltip(!showNameTooltip);
+                }}
+              >
+                {name || periodText}
+              </div>
+            </Tooltip>
           )}
 
           {subheader && (
@@ -170,10 +176,18 @@ const CompactSubcriptionItem = ({
                 </Tooltip>
               ) : (
                 <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
-                  {subheader}{" "}
-                  {duration > 1
-                    ? t("modal-subscription.months")
-                    : t("modal-subscription.month")}
+                  <span className="text-white/40 line-through">
+                    {getCurrencySymbol(languageCurrency as Currency)}
+                    {formatSmartNumber(originalPrice)}
+                  </span>
+                  <span
+                    className={classNames("ml-1.5", {
+                      "text-primary": isPopular || isThreeMonths,
+                    })}
+                  >
+                    {getCurrencySymbol(languageCurrency as Currency)}
+                    {formatSmartNumber(price)}
+                  </span>
                 </span>
               )}
             </div>

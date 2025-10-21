@@ -14,7 +14,7 @@ import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
 import { setCookieToClient } from "@/stores/actions";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
 import AppCookieSettings from "./AppCookieSettings";
@@ -33,6 +33,7 @@ injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const hasReloaded = useRef(false);
   const params = useParams();
   const lang = params?.locale;
   const searchParams = useSearchParams();
@@ -86,15 +87,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   });
 
-  useEffect(() => {
-    if (!profile?.email && isAuth) {
-      // getProfile();
-      // dispatch(
-      //   authAsyncActions.logout({
-      //     showSignBackInModal: true,
-      //   })
-      // );
-      // window.location.reload();
+  useLayoutEffect(() => {
+    if (isAuth && !profile?.email && !hasReloaded.current) {
+      hasReloaded.current = true;
+      window.location.reload();
     }
   }, [profile?.email, isAuth]);
 

@@ -13,8 +13,8 @@ import useModal from "@/hooks/useModal";
 import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
 import { setCookieToClient } from "@/stores/actions";
-import { useParams, usePathname, useSearchParams } from "next/navigation";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useParams, usePathname } from "next/navigation";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
 import AppCookieSettings from "./AppCookieSettings";
@@ -33,10 +33,8 @@ injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const hasReloaded = useRef(false);
   const params = useParams();
   const lang = params?.locale;
-  const searchParams = useSearchParams();
   const modalState = useModal();
   const { getProfile, isAuth } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
@@ -88,11 +86,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   });
 
   useLayoutEffect(() => {
-    if (isAuth && !profile?.email && !hasReloaded.current) {
-      // hasReloaded.current = true;
-      // window.location.reload();
+    if (isAuth && profile && !profile?.email) {
+      window.location.reload();
     }
-  }, [profile?.email, isAuth]);
+  }, [profile, isAuth]);
 
   if (!isAppReady) return null;
 

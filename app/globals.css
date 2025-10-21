@@ -689,15 +689,4 @@ body {
   touch-action: manipulation; /* Ngăn trình duyệt xử lý gesture zoom */
   -ms-touch-action: manipulation;
   overscroll-behavior: none;
-  transform: scale(1);
-  transform-origin: 0 0;
-}
-
-@supports (-webkit-touch-callout: none) {
-  /* iOS Safari: tránh zoom khi focus input */
-  input,
-  select,
-  textarea {
-    font-size: 16px !important;
-  }
 }

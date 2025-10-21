@@ -1,19 +1,20 @@
-import "../globals.css";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import "react-datepicker/dist/react-datepicker.css";
+import "react-toastify/dist/ReactToastify.css";
+import "rsuite/Popover/styles/index.css";
+import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "react-toastify/dist/ReactToastify.css";
-import "react-datepicker/dist/react-datepicker.css";
-import "rsuite/Popover/styles/index.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import "../globals.css";
 
-import { Montserrat } from "next/font/google";
-import { Metadata } from "next";
 import { AppProvider } from "@/stores/AppProvider";
 import StoreProvider from "@/stores/StoreProvider";
+import { Metadata } from "next";
+import { Montserrat } from "next/font/google";
+import DisableZoom from "@/components/DisableZoom";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default async function RootLayout({
         />
       </head>
       <body className={montserrat.className}>
+        <DisableZoom />
         <NextIntlClientProvider messages={messages}>
           <StoreProvider>
             <AppProvider>{children}</AppProvider>

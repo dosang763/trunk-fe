@@ -87,7 +87,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
       "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:placeholder:text-neutral-gray8/60 dark:border-neutral-gray8/30",
     text: "focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent",
     outlinedQA:
-      "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:border-neutral-gray8/30"
+      "focus:outline-none outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 dark:border-neutral-gray8/30",
   };
 
   return (
@@ -99,7 +99,7 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
             "text-btn-sm font-semibold mb-2 leading-5 normal-case -tracking-wide",
             {
               "text-primary2 dark:text-white": variant !== "outlinedQA",
-              "text-primary2": variant === "outlinedQA"
+              "text-primary2": variant === "outlinedQA",
             },
             classNameLabel
           )}
@@ -147,11 +147,11 @@ const AppInput = forwardRef<HTMLInputElement, AppInputProps>(function AppInput(
           placeholder={placeholder}
           className={classNames(
             "row-start-1 col-start-1",
-            `w-full px-4 py-2.5 rounded-[inherit] text-sm leading-5 font-medium ${bgColor} 
+            `w-full px-4 py-2.5 rounded-[inherit] text-base lg:text-sm leading-5 font-medium ${bgColor} 
               placeholder:text-secondary/60`,
             {
               "dark:text-white": variant !== "outlinedQA",
-              "dark:text-primary2": variant === "outlinedQA"
+              "dark:text-primary2": variant === "outlinedQA",
             },
             inputClasses[variant],
             {

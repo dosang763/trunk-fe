@@ -30,7 +30,7 @@ const Help = ({ tab }: HelpProps) => {
     return tabList.find((i) => i.value === tab)?.value || tabList[0].value;
   }, [tab]);
   const onHandleChange = (value: string | number) => {
-    if (value === tabList[2].value && (!isAuth || !token)) {
+    if ((value === tabList[1].value || value === tabList[2].value) && (!isAuth || !token)) {
       openModal({
         type: "popup/login",
       });
@@ -65,7 +65,7 @@ const Help = ({ tab }: HelpProps) => {
           customTextHelp="text-primary2"
           customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
-            if (tab === tabList[2].value && (!isAuth || !token)) {
+            if ((tab === tabList[1].value || tab === tabList[2].value) && (!isAuth || !token)) {
               openModal({
                 type: "popup/login",
               });

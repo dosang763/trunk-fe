@@ -138,8 +138,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     if (!profile?.email && isAuth) {
+      // getProfile();
+      dispatch(
+        authAsyncActions.logout({
+          showSignBackInModal: true,
+        })
+      );
       // window.location.reload();
-      getProfile();
     }
   }, [profile?.email, isAuth]);
 

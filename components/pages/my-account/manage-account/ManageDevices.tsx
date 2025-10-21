@@ -18,6 +18,7 @@ import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useRouter } from "@/i18n/routing";
 import classNames from "classnames";
+import { STATUS } from "@/constants/enum";
 
 const ManageDevices = () => {
   const { isAuth, profile } = useAppSelector((state) => state.auth);
@@ -135,10 +136,10 @@ const ManageDevices = () => {
               key={index}
               {...device}
               logoutDevice={(uuid) => {
-                if (device.isCurrentDevice) {
-                  handleLogout();
-                } else {
+                if (device.status == STATUS.ACTIVE) {
                   handleLogoutDevice(uuid);
+                } else {
+                  return;
                 }
               }}
             />
@@ -173,21 +174,25 @@ const DeviceItem = ({ logoutDevice, ...data }: DeviceItemProps) => {
     uuid,
     city,
     country,
-    isCurrentDevice,
+    status,
   } = data || {};
-  const isCurrent = false;
   const renderDevice = () => {
     return (
       <div
         className={classNames(
           "text-sm font-bold text-primary cursor-default ml-auto whitespace-nowrap",
           {
-            "text-primary2 dark:text-white !cursor-pointer": isCurrentDevice,
+            "text-primary2 dark:text-white !cursor-pointer":
+              status == STATUS.ACTIVE,
           }
         )}
-        onClick={isCurrentDevice ? logoutDevice?.bind(null, uuid) : undefined}
+        onClick={
+          status == STATUS.ACTIVE ? logoutDevice?.bind(null, uuid) : undefined
+        }
       >
-        {isCurrentDevice ? t("manage-account.current") : t("log-out.log-out")}
+        {status == STATUS.ACTIVE
+          ? t("manage-account.current")
+          : t("log-out.log-out")}
       </div>
     );
   };

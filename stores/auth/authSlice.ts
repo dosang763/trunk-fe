@@ -1,3 +1,6 @@
+import { KEY_STORAGE } from "@/constants/const";
+import axiosInstance from "@/services/AxiosSetup";
+import { deleteCookieToClient, setCookieToClient } from "@/stores/actions";
 import { AuthService } from "@/stores/auth/AuthService";
 import {
   IProfile,
@@ -8,9 +11,7 @@ import {
   IReqUserProfile,
   ISubscriptionProfile,
   IUser,
-  IReqLogout,
 } from "@/stores/auth/AuthService.type";
-import axiosInstance from "@/services/AxiosSetup";
 import {
   CaseReducer,
   PayloadAction,
@@ -18,33 +19,9 @@ import {
   createSlice,
 } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
-import { deleteCookieToServer, setCookieToServer } from "../actions";
-import { KEY_STORAGE } from "@/constants/const";
 import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 
-// Constants for localStorage keys
 const SAFE_MODE_KEY = "x-safe-mode";
-
-// type Error = {
-//   type: string;
-//   message: string;
-// };
-
-// export type TLoginError = {
-//   username?: string;
-//   password?: string;
-//   type?: string;
-// };
-
-// type ForgotPasswordErrors = {
-//   message?: string;
-//   conflict?: string;
-// };
-
-// type ForgotPasswordPayload = {
-//   email: string;
-//   callback?: () => void;
-// };
 
 export enum EUserLoginMethod {
   NORMAL = "email",
@@ -123,37 +100,13 @@ const _setIsPayingSubcription: CaseReducer<
   state.isPayingSubscription = action.payload;
 };
 
-// const _setPreviousRoute: CaseReducer<TAuthState, PayloadAction<TRoute>> = (state, action) => {
-//   state.previousRoute = action.payload;
-// };
-
-// const _clearPreviousRoute: CaseReducer<TAuthState> = (state) => {
-//   state.previousRoute = undefined;
-// };
-
-// const _resetForgotPasswordErrors: CaseReducer<TAuthState> = (state) => {
-//   state.forgotPasswordErrors = undefined;
-// };
-
-// const _resetLoginErrors: CaseReducer<TAuthState> = (state) => {
-//   state.loginError = undefined;
-// };
-
-// const _resetLoginErrorMessage: CaseReducer<TAuthState> = (state) => {
-//   state.loginErrorMessage = undefined;
-// };
-
-// const _setProfile: CaseReducer<TAuthState, PayloadAction<TUser | undefined>> = (state, action) => {
-//   state.user = action.payload;
-// };
-
 const _logout: CaseReducer<
   TAuthState,
   PayloadAction<Partial<LoginInfo> | undefined>
 > = (state, action) => {
   refreshTokenStorage.set(undefined);
   accessTokenStorage.set(undefined);
-  deleteCookieToServer(KEY_STORAGE.SESSION);
+  deleteCookieToClient(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
   // Reset safe mode to active (safe mode) on logout
   localStorage.setItem(SAFE_MODE_KEY, "active");
@@ -168,39 +121,6 @@ const _logout: CaseReducer<
   };
 };
 
-// const _resetLoadingResetPassword: CaseReducer<TAuthState> = (state) => {
-//   state.bLoadingResetPassword = undefined;
-// };
-
-// const _resetPasswordTokenExprired: CaseReducer<TAuthState> = (state) => {
-//   state.bResetPasswordTokenExpired = undefined;
-// };
-
-// const _setLoadingSetPassword: CaseReducer<TAuthState> = (state) => {
-//   state.bLoadingSetPassword = undefined;
-// };
-
-// const _setPasswordTokenExprired: CaseReducer<TAuthState> = (state) => {
-//   state.bSetPasswordTokenExpired = undefined;
-// };
-
-// const _setLoadingRefreshToken: CaseReducer<TAuthState> = (state) => {
-//   state.bLoadingRefreshToken = undefined;
-// };
-
-// const _setAccessTokenExpired: CaseReducer<TAuthState, PayloadAction<boolean>> = (state, action) => {
-//   window.localStorage.setItem(LOCAL_STORAGE_KEYS.expired, JSON.stringify(action.payload));
-//   state.bAccessTokenExpired = action.payload;
-// };
-
-// const _checkAdminAct: CaseReducer<TAuthState, PayloadAction<boolean>> = (state, action) => {
-//   state.bAdminAct = action.payload;
-// };
-
-// const _checkFiveMinutesLeft: CaseReducer<TAuthState, PayloadAction<boolean>> = (state, action) => {
-//   state.bFiveMinutesLeft = action.payload;
-// };
-
 const login = createAsyncThunk(
   "auth/login",
   async (options: IReqLogin, { rejectWithValue }) => {
@@ -212,7 +132,7 @@ const login = createAsyncThunk(
       ] = `Bearer ${access_token}`;
       refreshTokenStorage.set(refresh_token);
       accessTokenStorage.set(access_token);
-      await setCookieToServer(KEY_STORAGE.SESSION, access_token);
+      setCookieToClient(KEY_STORAGE.SESSION, access_token);
       return { access_token, refresh_token, email: options.email };
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -239,7 +159,7 @@ const register = createAsyncThunk(
         ] = `Bearer ${access_token}`;
         refreshTokenStorage.set(refresh_token);
         accessTokenStorage.set(access_token);
-        await setCookieToServer(KEY_STORAGE.SESSION, access_token);
+        setCookieToClient(KEY_STORAGE.SESSION, access_token);
       }
 
       return { access_token, refresh_token, email: options.email };
@@ -449,7 +369,7 @@ const authSlice = createSlice({
         // Clear tokens and reset state after successful API call
         refreshTokenStorage.set(undefined);
         accessTokenStorage.set(undefined);
-        deleteCookieToServer(KEY_STORAGE.SESSION);
+        deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
         // Reset safe mode to active (safe mode) on logout
         localStorage.setItem(SAFE_MODE_KEY, "active");

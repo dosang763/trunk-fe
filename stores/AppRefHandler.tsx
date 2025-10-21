@@ -1,9 +1,9 @@
 "use client";
 
 import { KEY_STORAGE } from "@/constants/const";
+import { getCookieFromClient, setCookieToClient } from "@/stores/actions";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect } from "react";
-import { getCookie, setCookieToServer } from "./actions";
 
 const AppRefHandler: React.FC = () => {
   const searchParams = useSearchParams();
@@ -17,8 +17,8 @@ const AppRefHandler: React.FC = () => {
 
     let currentServerRef = "";
     try {
-      const serverRef = await getCookie(KEY_STORAGE.REF);
-      currentServerRef = serverRef?.value || "";
+      const serverRef = getCookieFromClient(KEY_STORAGE.REF);
+      currentServerRef = serverRef || "";
     } catch (error) {
       console.log("Failed to get server cookie:", error);
     }
@@ -41,7 +41,7 @@ const AppRefHandler: React.FC = () => {
 
     if (typeof window !== "undefined") {
       localStorage.setItem("ref", refToSet);
-      await setCookieToServer(KEY_STORAGE.REF, refToSet);
+      setCookieToClient(KEY_STORAGE.REF, refToSet);
     }
     // Then update server cookies
   }, [searchParams]);

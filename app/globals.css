@@ -76,6 +76,8 @@ a {
   /* --color-error1: #ff9901; */
   --color-pink: #e91e63;
   --color-red: #f44336;
+  --color-red1: #ffe7e7;
+  --color-red2: #6e3939;
   --color-amber: #fec207;
   --color-blue: #2196f3;
   --color-green: #4caf50;
@@ -673,4 +675,10 @@ a {
 }
 .cursor-grabbing {
   cursor: grabbing;
+}
+.slick-slide {
+  margin: 5px;
+}
+.slick-center {
+  /* margin: 0 10px; */
 }

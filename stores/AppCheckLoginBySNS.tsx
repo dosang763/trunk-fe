@@ -4,7 +4,7 @@ import { accessTokenStorage, refreshTokenStorage } from "./storageManager";
 import { useSearchParams } from "next/navigation";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
-import { setCookieToServer } from "./actions";
+import { setCookieToClient } from "@/stores/actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import { useAppDispatch } from "@/stores/hook";
@@ -32,12 +32,12 @@ const AppCheckLoginBySNS = () => {
         dispatch(authActions.setRefreshToken(refresh_token));
       }
       setToken(token);
-      await setCookieToServer(KEY_STORAGE.SESSION, token);
+      setCookieToClient(KEY_STORAGE.SESSION, token);
 
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
       if (refFromUrl) {
-        await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
+        setCookieToClient(KEY_STORAGE.REF, refFromUrl);
       }
       const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
 
@@ -81,10 +81,10 @@ const AppCheckLoginBySNS = () => {
           dispatch(authActions.setRefreshToken(refresh_token));
         }
         setToken(access_token);
-        await setCookieToServer(KEY_STORAGE.SESSION, access_token);
+        await setCookieToClient(KEY_STORAGE.SESSION, access_token);
 
         if (refFromUrl) {
-          await setCookieToServer(KEY_STORAGE.REF, refFromUrl);
+          await setCookieToClient(KEY_STORAGE.REF, refFromUrl);
         }
 
         try {

@@ -1,6 +1,6 @@
 import { KEY_STORAGE } from "@/constants/const";
 import { baseURL } from "@/constants/env";
-import { setCookieToServer } from "@/stores/actions";
+import { setCookieToClient } from "@/stores/actions";
 import { authActions, LoginInfo } from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import {
@@ -122,7 +122,7 @@ axiosInstance.interceptors.response.use(
         const [newAccessToken, newRefreshToken] = await refreshingFn;
         accessTokenStorage.set(newAccessToken);
         refreshTokenStorage.set(newRefreshToken);
-        setCookieToServer(KEY_STORAGE.SESSION, newAccessToken);
+        setCookieToClient(KEY_STORAGE.SESSION, newAccessToken);
 
         if (newAccessToken) {
           originalConfig.headers.set(

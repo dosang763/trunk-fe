@@ -31,7 +31,6 @@ const useAuth = () => {
   const updateLang = useCallback(
     async (lang: string) => {
       if (!authState.isAuth) return;
-      // await setCookieToServer(KEY_STORAGE.LOCALE, lang);
       dispatch(authAsyncActions.getProfileWithLang(lang));
     },
     [authState.isAuth, dispatch]

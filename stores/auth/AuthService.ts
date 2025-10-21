@@ -64,7 +64,7 @@ export const AuthService = {
     return axiosInstance.post<IResRefreshToken>(
       "/auth/refresh-token",
       {
-        refresh_token: refreshToken,
+        refreshToken: refreshToken,
       },
       config
     );

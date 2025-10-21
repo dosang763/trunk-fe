@@ -33,6 +33,11 @@ const Help = ({ tab }: HelpProps) => {
     if ((value === tabList[1].value || value === tabList[2].value) && (!isAuth || !token)) {
       openModal({
         type: "popup/login",
+        propsState: {
+          onConfirmHandler: () => {
+            router.push(`${pathname}?tab=${value}`);
+          }
+        }
       });
       return false;
     } else {
@@ -68,6 +73,11 @@ const Help = ({ tab }: HelpProps) => {
             if ((tab === tabList[1].value || tab === tabList[2].value) && (!isAuth || !token)) {
               openModal({
                 type: "popup/login",
+                propsState: {
+                  onConfirmHandler: () => {
+                    router.push(`${pathname}?tab=${tab}`);
+                  }
+                }
               });
               return false;
             }

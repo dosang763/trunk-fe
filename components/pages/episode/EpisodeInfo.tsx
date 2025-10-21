@@ -30,7 +30,7 @@ const EpisodeInfo = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1023);
   const { contentDetail } = useAppSelector((state) => state.content);
-  const { isAuth, isActiveMyPlan, user } = useAppSelector(
+  const { isAuth, isActiveMyPlan, profile, user } = useAppSelector(
     (state) => state.auth
   );
   const { openModal } = useModal();
@@ -140,7 +140,7 @@ const EpisodeInfo = () => {
         router.push(pendingUrl);
         setPendingUrl(null);
         setIsShowChaperPaid(false);
-      } else if (isShowChaperPaid && !isActiveMyPlan) {
+      } else if (isShowChaperPaid && profile && !isActiveMyPlan) {
         dispatch(
           modalSliceActions.addToQueue({
             type: "popup/compactSubscription",
@@ -156,7 +156,15 @@ const EpisodeInfo = () => {
         setPendingUrl(null);
       }
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
+  }, [
+    isAuth,
+    pendingUrl,
+    router,
+    isShowChaperPaid,
+    isActiveMyPlan,
+    profile,
+    dispatch,
+  ]);
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());

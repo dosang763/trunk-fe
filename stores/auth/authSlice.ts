@@ -346,6 +346,7 @@ const authSlice = createSlice({
     });
     builder
       .addCase(getProfile.fulfilled, (state, action) => {
+        console.log("555555555555555555");
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;
@@ -355,6 +356,7 @@ const authSlice = createSlice({
       });
     builder
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
+        console.log("44444444444444444");
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;

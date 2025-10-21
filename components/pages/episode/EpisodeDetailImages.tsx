@@ -38,7 +38,7 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
-  const { isAuth, user, isActiveMyPlan } = useAppSelector(
+  const { isAuth, user, isActiveMyPlan, profile } = useAppSelector(
     (state) => state.auth
   );
   const { loginInfo } = useAuth();
@@ -57,7 +57,7 @@ const EpisodeDetailImages = ({
         router.push(pendingUrl);
         setPendingUrl(null);
         setIsShowChaperPaid(false);
-      } else if (isShowChaperPaid && !isActiveMyPlan) {
+      } else if (isShowChaperPaid && profile && !isActiveMyPlan) {
         dispatch(
           modalSliceActions.addToQueue({
             type: "popup/compactSubscription",
@@ -73,7 +73,15 @@ const EpisodeDetailImages = ({
         setPendingUrl(null);
       }
     }
-  }, [isAuth, pendingUrl, router, isShowChaperPaid, isActiveMyPlan, dispatch]);
+  }, [
+    isAuth,
+    pendingUrl,
+    router,
+    isShowChaperPaid,
+    isActiveMyPlan,
+    profile,
+    dispatch,
+  ]);
 
   const episodeNext = useMemo(() => {
     const currentIndex =

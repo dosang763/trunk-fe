@@ -97,7 +97,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     <>
       <ToastContainer
         position="top-right"
-        autoClose={15_000}
+        autoClose={3_000}
         hideProgressBar
         closeOnClick
         rtl={false}

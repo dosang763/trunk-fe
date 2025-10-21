@@ -152,7 +152,7 @@ const ItemCard = ({
             className="w-full h-full object-cover rounded-[10px] overflow-hidden"
           />
           {topRank && (
-            <div className="absolute -bottom-2 -left-2 rounded-[6px] w-[40px] h-[40px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center" style={{backgroundColor: '#000000BF'}}>
+            <div className="absolute -bottom-2 -left-2 bg-primary3/75 rounded-[6px] w-[40px] h-[40px] text-[30px] leading-[100%] text-white font-extrabold flex items-center justify-center">
               {topRank}
             </div>
           )}

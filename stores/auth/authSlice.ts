@@ -22,6 +22,9 @@ import { deleteCookieToServer, setCookieToServer } from "../actions";
 import { KEY_STORAGE } from "@/constants/const";
 import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 
+// Constants for localStorage keys
+const SAFE_MODE_KEY = "x-safe-mode";
+
 // type Error = {
 //   type: string;
 //   message: string;
@@ -152,6 +155,8 @@ const _logout: CaseReducer<
   accessTokenStorage.set(undefined);
   deleteCookieToServer(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
+  // Reset safe mode to active (safe mode) on logout
+  localStorage.setItem(SAFE_MODE_KEY, "active");
   return {
     ...initialState,
     loginInfo: {
@@ -446,6 +451,8 @@ const authSlice = createSlice({
         accessTokenStorage.set(undefined);
         deleteCookieToServer(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
+        // Reset safe mode to active (safe mode) on logout
+        localStorage.setItem(SAFE_MODE_KEY, "active");
         return {
           ...initialState,
           loginInfo: {

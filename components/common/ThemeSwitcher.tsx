@@ -23,7 +23,16 @@ export const ThemeSwitcher = ({
   const pathname = usePathname();
   const { openModal, shift } = useModal();
   const t = useTranslations("common");
-  const [isAdultVerified, setIsAdultVerified] = useState(false);
+  const [isAdultVerified, setIsAdultVerified] = useState(() => {
+    // Initialize with profile data if available to prevent flickering
+    if (typeof window !== "undefined") {
+      const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
+      if (savedSafeMode !== null) {
+        return savedSafeMode === "inactive";
+      }
+    }
+    return false;
+  });
   const [activeCount, setActiveCount] = useState(0);
   const [inactiveCount, setInactiveCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -55,15 +64,12 @@ export const ThemeSwitcher = ({
           if (currentMode === "active") {
             if (inactiveCount >= 1) {
               setIsAdultVerified(true);
-              // Use a more reliable way to update localStorage
               localStorage.setItem(SAFE_MODE_KEY, "inactive");
-              // Force a synchronous update and small delay to ensure localStorage is committed
-              await new Promise((resolve) => setTimeout(resolve, 50));
+              await new Promise((resolve) => setTimeout(resolve, 10));
               window.location.reload();
               return;
             }
 
-            // Lần đầu tiên, cần verify
             openModal({
               type: "popup/adult-verification",
               propsState: {
@@ -80,22 +86,19 @@ export const ThemeSwitcher = ({
 
                   shift();
 
-                  // Ensure localStorage is committed before reload
-                  await new Promise((resolve) => setTimeout(resolve, 50));
+                  await new Promise((resolve) => setTimeout(resolve, 10));
                   window.location.reload();
                 },
               },
             });
           } else {
-            // Chuyển từ inactive sang active
+            // inactive -> active
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
               localStorage.setItem(SAFE_MODE_KEY, "active");
 
-              // Ensure localStorage is committed before navigation
-              await new Promise((resolve) => setTimeout(resolve, 50));
+              await new Promise((resolve) => setTimeout(resolve, 10));
 
-              // Check if current path contains '/episode' and redirect to home
               if (pathname && pathname.includes("/episode")) {
                 router.push("/");
               } else {
@@ -124,7 +127,7 @@ export const ThemeSwitcher = ({
             });
 
             // Ensure localStorage is committed before navigation
-            await new Promise((resolve) => setTimeout(resolve, 50));
+            await new Promise((resolve) => setTimeout(resolve, 10));
 
             if (pathname && pathname.includes("/episode")) {
               router.push("/");
@@ -148,7 +151,7 @@ export const ThemeSwitcher = ({
                 isMatureContent: true,
               });
               // Ensure localStorage is committed before reload
-              await new Promise((resolve) => setTimeout(resolve, 50));
+              await new Promise((resolve) => setTimeout(resolve, 10));
               window.location.reload();
             } catch (error) {
               console.error(
@@ -166,7 +169,6 @@ export const ThemeSwitcher = ({
             type: "popup/adult-verification",
             propsState: {
               onConfirmHandler: async () => {
-                // Set adult verified in localStorage
                 setIsAdultVerified(true);
                 localStorage.setItem(SAFE_MODE_KEY, "inactive");
 
@@ -175,7 +177,6 @@ export const ThemeSwitcher = ({
                     isAdultVerified: true,
                     isMatureContent: true,
                   });
-                  // Ensure localStorage is committed before reload
                   await new Promise((resolve) => setTimeout(resolve, 50));
                   window.location.reload();
                 } catch (error) {
@@ -183,7 +184,6 @@ export const ThemeSwitcher = ({
                     "Failed to update adult verification status:",
                     error
                   );
-                  // Reset state on error
                   setIsAdultVerified(false);
                 }
                 shift();
@@ -211,26 +211,12 @@ export const ThemeSwitcher = ({
     ]
   );
 
-  // Initialize from localStorage on mount - only run once
+  // Initialize counters from localStorage on mount - only run once
   useEffect(() => {
     if (isInitializedRef.current) return;
 
-    const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
     const savedActiveCount = localStorage.getItem(ACTIVE_COUNT_KEY);
     const savedInactiveCount = localStorage.getItem(INACTIVE_COUNT_KEY);
-
-    if (savedSafeMode === null) {
-      localStorage.setItem(SAFE_MODE_KEY, "active");
-      setIsAdultVerified(false);
-    } else {
-      // If user is from Korea and safe mode is not disabled, force active mode
-      if (disableSafeMode === true) {
-        setIsAdultVerified(false);
-        localStorage.setItem(SAFE_MODE_KEY, "active");
-      } else {
-        setIsAdultVerified(savedSafeMode === "inactive");
-      }
-    }
 
     if (savedActiveCount) {
       setActiveCount(parseInt(savedActiveCount, 10));
@@ -240,7 +226,7 @@ export const ThemeSwitcher = ({
     }
 
     isInitializedRef.current = true;
-  }, [disableSafeMode]);
+  }, []);
 
   // Update localStorage when isAdultVerified changes (but not during profile sync or manual changes)
   const isProfileSyncing = useRef(false);
@@ -263,12 +249,12 @@ export const ThemeSwitcher = ({
     }
   }, [isAdultVerified]);
 
-  // Sync with profile when logged in - but not during manual changes
   useEffect(() => {
     if (
       isAuth &&
       profile?.isAdultVerified !== undefined &&
-      !isManualChangeRef.current
+      !isManualChangeRef.current &&
+      isInitializedRef.current
     ) {
       isProfileSyncing.current = true;
       let profileStatus = profile?.isAdultVerified;
@@ -277,14 +263,27 @@ export const ThemeSwitcher = ({
         profileStatus = false;
       }
 
-      setIsAdultVerified(profileStatus);
-
-      localStorage.setItem(
-        SAFE_MODE_KEY,
-        profileStatus === false ? "active" : "inactive"
-      );
+      if (profileStatus !== isAdultVerified) {
+        setIsAdultVerified(profileStatus);
+        localStorage.setItem(
+          SAFE_MODE_KEY,
+          profileStatus === false ? "active" : "inactive"
+        );
+      }
     }
-  }, [isAuth, profile?.isAdultVerified, disableSafeMode]);
+  }, [isAuth, profile?.isAdultVerified, disableSafeMode, isAdultVerified]);
+
+  // Handle logout case - sync with localStorage when user logs out
+  useEffect(() => {
+    if (!isAuth && isInitializedRef.current && !isManualChangeRef.current) {
+      const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
+      const shouldBeAdultVerified = savedSafeMode === "inactive";
+
+      if (shouldBeAdultVerified !== isAdultVerified) {
+        setIsAdultVerified(shouldBeAdultVerified);
+      }
+    }
+  }, [isAuth, isAdultVerified]);
 
   useEffect(() => {
     dispatch(countryAsyncActions.detectCountry());

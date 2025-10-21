@@ -21,6 +21,8 @@ import {
 import { AxiosError } from "axios";
 import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 
+const SAFE_MODE_KEY = "x-safe-mode";
+
 export enum EUserLoginMethod {
   NORMAL = "email",
   GOOGLE = "google",
@@ -106,6 +108,8 @@ const _logout: CaseReducer<
   accessTokenStorage.set(undefined);
   deleteCookieToClient(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
+  // Reset safe mode to active (safe mode) on logout
+  localStorage.setItem(SAFE_MODE_KEY, "active");
   return {
     ...initialState,
     loginInfo: {
@@ -369,6 +373,8 @@ const authSlice = createSlice({
         accessTokenStorage.set(undefined);
         deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
+        // Reset safe mode to active (safe mode) on logout
+        localStorage.setItem(SAFE_MODE_KEY, "active");
         return {
           ...initialState,
           loginInfo: {

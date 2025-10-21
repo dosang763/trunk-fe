@@ -8,7 +8,7 @@ import { KEY_STORAGE } from "@/constants/const";
 import { ERROR_SOMETHING_WRONG } from "@/constants/error";
 import { routing } from "@/i18n/routing";
 import { IErrorResponse } from "@/services/type";
-import { getCookie, setCookieToServer } from "@/stores/actions";
+import { getCookieFromClient, setCookieToClient } from "@/stores/actions";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
@@ -59,8 +59,8 @@ export const RegisterForm = (): React.ReactElement => {
 
   const actionSubmit = async (data: FormData) => {
     try {
-      const refCookie = await getCookie(KEY_STORAGE.REF);
-      const refValue = refCookie?.value || "";
+      const refCookie = getCookieFromClient(KEY_STORAGE.REF);
+      const refValue = refCookie || "";
 
       const body = {
         ...data,
@@ -76,7 +76,7 @@ export const RegisterForm = (): React.ReactElement => {
 
       // Save ref to localStorage for future use
       if (refValue) {
-        await setCookieToServer(KEY_STORAGE.REF, refValue);
+        setCookieToClient(KEY_STORAGE.REF, refValue);
       }
 
       dispatch(modalSliceActions.shiftFromQueue());
@@ -93,7 +93,10 @@ export const RegisterForm = (): React.ReactElement => {
 
       const apiError = error as IErrorResponse | undefined;
 
-      if (apiError && (apiError.statusCode === 409 || /already/i.test(apiError?.message))) {
+      if (
+        apiError &&
+        (apiError.statusCode === 409 || /already/i.test(apiError?.message))
+      ) {
         setErrorSignIn(t("validation.email-exists"));
       } else if (
         apiError?.message?.includes("Server Action") ||
@@ -203,12 +206,14 @@ export const RegisterForm = (): React.ReactElement => {
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />
-            {(errors.password?.message || errors.confirmPassword?.message || errorSignIn) && (
+            {(errors.password?.message ||
+              errors.confirmPassword?.message ||
+              errorSignIn) && (
               <span className="mt-2 text-sm leading-5 text-error">
                 {String(
                   (errors.password?.message as string) ||
-                  (errors.confirmPassword?.message as string) ||
-                  errorSignIn
+                    (errors.confirmPassword?.message as string) ||
+                    errorSignIn
                 )}
               </span>
             )}

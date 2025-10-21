@@ -77,7 +77,7 @@ const LoginModal = ({ container, propsState }: ILoginModalProps) => {
           </div>
         ) : (
           <div className="flex-1 flex-col justify-center items-center grow shrink min-h-[716px]">
-            <LoginForm email={email} />
+            <LoginForm email={email} onConfirmHandler={propsState?.onConfirmHandler} />
             {/* {Number(accessPage.accessPage) ? (
               <LoginForm />
             ) : (

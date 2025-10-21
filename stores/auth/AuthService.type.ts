@@ -169,6 +169,7 @@ export interface SubscriptionPlan {
   paypalPrice: number;
   duration: number;
   subheader: string;
+  pricePerDuration: number;
 }
 
 export interface ISubscriptionProfile {

@@ -86,8 +86,8 @@ const MyPlan = () => {
     );
   };
 
-  const priceFerMonth =
-    Number(mySubscriptionPlan?.price) / Number(mySubscriptionPlan?.duration);
+  const priceFerMonth = Number(mySubscriptionPlan?.pricePerDuration);
+  // Number(mySubscriptionPlan?.price) / Number(mySubscriptionPlan?.duration);
 
   return (
     <SectionGrid title={t("manage-subscription.my-plan")}>

@@ -138,7 +138,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     if (!profile?.email && isAuth) {
-      window.location.reload();
+      // window.location.reload();
+      getProfile();
     }
   }, [profile?.email, isAuth]);
 

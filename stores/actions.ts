@@ -1,15 +1,19 @@
-"use server";
+"use client";
 
-import { cookies } from "next/headers";
+import Cookies from "js-cookie";
 
-export const setCookieToServer = async (cookieName: string, value: string) => {
-  (await cookies()).set(cookieName, value);
+export const setCookieToClient = (
+  cookieName: string,
+  value: string,
+  days = 7
+) => {
+  Cookies.set(cookieName, value, { expires: days });
 };
 
-export const deleteCookieToServer = async (cookieName: string) => {
-  (await cookies()).delete(cookieName);
+export const deleteCookieToClient = (cookieName: string) => {
+  Cookies.remove(cookieName);
 };
 
-export const getCookie = async (cookieName: string) => {
-  return (await cookies()).get(cookieName);
+export const getCookieFromClient = (cookieName: string) => {
+  return Cookies.get(cookieName);
 };

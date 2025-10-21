@@ -6,10 +6,11 @@ import AppDivider from "@/components/base/AppDivider";
 import AppInput from "@/components/base/AppInput";
 import AppInputPassword from "@/components/base/AppInputPassword";
 import { KEY_STORAGE } from "@/constants/const";
+import useAuth from "@/hooks/useAuth";
 import { usePathname } from "@/i18n/routing";
 import { IContent } from "@/services/content/types/Content.type";
 import { IErrorResponse } from "@/services/type";
-import { getCookie, setCookieToServer } from "@/stores/actions";
+import { getCookieFromClient, setCookieToClient } from "@/stores/actions";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import {
   contentWatchedAsyncActions,
@@ -23,11 +24,6 @@ import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
-import useAuth from "@/hooks/useAuth";
-// import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-// import { getCookie, setCookieToServer } from "@/stores/actions";
-// import { KEY_STORAGE } from "@/constants/const";
-// import { usePathname } from "@/i18n/routing";
 
 type FormData = {
   email: string;
@@ -85,11 +81,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
   const actionSubmit = async (data: FormData) => {
     try {
-      const refStorage = await getCookie(KEY_STORAGE.REF);
+      const refStorage = getCookieFromClient(KEY_STORAGE.REF);
       setIsLoading(true);
       const loginData = {
         ...data,
-        ...(refStorage && { ref: refStorage.value }),
+        ...(refStorage && { ref: refStorage }),
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
@@ -107,9 +103,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
       // const profileRes = await dispatch(authAsyncActions.getProfile()).unwrap();
       // const userLang = profileRes?.language?.toLowerCase();
-      // await setCookieToServer(KEY_STORAGE.LOCALE, userLang);
+      // await setCookieToClient(KEY_STORAGE.LOCALE, userLang);
       if (refStorage) {
-        await setCookieToServer(KEY_STORAGE.REF, refStorage.value);
+        setCookieToClient(KEY_STORAGE.REF, refStorage);
       }
       // const [, ...segments] = pathname.split("/");
       // window.location.href = `/${userLang}/${segments.join("/")}`;

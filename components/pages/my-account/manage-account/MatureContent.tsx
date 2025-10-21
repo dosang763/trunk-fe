@@ -13,6 +13,7 @@ const MatureContent = () => {
   const { profile } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
   const { openModal, shift } = useModal();
+  const { disableSafeMode } = useAppSelector((state) => state.country);
 
   const [isMatureContent, setIsMatureContent] = useState(
     profile?.isMatureContent
@@ -84,8 +85,16 @@ const MatureContent = () => {
           className="ml-auto"
           checked={profile?.isMatureContent}
           onHandleChange={onHandleChange}
+          disabled={disableSafeMode}
         />
       </div>
+      {disableSafeMode && (
+        <div className="py-[10px] bg-red1 dark:bg-red2  rounded-[10px] text-center mt-[10px]">
+          <div className="text-[14px] text-primary2 dark:text-white font-medium">
+            {t("manage-account.mature-content-restricted")}
+          </div>
+        </div>
+      )}
     </SectionGrid>
   );
 };

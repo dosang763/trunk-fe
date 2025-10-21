@@ -89,8 +89,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useLayoutEffect(() => {
     if (isAuth && !profile?.email && !hasReloaded.current) {
-      hasReloaded.current = true;
-      window.location.reload();
+      // hasReloaded.current = true;
+      // window.location.reload();
     }
   }, [profile?.email, isAuth]);
 

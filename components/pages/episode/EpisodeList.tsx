@@ -21,7 +21,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   const t = useTranslations("common");
   const { isActiveMyPlan, isAuth } = useAuth();
   const { goViewEpisode } = useContent();
-  const [isMobile] = useWindowResizeMobile(768);
+  const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail, episodes: list } = useContent();
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched

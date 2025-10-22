@@ -224,7 +224,7 @@ export const RegisterForm = (): React.ReactElement => {
               type="submit"
               disabled={isLoading}
             >
-              {t("sign-up.create-account")}
+              {t("sign-up.sign-up")}
             </AppButton>
             <div className="flex justify-center mt-5 mb-[15px]">
               <div className="text-secondary/60 font-bold text-sm leading-[130%] dark:text-neutral-gray8/60">

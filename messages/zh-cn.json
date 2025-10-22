@@ -99,6 +99,7 @@
       "title": "Register with your SNS",
       "sign-up-with-email": "Sign up with your email",
       "create-account": "Create Account",
+      "sign-up": "Sign Up",
       "are-you-member": "Are you a Member?"
     },
     "forgot-password": {
@@ -311,8 +312,8 @@
       "hint-message": "In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages.",
       "completion": "Completion",
       "waiting": "Waiting",
-      "no-queries-title": "暂无1:1问答",
-      "no-queries-description": "让我们开始对话吧"
+      "no-queries-title": "No 1:1 Q&As Here Yet",
+      "no-queries-description": "Let's get the conversation<br />started"
     },
 
     "adult-verification-modal": {

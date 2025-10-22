@@ -133,12 +133,12 @@ const CompactSubcriptionItem = ({
                 <Tooltip
                   message={
                     <>
-                      <span className="text-white/40 line-through">
+                      <span className="line-through">
                         {getCurrencySymbol(languageCurrency as Currency)}
                         {formatSmartNumber(originalPrice)}
                       </span>
                       <span
-                        className={classNames("ml-1.5", {
+                        className={classNames("ml-1.5 text-primary", {
                           "text-primary": isPopular || isThreeMonths,
                         })}
                       >
@@ -160,12 +160,12 @@ const CompactSubcriptionItem = ({
                       setShowSubheaderTooltip(!showSubheaderTooltip);
                     }}
                   >
-                    <span className="text-white/40 line-through">
+                    <span className="line-through">
                       {getCurrencySymbol(languageCurrency as Currency)}
                       {formatSmartNumber(originalPrice)}
                     </span>
                     <span
-                      className={classNames("ml-1.5", {
+                      className={classNames("ml-1.5 text-primary", {
                         "text-primary": isPopular || isThreeMonths,
                       })}
                     >
@@ -176,12 +176,12 @@ const CompactSubcriptionItem = ({
                 </Tooltip>
               ) : (
                 <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
-                  <span className="text-white/40 line-through">
+                  <span className="line-through">
                     {getCurrencySymbol(languageCurrency as Currency)}
                     {formatSmartNumber(originalPrice)}
                   </span>
                   <span
-                    className={classNames("ml-1.5", {
+                    className={classNames("ml-1.5 text-primary", {
                       "text-primary": isPopular || isThreeMonths,
                     })}
                   >

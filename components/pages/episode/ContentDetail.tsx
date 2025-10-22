@@ -36,8 +36,8 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
 
   return (
     <>
-      <div className="container max-w-6xl1 mx-auto lg:px-5 lg:pt-[30px] lg:pb-10 md:pb-[60px]">
-        <div className="flex flex-col items-center lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+      <div className="container max-w-6xl1 mx-auto xl:px-5 xl:pt-[30px] xl:pb-10 md:pb-[60px]">
+        <div className="flex flex-col items-center xl:flex-row xl:items-start xl:justify-between xl:gap-10">
           <EpisodeInfo />
           <EpisodeList />
         </div>

@@ -1,5 +1,4 @@
 "use client";
-import AppButton from "@/components/base/AppButton";
 import Subscription from "@/components/pages/subscription/Subscription";
 import useAuth from "@/hooks/useAuth";
 import { useRouter } from "@/i18n/routing";

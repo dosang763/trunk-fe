@@ -28,7 +28,7 @@ import { useTheme } from "@/hooks/useTheme";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
-  const [isMobile] = useWindowResizeMobile(1023);
+  const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail } = useAppSelector((state) => state.content);
   const { isAuth, isActiveMyPlan, profile, user } = useAppSelector(
     (state) => state.auth
@@ -40,7 +40,7 @@ const EpisodeInfo = () => {
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 
-  const [isMdDown] = useWindowResizeMobile(1025);
+  const [isMdDown] = useWindowResizeMobile(1280);
   const [isLiked, setIsLiked] = useState<boolean>(
     contentDetail?.likeInfo.isLiked || false
   );
@@ -319,13 +319,13 @@ const EpisodeInfo = () => {
 
   return (
     <div
-      className={classNames("shrink-0 w-full lg:w-[375px]", {
+      className={classNames("shrink-0 w-full xl:w-[375px]", {
         "bg-[#0C0C0D] pb-[20px]": isMobile,
       })}
     >
       <div
         className={
-          "relative w-full h-full lg:rounded-[15px] lg:border border-black/6 dark:border-neutral-gray8/16"
+          "relative w-full h-full xl:rounded-[15px] xl:border border-black/6 dark:border-neutral-gray8/16"
         }
       >
         <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit] z-0">
@@ -363,7 +363,7 @@ const EpisodeInfo = () => {
           })}
         >
           <div
-            className={classNames("w-full lg:bg-none lg:static", {
+            className={classNames("w-full xl:bg-none xl:static", {
               "bg-episode-detail-top-black min-h-[150px] rounded-b-[inherit]":
                 isMobile,
             })}
@@ -445,7 +445,7 @@ const EpisodeInfo = () => {
         </div>
       </div>
       <div
-        className={classNames("px-5 lg:px-0", {
+        className={classNames("px-5 xl:px-0", {
           "pt-[20px]": !isMobile,
         })}
       >

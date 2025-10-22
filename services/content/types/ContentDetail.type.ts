@@ -127,6 +127,7 @@ export interface Episode {
   paymentUnit: string;
   paymentAmount: null;
   bgColor: string;
+  isNewEpisode: boolean;
 }
 
 export interface UserContent {
@@ -310,6 +311,7 @@ export interface EpisodeInfo {
   paymentAmount: null;
   bgColor: string;
   enableEpisodeString?: boolean;
+  isNewEpisode?: boolean;
 }
 
 export interface GenreInfo {

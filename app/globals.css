@@ -683,10 +683,3 @@ a {
 .slick-center {
   /* margin: 0 10px; */
 }
-
-html,
-body {
-  touch-action: manipulation; /* Ngăn trình duyệt xử lý gesture zoom */
-  -ms-touch-action: manipulation;
-  overscroll-behavior: none;
-}

@@ -35,7 +35,7 @@ const EpisodeItem = ({
   onClick,
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
-  const [isMobile] = useWindowResizeMobile(768);
+  const [isMobile] = useWindowResizeMobile(1280);
 
   return (
     <div
@@ -155,7 +155,7 @@ const EpisodeItem = ({
               </span>
             )}
             {paidType === "Recently Read" && (
-              <span className="w-[62px] sm:w-auto text-center">
+              <span className="w-[62px] xl:w-auto text-center">
                 {t("episode.recently-read")}
               </span>
             )}

@@ -107,14 +107,14 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                   className="block w-[800px] h-full max-w-[100vw]"
                   onClick={(e) => handleLinkClick(e, image.id)}
                 >
-                  <div className="relative w-full h-[187px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
+                  <div className="relative w-full h-[200px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
                     <Image
                       src={image.mainBanner}
                       alt={`Slide ${index + 1}`}
                       fill
                       priority
                       unoptimized
-                      className="w-full h-full object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
+                      className="w-full h-full object-cover object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
                     />
                   </div>
                 </Link>
@@ -253,14 +253,14 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
             href={`/episode/${images[0].id}`}
             className="block w-[800px] h-full"
           >
-            <div className="relative w-full h-[187px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">
+            <div className="relative w-full h-[200px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">
               <Image
                 src={images[0].mainBanner}
                 alt={`Slide ${1}`}
                 fill
                 priority
                 unoptimized
-                className="w-full h-full object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
+                className="w-full h-full object-cover object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
               />
             </div>
           </Link>

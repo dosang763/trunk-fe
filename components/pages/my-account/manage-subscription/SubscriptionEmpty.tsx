@@ -13,17 +13,19 @@ const SubscriptionEmpty = ({ className }: { className?: string }) => {
   const [isMdDown] = useWindowResizeMobile(1025);
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
-    if (!isMdDown) {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/subscription",
-        })
-      );
-      return;
-    } else {
-      router.push("/subscription");
-      return;
-    }
+    // if (!isMdDown) {
+    //   dispatch(
+    //     modalSliceActions.addToQueue({
+    //       type: "popup/subscription",
+    //     })
+    //   );
+    //   return;
+    // } else {
+    //   router.push("/subscription");
+    //   return;
+    // }
+
+    return router.push("/subscription");
   };
   return (
     <div>

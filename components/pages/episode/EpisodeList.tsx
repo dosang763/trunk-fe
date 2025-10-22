@@ -170,8 +170,8 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   );
 
   return (
-    <div className={classNames("h-full w-full lg:pt-0 ", className)}>
-      <div className="flex justify-between px-5 lg:px-0 py-[12px] border-t-2 border-primary2">
+    <div className={classNames("h-full w-full xl:pt-0 ", className)}>
+      <div className="flex justify-between px-5 xl:px-0 py-[12px] border-t-2 border-primary2">
         <div className={classNames("font-bold dark:text-white", isMobile ? "text-sm" : "text-lg")}>
           {episodeLength} {t("episode.episodes")}
         </div>

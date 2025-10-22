@@ -41,7 +41,7 @@ const EpisodeItem = ({
     <div
       key={id}
       className={classNames(
-        "border-t border-secondary/14 dark:border-neutral-gray8/16 py-2 px-2.5 lg:px-0 flex flex-row cursor-pointer",
+        "border-t border-secondary/14 dark:border-neutral-gray8/16 py-2 px-2.5 xl:px-0 flex flex-row cursor-pointer",
         {
           "bg-tertiary/8 dark:bg-tertiary/24": isRead,
         },
@@ -73,10 +73,10 @@ const EpisodeItem = ({
         )}
       </div>
       <div className="flex justify-between items-center w-full">
-        <div className="flex flex-col lg:flex-row justify-start items-start lg:items-center px-5 lg:px-0 gap-[5px] lg:gap-0">
+        <div className="flex flex-col xl:flex-row justify-start items-start xl:items-center px-5 xl:px-0 gap-[5px] xl:gap-0">
           <div
             className={classNames(
-              "px-0 lg:px-[17px] min-w-0 lg:min-w-[130px] text-center  text-primary2 font-bold dark:text-white",
+              "px-0 xl:px-[17px] min-w-0 xl:min-w-[130px] text-center  text-primary2 font-bold dark:text-white",
               isMobile
                 ? "text-[16px] leading-[22px] select-none"
                 : "text-[20px] leading-[26px]"
@@ -86,7 +86,7 @@ const EpisodeItem = ({
           </div>
           <div
             className={classNames(
-              "px-0 lg:px-2.5 dark:text-white min-w-0",
+              "px-0 xl:px-2.5 dark:text-white min-w-0",
               isMobile
                 ? "text-[14px] leading-[20px] select-none"
                 : "text-[18px] leading-[24px] w-[385px]"
@@ -104,7 +104,7 @@ const EpisodeItem = ({
         {paidType && (
           <div
             className={classNames(
-              "flex items-center lg:px-[24px] text-end text-secondary/60 dark:text-white",
+              "flex items-center xl:px-[24px] text-end text-secondary/60 dark:text-white",
               isMobile
                 ? "text-[14px] leading-[20px] select-none"
                 : "text-[18px] leading-[24px]"

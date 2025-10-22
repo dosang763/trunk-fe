@@ -96,7 +96,7 @@ const SubscriptionItem = ({
               }${period > 1 ? t("subscription.s") : ""}`}
             </div>
           </div>
-          {isSaleOff && discountRate && (
+          {discountRate && (
             <div className="relative">
               <BGAroundIcon
                 className={classNames("text-white", {

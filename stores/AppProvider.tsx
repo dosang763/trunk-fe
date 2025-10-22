@@ -118,6 +118,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppDetectCounty />
       <AppCheckLoginBySNS />
       <AppRefHandler />
+
+      {/* <DisableZoom /> */}
       <AppLoading open={isLoading} className="backdrop-brightness-50" />
     </>
   );

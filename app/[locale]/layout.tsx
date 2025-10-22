@@ -14,7 +14,6 @@ import { AppProvider } from "@/stores/AppProvider";
 import StoreProvider from "@/stores/StoreProvider";
 import { Metadata } from "next";
 import { Montserrat } from "next/font/google";
-import DisableZoom from "@/components/DisableZoom";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -46,7 +45,6 @@ export default async function RootLayout({
         />
       </head>
       <body className={montserrat.className}>
-        <DisableZoom />
         <NextIntlClientProvider messages={messages}>
           <StoreProvider>
             <AppProvider>{children}</AppProvider>

@@ -25,6 +25,8 @@ export interface ISubscriptionPlan {
   sanboxProductId: string;
   sanboxPlanId: string;
   language: Language;
+  originalPrice: number;
+  pricePerDuration: number;
 }
 export interface IRegisterSubscriptionRes {
   paymentId: number;
@@ -80,6 +82,7 @@ export interface IHistorySubscription {
   reversalId: null;
   endSubscriptionPeriod?: string | null;
   startSubscriptionPeriod?: string | null;
+  isActive: boolean;
 }
 
 export interface Metadata {

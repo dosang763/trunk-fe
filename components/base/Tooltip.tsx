@@ -2,7 +2,7 @@ import classNames from "classnames";
 import React, { useEffect, useState } from "react";
 
 type Props = {
-  message: string;
+  message: string | React.ReactNode;
   children: React.ReactNode;
   position?: "center" | "left" | "right";
   positionX?: "top" | "bottom";

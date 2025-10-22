@@ -2,10 +2,10 @@
 
 import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
 import SmileyHappyBlackIcon from "@/public/icons/smile-dark.svg";
-import GoogleIcon from "@/public/icons/google.svg";
 import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
 import { useTheme } from "@/hooks/useTheme";
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
+import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 
 import AppButton from "@/components/base/AppButton";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -16,6 +16,8 @@ import { useTranslations } from "next-intl";
 import { JSX } from "react";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import classNames from "classnames";
+import { KEY_STORAGE } from "@/constants/const";
+import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const Account = () => {
   const t = useTranslations("common");
@@ -32,23 +34,18 @@ const Account = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
   };
-  const socialIconMap: Record<string, JSX.Element> = {
-    email: isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />,
-    google: <GoogleIcon />,
-  };
+  const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
+
   const renderUserIcon = () => {
     if (!isAuth) {
       return isDarkMode ? <SmileyHappyBlackIcon /> : <SmileyHappyIcon />;
     }
 
-    return profile?.loginWithSocial ? (
-      socialIconMap[profile.loginWithSocial] ??
-        (isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />)
-    ) : isDarkMode ? (
-      <UserProfile1Icon />
-    ) : (
-      <UserProfile1BlackIcon />
-    );
+    if (social) {
+      return getLoginMethodIcon(social);
+    }
+
+    return isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />;
   };
 
   return (

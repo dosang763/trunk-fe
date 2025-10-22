@@ -59,7 +59,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
     // className: "center",
     centerMode: true,
     infinite: true,
-    centerPadding: "220px",
+    centerPadding: "215px",
     slidesToShow: 1,
     speed: 500,
     // autoplay: true,
@@ -114,7 +114,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                       fill
                       priority
                       unoptimized
-                      className="w-full h-full object-cover object-top lg:px-[5px] lg:rounded-[10px] overflow-hidden"
+                      className="w-full h-full object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
                     />
                   </div>
                 </Link>
@@ -140,6 +140,9 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           </>
 
           <style jsx global>{`
+            .slider-container .slick-slide {
+              margin: 0 5px;
+            }
             .slider-container .slick-slide .relative {
               width: 800px !important;
               max-width: 800px !important;
@@ -205,6 +208,11 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 max-width: 100% !important;
               }
             }
+            @media (max-width: 768px) {
+              .slider-container .slick-slide {
+                margin: 0px !important;
+              }
+ 
 
             // @media (min-width: 769px) and (max-width: 1024px) {
             //   .slider-container .slick-slide {
@@ -252,7 +260,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                 fill
                 priority
                 unoptimized
-                className="w-full h-full object-cover object-top lg:rounded-[10px] overflow-hidden"
+                className="w-full h-full object-top lg:object-cover lg:rounded-[10px] overflow-hidden"
               />
             </div>
           </Link>

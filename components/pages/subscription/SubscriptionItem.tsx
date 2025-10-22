@@ -47,6 +47,7 @@ const SubscriptionItem = ({
   className,
   onHandleClickSelectPlan,
   isCallingPopup = false,
+  originalPrice,
   ...rest
 }: ISubscriptionItemProps) => {
   const { isActiveMyPlan } = useAppSelector((state) => state.auth);
@@ -84,7 +85,7 @@ const SubscriptionItem = ({
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">
               {getCurrencySymbol(languageCurrency as Currency)}
-              {formatSmartNumber(calcOriginalPrice(price, discountRate))}
+              {formatSmartNumber(originalPrice)}
             </div>
             <div className="font-medium text-tiny leading-[130%] text-white/40 mt-2.5">
               {t("subscription.billed-every")}{" "}
@@ -95,7 +96,7 @@ const SubscriptionItem = ({
               }${period > 1 ? t("subscription.s") : ""}`}
             </div>
           </div>
-          {isSaleOff && (
+          {isSaleOff && discountRate && (
             <div className="relative">
               <BGAroundIcon
                 className={classNames("text-white", {

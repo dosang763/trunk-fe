@@ -4,31 +4,46 @@ import AppInput from "@/components/base/AppInput";
 import SectionGrid from "../components/SectionGrid";
 import { useAppSelector } from "@/stores/hook";
 import ChangePassword from "./ChangePassword";
-import GoogleIcon from "@/public/icons/google.svg";
-import EmailIcon from "@/public/icons/icon-email.svg";
 import { useTranslations } from "next-intl";
+import { KEY_STORAGE } from "@/constants/const";
+import { EUserLoginMethod } from "@/stores/auth/authSlice";
+import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 
 const AccountInfo = () => {
   const t = useTranslations("common");
   const { profile } = useAppSelector((state) => state.auth);
+  const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
 
-  const isSNS = false;
+  const isSNS = social && social !== EUserLoginMethod.NORMAL;
+
+  const getSocialDisplayText = () => {
+    switch (social) {
+      case EUserLoginMethod.GOOGLE:
+        return t("manage-account.google");
+      case EUserLoginMethod.FACEBOOK:
+        return t("manage-account.social.facebook");
+      case EUserLoginMethod.TWITTER:
+        return t("manage-account.social.twitter");
+      case EUserLoginMethod.APPLE:
+        return t("manage-account.social.apple");
+
+      default:
+        return t("manage-account.email");
+    }
+  };
+
   return (
     <>
       <SectionGrid title={t("manage-account.connected-account")}>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 flex-1">
           <div className="text-base font-medium w-[200px] dark:text-white">
-            {isSNS ? (
-              <div className="flex items-center gap-2">
-                <GoogleIcon className=" dark:text-white" />
-                {t("manage-account.google")}
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <EmailIcon className=" dark:text-white" />
-                {t("manage-account.email")}
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              {getLoginMethodIcon(
+                social || EUserLoginMethod.NORMAL,
+                "dark:text-white"
+              )}
+              {getSocialDisplayText()}
+            </div>
           </div>
 
           <AppInput
@@ -39,7 +54,7 @@ const AccountInfo = () => {
         </div>
       </SectionGrid>
 
-      {!isSNS && <ChangePassword />}
+      {!social && <ChangePassword />}
     </>
   );
 };

@@ -65,6 +65,7 @@ a {
   --color-primary: #f44336;
   --color-primary1: #ffebee;
   --color-primary2: #1e1e1e;
+  --color-primary3: #000000;
   --color-secondary: #3c3c43;
   --color-secondary1: #b3b3b3;
   --color-secondary2: #2c2c2c;
@@ -76,6 +77,8 @@ a {
   /* --color-error1: #ff9901; */
   --color-pink: #e91e63;
   --color-red: #f44336;
+  --color-red1: #ffe7e7;
+  --color-red2: #6e3939;
   --color-amber: #fec207;
   --color-blue: #2196f3;
   --color-green: #4caf50;
@@ -673,4 +676,17 @@ a {
 }
 .cursor-grabbing {
   cursor: grabbing;
+}
+.slick-slide {
+  margin: 5px;
+}
+.slick-center {
+  /* margin: 0 10px; */
+}
+
+html,
+body {
+  touch-action: manipulation; /* Ngăn trình duyệt xử lý gesture zoom */
+  -ms-touch-action: manipulation;
+  overscroll-behavior: none;
 }

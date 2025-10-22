@@ -7,12 +7,14 @@ interface AppToggleprops {
   color?: Color;
   checked?: boolean;
   onHandleChange?: (e: boolean) => void;
+  disabled?: boolean;
 }
 const AppToggle = ({
   className,
   color = "primary",
   checked,
   onHandleChange,
+  disabled = false,
 }: AppToggleprops) => {
   const colorMap = {
     primary: "peer-checked:bg-primary",
@@ -22,7 +24,8 @@ const AppToggle = ({
   return (
     <label
       className={classNames(
-        "inline-flex items-center cursor-pointer",
+        "inline-flex items-center",
+        disabled ? "opacity-50" : "cursor-pointer",
         className
       )}
     >
@@ -31,6 +34,7 @@ const AppToggle = ({
         className="sr-only peer"
         checked={checked}
         onChange={(e) => onHandleChange?.(e.target.checked)}
+        disabled={disabled}
       />
       <div
         className={classNames(

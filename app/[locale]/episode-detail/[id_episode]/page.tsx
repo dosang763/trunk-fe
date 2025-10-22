@@ -3,7 +3,7 @@ import ReadEpisode from "@/components/pages/episode/ReadEpisode";
 // import { Metadata } from "next";
 
 type Params = Promise<{ id_episode: string }>;
-type SearchParams = Promise<{ id: string, }>;
+type SearchParams = Promise<{ id: string }>;
 // export async function generateMetadata(props: {
 //   searchParams: SearchParams;
 //   params: Params;

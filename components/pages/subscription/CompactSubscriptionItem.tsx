@@ -36,7 +36,9 @@ const CompactSubcriptionItem = ({
   className,
   duration,
   isCallingPopup = false,
+  pricePerDuration,
   onHandleClickSelectPlan,
+  originalPrice,
 }: Props) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(768);
@@ -83,7 +85,11 @@ const CompactSubcriptionItem = ({
         <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px]">
           {isMobile ? (
             <Tooltip
-              message={name || periodText}
+              message={`${subheader} ${
+                duration > 1
+                  ? t("modal-subscription.months")
+                  : t("modal-subscription.month")
+              }`}
               visible={showNameTooltip}
               containerClassName="!flex justify-center items-center"
             >
@@ -95,20 +101,30 @@ const CompactSubcriptionItem = ({
                   setShowNameTooltip(!showNameTooltip);
                 }}
               >
-                {name || periodText}
+                {/* {name || periodText} */}
+                {subheader}{" "}
+                {duration > 1
+                  ? t("modal-subscription.months")
+                  : t("modal-subscription.month")}
               </div>
             </Tooltip>
           ) : (
-            <div
-              className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center"
-              style={isMobile ? getTitleTruncationStyles(1) : undefined}
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowNameTooltip(!showNameTooltip);
-              }}
+            <Tooltip
+              message={`${name || periodText}`}
+              visible={showNameTooltip}
+              containerClassName="!flex justify-center items-center"
             >
-              <span className="cursor-pointer">{name || periodText}</span>
-            </div>
+              <div
+                className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center cursor-pointer max-w-[172px] overflow-hidden whitespace-nowrap text-ellipsis"
+                style={isMobile ? getTitleTruncationStyles(1) : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowNameTooltip(!showNameTooltip);
+                }}
+              >
+                {name || periodText}
+              </div>
+            </Tooltip>
           )}
 
           {subheader && (
@@ -116,11 +132,20 @@ const CompactSubcriptionItem = ({
               {isMobile ? (
                 <Tooltip
                   message={
-                    subheader +
-                    " " +
-                    (duration > 1
-                      ? t("modal-subscription.months")
-                      : t("modal-subscription.month"))
+                    <>
+                      <span className="line-through">
+                        {getCurrencySymbol(languageCurrency as Currency)}
+                        {formatSmartNumber(originalPrice)}
+                      </span>
+                      <span
+                        className={classNames("ml-1.5 text-primary", {
+                          "text-primary": isPopular || isThreeMonths,
+                        })}
+                      >
+                        {getCurrencySymbol(languageCurrency as Currency)}
+                        {formatSmartNumber(price)}
+                      </span>
+                    </>
                   }
                   visible={showSubheaderTooltip}
                   containerClassName="!flex justify-center items-center mt-[4px]"
@@ -135,18 +160,34 @@ const CompactSubcriptionItem = ({
                       setShowSubheaderTooltip(!showSubheaderTooltip);
                     }}
                   >
-                    {subheader}{" "}
-                    {duration > 1
-                      ? t("modal-subscription.months")
-                      : t("modal-subscription.month")}
+                    <span className="line-through">
+                      {getCurrencySymbol(languageCurrency as Currency)}
+                      {formatSmartNumber(originalPrice)}
+                    </span>
+                    <span
+                      className={classNames("ml-1.5 text-primary", {
+                        "text-primary": isPopular || isThreeMonths,
+                      })}
+                    >
+                      {getCurrencySymbol(languageCurrency as Currency)}
+                      {formatSmartNumber(price)}
+                    </span>
                   </div>
                 </Tooltip>
               ) : (
                 <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
-                  {subheader}{" "}
-                  {duration > 1
-                    ? t("modal-subscription.months")
-                    : t("modal-subscription.month")}
+                  <span className="line-through">
+                    {getCurrencySymbol(languageCurrency as Currency)}
+                    {formatSmartNumber(originalPrice)}
+                  </span>
+                  <span
+                    className={classNames("ml-1.5 text-primary", {
+                      "text-primary": isPopular || isThreeMonths,
+                    })}
+                  >
+                    {getCurrencySymbol(languageCurrency as Currency)}
+                    {formatSmartNumber(price)}
+                  </span>
                 </span>
               )}
             </div>
@@ -168,7 +209,7 @@ const CompactSubcriptionItem = ({
             )}
             <div className="text-red-500 font-semibold text-[14px] mt-[4px]">
               {getCurrencySymbol(languageCurrency as Currency)}{" "}
-              {formatSmartNumber(monthlyPrice)}/month
+              {formatSmartNumber(pricePerDuration)}/month
             </div>
           </div>
         </div>

@@ -190,8 +190,9 @@
       "toast-change-password-success": "Change password successfully",
       "toast-change-password-error": "Password is incorrect",
       "mature-content": "Mature Content",
-      "show-mature-content": "Show mature content (I’m over 18)",
+      "show-mature-content": "Show mature content (I'm over 18)",
       "show-mature-content-note": "Mature stories may contain explicit content and adult themes.\nWhen this enabled, mature stories may be shown on home and Search.",
+      "mature-content-restricted": "We apologize. Mature Content can't be shown in your area. Thank you for understanding.",
 
       "male": "Male",
       "female": "Female",
@@ -240,6 +241,13 @@
       "cancel-subscription-success": {
         "title": "Success!",
         "description": "Your change has been confirmed."
+      },
+
+      "social": {
+        "facebook": "Facebook",
+        "twitter": "Twitter",
+        "google": "Google",
+        "apple": "Apple"
       }
     },
 

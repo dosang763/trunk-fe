@@ -168,11 +168,16 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
     },
     [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode, isActiveMyPlan]
   );
-
+  console.log("list ===> ", list);
   return (
     <div className={classNames("h-full w-full lg:pt-0 ", className)}>
       <div className="flex justify-between px-5 lg:px-0 py-[12px] border-t-2 border-primary2">
-        <div className={classNames("font-bold dark:text-white", isMobile ? "text-sm" : "text-lg")}>
+        <div
+          className={classNames(
+            "font-bold dark:text-white",
+            isMobile ? "text-sm" : "text-lg"
+          )}
+        >
           {episodeLength} {t("episode.episodes")}
         </div>
         <div
@@ -206,10 +211,11 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
               <EpisodeItem
                 id={episode.id}
                 imageUrl={episode.thumbnail}
-                episodeNumber={`${!episode?.enableEpisodeString
+                episodeNumber={`${
+                  !episode?.enableEpisodeString
                     ? Number(episode?.episodeNumber)
                     : episode?.episodeString
-                  }`}
+                }`}
                 title={episode.title}
                 paidType={getPaidType(
                   episode.id,
@@ -222,6 +228,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
                   isRecentlyReadEpisode(episode.id) || isReadEpisode(episode.id)
                 }
                 onClick={() => goViewEpisode(episode)}
+                isUp={episode.isNewEpisode}
               />
             </div>
           </React.Fragment>

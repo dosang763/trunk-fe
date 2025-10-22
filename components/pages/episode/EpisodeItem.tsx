@@ -36,6 +36,7 @@ const EpisodeItem = ({
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
+  console.log("isUp ===> ", isUp);
 
   return (
     <div
@@ -55,7 +56,9 @@ const EpisodeItem = ({
       <div
         className={classNames(
           "w-full relative rounded-[10px] overflow-hidden",
-          isMobile ? "max-w-[90px] h-[54px]" : "max-w-[160px] h-[96px] mt-0 flex-shrink-0"
+          isMobile
+            ? "max-w-[90px] h-[54px]"
+            : "max-w-[160px] h-[96px] mt-0 flex-shrink-0"
         )}
       >
         <Image
@@ -86,7 +89,7 @@ const EpisodeItem = ({
           </div>
           <div
             className={classNames(
-              "px-0 lg:px-2.5 dark:text-white min-w-0",
+              "px-0 lg:px-2.5 dark:text-white min-w-0 ",
               isMobile
                 ? "text-[14px] leading-[20px] select-none"
                 : "text-[18px] leading-[24px] w-[385px]"
@@ -95,7 +98,7 @@ const EpisodeItem = ({
           >
             {title}
             {isUp && (
-              <span className="uppercase text-tiny leading-full text-primary font-black ml-2.5">
+              <span className="uppercase text-[11px] leading-full text-white bg-primary px-[4px] py-[5px] rounded-md font-black ml-[14px]">
                 {t("completed.up")}
               </span>
             )}
@@ -120,11 +123,13 @@ const EpisodeItem = ({
               paidType
             )} */}
             {paidType === "Free" && (
-               <span  className={classNames(
-              isMobile
-                ? "px-3.5"
-                : "w-[110px] text-center justify-center"
-            )}>{t("episode.free")}</span>
+              <span
+                className={classNames(
+                  isMobile ? "px-3.5" : "w-[110px] text-center justify-center"
+                )}
+              >
+                {t("episode.free")}
+              </span>
             )}
             {paidType === "Paid" ||
               (paidType === "VIP Only" && (
@@ -160,11 +165,13 @@ const EpisodeItem = ({
               </span>
             )}
             {paidType === "Read" && (
-                  <span  className={classNames(
-              isMobile
-                ? "px-3.5"
-                : "w-[110px] text-center justify-center"
-            )}>{t("episode.read")}</span>
+              <span
+                className={classNames(
+                  isMobile ? "px-3.5" : "w-[110px] text-center justify-center"
+                )}
+              >
+                {t("episode.read")}
+              </span>
             )}
           </div>
         )}

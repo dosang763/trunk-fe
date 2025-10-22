@@ -63,7 +63,7 @@ export default function AppModal({
   return ReactDOM.createPortal(
     <div
       className={classNames(
-        "fixed top-0 left-0 bottom-0 right-0 z-50 flex justify-center items-center transition-all duration-300 ease-in-out",
+        "fixed top-0 left-0 bottom-0 right-0 z-50 flex justify-center items-center transition-all duration-300 ease-in-out w-[100vw] h-[100vh]",
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >

@@ -26,16 +26,18 @@ const Subscription = () => {
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     } else {
-      if (!isMdDown) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/subscription",
-          })
-        );
-        return;
-      } else {
-        router.push("/subscription");
-      }
+      // if (!isMdDown) {
+      //   dispatch(
+      //     modalSliceActions.addToQueue({
+      //       type: "popup/subscription",
+      //     })
+      //   );
+      //   return;
+      // } else {
+      //   router.push("/subscription");
+      // }
+
+      return router.push("/subscription");
     }
   };
   const redirectToSubscription = () => {

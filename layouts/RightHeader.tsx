@@ -21,17 +21,18 @@ export default function RightHeader() {
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     } else {
-      if (!isMdDown) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/subscription",
-          })
-        );
-        return;
-      } else {
-        router.push("/subscription");
-        return;
-      }
+      // if (!isMdDown) {
+      //   dispatch(
+      //     modalSliceActions.addToQueue({
+      //       type: "popup/subscription",
+      //     })
+      //   );
+      //   return;
+      // } else {
+      //   router.push("/subscription");
+      //   return;
+      // }
+      return router.push("/subscription");
     }
   };
   return (

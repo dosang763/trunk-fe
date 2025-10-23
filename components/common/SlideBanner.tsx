@@ -62,7 +62,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
     centerPadding: "215px",
     slidesToShow: 1,
     speed: 500,
-    // autoplay: true,
+    autoplay: true,
     autoplaySpeed: 3000,
     pauseOnHover: true,
     arrows: false,
@@ -194,7 +194,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
             }
 
             .slider-container .slick-dots li.slick-active button:before {
-              color: #f56200;
+              color: #F44336;
             }
 
             @media (max-width: 1024px) {

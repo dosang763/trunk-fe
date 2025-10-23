@@ -14,11 +14,11 @@ export default function Main(
     <main
       {...props}
       className={classNames(
-        "min-h-[calc(100vh-48px)] lg:min-h-[calc(100vh-64px)]  pb-[50px]",
+        "min-h-[calc(100vh-48px)] lg:min-h-[calc(100vh-64px)]",
         isHelpPage ? "dark:bg-white" : "dark:bg-primary2",
         isRestrictPage && "bg-primary2  lg:min-h-auto",
         isHelpPage && "lg:min-h-auto ",
-        !isRestrictPage && "bg-white",
+        !isRestrictPage && "bg-white pb-[50px]",
         props.className
       )} // pb-[55px] md:pb-[60px]
     />

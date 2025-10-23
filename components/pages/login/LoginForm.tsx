@@ -72,6 +72,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     (state) => state.contentWatched
   );
   const { socialLoginError } = useAppSelector((state) => state.auth);
+  console.log("socialLoginError", socialLoginError);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -191,6 +192,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("email").onChange(e);
               }}
@@ -210,6 +212,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("password");
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("password").onChange(e);
               }}

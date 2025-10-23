@@ -73,6 +73,7 @@ export const RegisterForm = (): React.ReactElement => {
 
       // After successful registration (with tokens), fetch user info
       await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      dispatch(authAsyncActions.getProfile());
 
       // Save ref to localStorage for future use
       if (refValue) {

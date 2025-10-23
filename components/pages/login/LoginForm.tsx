@@ -96,7 +96,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       await dispatch(authAsyncActions.login(loginData)).unwrap();
       dispatch(modalSliceActions.shiftFromQueue());
 
-      dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      dispatch(authAsyncActions.getProfile());
       props.onConfirmHandler?.();
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());

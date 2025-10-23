@@ -66,13 +66,15 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const [errorSignIn, setErrorSignIn] = useState<string>("");
   const [hasUserStartedTyping, setHasUserStartedTyping] =
     useState<boolean>(false);
+  const [initialEmailValue, setInitialEmailValue] = useState<string>("");
+  const [initialPasswordValue, setInitialPasswordValue] = useState<string>("");
   const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
   const { socialLoginError } = useAppSelector((state) => state.auth);
-  
+
   // Debug logs
   console.log("LoginForm - socialLoginError:", socialLoginError);
   console.log("LoginForm - hasUserStartedTyping:", hasUserStartedTyping);
@@ -149,16 +151,27 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     }
   }, [hasUserStartedTyping, socialLoginError, dispatch]);
 
-  // Track when user starts typing
+  // Set initial values on mount
   useEffect(() => {
-    if (emailValue.trim() || passwordValue.trim()) {
+    setInitialEmailValue(emailValue);
+    setInitialPasswordValue(passwordValue);
+  }, []);
+
+  // Track when user starts typing (only when values change from initial)
+  useEffect(() => {
+    if (
+      emailValue !== initialEmailValue ||
+      passwordValue !== initialPasswordValue
+    ) {
       setHasUserStartedTyping(true);
     }
-  }, [emailValue, passwordValue]);
+  }, [emailValue, passwordValue, initialEmailValue, initialPasswordValue]);
 
   console.log("hasUserStartedTyping", hasUserStartedTyping);
   console.log("emailValue", emailValue);
   console.log("passwordValue", passwordValue);
+  console.log("initialEmailValue", initialEmailValue);
+  console.log("initialPasswordValue", initialPasswordValue);
   console.log("socialLoginError", socialLoginError);
 
   return (

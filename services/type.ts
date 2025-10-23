@@ -27,6 +27,7 @@ export interface IMetaPage {
 }
 
 export type IErrorResponse = {
+  key: string;
   error: string;
   message: string;
   statusCode: number;

@@ -38,7 +38,7 @@ export const AuthService = {
     config?: AxiosRequestConfig
   ) => {
     return axiosInstance.post<IResResetPassword>(
-      "/auth/resend-forgot-password",
+      "/auth/forgot-password",
       data,
       config
     );

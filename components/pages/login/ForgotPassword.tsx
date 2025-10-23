@@ -29,6 +29,7 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
   const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const [errorKey, setErrorKey] = useState<string>("");
 
   const {
     formState: { errors },
@@ -48,8 +49,15 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
       setStep?.(1);
       setEmail?.(data.email);
     } catch (error) {
-      console.log(error);
-      setErrorSignIn((error as IErrorResponse).message);
+      if (
+        (error as IErrorResponse).key === "cannot_reset_password_social_login"
+      ) {
+        setErrorKey("cannot_reset_password_social_login");
+        setErrorSignIn(t("forgot-password.error-social-login"));
+      } else {
+        setErrorKey("");
+        setErrorSignIn((error as IErrorResponse).message);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -105,15 +113,25 @@ const ForgotPassword: React.FC<Props> = ({ email, setStep, setEmail }) => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
+                  setErrorSignIn("");
+                  setErrorKey("");
                 }
                 register("email").onChange(e);
               }}
               error={errors.email?.message}
             />
-            {errorSignIn && (
-              <span className="mt-1 text-sm leading-5 text-error">
-                {errorSignIn}
-              </span>
+            {errorSignIn &&
+              errorKey !== "cannot_reset_password_social_login" && (
+                <span className="mt-1 text-sm leading-5 text-error">
+                  {errorSignIn}
+                </span>
+              )}
+            {errorKey === "cannot_reset_password_social_login" && (
+              <div className="flex flex-col gap-1 bg-red1 dark:bg-red2 mt-[10px] rounded-[10px] px-[5px] py-[20px] text-center">
+                <span className="text-[14px] leading-5 text-primary2 dark:text-white">
+                  {t("forgot-password.error-social-login")}
+                </span>
+              </div>
             )}
             <AppButton type="submit" className="mt-[30px]" disabled={isLoading}>
               {t("forgot-password.reset-password")}

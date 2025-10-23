@@ -64,6 +64,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const [hasUserStartedTyping, setHasUserStartedTyping] =
+    useState<boolean>(false);
   const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
@@ -138,12 +140,17 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   useEffect(() => {
     setErrorSignIn("");
     // Clear social login error when user starts typing (but not immediately)
-    if (socialLoginError && (emailValue || passwordValue)) {
+    if (socialLoginError && hasUserStartedTyping) {
       dispatch(authActions.setSocialLoginError(undefined));
     }
-  }, [emailValue, passwordValue, dispatch]);
+  }, [hasUserStartedTyping, socialLoginError, dispatch]);
 
-  console.log("socialLoginError", socialLoginError);
+  // Track when user starts typing
+  useEffect(() => {
+    if (emailValue.trim() || passwordValue.trim()) {
+      setHasUserStartedTyping(true);
+    }
+  }, [emailValue, passwordValue]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

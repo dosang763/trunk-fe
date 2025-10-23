@@ -177,15 +177,31 @@ const AppCheckLoginBySNS = () => {
 
     // Handle server error (deleted social account)
     if (error === "server_error") {
-      // Close the popup first
-      window.close();
-
-      // Set error message in Redux store
+      // Set error message in Redux store first
       dispatch(
         authActions.setSocialLoginError(
           "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
         )
       );
+
+      // Send error message to parent window
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: {
+              message: "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
+              error: error,
+            },
+          },
+          window.location.origin
+        );
+      }
+
+      // Close the popup after sending message
+      setTimeout(() => {
+        window.close();
+      }, 100);
       return;
     }
 

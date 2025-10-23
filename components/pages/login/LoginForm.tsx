@@ -143,6 +143,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     }
   }, [emailValue, passwordValue, socialLoginError, dispatch]);
 
+  console.log("socialLoginError", socialLoginError);
+
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div

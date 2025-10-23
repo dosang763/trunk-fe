@@ -1,4 +1,4 @@
-import CompletedSection from "@/components/pages/completed/CompletedSection";
+import CompletedSection from "@/components/pages/recent/RecentSection";
 import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {

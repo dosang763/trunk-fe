@@ -21,12 +21,14 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const Account = () => {
   const t = useTranslations("common");
+  const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
+
   const dispatch = useAppDispatch();
   const { isAuth, profile, loginInfo } = useAppSelector((state) => state.auth);
   const isLoginGoogle =
     isAuth &&
-    profile?.loginWithSocial != null &&
-    profile?.loginWithSocial === "google";
+    (loginInfo?.method === EUserLoginMethod.GOOGLE ||
+      social === EUserLoginMethod.GOOGLE);
   const { setIsExpandQuickPanel } = useAccessibility();
   const { isDarkMode } = useTheme();
   const [isMobile] = useWindowResizeMobile(400);
@@ -34,7 +36,6 @@ const Account = () => {
     dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
   };
-  const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
 
   const renderUserIcon = () => {
     if (!isAuth) {

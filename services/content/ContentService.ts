@@ -1,6 +1,9 @@
 import { AxiosRequestConfig } from "axios";
 import axiosInstance from "../AxiosSetup";
 import {
+  IReqComicPopular,
+  IReqComicForYou,
+  IReqComicRecent,
   IReqContentClassification,
   IReqContentList,
   IReqDailyCalendar,
@@ -12,6 +15,9 @@ import {
   TResContentClassification,
   TResContentDailyCalendar,
   TResContentList,
+  TResComicPopular,
+  TResComicForYou,
+  TResComicRecent,
   TResRecentlyWatched,
 } from "./ContentService.type";
 import { TResContentGenreList } from "./types/GenreList.type";
@@ -56,6 +62,25 @@ export const ContentService = {
       { ...config, params }
     );
   },
+  getComicPopular: (params: IReqComicPopular, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResComicPopular>("/content/popular", {
+      ...config,
+      params,
+    });
+  },
+  getComicForYou: (params: IReqComicForYou, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResComicForYou>("/content/for-you", {
+      ...config,
+      params,
+    });
+  },
+  getComicRecent: (params: IReqComicRecent, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TResComicRecent>("/content/recent", {
+      ...config,
+      params,
+    });
+  },
+
   getContentGenreList: (config?: AxiosRequestConfig) => {
     return axiosInstance.get<TResContentGenreList>(
       "/content/grouped-by-genre",

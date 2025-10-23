@@ -8,6 +8,7 @@ import useAuth from "@/hooks/useAuth";
 import { useCallback } from "react";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
@@ -17,6 +18,8 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const t = useTranslations("common");
   const { openModal, shift } = useModal();
   const { loginInfo, setLoginInfo } = useAuth();
+  const [isMobile] = useWindowResizeMobile(768);
+
   const onHandleLoginAgain = useCallback(() => {
     shift();
     openModal({
@@ -55,7 +58,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            {getLoginMethodIcon(loginInfo?.method, "mr-2 left-5 absolute  ")}
+            {getLoginMethodIcon(
+              loginInfo?.method,
+              `${!isMobile ? "mr-2 left-5 absolute " : "s"}`
+            )}
             <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
               {loginInfo?.email}
             </span>

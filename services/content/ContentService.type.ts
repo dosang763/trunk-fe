@@ -26,6 +26,10 @@ export interface IContentData extends IMetaPage {
   contents: IDataContent[];
 }
 
+export interface IContentDataComic extends IMetaPage {
+  contents: IContentContent[];
+}
+
 export type TResContentDailyCalendar = IResponseData<IContentData>;
 
 export interface IDataContent {
@@ -53,6 +57,11 @@ export interface IContentContent {
   isLiked: boolean;
   contentSettings: ContentSettingInfo[];
   userContents: ContentSettingInfo[];
+  countEpisode: number;
+  countUserContent: number;
+  paymentType?: string;
+  countView: number;
+  description: string;
 }
 
 export interface Author {
@@ -205,3 +214,21 @@ export type IDataContentList = IMetaPage & {
   contents: TContentSearchData[];
 };
 export type TResContentList = IResponseData<IDataContentList>;
+
+export type IReqComicPopular = Partial<TRequestPage>;
+export type IComicPopularData = IMetaPage & {
+  contents: IContentContent[];
+};
+export type TResComicPopular = IResponseData<IComicPopularData>;
+
+export type IReqComicForYou = Partial<TRequestPage>;
+export type IComicForYouData = IMetaPage & {
+  contents: IContentContent[];
+};
+export type TResComicForYou = IResponseData<IComicForYouData>;
+
+export type IReqComicRecent = Partial<TRequestPage>;
+export type IComicRecentData = IMetaPage & {
+  contents: IContentContent[];
+};
+export type TResComicRecent = IResponseData<IComicRecentData>;

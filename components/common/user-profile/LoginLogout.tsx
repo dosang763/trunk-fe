@@ -25,6 +25,7 @@ import { JSX } from "react";
 import useAuth from "@/hooks/useAuth";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 
 const LoginLogout = () => {
   const t = useTranslations("common");
@@ -48,8 +49,8 @@ const LoginLogout = () => {
       return <UserProfile1Icon />;
     }
 
-    return profile?.loginWithSocial ? (
-      socialIconMap[profile.loginWithSocial] ?? <UserProfile1Icon />
+    return loginMethod && loginMethod !== "email" ? (
+      getLoginMethodIcon(loginMethod) ?? <UserProfile1Icon />
     ) : (
       <UserProfile1Icon />
     );

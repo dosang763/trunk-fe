@@ -92,7 +92,9 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            const socialMethod = profileRes.loginWithSocial || "other";
+            // Use the social method from localStorage instead of API response
+            // since loginWithSocial field is always null in the API response
+            const socialMethod = social;
 
             setLoginInfo({
               method: socialMethod as EUserLoginMethod,

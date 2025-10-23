@@ -85,9 +85,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     };
 
+    const handleFocus = () => {
+      getProfile();
+    };
+
+    getProfile();
+
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
+
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
     };
   }, [getProfile]);
 

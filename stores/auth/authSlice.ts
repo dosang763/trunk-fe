@@ -56,6 +56,7 @@ export type TAuthState = {
   loginInfo: LoginInfo;
   social?: string;
   isPayingSubscription?: boolean;
+  socialLoginError?: string;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -77,6 +78,7 @@ const initialState: TAuthState = {
   },
   social: undefined,
   isPayingSubscription: false,
+  socialLoginError: undefined,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -103,6 +105,13 @@ const _setIsPayingSubcription: CaseReducer<
   PayloadAction<boolean>
 > = (state, action) => {
   state.isPayingSubscription = action.payload;
+};
+
+const _setSocialLoginError: CaseReducer<
+  TAuthState,
+  PayloadAction<string | undefined>
+> = (state, action) => {
+  state.socialLoginError = action.payload;
 };
 
 const _logout: CaseReducer<
@@ -289,6 +298,7 @@ const authSlice = createSlice({
     logout: _logout,
     setLoginInfo: _setLoginInfo,
     setIsPayingSubcription: _setIsPayingSubcription,
+    setSocialLoginError: _setSocialLoginError,
     // setProfile: _setProfile,
     // resetForgotPasswordErrors: _resetForgotPasswordErrors,
     // resetLoginErrors: _resetLoginErrors,

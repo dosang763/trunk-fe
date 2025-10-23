@@ -55,10 +55,10 @@ const EpisodeItem = ({
     >
       <div
         className={classNames(
-          "w-full relative rounded-[10px] overflow-hidden",
+          "w-full relative overflow-hidden",
           isMobile
-            ? "max-w-[90px] h-[54px]"
-            : "max-w-[160px] h-[96px] mt-0 flex-shrink-0"
+            ? "max-w-[90px] h-[54px] rounded-[4px] "
+            : "max-w-[160px] h-[96px] mt-0 flex-shrink-0 rounded-[10px]"
         )}
       >
         <Image
@@ -72,6 +72,13 @@ const EpisodeItem = ({
         {locked && (
           <div className="absolute top-0 left-0 w-full h-full bg-black/40 flex justify-center items-center">
             <LockWhite24Icon />
+          </div>
+        )}
+        {isUp && isMobile && (
+          <div className="absolute top-0 right-0 w-[26px] h-[18px] bg-red flex justify-center items-center rounded-[4px]">
+            <span className="text-white text-[11px] leading-[16px] font-bold">
+              {t("completed.up")}
+            </span>
           </div>
         )}
       </div>
@@ -97,7 +104,7 @@ const EpisodeItem = ({
             style={isMobile ? getTitleTruncationStyles(1) : undefined}
           >
             {title}
-            {isUp && (
+            {isUp && !isMobile && (
               <span className="uppercase text-[11px] leading-full text-white bg-primary px-[4px] py-[5px] rounded-md font-black ml-[14px]">
                 {t("completed.up")}
               </span>

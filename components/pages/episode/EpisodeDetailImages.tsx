@@ -214,7 +214,7 @@ const EpisodeDetailImages = ({
                       "rounded-[3px] overflow-hidden relative shrink-0",
                       {
                         "w-[90px] h-[54px]": isMobile,
-                        "w-[100px] h-[78px]": !isMobile,
+                        "w-[130px] h-[78px]": !isMobile,
                       }
                     )}
                   >
@@ -228,7 +228,7 @@ const EpisodeDetailImages = ({
                         src={episodeNext?.thumbnail}
                         alt=""
                         priority
-                        width={isMobile ? 90 : 100}
+                        width={isMobile ? 90 : 130}
                         height={isMobile ? 54 : 78}
                         className="w-full h-full object-cover"
                       />

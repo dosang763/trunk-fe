@@ -1,25 +1,24 @@
 import { LOCAL_STORAGE_KEY } from "@/constants/enum";
-import useAuth from "@/hooks/useAuth";
-import { PropsWithChildren, useEffect, useRef, useState } from "react";
+import { useAppSelector } from "@/stores/hook";
+import { PropsWithChildren, useEffect, useRef } from "react";
 import { Socket } from "socket.io-client";
 import socketInit from "./socket";
 import { SocketContext } from "./SocketContext";
 
 export const SocketProvider = ({ children }: PropsWithChildren) => {
   const socketRef = useRef<Socket | null>(null);
-  const { isAuth } = useAuth();
-  const [ready, setReady] = useState(false);
+  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const uuid = profile?.currentSession?.uuid;
 
   useEffect(() => {
     // Delay to ensure localStorage is available (e.g. during SSR hydration)
     const initSocket = () => {
       const token = localStorage.getItem(LOCAL_STORAGE_KEY.TOKEN);
-      if (!token || socketRef.current || !isAuth) return;
+      if (!token || socketRef.current || !isAuth || !uuid) return;
 
-      const socketInstance = socketInit(token);
+      const socketInstance = socketInit(token, uuid);
       if (socketInstance) {
         socketRef.current = socketInstance;
-        setReady(true);
       }
     };
 
@@ -30,7 +29,7 @@ export const SocketProvider = ({ children }: PropsWithChildren) => {
       socketRef.current?.disconnect();
       socketRef.current = null;
     };
-  }, [isAuth]);
+  }, [isAuth, uuid]);
 
   return (
     <SocketContext.Provider value={socketRef.current || undefined}>

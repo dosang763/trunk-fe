@@ -4,6 +4,7 @@ import useManageAccount from "@/components/pages/my-account/hooks/useManageAccou
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import IconCheckAdult from "@/public/icons/icon-check-adult.svg";
+import { SAFE_MODE_KEY, SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
 import { countryAsyncActions } from "@/stores/auth/countrySlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import classNames from "classnames";
@@ -12,7 +13,6 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // Constants for localStorage keys
-const SAFE_MODE_KEY = "x-safe-mode";
 const ACTIVE_COUNT_KEY = "activeCount";
 const INACTIVE_COUNT_KEY = "inactiveCount";
 
@@ -28,7 +28,7 @@ export const ThemeSwitcher = ({
     if (typeof window !== "undefined") {
       const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
       if (savedSafeMode !== null) {
-        return savedSafeMode === "inactive";
+        return savedSafeMode === SAFE_MODE_VALUE.INACTIVE;
       }
     }
     return false;
@@ -61,10 +61,10 @@ export const ThemeSwitcher = ({
         if (!isAuth) {
           const currentMode = localStorage.getItem(SAFE_MODE_KEY);
 
-          if (currentMode === "active") {
+          if (currentMode === SAFE_MODE_VALUE.ACTIVE) {
             if (inactiveCount >= 1) {
               setIsAdultVerified(true);
-              localStorage.setItem(SAFE_MODE_KEY, "inactive");
+              localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
               await new Promise((resolve) => setTimeout(resolve, 10));
               window.location.reload();
               return;
@@ -75,7 +75,7 @@ export const ThemeSwitcher = ({
               propsState: {
                 onConfirmHandler: async () => {
                   setIsAdultVerified(true);
-                  localStorage.setItem(SAFE_MODE_KEY, "inactive");
+                  localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
 
                   const newInactiveCount = inactiveCount + 1;
                   setInactiveCount(newInactiveCount);
@@ -95,7 +95,7 @@ export const ThemeSwitcher = ({
             // inactive -> active
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
-              localStorage.setItem(SAFE_MODE_KEY, "active");
+              localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
 
               await new Promise((resolve) => setTimeout(resolve, 10));
 
@@ -113,7 +113,7 @@ export const ThemeSwitcher = ({
         if (!checked) {
           // Turn off adult mode
           setIsAdultVerified(false);
-          localStorage.setItem(SAFE_MODE_KEY, "active");
+          localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
 
           // inactiveCount
           const newInactiveCount = inactiveCount + 1;
@@ -143,7 +143,7 @@ export const ThemeSwitcher = ({
           // Turn on adult mode
           if (profile?.countAdultVerified && profile?.countAdultVerified >= 1) {
             setIsAdultVerified(true);
-            localStorage.setItem(SAFE_MODE_KEY, "inactive");
+            localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
 
             try {
               await onHandleSubmit({
@@ -170,7 +170,7 @@ export const ThemeSwitcher = ({
             propsState: {
               onConfirmHandler: async () => {
                 setIsAdultVerified(true);
-                localStorage.setItem(SAFE_MODE_KEY, "inactive");
+                localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
 
                 try {
                   await onHandleSubmit({
@@ -243,9 +243,9 @@ export const ThemeSwitcher = ({
     }
 
     if (isAdultVerified === false) {
-      localStorage.setItem(SAFE_MODE_KEY, "active");
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
     } else {
-      localStorage.setItem(SAFE_MODE_KEY, "inactive");
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
     }
   }, [isAdultVerified]);
 
@@ -267,7 +267,7 @@ export const ThemeSwitcher = ({
         setIsAdultVerified(profileStatus);
         localStorage.setItem(
           SAFE_MODE_KEY,
-          profileStatus === false ? "active" : "inactive"
+          profileStatus === false ? "active" : SAFE_MODE_VALUE.INACTIVE
         );
       }
     }
@@ -277,7 +277,7 @@ export const ThemeSwitcher = ({
   useEffect(() => {
     if (!isAuth && isInitializedRef.current && !isManualChangeRef.current) {
       const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
-      const shouldBeAdultVerified = savedSafeMode === "inactive";
+      const shouldBeAdultVerified = savedSafeMode === SAFE_MODE_VALUE.INACTIVE;
 
       if (shouldBeAdultVerified !== isAdultVerified) {
         setIsAdultVerified(shouldBeAdultVerified);

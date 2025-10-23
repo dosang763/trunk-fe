@@ -21,7 +21,12 @@ import {
 import { AxiosError } from "axios";
 import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 
-const SAFE_MODE_KEY = "x-safe-mode";
+export const SAFE_MODE_KEY = "x-safe-mode";
+
+export enum SAFE_MODE_VALUE {
+  ACTIVE = "active",
+  INACTIVE = "inactive",
+}
 
 export enum EUserLoginMethod {
   NORMAL = "email",
@@ -109,7 +114,7 @@ const _logout: CaseReducer<
   deleteCookieToClient(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
   // Reset safe mode to active (safe mode) on logout
-  localStorage.setItem(SAFE_MODE_KEY, "active");
+  localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
   return {
     ...initialState,
     loginInfo: {
@@ -372,7 +377,7 @@ const authSlice = createSlice({
         deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
         // Reset safe mode to active (safe mode) on logout
-        localStorage.setItem(SAFE_MODE_KEY, "active");
+        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
         return {
           ...initialState,
           loginInfo: {

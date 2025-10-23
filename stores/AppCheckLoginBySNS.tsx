@@ -92,7 +92,9 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            const socialMethod = profileRes.loginWithSocial || "other";
+            // Use the social method from localStorage instead of API response
+            // since loginWithSocial field is always null in the API response
+            const socialMethod = social;
 
             setLoginInfo({
               method: socialMethod as EUserLoginMethod,
@@ -138,40 +140,73 @@ const AppCheckLoginBySNS = () => {
       errorReason === "user_denied"
     ) {
       // Send message to parent window to close popup
-      // if (window.opener) {
-      //   window.opener.postMessage(
-      //     {
-      //       type: "FACEBOOK_LOGIN_CANCELLED",
-      //       data: {
-      //         message: "Facebook login was cancelled by user",
-      //         error: error,
-      //         errorCode: errorCode,
-      //         errorDescription: errorDescription,
-      //         errorReason: errorReason,
-      //       },
-      //     },
-      //     window.location.origin
-      //   );
-      // }
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "FACEBOOK_LOGIN_CANCELLED",
+            data: {
+              message: "Facebook login was cancelled by user",
+              error: error,
+              errorCode: errorCode,
+              errorDescription: errorDescription,
+              errorReason: errorReason,
+            },
+          },
+          window.location.origin
+        );
+      }
       // Close the popup
-      window.close();
+      setTimeout(() => {
+        window.close();
+      }, 100);
       return;
     }
 
     // Handle case where Facebook login returns no token
     if (!access_token && social === "facebook") {
       // Send message to parent window to close popup
-      // if (window.opener) {
-      //   window.opener.postMessage(
-      //     {
-      //       type: "FACEBOOK_LOGIN_FAILED",
-      //       data: { message: "No token returned from Facebook login" },
-      //     },
-      //     window.location.origin
-      //   );
-      // }
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "FACEBOOK_LOGIN_FAILED",
+            data: { message: "No token returned from Facebook login" },
+          },
+          window.location.origin
+        );
+      }
       // Close the popup
-      window.close();
+      setTimeout(() => {
+        window.close();
+      }, 100);
+      return;
+    }
+
+    if (error === "server_error") {
+      dispatch(
+        authActions.setSocialLoginError(
+          "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
+        )
+      );
+
+      // Send error message to parent window
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: {
+              message:
+                "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
+              error: error,
+            },
+          },
+          window.location.origin
+        );
+      }
+
+      // Close the popup after sending message
+      setTimeout(() => {
+        window.close();
+      }, 100);
       return;
     }
 

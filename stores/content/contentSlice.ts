@@ -15,6 +15,12 @@ import {
   IReqRecentlyWatched,
   IRecentlyWatched,
   IReqDeleteRecentlyReads,
+  IReqComicPopular,
+  IReqComicForYou,
+  IReqComicRecent,
+  IComicPopularData,
+  IComicForYouData,
+  IComicRecentData,
 } from "@/services/content/ContentService.type";
 import { ContentService } from "@/services/content/ContentService";
 import { EDAYS, SETTING_KEY, SORT_BY } from "@/constants/enum";
@@ -36,6 +42,9 @@ export type TAuthState = {
 
   contentClassification?: IDataContent[];
   contentCompletedPreview: IContentContent[];
+  comicPopular?: IComicPopularData;
+  comicForYou?: IComicForYouData;
+  comicRecent?: IComicRecentData;
 
   contentGenreList: IGenreContent[];
 
@@ -123,6 +132,51 @@ const getContentClassification = createAsyncThunk(
     }
   }
 );
+const getComicPopular = createAsyncThunk(
+  "content/getComicPopular",
+  async (options: IReqComicPopular, { rejectWithValue }) => {
+    try {
+      const response = await ContentService.getComicPopular(options);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
+const getComicRecent = createAsyncThunk(
+  "content/getComicRecent",
+  async (options: IReqComicRecent, { rejectWithValue }) => {
+    try {
+      const response = await ContentService.getComicRecent(options);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
+const getComicForYou = createAsyncThunk(
+  "content/getComicForYou",
+  async (options: IReqComicForYou, { rejectWithValue }) => {
+    try {
+      const response = await ContentService.getComicForYou(options);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const getCompletedContent = createAsyncThunk(
   "content/getCompletedContent",
   async (options: IReqContentClassification, { rejectWithValue }) => {
@@ -237,18 +291,7 @@ const contentSlice = createSlice({
         state.contentClassification = action.payload.contents;
       })
       .addCase(getContentClassification.rejected, () => {});
-    builder
-      .addCase(getCompletedContent.pending, () => {})
-      .addCase(getCompletedContent.fulfilled, (state, action) => {
-        const contents = action.payload.contents.find(
-          (item) => item.key === SETTING_KEY.COMPLETED
-        );
 
-        if (contents) {
-          state.contentCompletedPreview = contents.contents;
-        }
-      })
-      .addCase(getCompletedContent.rejected, () => {});
     builder
       .addCase(getContentGenreList.pending, () => {})
       .addCase(getContentGenreList.fulfilled, (state, action) => {
@@ -285,6 +328,30 @@ const contentSlice = createSlice({
       .addCase(getRecentlyReads.rejected, (state) => {
         state.contentRecentlyReads = [];
       });
+    builder
+      .addCase(getComicPopular.pending, () => {})
+      .addCase(getComicPopular.fulfilled, (state, action) => {
+        state.comicPopular = action.payload;
+      })
+      .addCase(getComicPopular.rejected, (state) => {
+        state.comicPopular = undefined;
+      });
+    builder
+      .addCase(getComicForYou.pending, () => {})
+      .addCase(getComicForYou.fulfilled, (state, action) => {
+        state.comicForYou = action.payload;
+      })
+      .addCase(getComicForYou.rejected, (state) => {
+        state.comicForYou = undefined;
+      });
+    builder
+      .addCase(getComicRecent.pending, () => {})
+      .addCase(getComicRecent.fulfilled, (state, action) => {
+        state.comicRecent = action.payload;
+      })
+      .addCase(getComicRecent.rejected, (state) => {
+        state.comicRecent = undefined;
+      });
   },
 });
 
@@ -299,6 +366,9 @@ export const contentAsyncActions = {
   getContentDetail,
   getRecentlyReads,
   deleteRecentlyReads,
+  getComicPopular,
+  getComicForYou,
+  getComicRecent,
 };
 
 export default reducer;

@@ -24,9 +24,9 @@ export const getLoginMethodIcon = (
 
     case EUserLoginMethod.TWITTER:
       return isDarkMode ? (
-        <TwitterLoginIconDark className={`${className}`} />
-      ) : (
         <TwitterLoginIcon className={`${className}`} />
+      ) : (
+        <TwitterLoginIconDark className={`${className}`} />
       );
 
     case EUserLoginMethod.APPLE:

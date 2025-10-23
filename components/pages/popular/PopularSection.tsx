@@ -39,18 +39,16 @@ const PopularSection = () => {
     setHasMore(true);
 
     dispatch(
-      contentAsyncActions.getContentClassification({
-        settingKey: SETTING_KEY.POPULAR,
-        // genreId: genreFilter === -1 ? undefined : genreFilter,
+      contentAsyncActions.getComicPopular({
         page: 1,
         limit: ITEMS_PER_PAGE,
       })
     )
       .unwrap()
       .then((data) => {
-        const newContent = data.contents?.[0]?.contents || [];
+        const newContent = data.contents || [];
         setContent(newContent);
-        setHasMore(newContent.length >= ITEMS_PER_PAGE);
+        setHasMore(data.page < data.totalPages);
       })
       .catch((err) => {
         setContent([]);
@@ -72,21 +70,19 @@ const PopularSection = () => {
     setIsLoadingMore(true);
 
     dispatch(
-      contentAsyncActions.getContentClassification({
-        settingKey: SETTING_KEY.POPULAR,
-        // genreId: genreFilter === -1 ? undefined : genreFilter,
+      contentAsyncActions.getComicPopular({
         page: currentPage + 1,
         limit: ITEMS_PER_PAGE,
       })
     )
       .unwrap()
       .then((data) => {
-        const newContent = data.contents?.[0]?.contents || [];
+        const newContent = data.contents || [];
 
         if (newContent.length > 0) {
           setContent((prev) => [...prev, ...newContent]);
           setCurrentPage((prev) => prev + 1);
-          setHasMore(newContent.length >= ITEMS_PER_PAGE);
+          setHasMore(data.page < data.totalPages);
         } else {
           setHasMore(false);
         }
@@ -163,8 +159,9 @@ const PopularSection = () => {
               </Link>
             );
           })}
-          {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm */}
+          {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm và không đang loading more */}
           {!isLoading &&
+            !isLoadingMore &&
             hasMore &&
             content.length > 0 &&
             content.length % 4 !== 0 && (

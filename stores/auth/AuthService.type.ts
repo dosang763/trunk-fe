@@ -103,6 +103,7 @@ export interface IProfile {
   countAdultVerified: number;
   payments: Payment[];
   safeModeAvailable: boolean;
+  currentSession: ICurrentSession;
 }
 
 export interface Payment {
@@ -135,6 +136,27 @@ export interface Session {
   status: string;
   lastUpdateTimestamp: string;
   os: string;
+}
+
+export interface ICurrentSession {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  uuid: string;
+  ipAddress: string;
+  country: string;
+  region: string;
+  city: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  refreshToken: string;
+  refreshTokenExpiresAt: number;
+  status: string;
+  lastUpdateTimestamp: number;
+  os: string;
+  loginMethod: string;
 }
 
 export interface Subscription {

@@ -89,7 +89,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   useListenLogoutDevice((data: ILogoutEvent) => {
     if (isAuth && profile && data.uuid === profile?.currentSession?.uuid) {
       console.log("Current user logged out from another device");
-      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
       getProfile();
       window.location.href = "/?forceReload=1";
     }

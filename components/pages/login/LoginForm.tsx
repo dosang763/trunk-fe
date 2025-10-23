@@ -137,11 +137,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   };
   useEffect(() => {
     setErrorSignIn("");
-    // Clear social login error when user starts typing
-    if (socialLoginError) {
+    // Clear social login error when user starts typing (but not immediately)
+    if (socialLoginError && (emailValue || passwordValue)) {
       dispatch(authActions.setSocialLoginError(undefined));
     }
-  }, [emailValue, passwordValue, socialLoginError, dispatch]);
+  }, [emailValue, passwordValue, dispatch]);
 
   console.log("socialLoginError", socialLoginError);
 

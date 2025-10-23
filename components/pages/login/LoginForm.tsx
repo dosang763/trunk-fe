@@ -72,6 +72,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     (state) => state.contentWatched
   );
   const { socialLoginError } = useAppSelector((state) => state.auth);
+  
+  // Debug logs
+  console.log("LoginForm - socialLoginError:", socialLoginError);
+  console.log("LoginForm - hasUserStartedTyping:", hasUserStartedTyping);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -151,6 +155,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       setHasUserStartedTyping(true);
     }
   }, [emailValue, passwordValue]);
+
+  console.log("hasUserStartedTyping", hasUserStartedTyping);
+  console.log("emailValue", emailValue);
+  console.log("passwordValue", passwordValue);
+  console.log("socialLoginError", socialLoginError);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

@@ -108,7 +108,8 @@
       "reset-password": "Reset Password",
       "go-back-to-login": "Go back to the",
       "page": "page",
-      "log-in": "Log in"
+      "log-in": "Log in",
+      "error-social-login": "The email address you entered is registered to a Social Account(Google,Facebook,Apple, X).\nPlease enter a different email address."
     },
     "resend-password": {
       "title": "Check your email!",

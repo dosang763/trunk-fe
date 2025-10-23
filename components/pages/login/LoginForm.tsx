@@ -71,8 +71,12 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
-  const { socialLoginError } = useAppSelector((state) => state.auth);
+  const { socialLoginError, isAuth, isPayingSubscription } = useAppSelector(
+    (state) => state.auth
+  );
   console.log("socialLoginError", socialLoginError);
+  console.log("isAuth", isAuth);
+  console.log("isPayingSubscription", isPayingSubscription);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )

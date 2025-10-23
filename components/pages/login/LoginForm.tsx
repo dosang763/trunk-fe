@@ -18,6 +18,7 @@ import {
 } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { authActions } from "@/stores/auth/authSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
@@ -63,11 +64,19 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const [hasUserStartedTyping, setHasUserStartedTyping] =
+    useState<boolean>(false);
   const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+  const { socialLoginError, isAuth, isPayingSubscription } = useAppSelector(
+    (state) => state.auth
+  );
+  console.log("socialLoginError", socialLoginError);
+  console.log("isAuth", isAuth);
+  console.log("isPayingSubscription", isPayingSubscription);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -137,6 +146,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
+  console.log("socialLoginError", socialLoginError);
+
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
@@ -151,6 +162,19 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
 
           <SocialLogin />
+
+          {/* Social Login Error */}
+          {socialLoginError && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+              <div className="flex items-center gap-3">
+                {/* Social Media Icons */}
+                <p className="text-gray-800 text-sm leading-relaxed flex-1">
+                  {socialLoginError}
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("log-in.login-with-email")}</AppDivider>
             <AppInput
@@ -172,6 +196,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("email").onChange(e);
               }}
@@ -191,6 +216,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("password");
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("password").onChange(e);
               }}

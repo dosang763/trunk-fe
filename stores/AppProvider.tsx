@@ -25,9 +25,17 @@ import AppResetPassword from "./AppResetPassword";
 import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
-import { authAsyncActions } from "./auth/authSlice";
+import {
+  authAsyncActions,
+  SAFE_MODE_KEY,
+  SAFE_MODE_VALUE,
+} from "./auth/authSlice";
 import { useAppDispatch, useAppSelector } from "./hook";
 import { store } from "./store";
+import {
+  useListenLogoutDevice,
+  ILogoutEvent,
+} from "@/hooks/useListenLogoutDevice";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -78,18 +86,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   });
 
+  useListenLogoutDevice((data: ILogoutEvent) => {
+    if (isAuth && profile && data.uuid === profile?.currentSession?.uuid) {
+      console.log("Current user logged out from another device");
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
+      getProfile();
+      window.location.href = "/?forceReload=1";
+    }
+  });
+
   useListenPaymentCompleted((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
       getLanguageSupportList();
       getProfile();
     }
   });
-
-  useLayoutEffect(() => {
-    if (isAuth && profile && !profile?.email) {
-      window.location.reload();
-    }
-  }, [profile, isAuth]);
 
   if (!isAppReady) return null;
 

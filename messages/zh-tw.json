@@ -454,6 +454,9 @@
       "title": "Family Safe Mode Locked",
       "description": "We apologize. ‘Family Safe’ mode can't be turned off in your area. Thank you for understanding.",
       "button": "Return to Homepage"
+    },
+    "social-login": {
+      "account-deleted-message": "This Social Account is a deleted account\nso it can't be used.\nPlease use a different Social Account"
     }
   }
 }

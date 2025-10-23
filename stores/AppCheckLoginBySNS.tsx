@@ -175,6 +175,20 @@ const AppCheckLoginBySNS = () => {
       return;
     }
 
+    // Handle server error (deleted social account)
+    if (error === "server_error") {
+      // Close the popup first
+      window.close();
+
+      // Set error message in Redux store
+      dispatch(
+        authActions.setSocialLoginError(
+          "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
+        )
+      );
+      return;
+    }
+
     if (!access_token || !social) return;
 
     handleSetAuth(access_token, social, refresh_token || undefined);

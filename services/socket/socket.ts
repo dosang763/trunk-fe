@@ -1,6 +1,6 @@
 import { io, Socket } from "socket.io-client";
 
-const socketInit = (token: string): Socket | undefined => {
+const socketInit = (token: string, uuid?: string): Socket | undefined => {
   // Get the authentication token from the store
 
   if (!token) return; // Return undefined if there is no token
@@ -20,6 +20,21 @@ const socketInit = (token: string): Socket | undefined => {
   // Event listener for successful connection
   socket.on("connect", () => {
     console.log("Connected to Socket.IO server");
+
+    // Join session room để có thể nhận các event từ BE
+    socket.emit(
+      "joinSessionRoom",
+      {
+        uuid: uuid,
+      },
+      (response: any) => {
+        if (response?.success) {
+          console.log("Successfully joined session room");
+        } else {
+          console.warn("Failed to join session room:", response);
+        }
+      }
+    );
   });
 
   // Event listener for disconnection

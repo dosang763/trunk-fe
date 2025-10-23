@@ -61,35 +61,6 @@ const AppCheckLoginBySNS = () => {
     }
   });
 
-  // // Listen for messages from popup windows
-  // useEffect(() => {
-  //   const handleMessage = (event: MessageEvent) => {
-  //     // Verify origin for security
-  //     if (event.origin !== window.location.origin) return;
-
-  //     if (event.data?.type === "SOCIAL_LOGIN_ERROR") {
-  //       const { message } = event.data.data;
-  //       dispatch(authActions.setSocialLoginError(message));
-  //     } else if (event.data?.type === "FACEBOOK_LOGIN_CANCELLED") {
-  //       // Handle Facebook login cancellation - could show a different message
-  //       const { message } = event.data.data;
-
-  //       dispatch(authActions.setSocialLoginError(message));
-  //     } else if (event.data?.type === "FACEBOOK_LOGIN_FAILED") {
-  //       // Handle Facebook login failure
-  //       const { message } = event.data.data;
-  //       console.log(
-  //         "AppCheckLoginBySNS - Setting socialLoginError (failed):",
-  //         message
-  //       );
-  //       dispatch(authActions.setSocialLoginError(message));
-  //     }
-  //   };
-
-  //   window.addEventListener("message", handleMessage);
-  //   return () => window.removeEventListener("message", handleMessage);
-  // }, [dispatch]);
-
   const handleSetAuth = useCallback(
     async (access_token: string, social: string, refresh_token?: string) => {
       const refFromUrl = searchParams.get("ref");

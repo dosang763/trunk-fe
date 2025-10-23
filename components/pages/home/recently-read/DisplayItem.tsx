@@ -48,21 +48,20 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
       >
         {data.title}
       </div>
-      {isMobile && (
-        <>
-          {data.watchedEpisodes !== undefined &&
-            data.totalEpisodes !== undefined && (
-              <div className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-tertiary/8 dark:bg-tertiary/18 w-fit">
-                <span className="text-[12px] text-secondary2/60 dark:text-neutral-gray8/60  font-medium">
-                  <span className="text-primary2 dark:text-white">
-                    {data.watchedEpisodes}
-                  </span>
-                  /{data.totalEpisodes}
+
+      <>
+        {data.watchedEpisodes !== undefined &&
+          data.totalEpisodes !== undefined && (
+            <div className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-tertiary/8 dark:bg-tertiary/18 w-fit">
+              <span className="text-[12px] text-secondary2/60 dark:text-neutral-gray8/60  font-medium">
+                <span className="text-primary2 dark:text-white">
+                  {data.watchedEpisodes}
                 </span>
-              </div>
-            )}
-        </>
-      )}
+                /{data.totalEpisodes}
+              </span>
+            </div>
+          )}
+      </>
     </div>
   );
 };

@@ -14,7 +14,6 @@ const LegalComponent = ({ type }: LegalComponentProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(768);
   const { legalDetailByName, isLoading, fetchLegalDetailByName } = useLegal();
-  console.log(legalDetailByName);
 
   useEffect(() => {
     if (type) fetchLegalDetailByName({ identifier: type });

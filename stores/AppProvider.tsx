@@ -26,6 +26,7 @@ import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import {
+  authActions,
   authAsyncActions,
   SAFE_MODE_KEY,
   SAFE_MODE_VALUE,
@@ -101,6 +102,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
+
+  // Listen for messages from social login popup
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Verify the message is from the same origin
+      if (event.origin !== window.location.origin) {
+        return;
+      }
+
+      const { type, data } = event.data || {};
+
+      if (type === "SOCIAL_LOGIN_ERROR") {
+        dispatch(authActions.setSocialLoginError(data.message));
+      } else if (
+        type === "FACEBOOK_LOGIN_CANCELLED" ||
+        type === "FACEBOOK_LOGIN_FAILED"
+      ) {
+        // Handle Facebook login cancellation/failure if needed
+        // Currently these are just informational, but we could set an error message here too
+        console.log("Facebook login cancelled or failed:", data.message);
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+    };
+  }, [dispatch]);
 
   if (!isAppReady) return null;
 

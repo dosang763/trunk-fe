@@ -92,8 +92,6 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            // Use the social method from localStorage instead of API response
-            // since loginWithSocial field is always null in the API response
             const socialMethod = social;
 
             setLoginInfo({
@@ -139,13 +137,20 @@ const AppCheckLoginBySNS = () => {
       errorCode === "200" &&
       errorReason === "user_denied"
     ) {
+      // Set error message in store
+      dispatch(
+        authActions.setSocialLoginError(
+          "Facebook login was cancelled. Please try again."
+        )
+      );
+
       // Send message to parent window to close popup
       if (window.opener) {
         window.opener.postMessage(
           {
-            type: "FACEBOOK_LOGIN_CANCELLED",
+            type: "SOCIAL_LOGIN_ERROR",
             data: {
-              message: "Facebook login was cancelled by user",
+              message: "Facebook login was cancelled. Please try again.",
               error: error,
               errorCode: errorCode,
               errorDescription: errorDescription,
@@ -164,12 +169,19 @@ const AppCheckLoginBySNS = () => {
 
     // Handle case where Facebook login returns no token
     if (!access_token && social === "facebook") {
+      // Set error message in store
+      dispatch(
+        authActions.setSocialLoginError(
+          "Facebook login failed. Please try again."
+        )
+      );
+
       // Send message to parent window to close popup
       if (window.opener) {
         window.opener.postMessage(
           {
-            type: "FACEBOOK_LOGIN_FAILED",
-            data: { message: "No token returned from Facebook login" },
+            type: "SOCIAL_LOGIN_ERROR",
+            data: { message: "Facebook login failed. Please try again." },
           },
           window.location.origin
         );
@@ -197,6 +209,38 @@ const AppCheckLoginBySNS = () => {
               message:
                 "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
               error: error,
+            },
+          },
+          window.location.origin
+        );
+      }
+
+      // Close the popup after sending message
+      setTimeout(() => {
+        window.close();
+      }, 100);
+      return;
+    }
+
+    // Handle any other error cases
+    if (error && !access_token) {
+      dispatch(
+        authActions.setSocialLoginError(
+          `Social login failed: ${errorDescription || error}. Please try again.`
+        )
+      );
+
+      // Send error message to parent window
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: {
+              message: `Social login failed: ${
+                errorDescription || error
+              }. Please try again.`,
+              error: error,
+              errorDescription: errorDescription,
             },
           },
           window.location.origin

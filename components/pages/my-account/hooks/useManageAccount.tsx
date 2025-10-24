@@ -1,9 +1,9 @@
+import { accountActions } from "@/stores/account/accountSlice";
 import { AuthService } from "@/stores/auth/AuthService";
 import {
   IReqLogoutDevice,
   IReqUpdateProfile,
 } from "@/stores/auth/AuthService.type";
-import { accountActions } from "@/stores/account/accountSlice";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useCallback } from "react";

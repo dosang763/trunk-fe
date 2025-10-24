@@ -6,14 +6,14 @@ import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useRouter } from "@/i18n/routing";
 import PickYourPlan from "@/public/images/pick-your-plan.png";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 const Subscription = () => {
   const dispatch = useAppDispatch();
-  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isActiveMyPlan } = useAuth();
   const t = useTranslations("common");
   const router = useRouter();
   const { mySubscriptionPlan, isAuth, getPeriodSubscription } = useAuth();

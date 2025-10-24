@@ -9,6 +9,7 @@ import { useCallback } from "react";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useTheme } from "@/hooks/useTheme";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
@@ -19,6 +20,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const { openModal, shift } = useModal();
   const { loginInfo, setLoginInfo } = useAuth();
   const [isMobile] = useWindowResizeMobile(768);
+  const { isDarkMode } = useTheme();
 
   const onHandleLoginAgain = useCallback(() => {
     shift();
@@ -60,6 +62,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           >
             {getLoginMethodIcon(
               loginInfo?.method,
+              isDarkMode,
               `${!isMobile ? "mr-2 left-5 absolute " : "s"}`
             )}
             <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">

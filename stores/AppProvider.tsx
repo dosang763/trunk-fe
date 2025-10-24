@@ -44,14 +44,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const params = useParams();
   const lang = params?.locale;
   const modalState = useModal();
-  const { getProfile, isAuth } = useAuth();
+  const { getProfile, isAuth, profile } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
   const authState = useAppSelector((state) => state.auth);
 
   const dispatch = useAppDispatch();
-  const { profile } = authState;
   const pathname = usePathname();
 
   useEffect(() => {

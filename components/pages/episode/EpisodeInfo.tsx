@@ -4,37 +4,33 @@ import ChevronRight24Icon from "@/public/icons/chevron-right24.svg";
 import Heart24Icon from "@/public/icons/heart24.svg";
 
 import AppButton from "@/components/base/AppButton";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import Image from "next/image";
-import classNames from "classnames";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
-import { useRouter } from "@/i18n/routing";
-import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
 import { toastError } from "@/components/base/Toast";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
 import LogoPlaceholder from "@/components/common/LogoPlaceholder";
 import Skeleton from "@/components/common/Skeleton";
-import { useTranslations } from "next-intl";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { LikeService } from "@/stores/like/likeService";
-import { AxiosError } from "axios";
-import useModal from "@/hooks/useModal";
+import { ContentSettingType, PAYMENT_TYPE } from "@/constants/enum";
 import useAuth from "@/hooks/useAuth";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import EpisodeList from "./EpisodeList";
-import { ContentGenre } from "@/services/content/types/ContentDetail.type";
+import useModal from "@/hooks/useModal";
 import { useTheme } from "@/hooks/useTheme";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useRouter } from "@/i18n/routing";
+import { ContentGenre } from "@/services/content/types/ContentDetail.type";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { LikeService } from "@/stores/like/likeService";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { toastMessageActions } from "@/stores/toastMessage/toastMessageSlice";
+import { AxiosError } from "axios";
+import classNames from "classnames";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const EpisodeInfo = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail } = useAppSelector((state) => state.content);
-  const { isAuth, isActiveMyPlan, profile, user } = useAppSelector(
-    (state) => state.auth
-  );
+  const { isAuth, isActiveMyPlan, profile, user, loginInfo } = useAuth();
   const { openModal } = useModal();
-  const { loginInfo } = useAuth();
   const { isDarkMode } = useTheme();
 
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);

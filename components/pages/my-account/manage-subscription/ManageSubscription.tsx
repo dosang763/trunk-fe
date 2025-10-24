@@ -1,20 +1,22 @@
 "use client";
 
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import useAuth from "@/hooks/useAuth";
+import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
+import {
+  IResponsePayment,
+  useListenPaymentCompleted,
+} from "@/hooks/useListenPaymentCompleted";
+import useSubscription from "@/hooks/useSubscription";
+import { authAsyncActions } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { useEffect } from "react";
 import MyPlan from "./MyPlan";
 import PaymentHistory from "./PaymentHistory";
 import SubscriptionEmpty from "./SubscriptionEmpty";
-import useSubscription from "@/hooks/useSubscription";
-import { useEffect } from "react";
-import { useListenCancelRefundPayment } from "@/hooks/useListenCancelRefundPayment";
-import { IResponsePayment, useListenPaymentCompleted } from "@/hooks/useListenPaymentCompleted";
-import useAuth from "@/hooks/useAuth";
-import { authAsyncActions } from "@/stores/auth/authSlice";
 const ManageSubscription = () => {
-  const { isAuth } = useAppSelector((state) => state.auth);
   const { historySubscriptions, getPaymentHistory } = useSubscription();
   const dispatch = useAppDispatch();
-  const { profile } = useAuth();
+  const { profile, isAuth } = useAuth();
 
   useEffect(() => {
     if (!isAuth) return;

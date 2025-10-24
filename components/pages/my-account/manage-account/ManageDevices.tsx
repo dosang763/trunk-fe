@@ -4,24 +4,24 @@ import ComputerIcon from "@/public/icons/computer.svg";
 import Iphone01Icon from "@/public/icons/iphone-01.svg";
 
 import AppPagination from "@/components/common/AppPagination";
+import { STATUS } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
+import { useRouter } from "@/i18n/routing";
 import { AuthService } from "@/stores/auth/AuthService";
 import { IDevice } from "@/stores/auth/AuthService.type";
+import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { formatDateByTimestamp } from "@/utils/formatDate";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
-import useAuth from "@/hooks/useAuth";
-import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
-import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { useRouter } from "@/i18n/routing";
-import classNames from "classnames";
-import { STATUS } from "@/constants/enum";
 
 const ManageDevices = () => {
-  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const { isAuth, profile, setLoginInfo, loginInfo } = useAuth();
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { logoutDevice } = useManageAccount();
@@ -30,8 +30,7 @@ const ManageDevices = () => {
   const [limit] = useState(5);
   const [total, setTotal] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
-  const { setLoginInfo } = useAuth();
-  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
+  const loginMethod = loginInfo.method;
   const isSNS = loginMethod !== "email";
   const router = useRouter();
 

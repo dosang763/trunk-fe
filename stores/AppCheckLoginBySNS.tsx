@@ -33,6 +33,9 @@ const AppCheckLoginBySNS = () => {
       }
       setToken(token);
       setCookieToClient(KEY_STORAGE.SESSION, token);
+      
+      // Set isAuth to true immediately after setting token for social login
+      dispatch(authActions.setToken(token));
 
       // Save ref to localStorage if exists in URL
       const refFromUrl = searchParams.get("ref");
@@ -55,6 +58,13 @@ const AppCheckLoginBySNS = () => {
         }
       } catch (error) {
         console.error("Failed to get profile after social login:", error);
+        // Even if getProfile fails, user is still authenticated with valid token
+        // Set basic login info with social method
+        setLoginInfo({
+          method: social as EUserLoginMethod,
+          email: "", // Will be empty until getProfile succeeds
+          showSignBackInModal: false,
+        });
       }
 
       shift();
@@ -82,6 +92,9 @@ const AppCheckLoginBySNS = () => {
         }
         setToken(access_token);
         await setCookieToClient(KEY_STORAGE.SESSION, access_token);
+        
+        // Set isAuth to true immediately after setting token for social login
+        dispatch(authActions.setToken(access_token));
 
         if (refFromUrl) {
           await setCookieToClient(KEY_STORAGE.REF, refFromUrl);
@@ -102,6 +115,14 @@ const AppCheckLoginBySNS = () => {
           }
         } catch (error) {
           console.error("Failed to get profile after social login:", error);
+          // Even if getProfile fails, user is still authenticated with valid token
+          // Set basic login info with social method
+          const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
+          setLoginInfo({
+            method: social as EUserLoginMethod,
+            email: "", // Will be empty until getProfile succeeds
+            showSignBackInModal: false,
+          });
         }
 
         const locale = window.location.pathname.split("/")[1] || "en";

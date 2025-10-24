@@ -8,10 +8,14 @@ import { BACKGROUND_COLOR, PAYMENT_TYPE, SETTING_KEY } from "@/constants/enum";
 import useContent from "@/hooks/useContent";
 import useModal from "@/hooks/useModal";
 import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
-import { contentActions, contentAsyncActions } from "@/stores/content/contentSlice";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useAppDispatch } from "@/stores/hook";
 
+import useAuth from "@/hooks/useAuth";
 import { useRouter } from "@/i18n/routing";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
@@ -28,7 +32,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const t = useTranslations("common");
   const { openModal } = useModal();
   const { episodeDetail, contentDetail, onHandleBackList } = useContent();
-  const { isAuth, isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isAuth, isActiveMyPlan } = useAuth();
 
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const [isLastEpisode, setIsLastEpisode] = useState(false);
@@ -102,8 +106,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     const isFreeForGuest = episodeDetail.noneUserViewing === true;
 
     const noAccess =
-      (!isAuth && !isFreeForGuest) ||
-      (isAuth && isPaid && !isActiveMyPlan);
+      (!isAuth && !isFreeForGuest) || (isAuth && isPaid && !isActiveMyPlan);
 
     setIsNoAccess(noAccess || false);
     if (noAccess) {
@@ -142,11 +145,13 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     >
       <EpisodeDetailHeader isHiddenHeader={isHiddenHeaderFooter} />
 
-      {!isNoAccess && <EpisodeDetailImages
-        contentDetail={contentDetail}
-        episodeDetail={episodeDetail}
-        setIsHiddenHeaderFooter={setIsHiddenHeaderFooter}
-      />}
+      {!isNoAccess && (
+        <EpisodeDetailImages
+          contentDetail={contentDetail}
+          episodeDetail={episodeDetail}
+          setIsHiddenHeaderFooter={setIsHiddenHeaderFooter}
+        />
+      )}
 
       <EpisodeDetailFooter
         isHiddenHeaderFooter={isHiddenHeaderFooter}

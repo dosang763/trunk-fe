@@ -5,22 +5,22 @@ import ChevronLeft24Icon from "@/public/icons/chevron-left24.svg";
 import AppButton from "@/components/base/AppButton";
 import Skeleton from "@/components/common/Skeleton";
 import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useRouter } from "@/i18n/routing";
 import LogoIcon from "@/public/logos/logo-detail-episode.svg";
 import {
   EpisodeInfo,
   IContentDetail,
 } from "@/services/content/types/ContentDetail.type";
 import { IEpisode } from "@/services/content/types/Episode.type";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { sortedImageUrl } from "@/utils/utils";
 import classNames from "classnames";
-import Image from "next/image";
-import { useRouter } from "@/i18n/routing";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
-import useAuth from "@/hooks/useAuth";
+import Image from "next/image";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -38,10 +38,7 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
-  const { isAuth, user, isActiveMyPlan, profile } = useAppSelector(
-    (state) => state.auth
-  );
-  const { loginInfo } = useAuth();
+  const { isActiveMyPlan, isAuth, user, profile, loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
   const [isMdDown] = useWindowResizeMobile(1025);

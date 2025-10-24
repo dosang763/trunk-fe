@@ -4,15 +4,15 @@ import BGAroundIcon from "@/public/icons/bg-around.svg";
 import Check20Icon from "@/public/icons/check20.svg";
 
 import AppButton from "@/components/base/AppButton";
+import { Currency } from "@/constants/enum";
 import useAccessibility from "@/hooks/useAccessibility";
+import useAuth from "@/hooks/useAuth";
 import useSubscription from "@/hooks/useSubscription";
 import { ISubscriptionPlan } from "@/services/subscription/SubscriptionService.type";
-import { useAppSelector } from "@/stores/hook";
 import { formatSmartNumber } from "@/utils/FormatNumber";
+import { getCurrencySymbol } from "@/utils/utils";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { getCurrencySymbol } from "@/utils/utils";
-import { Currency } from "@/constants/enum";
 
 export const calcOriginalPrice = (
   discountedPrice: number,
@@ -50,7 +50,7 @@ const SubscriptionItem = ({
   originalPrice,
   ...rest
 }: ISubscriptionItemProps) => {
-  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isActiveMyPlan } = useAuth();
   const { languageCurrency } = useAccessibility();
   const t = useTranslations("common");
   const { isLoading, subscriptionPlanId } = useSubscription();

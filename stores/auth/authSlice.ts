@@ -331,6 +331,7 @@ const authSlice = createSlice({
       .addCase(login.rejected, (state) => {
         state.token = undefined;
         state.refreshToken = undefined;
+        state.isAuth = false;
       });
 
     builder

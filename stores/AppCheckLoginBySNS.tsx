@@ -174,10 +174,6 @@ const AppCheckLoginBySNS = () => {
       window.close();
       return;
     }
-    if (error === "server_error") {
-      window.close();
-      return;
-    }
 
     if (!access_token || !social) return;
 

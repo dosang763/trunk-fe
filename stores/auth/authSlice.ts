@@ -117,6 +117,7 @@ const _logout: CaseReducer<
   localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
   return {
     ...initialState,
+    isAuth: false,
     loginInfo: {
       method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
@@ -262,7 +263,6 @@ const logout = createAsyncThunk(
     try {
       const state = getState() as { auth: TAuthState };
       const refreshToken = state.auth.refreshToken;
-
       if (!refreshToken) {
         return rejectWithValue("No refresh token available");
       }
@@ -342,6 +342,7 @@ const authSlice = createSlice({
       })
       .addCase(register.rejected, (state) => {
         state.user = undefined;
+        state.isAuth = false;
       });
 
     builder.addCase(getUserInfo.fulfilled, (state, action) => {
@@ -388,6 +389,7 @@ const authSlice = createSlice({
         localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
         return {
           ...initialState,
+          isAuth: false,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,

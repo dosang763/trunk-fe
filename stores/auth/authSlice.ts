@@ -309,7 +309,6 @@ const authSlice = createSlice({
         const { access_token, refresh_token, email } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
-        state.isAuth = !!access_token;
 
         state.loginInfo = {
           method: EUserLoginMethod.NORMAL,
@@ -331,7 +330,6 @@ const authSlice = createSlice({
         if (access_token && refresh_token) {
           state.token = access_token;
           state.refreshToken = refresh_token;
-          state.isAuth = !!access_token;
           state.loginInfo = {
             method: EUserLoginMethod.NORMAL,
             email,

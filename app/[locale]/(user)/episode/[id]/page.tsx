@@ -18,7 +18,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: `SmileToon - 404`,
+      // title: `SmileToon - 404`,
     };
   }
 }

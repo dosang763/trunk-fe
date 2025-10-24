@@ -194,25 +194,29 @@ const AppCheckLoginBySNS = () => {
     }
 
     if (error === "server_error") {
+      console.log("AppCheckLoginBySNS - server_error detected:", error);
+
       dispatch(
         authActions.setSocialLoginError(
           "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
         )
       );
+      console.log("AppCheckLoginBySNS - Error dispatched to store");
 
       // Send error message to parent window
       if (window.opener) {
-        window.opener.postMessage(
-          {
-            type: "SOCIAL_LOGIN_ERROR",
-            data: {
-              message:
-                "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
-              error: error,
-            },
+        const message = {
+          type: "SOCIAL_LOGIN_ERROR",
+          data: {
+            message:
+              "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
+            error: error,
           },
-          window.location.origin
-        );
+        };
+        console.log("AppCheckLoginBySNS - Sending message to parent:", message);
+        window.opener.postMessage(message, window.location.origin);
+      } else {
+        console.log("AppCheckLoginBySNS - No window.opener found");
       }
 
       // Close the popup after sending message

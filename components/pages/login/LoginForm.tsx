@@ -172,7 +172,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     prevPasswordValue.current = passwordValue;
   }, [emailValue, passwordValue, dispatch, socialLoginError]);
 
-  console.log("socialLoginError", socialLoginError);
+  console.log("LoginForm - socialLoginError:", socialLoginError);
+  console.log("LoginForm - hasUserStartedTyping:", hasUserStartedTyping);
+  console.log("LoginForm - emailValue:", emailValue);
+  console.log("LoginForm - passwordValue:", passwordValue);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
@@ -188,6 +191,22 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
 
           <SocialLogin />
+
+          {/* Test button for debugging - remove in production */}
+          <button
+            type="button"
+            onClick={() => {
+              console.log("Test button clicked - setting error");
+              dispatch(
+                authActions.setSocialLoginError(
+                  "Test error message - this should be visible"
+                )
+              );
+            }}
+            className="bg-blue-500 text-white px-4 py-2 rounded mb-4"
+          >
+            Test Set Error
+          </button>
 
           {/* Social Login Error */}
           {socialLoginError && (

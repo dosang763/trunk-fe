@@ -126,14 +126,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   // Listen for messages from social login popup
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      console.log("AppProvider - Received message:", event.data);
+
       // Verify the message is from the same origin
       if (event.origin !== window.location.origin) {
+        console.log(
+          "AppProvider - Message from different origin:",
+          event.origin
+        );
         return;
       }
 
       const { type, data } = event.data || {};
+      console.log("AppProvider - Message type:", type, "data:", data);
 
-      if (type === "server_error") {
+      if (type === "SOCIAL_LOGIN_ERROR") {
+        console.log("AppProvider - Setting SOCIAL_LOGIN_ERROR:", data.message);
+        dispatch(authActions.setSocialLoginError(data.message));
+      } else if (type === "server_error") {
+        console.log("AppProvider - Setting server_error");
         dispatch(
           authActions.setSocialLoginError(
             "This Social Account is a deleted account so it can't be used. Please use a different Social Account"

@@ -59,8 +59,8 @@ const GenreHomeList = () => {
                   imageUrl: item.imagePc,
                   title: item.title,
                   id: item.id,
-                  totalEpisode: item.episodeCount,
-                  readPageEpisode: getReadTime(item.id),
+                  totalEpisode: item.countEpisode,
+                  readPageEpisode: item.countUserContent,
                   isNew:
                     (Array.isArray(item?.contentSettings) &&
                       item.contentSettings.findIndex(

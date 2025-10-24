@@ -95,7 +95,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       dispatch(modalSliceActions.shiftFromQueue());
 
       await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
-      dispatch(authAsyncActions.getProfile());
+      // dispatch(authAsyncActions.getProfile());
       props.onConfirmHandler?.();
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());
@@ -141,6 +141,16 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   useEffect(() => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
+
+  useEffect(() => {
+    const socialLoginError = localStorage.getItem(
+      KEY_STORAGE.SOCIAL_LOGIN_ERROR
+    );
+    console.log("socialLoginError", socialLoginError);
+    if (socialLoginError) {
+      setErrorSignIn(socialLoginError);
+    }
+  }, []);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

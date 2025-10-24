@@ -133,7 +133,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       const { type, data } = event.data || {};
 
       if (type === "SOCIAL_LOGIN_ERROR") {
-        dispatch(authActions.setSocialLoginError(data.message));
+        console.log("Facebook login cancelled or failed:", data.message);
       } else if (
         type === "FACEBOOK_LOGIN_CANCELLED" ||
         type === "FACEBOOK_LOGIN_FAILED"

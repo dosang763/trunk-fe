@@ -92,7 +92,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
         ...(refStorage && { ref: refStorage }),
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
-      dispatch(authActions.setSocialLoginError(undefined)); // Clear social login error on successful login
+      // dispatch(authActions.setSocialLoginError(undefined)); // Clear social login error on successful login
       dispatch(modalSliceActions.shiftFromQueue());
 
       await dispatch(authAsyncActions.getUserInfo({ email: data.email }));

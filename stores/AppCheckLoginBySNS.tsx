@@ -33,7 +33,7 @@ const AppCheckLoginBySNS = () => {
       }
       setToken(token);
       setCookieToClient(KEY_STORAGE.SESSION, token);
-      
+
       // Set isAuth to true immediately after setting token for social login
       dispatch(authActions.setToken(token));
 
@@ -92,7 +92,7 @@ const AppCheckLoginBySNS = () => {
         }
         setToken(access_token);
         await setCookieToClient(KEY_STORAGE.SESSION, access_token);
-        
+
         // Set isAuth to true immediately after setting token for social login
         dispatch(authActions.setToken(access_token));
 
@@ -159,11 +159,6 @@ const AppCheckLoginBySNS = () => {
       errorReason === "user_denied"
     ) {
       // Set error message in store
-      dispatch(
-        authActions.setSocialLoginError(
-          "Facebook login was cancelled. Please try again."
-        )
-      );
 
       // Send message to parent window to close popup
       if (window.opener) {
@@ -189,11 +184,6 @@ const AppCheckLoginBySNS = () => {
     // Handle case where Facebook login returns no token
     if (!access_token && social === "facebook") {
       // Set error message in store
-      dispatch(
-        authActions.setSocialLoginError(
-          "Facebook login failed. Please try again."
-        )
-      );
 
       // Send message to parent window to close popup
       if (window.opener) {
@@ -212,12 +202,6 @@ const AppCheckLoginBySNS = () => {
 
     // Handle any other error cases
     if (error && !access_token) {
-      dispatch(
-        authActions.setSocialLoginError(
-          `Social login failed: ${errorDescription || error}. Please try again.`
-        )
-      );
-
       // Send error message to parent window
       if (window.opener) {
         window.opener.postMessage(

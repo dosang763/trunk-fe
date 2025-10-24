@@ -352,6 +352,7 @@ const authSlice = createSlice({
       })
       .addCase(register.rejected, (state) => {
         state.user = undefined;
+        state.isAuth = false;
       });
 
     builder.addCase(getUserInfo.fulfilled, (state, action) => {
@@ -396,6 +397,7 @@ const authSlice = createSlice({
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
         // Reset safe mode to active (safe mode) on logout
         localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        state.isAuth = false;
         return {
           ...initialState,
           loginInfo: {

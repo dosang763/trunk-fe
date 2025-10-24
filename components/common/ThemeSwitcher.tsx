@@ -4,8 +4,16 @@ import useManageAccount from "@/components/pages/my-account/hooks/useManageAccou
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import IconCheckAdult from "@/public/icons/icon-check-adult.svg";
-import { SAFE_MODE_KEY, SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
+import {
+  authActions,
+  SAFE_MODE_KEY,
+  SAFE_MODE_VALUE,
+} from "@/stores/auth/authSlice";
 import { countryAsyncActions } from "@/stores/auth/countrySlice";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
@@ -65,8 +73,7 @@ export const ThemeSwitcher = ({
             if (inactiveCount >= 1) {
               setIsAdultVerified(true);
               localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
-              await new Promise((resolve) => setTimeout(resolve, 10));
-              window.location.reload();
+              dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
               return;
             }
 
@@ -76,7 +83,7 @@ export const ThemeSwitcher = ({
                 onConfirmHandler: async () => {
                   setIsAdultVerified(true);
                   localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
-
+                  dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
                   const newInactiveCount = inactiveCount + 1;
                   setInactiveCount(newInactiveCount);
                   localStorage.setItem(
@@ -85,9 +92,6 @@ export const ThemeSwitcher = ({
                   );
 
                   shift();
-
-                  await new Promise((resolve) => setTimeout(resolve, 10));
-                  window.location.reload();
                 },
               },
             });
@@ -96,13 +100,11 @@ export const ThemeSwitcher = ({
             if (inactiveCount >= 1) {
               setIsAdultVerified(false);
               localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-
+              dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
               await new Promise((resolve) => setTimeout(resolve, 10));
 
               if (pathname && pathname.includes("/episode")) {
                 router.push("/");
-              } else {
-                window.location.reload();
               }
             }
           }
@@ -119,7 +121,7 @@ export const ThemeSwitcher = ({
           const newInactiveCount = inactiveCount + 1;
           setInactiveCount(newInactiveCount);
           localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
-
+          dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
           try {
             await onHandleSubmit({
               isAdultVerified: false,
@@ -131,8 +133,6 @@ export const ThemeSwitcher = ({
 
             if (pathname && pathname.includes("/episode")) {
               router.push("/");
-            } else {
-              window.location.reload();
             }
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
@@ -144,15 +144,12 @@ export const ThemeSwitcher = ({
           if (profile?.countAdultVerified && profile?.countAdultVerified >= 1) {
             setIsAdultVerified(true);
             localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
-
+            dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
             try {
               await onHandleSubmit({
                 isAdultVerified: true,
                 isMatureContent: true,
               });
-              // Ensure localStorage is committed before reload
-              await new Promise((resolve) => setTimeout(resolve, 10));
-              window.location.reload();
             } catch (error) {
               console.error(
                 "Failed to update adult verification status:",
@@ -171,14 +168,12 @@ export const ThemeSwitcher = ({
               onConfirmHandler: async () => {
                 setIsAdultVerified(true);
                 localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
-
+                dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
                 try {
                   await onHandleSubmit({
                     isAdultVerified: true,
                     isMatureContent: true,
                   });
-                  await new Promise((resolve) => setTimeout(resolve, 50));
-                  window.location.reload();
                 } catch (error) {
                   console.error(
                     "Failed to update adult verification status:",
@@ -244,8 +239,10 @@ export const ThemeSwitcher = ({
 
     if (isAdultVerified === false) {
       localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+      dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
     } else {
       localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
+      dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
     }
   }, [isAdultVerified]);
 

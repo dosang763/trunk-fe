@@ -1,5 +1,5 @@
 import { LOCAL_STORAGE_KEY } from "@/constants/enum";
-import { useAppSelector } from "@/stores/hook";
+import useAuth from "@/hooks/useAuth";
 import { PropsWithChildren, useEffect, useRef } from "react";
 import { Socket } from "socket.io-client";
 import socketInit from "./socket";
@@ -7,7 +7,7 @@ import { SocketContext } from "./SocketContext";
 
 export const SocketProvider = ({ children }: PropsWithChildren) => {
   const socketRef = useRef<Socket | null>(null);
-  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const { isAuth, profile } = useAuth();
   const uuid = profile?.currentSession?.uuid;
 
   useEffect(() => {

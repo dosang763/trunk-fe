@@ -1,14 +1,12 @@
 "use client";
 
-import CloseIcon from "@/public/icons/close.svg";
-
 import AppButton from "@/components/base/AppButton";
-import classNames from "classnames";
-import useCookieSettings from "./cookie-settings/useCookieSettings";
-import { useCallback, useEffect } from "react";
-import { useAppSelector } from "./hook";
+import useAuth from "@/hooks/useAuth";
 import { Link } from "@/i18n/routing";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+import { useCallback, useEffect } from "react";
+import useCookieSettings from "./cookie-settings/useCookieSettings";
 
 const AppCookieSettings = () => {
   const {
@@ -17,7 +15,7 @@ const AppCookieSettings = () => {
     setIsFunctionalCookies,
     setIsFirstVisit,
   } = useCookieSettings();
-  const { isAuth, profile } = useAppSelector((state) => state.auth);
+  const { isAuth, profile } = useAuth();
   const t = useTranslations("common");
   const onHandleAction = useCallback(
     (status: boolean) => {

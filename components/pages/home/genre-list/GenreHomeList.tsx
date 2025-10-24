@@ -3,17 +3,23 @@
 import DisplayCardList from "@/components/common/DisplayCardList";
 import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import Skeleton from "@/components/common/Skeleton";
-import { contentAsyncActions } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
+import {
+  contentActions,
+  contentAsyncActions,
+} from "@/stores/content/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
 import useContent from "@/hooks/useContent";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
   const { contentGenreList } = useContent();
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const { getReadTime } = UseRecentlyContentRead();
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
@@ -23,7 +29,13 @@ const GenreHomeList = () => {
     );
   }, [dispatch]);
 
-
+  // Fetch lại API khi isAuth thay đổi
+  useEffect(() => {
+    setIsLoading(true);
+    dispatch(contentAsyncActions.getContentGenreList()).finally(() =>
+      setIsLoading(false)
+    );
+  }, [dispatch, isAuth, safeMode]);
 
   return (
     <Skeleton
@@ -50,15 +62,17 @@ const GenreHomeList = () => {
                   totalEpisode: item.episodeCount,
                   readPageEpisode: getReadTime(item.id),
                   isNew:
-                    Array.isArray(item?.contentSettings) &&
-                    item.contentSettings.findIndex(
-                      (i) => i?.setting?.key === SETTING_KEY.NEW
-                    ) > -1 || false,
+                    (Array.isArray(item?.contentSettings) &&
+                      item.contentSettings.findIndex(
+                        (i) => i?.setting?.key === SETTING_KEY.NEW
+                      ) > -1) ||
+                    false,
                   isEnd:
-                    Array.isArray(item?.contentSettings) &&
-                    item.contentSettings.findIndex(
-                      (i) => i?.setting?.key === SETTING_KEY.COMPLETED
-                    ) > -1 || false,
+                    (Array.isArray(item?.contentSettings) &&
+                      item.contentSettings.findIndex(
+                        (i) => i?.setting?.key === SETTING_KEY.COMPLETED
+                      ) > -1) ||
+                    false,
                   isFifteen: item.isFifteen,
                   isAdult: item.isAdult,
                   isLike: item.isLiked,

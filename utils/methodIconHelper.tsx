@@ -7,13 +7,12 @@ import TwitterLoginIconDark from "@/public/icons/x-twitter-white.svg";
 import EmailIcon from "@/public/icons/email.svg";
 import EmailIconWhite from "@/public/icons/email-white.svg";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
-import { useTheme } from "@/hooks/useTheme";
 
 export const getLoginMethodIcon = (
   method: EUserLoginMethod | string,
+  isDarkMode: boolean,
   className?: string
 ) => {
-  const { isDarkMode } = useTheme();
 
   switch (method) {
     case EUserLoginMethod.GOOGLE:

@@ -1,17 +1,19 @@
 "use client";
 
 import AppInput from "@/components/base/AppInput";
-import SectionGrid from "../components/SectionGrid";
-import { useAppSelector } from "@/stores/hook";
-import ChangePassword from "./ChangePassword";
-import { useTranslations } from "next-intl";
 import { KEY_STORAGE } from "@/constants/const";
+import useAuth from "@/hooks/useAuth";
+import { useTheme } from "@/hooks/useTheme";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
+import { useTranslations } from "next-intl";
+import SectionGrid from "../components/SectionGrid";
+import ChangePassword from "./ChangePassword";
 
 const AccountInfo = () => {
   const t = useTranslations("common");
-  const { profile } = useAppSelector((state) => state.auth);
+  const { profile } = useAuth();
+  const { isDarkMode } = useTheme();
   const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
 
   const isSNS = social && social !== EUserLoginMethod.NORMAL;
@@ -40,6 +42,7 @@ const AccountInfo = () => {
             <div className="flex items-center gap-2">
               {getLoginMethodIcon(
                 social || EUserLoginMethod.NORMAL,
+                isDarkMode,
                 "dark:text-white"
               )}
               {getSocialDisplayText()}

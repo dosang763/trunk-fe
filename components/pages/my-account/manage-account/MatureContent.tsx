@@ -1,16 +1,17 @@
 "use client";
 
 import AppToggle from "@/components/base/AppToggle";
-import SectionGrid from "../components/SectionGrid";
+import useAuth from "@/hooks/useAuth";
+import useModal from "@/hooks/useModal";
 import { useAppSelector } from "@/stores/hook";
-import useManageAccount from "../hooks/useManageAccount";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
-import useModal from "@/hooks/useModal";
+import SectionGrid from "../components/SectionGrid";
+import useManageAccount from "../hooks/useManageAccount";
 
 const MatureContent = () => {
   const { onHandleSubmit } = useManageAccount();
-  const { profile } = useAppSelector((state) => state.auth);
+  const { profile } = useAuth();
   const t = useTranslations("common");
   const { openModal, shift } = useModal();
   const { disableSafeMode } = useAppSelector((state) => state.country);
@@ -88,13 +89,13 @@ const MatureContent = () => {
           // disabled={disableSafeMode}
         />
       </div>
-      {/* {disableSafeMode && (
+      {disableSafeMode && (
         <div className="py-[10px] bg-red1 dark:bg-red2  rounded-[10px] text-center mt-[10px]">
           <div className="text-[14px] text-primary2 dark:text-white font-medium">
             {t("manage-account.mature-content-restricted")}
           </div>
         </div>
-      )} */}
+      )}
     </SectionGrid>
   );
 };

@@ -4,6 +4,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import ItemCard from "@/components/common/ItemCard";
 import Skeleton from "@/components/common/Skeleton";
 import { EDAYS, SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
@@ -12,7 +13,7 @@ import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
 
@@ -25,7 +26,8 @@ const DailySection = () => {
     dayFilter: EDAYS | string;
   };
   const { getReadTime } = UseRecentlyContentRead();
-
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
   // Pagination states
@@ -34,6 +36,7 @@ const DailySection = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
+  // Listen for safe mode changes and refetch data
   useLayoutEffect(() => {
     setIsLoading(true);
     setCurrentPage(1);
@@ -73,7 +76,7 @@ const DailySection = () => {
     return () => {
       dispatch(contentActions.resetcontentClassification());
     };
-  }, [dataFilter.dayFilter, dispatch]);
+  }, [dataFilter.dayFilter, dispatch, isAuth, safeMode]);
 
   // Load more function
   const loadMore = useCallback(() => {

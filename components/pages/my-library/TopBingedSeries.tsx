@@ -5,6 +5,7 @@ import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import {
   contentActions,
@@ -19,7 +20,8 @@ interface TopBingedSeriesProps {
 const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
-
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
   const [genreFilter, setGenreFilter] = useState<number>(-1);
@@ -35,7 +37,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     return () => {
       dispatch(contentActions.resetcontentClassification());
     };
-  }, [dispatch, genreFilter]);
+  }, [dispatch, genreFilter, isAuth, safeMode]);
 
   const content = useMemo(() => {
     const popularContent = contentClassification?.find(

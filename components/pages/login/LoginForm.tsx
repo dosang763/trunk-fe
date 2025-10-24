@@ -143,6 +143,16 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
+  useEffect(() => {
+    const socialLoginError = localStorage.getItem(
+      KEY_STORAGE.SOCIAL_LOGIN_ERROR
+    );
+    console.log("socialLoginError", socialLoginError);
+    if (socialLoginError) {
+      setErrorSignIn(socialLoginError);
+    }
+  }, []);
+
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div

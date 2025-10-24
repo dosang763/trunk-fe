@@ -56,7 +56,7 @@ export type TAuthState = {
   loginInfo: LoginInfo;
   social?: string;
   isPayingSubscription?: boolean;
-  socialLoginError?: string;
+  safeMode: SAFE_MODE_VALUE;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -78,7 +78,11 @@ const initialState: TAuthState = {
   },
   social: undefined,
   isPayingSubscription: false,
-  socialLoginError: undefined,
+  safeMode:
+    typeof window !== "undefined" &&
+    localStorage.getItem(SAFE_MODE_KEY) === SAFE_MODE_VALUE.INACTIVE
+      ? SAFE_MODE_VALUE.INACTIVE
+      : SAFE_MODE_VALUE.ACTIVE,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -107,13 +111,6 @@ const _setIsPayingSubcription: CaseReducer<
   state.isPayingSubscription = action.payload;
 };
 
-const _setSocialLoginError: CaseReducer<
-  TAuthState,
-  PayloadAction<string | undefined>
-> = (state, action) => {
-  state.socialLoginError = action.payload;
-};
-
 const _logout: CaseReducer<
   TAuthState,
   PayloadAction<Partial<LoginInfo> | undefined>
@@ -126,6 +123,7 @@ const _logout: CaseReducer<
   localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
   return {
     ...initialState,
+    isAuth: false,
     loginInfo: {
       method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
@@ -271,7 +269,6 @@ const logout = createAsyncThunk(
     try {
       const state = getState() as { auth: TAuthState };
       const refreshToken = state.auth.refreshToken;
-
       if (!refreshToken) {
         return rejectWithValue("No refresh token available");
       }
@@ -287,6 +284,55 @@ const logout = createAsyncThunk(
   }
 );
 
+const initializeAuth = createAsyncThunk(
+  "auth/initializeAuth",
+  async (_, { dispatch }) => {
+    try {
+      // Get tokens from storage
+      const accessToken = accessTokenStorage.get();
+      const refreshToken = refreshTokenStorage.get();
+
+      if (accessToken && refreshToken) {
+        // Set tokens to axios instance
+        axiosInstance.defaults.headers.common[
+          "Authorization"
+        ] = `Bearer ${accessToken}`;
+        setCookieToClient(KEY_STORAGE.SESSION, accessToken);
+
+        // Set tokens to Redux state
+        dispatch(authActions.setToken(accessToken));
+        dispatch(authActions.setRefreshToken(refreshToken));
+
+        // Try to get profile to validate token
+        const profileResult = await dispatch(getProfile());
+
+        return {
+          accessToken,
+          refreshToken,
+          profileSuccess: profileResult.type.endsWith("/fulfilled"),
+        };
+      }
+
+      return null;
+    } catch (error) {
+      console.error("Initialize auth error:", error);
+      // Clear invalid tokens
+      accessTokenStorage.set(undefined);
+      refreshTokenStorage.set(undefined);
+      return null;
+    }
+  }
+);
+const _setSafeMode: CaseReducer<TAuthState, PayloadAction<SAFE_MODE_VALUE>> = (
+  state,
+  action
+) => {
+  state.safeMode = action.payload;
+  if (typeof window !== "undefined") {
+    localStorage.setItem(SAFE_MODE_KEY, action.payload);
+  }
+};
+
 const authSlice = createSlice({
   name: "authSlice",
   initialState,
@@ -298,7 +344,7 @@ const authSlice = createSlice({
     logout: _logout,
     setLoginInfo: _setLoginInfo,
     setIsPayingSubcription: _setIsPayingSubcription,
-    setSocialLoginError: _setSocialLoginError,
+    setSafeMode: _setSafeMode,
     // setProfile: _setProfile,
     // resetForgotPasswordErrors: _resetForgotPasswordErrors,
     // resetLoginErrors: _resetLoginErrors,
@@ -319,7 +365,7 @@ const authSlice = createSlice({
         const { access_token, refresh_token, email } = action.payload || {};
         state.token = access_token;
         state.refreshToken = refresh_token;
-        state.isAuth = !!access_token;
+        state.isAuth = true; // Set isAuth to true when login is successful
 
         state.loginInfo = {
           method: EUserLoginMethod.NORMAL,
@@ -341,7 +387,7 @@ const authSlice = createSlice({
         if (access_token && refresh_token) {
           state.token = access_token;
           state.refreshToken = refresh_token;
-          state.isAuth = !!access_token;
+          state.isAuth = true; // Set isAuth to true when register is successful
           state.loginInfo = {
             method: EUserLoginMethod.NORMAL,
             email,
@@ -352,6 +398,7 @@ const authSlice = createSlice({
       })
       .addCase(register.rejected, (state) => {
         state.user = undefined;
+        state.isAuth = false;
       });
 
     builder.addCase(getUserInfo.fulfilled, (state, action) => {
@@ -398,6 +445,7 @@ const authSlice = createSlice({
         localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
         return {
           ...initialState,
+          isAuth: false,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,
@@ -406,9 +454,39 @@ const authSlice = createSlice({
           },
         };
       })
-      .addCase(logout.rejected, (state) => {
-        // Optionally handle logout failure - could show error message
-        // For now, we might still want to clear tokens locally if API fails
+      .addCase(logout.rejected, (state, action) => {
+        // Even if API logout fails, we should clear tokens locally for security
+        // The user should be logged out on client side regardless of API response
+        refreshTokenStorage.set(undefined);
+        accessTokenStorage.set(undefined);
+        deleteCookieToClient(KEY_STORAGE.SESSION);
+        localStorage.removeItem(KEY_STORAGE.SOCIAL);
+        // Reset safe mode to active (safe mode) on logout
+        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        return {
+          ...initialState,
+          isAuth: false,
+          loginInfo: {
+            method: state.loginInfo?.method,
+            email: state.loginInfo?.email,
+            showSignBackInModal: false, // Don't show sign back modal on failed logout
+            id: state.loginInfo?.id,
+          },
+        };
+      });
+    // Add initializeAuth async thunk handlers
+    builder
+      .addCase(initializeAuth.pending, () => {})
+      .addCase(initializeAuth.fulfilled, (state, action) => {
+        // initializeAuth handles token setting internally
+        // No additional state changes needed here
+      })
+      .addCase(initializeAuth.rejected, (state) => {
+        // Clear auth state if initialization fails
+        state.token = undefined;
+        state.refreshToken = undefined;
+        state.isAuth = false;
+        state.profile = undefined;
       });
   },
 });
@@ -425,6 +503,7 @@ export const authAsyncActions = {
   getProfileWithLang,
   updateProfile,
   logout,
+  initializeAuth,
   // forgotPassword,
   // resetPassword,
   // setPassword,

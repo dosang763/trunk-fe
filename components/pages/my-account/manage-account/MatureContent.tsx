@@ -86,7 +86,7 @@ const MatureContent = () => {
           className="ml-auto"
           checked={profile?.isMatureContent}
           onHandleChange={onHandleChange}
-          // disabled={disableSafeMode}
+          disabled={disableSafeMode}
         />
       </div>
       {disableSafeMode && (

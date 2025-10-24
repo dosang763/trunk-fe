@@ -266,6 +266,13 @@ export const ThemeSwitcher = ({
           SAFE_MODE_KEY,
           profileStatus === false ? "active" : SAFE_MODE_VALUE.INACTIVE
         );
+        dispatch(
+          authActions.setSafeMode(
+            profileStatus === false
+              ? SAFE_MODE_VALUE.ACTIVE
+              : SAFE_MODE_VALUE.INACTIVE
+          )
+        );
       }
     }
   }, [isAuth, profile?.isAdultVerified, disableSafeMode, isAdultVerified]);

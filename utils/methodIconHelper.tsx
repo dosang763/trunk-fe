@@ -10,10 +10,52 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 export const getLoginMethodIcon = (
   method: EUserLoginMethod | string,
-  isDarkMode: boolean,
+  isDarkMode?: boolean,
   className?: string
 ) => {
+  switch (method) {
+    case EUserLoginMethod.GOOGLE:
+      return <GoogleIcon className={className} />;
 
+    case EUserLoginMethod.FACEBOOK:
+      return <FacebookLoginIcon className={`${className}`} />;
+
+    case EUserLoginMethod.TWITTER:
+      return isDarkMode ? (
+        <TwitterLoginIconDark className={`${className}`} />
+      ) : (
+        <TwitterLoginIcon className={`${className}`} />
+      );
+
+    case EUserLoginMethod.APPLE:
+      return isDarkMode ? (
+        <AppleLoginIcon className={`${className}`} />
+      ) : (
+        <AppleLoginIconLight className={`${className}`} />
+      );
+
+    case EUserLoginMethod.NORMAL:
+    case "email":
+      return isDarkMode ? (
+        <EmailIconWhite className={`${className}`} />
+      ) : (
+        <EmailIcon className={`${className}`} />
+      );
+
+    default:
+      return isDarkMode ? (
+        <EmailIcon className={`${className}`} />
+      ) : (
+        <EmailIconWhite className={`${className}`} />
+      );
+  }
+};
+
+export const getSocialMethodWelcome = (
+  method: EUserLoginMethod | string,
+  isDarkMode?: boolean,
+  className?: string
+) => {
   switch (method) {
     case EUserLoginMethod.GOOGLE:
       return <GoogleIcon className={className} />;
@@ -30,9 +72,9 @@ export const getLoginMethodIcon = (
 
     case EUserLoginMethod.APPLE:
       return isDarkMode ? (
-        <AppleLoginIcon className={`${className}`} />
-      ) : (
         <AppleLoginIconLight className={`${className}`} />
+      ) : (
+        <AppleLoginIcon className={`${className}`} />
       );
 
     case EUserLoginMethod.NORMAL:

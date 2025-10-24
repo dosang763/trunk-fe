@@ -27,7 +27,7 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 import { useTheme } from "@/hooks/useTheme";
-
+import TwitterLoginIcon from "@/public/icons/x-twitter-white.svg";
 const LoginLogout = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(380);
@@ -51,7 +51,13 @@ const LoginLogout = () => {
     }
 
     return loginMethod && loginMethod !== "email" ? (
-      getLoginMethodIcon(loginMethod, isDarkMode) ?? <UserProfile1Icon />
+      loginMethod === "twitter" ? (
+        <TwitterLoginIcon />
+      ) : (
+        getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
+          <UserProfile1Icon />
+        )
+      )
     ) : (
       <UserProfile1Icon />
     );

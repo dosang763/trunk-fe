@@ -76,8 +76,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     getLanguageSupportList();
-    getProfile();
-  }, [getProfile, getLanguageSupportList]);
+  }, [getLanguageSupportList]);
 
   useEffect(() => {
     const handleVisibilityChange = () => {

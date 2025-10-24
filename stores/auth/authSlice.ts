@@ -126,6 +126,7 @@ const _logout: CaseReducer<
   localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
   return {
     ...initialState,
+    isAuth: false,
     loginInfo: {
       method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
@@ -271,7 +272,6 @@ const logout = createAsyncThunk(
     try {
       const state = getState() as { auth: TAuthState };
       const refreshToken = state.auth.refreshToken;
-
       if (!refreshToken) {
         return rejectWithValue("No refresh token available");
       }
@@ -397,9 +397,9 @@ const authSlice = createSlice({
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
         // Reset safe mode to active (safe mode) on logout
         localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-        state.isAuth = false;
         return {
           ...initialState,
+          isAuth: false,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,

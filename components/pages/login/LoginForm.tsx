@@ -21,7 +21,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { authActions } from "@/stores/auth/authSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
@@ -143,11 +143,34 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
+  // Clear error only when user actively types (not on component mount)
+  // Use a ref to track previous values to detect actual changes
+  const prevEmailValue = useRef(emailValue);
+  const prevPasswordValue = useRef(passwordValue);
+
   useEffect(() => {
-    if (hasUserStartedTyping && (emailValue || passwordValue)) {
+    // Check if values actually changed (not just initial mount)
+    const emailChanged = prevEmailValue.current !== emailValue;
+    const passwordChanged = prevPasswordValue.current !== passwordValue;
+
+    if (
+      (emailChanged || passwordChanged) &&
+      socialLoginError &&
+      (emailValue || passwordValue)
+    ) {
+      console.log("Clearing socialLoginError because user typed:", {
+        emailChanged,
+        passwordChanged,
+        emailValue,
+        passwordValue,
+      });
       dispatch(authActions.setSocialLoginError(undefined));
     }
-  }, [emailValue, passwordValue, dispatch, hasUserStartedTyping]);
+
+    // Update refs
+    prevEmailValue.current = emailValue;
+    prevPasswordValue.current = passwordValue;
+  }, [emailValue, passwordValue, dispatch, socialLoginError]);
 
   console.log("socialLoginError", socialLoginError);
 

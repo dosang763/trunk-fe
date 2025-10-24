@@ -1,29 +1,28 @@
 "use client";
 
+import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
 import AppInput from "@/components/base/AppInput";
 import AppInputTextArea from "@/components/base/AppInput/AppInputTextArea";
-import AppSelectBox from "@/components/base/AppSelectBox";
+import { toastError, toastSuccess } from "@/components/base/Toast";
 import AppUploadFileSection, {
   TFilePitch,
 } from "@/components/common/upload-file/AppUploadFileSection";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { Controller, useForm } from "react-hook-form";
-import { schema } from "./helper";
+import useAuth from "@/hooks/useAuth";
 import useFaq from "@/stores/faq/useFaq";
-import { useCallback, useEffect } from "react";
 import {
   FormQuestionAnswer,
   FormQuestionAnswerParams,
 } from "@/stores/question-answer/QuestionAnswerService.type";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
-import AppButtonLoading from "@/components/base/AppButton/AppButtonLoading";
-import { toastError, toastSuccess } from "@/components/base/Toast";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslations } from "next-intl";
-import { useAppSelector } from "@/stores/hook";
+import { useCallback, useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { schema } from "./helper";
 
 const SubmitForm = () => {
   const { categoryList, fetchCategoryList } = useFaq();
-  const { isAuth } = useAppSelector((state) => state.auth);
+  const { isAuth } = useAuth();
   const { isLoading, createQA } = useQuestionAnswer();
   const t = useTranslations("common");
   const { control, reset, handleSubmit } = useForm<FormQuestionAnswer>({
@@ -124,11 +123,7 @@ const SubmitForm = () => {
               />
             )}
           />
-          <AppButtonLoading
-            loading={isLoading}
-            type="submit"
-            className=""
-          >
+          <AppButtonLoading loading={isLoading} type="submit" className="">
             {t("button.submit")}
           </AppButtonLoading>
         </div>

@@ -12,12 +12,9 @@ const useContent = () => {
   const dispatch = useAppDispatch();
   const [isMdDown] = useWindowResizeMobile(1025);
   const contentState = useAppSelector((state) => state.content);
-  const { user, isAuth, isActiveMyPlan, profile } = useAppSelector(
-    (state) => state.auth
-  );
+  const { user, isAuth, isActiveMyPlan, profile, loginInfo } = useAuth();
   const { contentDetail, episodes } = contentState;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
-  const { loginInfo } = useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
 

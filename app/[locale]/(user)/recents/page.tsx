@@ -1,4 +1,4 @@
-import CompletedSection from "@/components/pages/recent/RecentSection";
+import RecentSection from "@/components/pages/recent/RecentSection";
 import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const Page = () => {
-  return <CompletedSection />;
+  return <RecentSection />;
 };
 
 export default Page;

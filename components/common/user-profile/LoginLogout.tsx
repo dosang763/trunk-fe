@@ -26,6 +26,7 @@ import useAuth from "@/hooks/useAuth";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
+import { useTheme } from "@/hooks/useTheme";
 
 const LoginLogout = () => {
   const t = useTranslations("common");
@@ -36,9 +37,9 @@ const LoginLogout = () => {
   const { isExpandQuickPanel, setIsExpandQuickPanel } = useAccessibility();
   const containerRef = useRef<HTMLDivElement>(null);
   const container2Ref = useRef<HTMLDivElement>(null);
-  const { setLoginInfo } = useAuth();
-  const { isAuth, profile } = useAppSelector((state) => state.auth);
-  const loginMethod = useAppSelector((state) => state.auth.loginInfo.method);
+  const { setLoginInfo, isAuth, profile, loginInfo } = useAuth();
+  const { isDarkMode } = useTheme();
+  const loginMethod = loginInfo.method;
   const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
     email: <UserProfile1Icon />,
@@ -50,7 +51,7 @@ const LoginLogout = () => {
     }
 
     return loginMethod && loginMethod !== "email" ? (
-      getLoginMethodIcon(loginMethod) ?? <UserProfile1Icon />
+      getLoginMethodIcon(loginMethod, isDarkMode) ?? <UserProfile1Icon />
     ) : (
       <UserProfile1Icon />
     );

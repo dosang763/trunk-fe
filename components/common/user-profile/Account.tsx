@@ -1,30 +1,29 @@
 "use client";
 
-import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
-import SmileyHappyBlackIcon from "@/public/icons/smile-dark.svg";
-import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
 import { useTheme } from "@/hooks/useTheme";
+import SmileyHappyBlackIcon from "@/public/icons/smile-dark.svg";
+import SmileyHappyIcon from "@/public/icons/smiley-happy.svg";
+import UserProfile1BlackIcon from "@/public/icons/user-profile-1-black.svg";
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 
 import AppButton from "@/components/base/AppButton";
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { Link } from "@/i18n/routing";
-import useAccessibility from "@/hooks/useAccessibility";
-import { useTranslations } from "next-intl";
-import { JSX } from "react";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import classNames from "classnames";
 import { KEY_STORAGE } from "@/constants/const";
+import useAccessibility from "@/hooks/useAccessibility";
+import useAuth from "@/hooks/useAuth";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { Link } from "@/i18n/routing";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import { useTranslations } from "next-intl";
 
 const Account = () => {
   const t = useTranslations("common");
   const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
 
   const dispatch = useAppDispatch();
-  const { isAuth, profile, loginInfo } = useAppSelector((state) => state.auth);
+  const { isAuth, profile, loginInfo } = useAuth();
   const isLoginGoogle =
     isAuth &&
     (loginInfo?.method === EUserLoginMethod.GOOGLE ||
@@ -43,7 +42,7 @@ const Account = () => {
     }
 
     if (social) {
-      return getLoginMethodIcon(social);
+      return getLoginMethodIcon(social, isDarkMode);
     }
 
     return isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />;

@@ -1,22 +1,21 @@
 "use client";
 
-import classNames from "classnames";
-import { useTranslations } from "next-intl";
-import { getCurrencySymbol } from "@/utils/utils";
+import Tooltip from "@/components/base/Tooltip";
 import { Currency } from "@/constants/enum";
-import { formatSmartNumber } from "@/utils/FormatNumber";
 import useAccessibility from "@/hooks/useAccessibility";
-import { ISubscriptionItemProps } from "./SubscriptionItem";
+import useAuth from "@/hooks/useAuth";
 import useSubscription from "@/hooks/useSubscription";
-import { useAppSelector } from "@/stores/hook";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { formatSmartNumber } from "@/utils/FormatNumber";
 import {
   getTitleTruncationStyles,
   getTitleTruncationStylesMobile,
 } from "@/utils/titleTruncation";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import Tooltip from "@/components/base/Tooltip";
+import { getCurrencySymbol } from "@/utils/utils";
+import classNames from "classnames";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { calcOriginalPrice } from "./SubscriptionItem";
+import { ISubscriptionItemProps } from "./SubscriptionItem";
 
 type Props = ISubscriptionItemProps & {
   className?: string;
@@ -44,7 +43,7 @@ const CompactSubcriptionItem = ({
   const [isMobile] = useWindowResizeMobile(768);
   const { languageCurrency } = useAccessibility();
   const { isLoading, subscriptionPlanId } = useSubscription();
-  const { isActiveMyPlan } = useAppSelector((state) => state.auth);
+  const { isActiveMyPlan } = useAuth();
   const isCurrent = subscriptionPlanId === id;
   const [showTooltip, setShowTooltip] = useState(false);
   const [showNameTooltip, setShowNameTooltip] = useState(false);

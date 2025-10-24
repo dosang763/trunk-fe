@@ -9,11 +9,12 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import useAuth from "@/hooks/useAuth";
 
 export default function RightHeader() {
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const { isActiveMyPlan, isAuth } = useAppSelector((state) => state.auth);
+  const { isActiveMyPlan, isAuth } = useAuth();
   const t = useTranslations("common");
   const [isMdDown] = useWindowResizeMobile(1025);
   const handleOpenSubscriptionModal = () => {

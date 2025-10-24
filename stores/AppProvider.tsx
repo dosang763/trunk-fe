@@ -45,14 +45,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const params = useParams();
   const lang = params?.locale;
   const modalState = useModal();
-  const { getProfile, isAuth } = useAuth();
+  const { getProfile, isAuth, profile } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
   const authState = useAppSelector((state) => state.auth);
 
   const dispatch = useAppDispatch();
-  const { profile } = authState;
   const pathname = usePathname();
 
   useEffect(() => {
@@ -77,8 +76,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     getLanguageSupportList();
+  }, [getLanguageSupportList]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        getProfile();
+      }
+    };
+
+    const handleFocus = () => {
+      getProfile();
+    };
+
     getProfile();
-  }, [getProfile, getLanguageSupportList]);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [getProfile]);
 
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
@@ -89,7 +109,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useListenLogoutDevice((data: ILogoutEvent) => {
     if (isAuth && profile && data.uuid === profile?.currentSession?.uuid) {
-      console.log("Current user logged out from another device");
       localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
       getProfile();
       window.location.href = "/?forceReload=1";

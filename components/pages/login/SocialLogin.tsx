@@ -4,8 +4,6 @@ import FacebookLoginIcon from "@/public/icons/facebook.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
-import { useAppDispatch } from "@/stores/hook";
-import { authActions } from "@/stores/auth/authSlice";
 
 interface Props {
   title?: string;
@@ -16,7 +14,6 @@ const SocialLogin = ({ title }: Props) => {
   //   myProfile: { userProfile },
   // } = useAppSelector((state) => state.profile);
 
-  const dispatch = useAppDispatch();
   const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref);
   const listLoginSNS = [
     {
@@ -59,9 +56,6 @@ const SocialLogin = ({ title }: Props) => {
 
   const handleLoginWithSNS = useCallback(
     (url: string) => {
-      // Clear any existing social login error when user attempts new login
-      dispatch(authActions.setSocialLoginError(undefined));
-
       const loginUrl = `${
         process.env.NEXT_PUBLIC_API_URL
       }/auth/social${url}?ref=${refStorage ?? ""}`;
@@ -80,7 +74,7 @@ const SocialLogin = ({ title }: Props) => {
         );
       }
     },
-    [refStorage, dispatch]
+    [refStorage]
   );
 
   return (

@@ -92,10 +92,10 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            const socialMethod = profileRes.loginWithSocial || "other";
+            const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
 
             setLoginInfo({
-              method: socialMethod as EUserLoginMethod,
+              method: social as EUserLoginMethod,
               email: profileRes.email,
               showSignBackInModal: false,
             });

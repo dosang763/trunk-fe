@@ -27,7 +27,6 @@ import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import {
   authAsyncActions,
-  authActions,
   SAFE_MODE_KEY,
   SAFE_MODE_VALUE,
 } from "./auth/authSlice";
@@ -77,29 +76,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     getLanguageSupportList();
-  }, [getLanguageSupportList]);
-
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        getProfile();
-      }
-    };
-
-    const handleFocus = () => {
-      getProfile();
-    };
-
     getProfile();
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("focus", handleFocus);
-
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("focus", handleFocus);
-    };
-  }, [getProfile]);
+  }, [getProfile, getLanguageSupportList]);
 
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {
@@ -110,6 +88,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useListenLogoutDevice((data: ILogoutEvent) => {
     if (isAuth && profile && data.uuid === profile?.currentSession?.uuid) {
+      console.log("Current user logged out from another device");
       localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
       getProfile();
       window.location.href = "/?forceReload=1";
@@ -122,43 +101,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
-
-  // Listen for messages from social login popup
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      console.log("AppProvider - Received message:", event.data);
-
-      // Verify the message is from the same origin
-      if (event.origin !== window.location.origin) {
-        console.log(
-          "AppProvider - Message from different origin:",
-          event.origin
-        );
-        return;
-      }
-
-      const { type, data } = event.data || {};
-      console.log("AppProvider - Message type:", type, "data:", data);
-
-      if (type === "SOCIAL_LOGIN_ERROR") {
-        console.log("AppProvider - Setting SOCIAL_LOGIN_ERROR:", data.message);
-        dispatch(authActions.setSocialLoginError(data.message));
-      } else if (type === "server_error") {
-        console.log("AppProvider - Setting server_error");
-        dispatch(
-          authActions.setSocialLoginError(
-            "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
-          )
-        );
-      }
-    };
-
-    window.addEventListener("message", handleMessage);
-
-    return () => {
-      window.removeEventListener("message", handleMessage);
-    };
-  }, [dispatch]);
 
   if (!isAppReady) return null;
 

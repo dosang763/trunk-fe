@@ -92,7 +92,7 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            const socialMethod = social;
+            const socialMethod = profileRes.loginWithSocial || "other";
 
             setLoginInfo({
               method: socialMethod as EUserLoginMethod,
@@ -137,124 +137,41 @@ const AppCheckLoginBySNS = () => {
       errorCode === "200" &&
       errorReason === "user_denied"
     ) {
-      // Set error message in store
-      dispatch(
-        authActions.setSocialLoginError(
-          "Facebook login was cancelled. Please try again."
-        )
-      );
-
       // Send message to parent window to close popup
-      if (window.opener) {
-        window.opener.postMessage(
-          {
-            type: "SOCIAL_LOGIN_ERROR",
-            data: {
-              message: "Facebook login was cancelled. Please try again.",
-              error: error,
-              errorCode: errorCode,
-              errorDescription: errorDescription,
-              errorReason: errorReason,
-            },
-          },
-          window.location.origin
-        );
-      }
+      // if (window.opener) {
+      //   window.opener.postMessage(
+      //     {
+      //       type: "FACEBOOK_LOGIN_CANCELLED",
+      //       data: {
+      //         message: "Facebook login was cancelled by user",
+      //         error: error,
+      //         errorCode: errorCode,
+      //         errorDescription: errorDescription,
+      //         errorReason: errorReason,
+      //       },
+      //     },
+      //     window.location.origin
+      //   );
+      // }
       // Close the popup
-      setTimeout(() => {
-        window.close();
-      }, 100);
+      window.close();
       return;
     }
 
     // Handle case where Facebook login returns no token
     if (!access_token && social === "facebook") {
-      // Set error message in store
-      dispatch(
-        authActions.setSocialLoginError(
-          "Facebook login failed. Please try again."
-        )
-      );
-
       // Send message to parent window to close popup
-      if (window.opener) {
-        window.opener.postMessage(
-          {
-            type: "SOCIAL_LOGIN_ERROR",
-            data: { message: "Facebook login failed. Please try again." },
-          },
-          window.location.origin
-        );
-      }
+      // if (window.opener) {
+      //   window.opener.postMessage(
+      //     {
+      //       type: "FACEBOOK_LOGIN_FAILED",
+      //       data: { message: "No token returned from Facebook login" },
+      //     },
+      //     window.location.origin
+      //   );
+      // }
       // Close the popup
-      setTimeout(() => {
-        window.close();
-      }, 100);
-      return;
-    }
-
-    if (error === "server_error") {
-      console.log("AppCheckLoginBySNS - server_error detected:", error);
-
-      dispatch(
-        authActions.setSocialLoginError(
-          "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
-        )
-      );
-      console.log("AppCheckLoginBySNS - Error dispatched to store");
-
-      // Send error message to parent window
-      if (window.opener) {
-        const message = {
-          type: "SOCIAL_LOGIN_ERROR",
-          data: {
-            message:
-              "This Social Account is a deleted account so it can't be used. Please use a different Social Account",
-            error: error,
-          },
-        };
-        console.log("AppCheckLoginBySNS - Sending message to parent:", message);
-        window.opener.postMessage(message, window.location.origin);
-      } else {
-        console.log("AppCheckLoginBySNS - No window.opener found");
-      }
-
-      // Close the popup after sending message
-      setTimeout(() => {
-        window.close();
-      }, 100);
-      return;
-    }
-
-    // Handle any other error cases
-    if (error && !access_token) {
-      dispatch(
-        authActions.setSocialLoginError(
-          `Social login failed: ${errorDescription || error}. Please try again.`
-        )
-      );
-
-      // Send error message to parent window
-      if (window.opener) {
-        window.opener.postMessage(
-          {
-            type: "SOCIAL_LOGIN_ERROR",
-            data: {
-              message: `Social login failed: ${
-                errorDescription || error
-              }. Please try again.`,
-              error: error,
-              errorDescription: errorDescription,
-            },
-          },
-          window.location.origin
-        );
-      }
-
-      // Close the popup after sending message
-      setTimeout(() => {
-        window.close();
-      }, 100);
+      window.close();
       return;
     }
 

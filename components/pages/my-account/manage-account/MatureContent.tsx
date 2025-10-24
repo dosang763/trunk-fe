@@ -89,13 +89,13 @@ const MatureContent = () => {
           // disabled={disableSafeMode}
         />
       </div>
-      {/* {disableSafeMode && (
+      {disableSafeMode && (
         <div className="py-[10px] bg-red1 dark:bg-red2  rounded-[10px] text-center mt-[10px]">
           <div className="text-[14px] text-primary2 dark:text-white font-medium">
             {t("manage-account.mature-content-restricted")}
           </div>
         </div>
-      )} */}
+      )}
     </SectionGrid>
   );
 };

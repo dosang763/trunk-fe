@@ -11,12 +11,14 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { IContentContent } from "@/services/content/ContentService.type";
+import useAuth from "@/hooks/useAuth";
 
 const NewRelease = () => {
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
   const { getReadTime } = UseRecentlyContentRead();
   const t = useTranslations("common");
+  const { isAuth } = useAuth();
   const content = useMemo(
     () => contentClassification?.[0]?.contents || [],
     [contentClassification]
@@ -31,6 +33,17 @@ const NewRelease = () => {
       })
     );
   }, [dispatch]);
+
+  // Fetch lại API khi isAuth thay đổi
+  useEffect(() => {
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.NEW,
+        page: 1,
+        limit: 4,
+      })
+    );
+  }, [dispatch, isAuth]);
 
   const isEnd = (content: IContentContent) => {
     return (

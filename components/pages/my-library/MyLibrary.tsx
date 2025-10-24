@@ -18,12 +18,15 @@ import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import { useTranslations } from "next-intl";
+import useAuth from "@/hooks/useAuth";
 
 const MyLibrary = () => {
   const dispatch = useAppDispatch();
   const { contentRecentlyReads, sortBy } = useAppSelector(
     (state) => state.content
   );
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
 
   const [isEditLibrary, setIsEditLibrary] = useState(false);
@@ -43,7 +46,7 @@ const MyLibrary = () => {
         searchTitle: searchTitle || undefined,
       })
     ).finally(() => setIsLoading(false));
-  }, [dispatch, setIsLoading, sortBy, searchTitle]);
+  }, [dispatch, setIsLoading, sortBy, searchTitle, isAuth, safeMode]);
 
   const handleEditLibrary = () => {
     setIsEditLibrary((isEditLibrary) => !isEditLibrary);

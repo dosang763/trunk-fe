@@ -10,6 +10,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useLayoutEffect } from "react";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { SORT_BY, SORT_DIRECTION } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
@@ -23,7 +24,8 @@ const RecentlyRead = () => {
   const { contentRecentlyReads, sortBy } = useAppSelector(
     (state) => state.content
   );
-
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   // const list: IDataRecentlyItem[] = Object.values(contentWatchedView)
   //   .filter((item) => item !== null)
   //   .filter((item) => {
@@ -73,7 +75,7 @@ const RecentlyRead = () => {
 
   useLayoutEffect(() => {
     fetchContent();
-  }, [fetchContent]);
+  }, [fetchContent, isAuth, safeMode]);
 
   const list = useMemo(
     () =>

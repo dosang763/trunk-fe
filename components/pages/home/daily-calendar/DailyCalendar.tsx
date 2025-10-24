@@ -16,6 +16,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
 import { SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 
 const DailyCalendar = () => {
   const dispatch = useAppDispatch();
@@ -23,30 +24,32 @@ const DailyCalendar = () => {
     (state) => state.content
   );
   const { getReadTime } = UseRecentlyContentRead();
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
 
   const contents = useMemo<IDataCardItem[]>(
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
         ? dailyCalendarPreview.contents?.map((item) => ({
-          imageUrl: item.imagePc,
-          title: item.title,
-          id: item.id,
-          totalEpisode: item.episodeCount,
-          readPageEpisode: getReadTime(item.id),
-          isNew:
-            item.contentSettings.findIndex(
-              (i) => i.setting?.key === SETTING_KEY.NEW
-            ) > -1,
-          isEnd:
-            item.contentSettings.findIndex(
-              (i) => i.setting?.key === SETTING_KEY.COMPLETED
-            ) > -1,
-          isFifteen: item.isFifteen,
-          isAdult: item.isAdult,
-          isLike: item.isLiked,
-          haveNewEpisode: item.haveNewEpisode,
-        }))
+            imageUrl: item.imagePc,
+            title: item.title,
+            id: item.id,
+            totalEpisode: item.episodeCount,
+            readPageEpisode: getReadTime(item.id),
+            isNew:
+              item.contentSettings.findIndex(
+                (i) => i.setting?.key === SETTING_KEY.NEW
+              ) > -1,
+            isEnd:
+              item.contentSettings.findIndex(
+                (i) => i.setting?.key === SETTING_KEY.COMPLETED
+              ) > -1,
+            isFifteen: item.isFifteen,
+            isAdult: item.isAdult,
+            isLike: item.isLiked,
+            haveNewEpisode: item.haveNewEpisode,
+          }))
         : [],
     [dailyCalendarPreview, getReadTime]
   );
@@ -60,6 +63,17 @@ const DailyCalendar = () => {
       })
     );
   }, [dispatch, dayFilter]);
+
+  // Fetch lại API khi isAuth thay đổi
+  useEffect(() => {
+    dispatch(
+      contentAsyncActions.getDailyCalendar({
+        page: 1,
+        limit: 4,
+        key: dayFilter,
+      })
+    );
+  }, [dispatch, dayFilter, isAuth, safeMode]);
 
   return (
     <div className="container max-w-7xl mx-auto px-5 pt-[60px]">
@@ -83,7 +97,7 @@ const DailyCalendar = () => {
             </div>
           }
         >
-          <DisplayCardList data={contents} customClassNameCard="sm:h-[427px]"/>
+          <DisplayCardList data={contents} customClassNameCard="sm:h-[427px]" />
         </Skeleton>
       </DisplayCardListWrapper>
     </div>

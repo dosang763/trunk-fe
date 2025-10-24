@@ -56,6 +56,7 @@ export type TAuthState = {
   loginInfo: LoginInfo;
   social?: string;
   isPayingSubscription?: boolean;
+  safeMode: SAFE_MODE_VALUE;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -77,6 +78,11 @@ const initialState: TAuthState = {
   },
   social: undefined,
   isPayingSubscription: false,
+  safeMode:
+    typeof window !== "undefined" &&
+    localStorage.getItem(SAFE_MODE_KEY) === SAFE_MODE_VALUE.INACTIVE
+      ? SAFE_MODE_VALUE.INACTIVE
+      : SAFE_MODE_VALUE.ACTIVE,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -288,23 +294,25 @@ const initializeAuth = createAsyncThunk(
 
       if (accessToken && refreshToken) {
         // Set tokens to axios instance
-        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${accessToken}`;
+        axiosInstance.defaults.headers.common[
+          "Authorization"
+        ] = `Bearer ${accessToken}`;
         setCookieToClient(KEY_STORAGE.SESSION, accessToken);
-        
+
         // Set tokens to Redux state
         dispatch(authActions.setToken(accessToken));
         dispatch(authActions.setRefreshToken(refreshToken));
-        
+
         // Try to get profile to validate token
         const profileResult = await dispatch(getProfile());
-        
+
         return {
           accessToken,
           refreshToken,
-          profileSuccess: profileResult.type.endsWith('/fulfilled')
+          profileSuccess: profileResult.type.endsWith("/fulfilled"),
         };
       }
-      
+
       return null;
     } catch (error) {
       console.error("Initialize auth error:", error);
@@ -315,6 +323,15 @@ const initializeAuth = createAsyncThunk(
     }
   }
 );
+const _setSafeMode: CaseReducer<TAuthState, PayloadAction<SAFE_MODE_VALUE>> = (
+  state,
+  action
+) => {
+  state.safeMode = action.payload;
+  if (typeof window !== "undefined") {
+    localStorage.setItem(SAFE_MODE_KEY, action.payload);
+  }
+};
 
 const authSlice = createSlice({
   name: "authSlice",
@@ -327,6 +344,7 @@ const authSlice = createSlice({
     logout: _logout,
     setLoginInfo: _setLoginInfo,
     setIsPayingSubcription: _setIsPayingSubcription,
+    setSafeMode: _setSafeMode,
     // setProfile: _setProfile,
     // resetForgotPasswordErrors: _resetForgotPasswordErrors,
     // resetLoginErrors: _resetLoginErrors,

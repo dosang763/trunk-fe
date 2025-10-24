@@ -15,6 +15,7 @@ import {
 import { useAppDispatch } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
+import useSafeModeListener from "@/hooks/useSafeModeListener";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -33,6 +34,47 @@ const DailySection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  // Function to refetch daily content data
+  const refetchDailyContent = useCallback(() => {
+    setIsLoading(true);
+    setCurrentPage(1);
+    setContent([]);
+    setHasMore(true);
+
+    dispatch(
+      contentAsyncActions.getContentClassification({
+        settingKey: SETTING_KEY.ALL,
+        page: 1,
+        limit: ITEMS_PER_PAGE,
+      })
+    )
+      .unwrap()
+      .then((data) => {
+        const allContents = data.contents?.reduce((prev, curr) => {
+          return [...prev, ...curr.contents];
+        }, [] as IContentContent[]);
+
+        // Loại bỏ duplicate dựa trên id
+        const uniqueContents = allContents
+          ?.filter(
+            (content, index, self) =>
+              index === self.findIndex((c) => c.id === content.id)
+          )
+          .sort((a, b) => b.id - a.id);
+
+        setContent(uniqueContents || []);
+        setHasMore((uniqueContents?.length || 0) >= ITEMS_PER_PAGE);
+      })
+      .catch((err) => {
+        setContent([]);
+        setHasMore(false);
+      })
+      .finally(() => setIsLoading(false));
+  }, [dispatch]);
+
+  // Listen for safe mode changes and refetch data
+  useSafeModeListener(refetchDailyContent);
 
   useLayoutEffect(() => {
     setIsLoading(true);

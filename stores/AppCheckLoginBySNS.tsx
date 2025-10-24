@@ -174,11 +174,6 @@ const AppCheckLoginBySNS = () => {
       window.close();
       return;
     }
-    if (error === "server_error") {
-      localStorage.setItem(KEY_STORAGE.SOCIAL_LOGIN_ERROR, "server_error");
-      window.close();
-      return;
-    }
 
     if (!access_token || !social) return;
 

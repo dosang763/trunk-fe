@@ -4,6 +4,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import ItemCard from "@/components/common/ItemCard";
 import Skeleton from "@/components/common/Skeleton";
 import { EDAYS, SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
@@ -12,10 +13,9 @@ import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
-import useSafeModeListener from "@/hooks/useSafeModeListener";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -26,7 +26,8 @@ const DailySection = () => {
     dayFilter: EDAYS | string;
   };
   const { getReadTime } = UseRecentlyContentRead();
-
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
   // Pagination states
@@ -35,47 +36,7 @@ const DailySection = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  // Function to refetch daily content data
-  const refetchDailyContent = useCallback(() => {
-    setIsLoading(true);
-    setCurrentPage(1);
-    setContent([]);
-    setHasMore(true);
-
-    dispatch(
-      contentAsyncActions.getContentClassification({
-        settingKey: SETTING_KEY.ALL,
-        page: 1,
-        limit: ITEMS_PER_PAGE,
-      })
-    )
-      .unwrap()
-      .then((data) => {
-        const allContents = data.contents?.reduce((prev, curr) => {
-          return [...prev, ...curr.contents];
-        }, [] as IContentContent[]);
-
-        // Loại bỏ duplicate dựa trên id
-        const uniqueContents = allContents
-          ?.filter(
-            (content, index, self) =>
-              index === self.findIndex((c) => c.id === content.id)
-          )
-          .sort((a, b) => b.id - a.id);
-
-        setContent(uniqueContents || []);
-        setHasMore((uniqueContents?.length || 0) >= ITEMS_PER_PAGE);
-      })
-      .catch((err) => {
-        setContent([]);
-        setHasMore(false);
-      })
-      .finally(() => setIsLoading(false));
-  }, [dispatch]);
-
   // Listen for safe mode changes and refetch data
-  useSafeModeListener(refetchDailyContent);
-
   useLayoutEffect(() => {
     setIsLoading(true);
     setCurrentPage(1);
@@ -115,7 +76,7 @@ const DailySection = () => {
     return () => {
       dispatch(contentActions.resetcontentClassification());
     };
-  }, [dataFilter.dayFilter, dispatch]);
+  }, [dataFilter.dayFilter, dispatch, isAuth, safeMode]);
 
   // Load more function
   const loadMore = useCallback(() => {

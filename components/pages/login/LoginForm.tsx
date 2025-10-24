@@ -21,7 +21,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { authActions } from "@/stores/auth/authSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
@@ -71,7 +71,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
-  const { socialLoginError } = useAppSelector((state) => state.auth);
+  const { socialLoginError, isAuth, isPayingSubscription } = useAppSelector(
+    (state) => state.auth
+  );
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -92,7 +94,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
         ...(refStorage && { ref: refStorage }),
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
-      dispatch(authActions.setSocialLoginError(undefined)); // Clear social login error on successful login
       dispatch(modalSliceActions.shiftFromQueue());
 
       await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
@@ -143,35 +144,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
-  // Clear error only when user actively types (not on component mount)
-  // Use a ref to track previous values to detect actual changes
-  const prevEmailValue = useRef(emailValue);
-  const prevPasswordValue = useRef(passwordValue);
-
-  useEffect(() => {
-    // Check if values actually changed (not just initial mount)
-    const emailChanged = prevEmailValue.current !== emailValue;
-    const passwordChanged = prevPasswordValue.current !== passwordValue;
-
-    if (
-      (emailChanged || passwordChanged) &&
-      socialLoginError &&
-      (emailValue || passwordValue)
-    ) {
-      console.log("Clearing socialLoginError because user typed:", {
-        emailChanged,
-        passwordChanged,
-        emailValue,
-        passwordValue,
-      });
-      dispatch(authActions.setSocialLoginError(undefined));
-    }
-
-    // Update refs
-    prevEmailValue.current = emailValue;
-    prevPasswordValue.current = passwordValue;
-  }, [emailValue, passwordValue, dispatch, socialLoginError]);
-
   console.log("socialLoginError", socialLoginError);
 
   return (
@@ -191,22 +163,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
           {/* Social Login Error */}
           {socialLoginError && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4 dark:bg-red-900/20 dark:border-red-800">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="flex-shrink-0">
-                  <svg
-                    className="w-5 h-5 text-red-400"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-                <p className="text-red-800 text-sm leading-relaxed flex-1 dark:text-red-200">
+                {/* Social Media Icons */}
+                <p className="text-gray-800 text-sm leading-relaxed flex-1">
                   {socialLoginError}
                 </p>
               </div>
@@ -234,7 +194,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
-                  setHasUserStartedTyping(true);
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("email").onChange(e);
               }}
@@ -254,7 +214,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("password");
-                  setHasUserStartedTyping(true);
+                  dispatch(authActions.setSocialLoginError(undefined));
                 }
                 register("password").onChange(e);
               }}

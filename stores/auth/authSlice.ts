@@ -21,7 +21,12 @@ import {
 import { AxiosError } from "axios";
 import { accessTokenStorage, refreshTokenStorage } from "../storageManager";
 
-const SAFE_MODE_KEY = "x-safe-mode";
+export const SAFE_MODE_KEY = "x-safe-mode";
+
+export enum SAFE_MODE_VALUE {
+  ACTIVE = "active",
+  INACTIVE = "inactive",
+}
 
 export enum EUserLoginMethod {
   NORMAL = "email",
@@ -51,6 +56,7 @@ export type TAuthState = {
   loginInfo: LoginInfo;
   social?: string;
   isPayingSubscription?: boolean;
+  socialLoginError?: string;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -72,6 +78,7 @@ const initialState: TAuthState = {
   },
   social: undefined,
   isPayingSubscription: false,
+  socialLoginError: undefined,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -100,6 +107,13 @@ const _setIsPayingSubcription: CaseReducer<
   state.isPayingSubscription = action.payload;
 };
 
+const _setSocialLoginError: CaseReducer<
+  TAuthState,
+  PayloadAction<string | undefined>
+> = (state, action) => {
+  state.socialLoginError = action.payload;
+};
+
 const _logout: CaseReducer<
   TAuthState,
   PayloadAction<Partial<LoginInfo> | undefined>
@@ -109,7 +123,7 @@ const _logout: CaseReducer<
   deleteCookieToClient(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
   // Reset safe mode to active (safe mode) on logout
-  localStorage.setItem(SAFE_MODE_KEY, "active");
+  localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
   return {
     ...initialState,
     loginInfo: {
@@ -284,6 +298,7 @@ const authSlice = createSlice({
     logout: _logout,
     setLoginInfo: _setLoginInfo,
     setIsPayingSubcription: _setIsPayingSubcription,
+    setSocialLoginError: _setSocialLoginError,
     // setProfile: _setProfile,
     // resetForgotPasswordErrors: _resetForgotPasswordErrors,
     // resetLoginErrors: _resetLoginErrors,
@@ -316,6 +331,7 @@ const authSlice = createSlice({
       .addCase(login.rejected, (state) => {
         state.token = undefined;
         state.refreshToken = undefined;
+        state.isAuth = false;
       });
 
     builder
@@ -349,9 +365,14 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;
+        state.isAuth = true;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
+        state.subscriptions = [];
+        state.isActiveMyPlan = false;
+        state.token = undefined;
+        state.isAuth = false;
       });
     builder
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
@@ -361,6 +382,8 @@ const authSlice = createSlice({
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;
+        state.isActiveMyPlan = false;
+        state.subscriptions = [];
       });
     // Add logout async thunk handlers
     builder
@@ -372,7 +395,7 @@ const authSlice = createSlice({
         deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
         // Reset safe mode to active (safe mode) on logout
-        localStorage.setItem(SAFE_MODE_KEY, "active");
+        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
         return {
           ...initialState,
           loginInfo: {

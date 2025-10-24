@@ -365,9 +365,14 @@ const authSlice = createSlice({
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;
+        state.isAuth = true;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
+        state.subscriptions = [];
+        state.isActiveMyPlan = false;
+        state.token = undefined;
+        state.isAuth = false;
       });
     builder
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
@@ -377,6 +382,8 @@ const authSlice = createSlice({
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;
+        state.isActiveMyPlan = false;
+        state.subscriptions = [];
       });
     // Add logout async thunk handlers
     builder

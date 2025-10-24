@@ -77,8 +77,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     getLanguageSupportList();
+  }, [getLanguageSupportList]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        getProfile();
+      }
+    };
+
+    const handleFocus = () => {
+      getProfile();
+    };
+
     getProfile();
-  }, [getProfile, getLanguageSupportList]);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [getProfile]);
 
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {

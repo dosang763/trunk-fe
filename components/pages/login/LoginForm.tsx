@@ -74,9 +74,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const { socialLoginError, isAuth, isPayingSubscription } = useAppSelector(
     (state) => state.auth
   );
-  console.log("socialLoginError", socialLoginError);
-  console.log("isAuth", isAuth);
-  console.log("isPayingSubscription", isPayingSubscription);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -100,7 +97,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       dispatch(authActions.setSocialLoginError(undefined)); // Clear social login error on successful login
       dispatch(modalSliceActions.shiftFromQueue());
 
-      dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
+      dispatch(authAsyncActions.getProfile());
       props.onConfirmHandler?.();
       //Update contentWatched
       dispatch(contentWatchedAsyncActions.getRecentlyWatched());

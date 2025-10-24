@@ -27,6 +27,7 @@ import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import {
   authAsyncActions,
+  authActions,
   SAFE_MODE_KEY,
   SAFE_MODE_VALUE,
 } from "./auth/authSlice";
@@ -121,6 +122,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
+
+  // Listen for messages from social login popup
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Verify the message is from the same origin
+      if (event.origin !== window.location.origin) {
+        return;
+      }
+
+      const { type, data } = event.data || {};
+
+      if (type === "server_error") {
+        dispatch(
+          authActions.setSocialLoginError(
+            "This Social Account is a deleted account so it can't be used. Please use a different Social Account"
+          )
+        );
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+    };
+  }, [dispatch]);
 
   if (!isAppReady) return null;
 

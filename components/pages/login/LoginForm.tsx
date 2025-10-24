@@ -71,9 +71,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
-  const { socialLoginError, isAuth, isPayingSubscription } = useAppSelector(
-    (state) => state.auth
-  );
+  const { socialLoginError } = useAppSelector((state) => state.auth);
   const contentWatched: Omit<IContentWatched, "contentInfo">[] = Object.values(
     contentWatchedView
   )
@@ -145,12 +143,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
-  // Clear social login error when user starts typing in email or password
   useEffect(() => {
-    if (emailValue || passwordValue) {
+    if (hasUserStartedTyping && (emailValue || passwordValue)) {
       dispatch(authActions.setSocialLoginError(undefined));
     }
-  }, [emailValue, passwordValue, dispatch]);
+  }, [emailValue, passwordValue, dispatch, hasUserStartedTyping]);
 
   console.log("socialLoginError", socialLoginError);
 
@@ -214,6 +211,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
+                  setHasUserStartedTyping(true);
                 }
                 register("email").onChange(e);
               }}
@@ -233,6 +231,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("password");
+                  setHasUserStartedTyping(true);
                 }
                 register("password").onChange(e);
               }}

@@ -56,7 +56,8 @@ export const RegisterForm = (): React.ReactElement => {
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
-
+  const [errorDeletedAccount, setErrorDeletedAccount] =
+    useState<boolean>(false);
   const actionSubmit = async (data: FormData) => {
     try {
       const refCookie = getCookieFromClient(KEY_STORAGE.REF);
@@ -125,6 +126,21 @@ export const RegisterForm = (): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue, confirmPasswordValue]);
 
+  // Listen for social login errors via BroadcastChannel
+  useEffect(() => {
+    const channel = new BroadcastChannel("login_deleted_account_error");
+
+    channel.onmessage = (event) => {
+      if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
+        setErrorDeletedAccount(true);
+      }
+    };
+
+    return () => {
+      channel.close();
+    };
+  }, []);
+
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
@@ -138,6 +154,13 @@ export const RegisterForm = (): React.ReactElement => {
           </div>
           <SocialLogin />
 
+          {errorDeletedAccount && (
+            <div className="p-3 rounded-lg bg-red-1 dark:bg-red2 text-center">
+              <span className="text-sm leading-5 text-primary2 dark:text-white whitespace-pre-line">
+                {t("social-login.account-deleted-message")}
+              </span>
+            </div>
+          )}
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("sign-up.sign-up-with-email")}</AppDivider>
             <AppInput
@@ -160,6 +183,7 @@ export const RegisterForm = (): React.ReactElement => {
                 }
                 register("email").onChange(e);
               }}
+              onFocus={() => setErrorDeletedAccount(false)}
               error={errors.email?.message}
               classNameRoot="mt-[10px]"
             />
@@ -176,6 +200,7 @@ export const RegisterForm = (): React.ReactElement => {
                   message: t("validation.password-length"),
                 },
               })}
+              onFocus={() => setErrorDeletedAccount(false)}
               onChange={(e) => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
@@ -197,6 +222,7 @@ export const RegisterForm = (): React.ReactElement => {
                 validate: (value) =>
                   value === passwordValue || t("validation.password-not-match"),
               })}
+              onFocus={() => setErrorDeletedAccount(false)}
               onChange={(e) => {
                 const value = e.target.value;
                 if (value.trim() !== "") {

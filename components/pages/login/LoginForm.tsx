@@ -18,7 +18,6 @@ import {
 } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { authActions } from "@/stores/auth/authSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
@@ -64,7 +63,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
-  const [errorDeletedAccount, setErrorDeletedAccount] = useState<string>("");
+  const [errorDeletedAccount, setErrorDeletedAccount] =
+    useState<boolean>(false);
   const pathname = usePathname();
 
   const { contentWatchedView } = useAppSelector(
@@ -169,7 +169,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   };
   useEffect(() => {
     setErrorSignIn("");
-    setErrorDeletedAccount("");
+    setErrorDeletedAccount(false);
   }, [emailValue, passwordValue]);
 
   // Listen for social login errors via BroadcastChannel
@@ -178,9 +178,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
     channel.onmessage = (event) => {
       if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
-        setErrorDeletedAccount(event.data.error);
-      } else {
-        setErrorDeletedAccount("");
+        setErrorDeletedAccount(true);
       }
     };
 
@@ -205,8 +203,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           <SocialLogin />
 
           {errorDeletedAccount && (
-            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
-              <span className="text-sm leading-5 text-error whitespace-pre-line">
+            <div className="p-3 rounded-lg bg-red-1 dark:bg-red2 text-center">
+              <span className="text-sm leading-5 text-primary2 dark:text-white whitespace-pre-line">
                 {t("social-login.account-deleted-message")}
               </span>
             </div>
@@ -233,10 +231,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("email");
-                  setErrorDeletedAccount("");
                 }
                 register("email").onChange(e);
               }}
+              onFocus={() => setErrorDeletedAccount(false)}
               error={errors.email?.message}
             />
             <AppInputPassword
@@ -253,10 +251,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 const value = e.target.value;
                 if (value.trim() !== "") {
                   clearErrors("password");
-                  setErrorDeletedAccount("");
                 }
                 register("password").onChange(e);
               }}
+              onFocus={() => setErrorDeletedAccount(false)}
               error={errors.password?.message}
             />
 

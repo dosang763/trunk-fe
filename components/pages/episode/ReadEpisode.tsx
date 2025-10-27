@@ -13,10 +13,11 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 
 import useAuth from "@/hooks/useAuth";
 import { useRouter } from "@/i18n/routing";
+// import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
 import EpisodeDetailImages from "./EpisodeDetailImages";
@@ -33,6 +34,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const { openModal } = useModal();
   const { episodeDetail, contentDetail, onHandleBackList } = useContent();
   const { isAuth, isActiveMyPlan } = useAuth();
+  // const safeMode = useAppSelector((state) => state.auth.safeMode);
 
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const [isLastEpisode, setIsLastEpisode] = useState(false);
@@ -98,6 +100,19 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     setIsLastEpisode(completed);
   }, [contentDetail]);
 
+  // ===================== 📌 CHECK ADULT CONTENT WITH FAMILY SAFE =====================
+  // useEffect(() => {
+  //   if (!contentDetail) return;
+    
+  //   // If Family Safe is ON and content is adult, redirect to home
+  //   if (
+  //     safeMode === SAFE_MODE_VALUE.ACTIVE &&
+  //     contentDetail.content.isAdult === true
+  //   ) {
+  //     router.push("/");
+  //   }
+  // }, [contentDetail, safeMode, router]);
+
   // ===================== 📌 CHECK ACCESS PERMISSION =====================
   useEffect(() => {
     if (!episodeDetail) return;
@@ -112,7 +127,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     if (noAccess) {
       onHandleBackList();
     }
-  }, [episodeDetail, isAuth, isActiveMyPlan]);
+  }, [episodeDetail, isAuth, isActiveMyPlan, onHandleBackList]);
 
   // ===================== 📌 SCROLL EVENT =====================
   useLayoutEffect(() => {

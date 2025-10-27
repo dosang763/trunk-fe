@@ -6,8 +6,10 @@ import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
-import { useAppDispatch } from "@/stores/hook";
-import { useLayoutEffect } from "react";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
+import { useLayoutEffect, useEffect } from "react";
+import { useRouter } from "@/i18n/routing";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
 
@@ -16,7 +18,9 @@ interface ComicDetailProps {
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
-  const { resetEpisodeList } = useContent();
+  const router = useRouter();
+  const { resetEpisodeList, contentDetail } = useContent();
+  const safeMode = useAppSelector((state) => state.auth.safeMode);
 
   useLayoutEffect(() => {
     (async () => {
@@ -33,6 +37,17 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
       resetEpisodeList();
     };
   }, [dispatch, id, resetEpisodeList]);
+
+  useEffect(() => {
+    if (!contentDetail) return;
+    
+    if (
+      safeMode === SAFE_MODE_VALUE.ACTIVE &&
+      contentDetail.content.isAdult === true
+    ) {
+      router.push("/");
+    }
+  }, [contentDetail, safeMode, router]);
 
   return (
     <>

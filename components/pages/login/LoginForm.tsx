@@ -156,7 +156,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
         className={classNames(
-          "login-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto",
+          "login-form max-w-full pt-[14px] lg:pt-[17px] pb-[20px] px-5 lg:px-0 m-auto",
           props.className
         )}
       >

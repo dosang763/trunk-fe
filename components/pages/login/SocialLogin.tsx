@@ -23,10 +23,10 @@ const SocialLogin = ({ title }: Props) => {
         "bg-white border-[1px] border-secondary/30 dark:border-Label-Quaternary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
     },
     {
-      url: "/apple",
-      icon: <AppleLoginIcon className="fill-white" />,
+      url: "/facebook",
+      icon: <FacebookLoginIcon className="fill-white" />,
       class:
-        "bg-black border-[1px] border-secondary/30 dark:border-Label-Quaternary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
+        "bg-[#0866FF] border-[1px] border-secondary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
     },
     {
       url: "/twitter",
@@ -35,11 +35,13 @@ const SocialLogin = ({ title }: Props) => {
         "bg-white border-[1px] border-secondary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
     },
     {
-      url: "/facebook",
-      icon: <FacebookLoginIcon className="fill-white" />,
+      url: "/apple",
+      icon: <AppleLoginIcon className="fill-white" />,
       class:
-        "bg-[#0866FF] border-[1px] border-secondary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
+        "bg-black border-[1px] border-secondary/30 dark:border-Label-Quaternary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
     },
+
+
     // {
     //   url: "/line",
     //   icon: <LineIcon className="w-[21px] h-[21px]" />,

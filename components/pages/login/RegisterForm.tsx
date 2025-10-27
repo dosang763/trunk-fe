@@ -129,7 +129,7 @@ export const RegisterForm = (): React.ReactElement => {
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
         className={classNames(
-          "register-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto"
+          "register-form max-w-full pt-[14px] lg:pt-[17px] pb-[20px] px-5 lg:px-0 m-auto"
         )}
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">

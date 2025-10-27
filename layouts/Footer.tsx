@@ -19,8 +19,6 @@ export default function Footer(
   const { isDarkMode } = useTheme();
   const pathname = usePathname();
   const isRestrictPage = pathname.includes("/restrict");
-  // Force dark mode for restrict page
-  const shouldUseDarkMode = isDarkMode || isRestrictPage;
   
   return (
     <footer
@@ -28,7 +26,9 @@ export default function Footer(
       className={classNames(
         "border-t",
         isRestrictPage 
-          ? "border-neutral-gray3/25 bg-primary2" 
+          ? isDarkMode 
+            ? "border-neutral-gray3/25 bg-primary2" 
+            : "border-neutral-gray3/25 bg-white"
           : "border-neutral-gray3/25 bg-white dark:bg-primary2",
         props.className,
         isRestrictPage && "hidden md:block"
@@ -38,24 +38,28 @@ export default function Footer(
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon className={classNames(
             "hidden lg:block",
-            isRestrictPage ? "text-white" : "dark:text-white"
+            isRestrictPage 
+              ? isDarkMode ? "text-white" : "text-black"
+              : "dark:text-white"
           )} />
 
-          {shouldUseDarkMode ? (
+          {isDarkMode ? (
             <LogoMobileDarkIcon className="block lg:hidden" />
           ) : (
             <LogoMobileIcon className="block lg:hidden" />
           )}
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
-            <FooterLink isRestrictPage={isRestrictPage} />
+            <FooterLink isRestrictPage={isRestrictPage} isDarkMode={isDarkMode} />
             {/* <SwitchLocale /> */}
           </div>
         </div>
         <div className={classNames(
           "text-sm leading-5 font-medium flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t",
           isRestrictPage 
-            ? "text-neutral-gray8/60 border-neutral-gray3/25" 
+            ? isDarkMode 
+              ? "text-neutral-gray8/60 border-neutral-gray3/25" 
+              : "text-secondary/60 border-neutral-gray3/25"
             : "text-secondary/60 dark:text-neutral-gray8/60 border-neutral-gray3/25"
         )}>
           <div>©2025 SMILETOON. All Rights Reserved.</div>

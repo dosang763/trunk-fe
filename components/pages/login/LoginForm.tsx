@@ -64,7 +64,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
-  const [hasUserStartedTyping, setHasUserStartedTyping] =
+  const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
   const pathname = usePathname();
 
@@ -148,7 +148,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
     channel.onmessage = (event) => {
       if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
-        setErrorSignIn(event.data.error);
+        setErrorDeletedAccount(event.data.error);
       }
     };
 
@@ -172,10 +172,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
           <SocialLogin />
 
-          {errorSignIn && (
+          {errorDeletedAccount && (
             <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
               <span className="text-sm leading-5 text-error whitespace-pre-line">
-                {errorSignIn}
+                {t("social-login.account-deleted-message")}
               </span>
             </div>
           )}
@@ -229,6 +229,12 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             <AppCheckbox className="mt-5 dark:text-white" size="l">
               {t("log-in.keep-me-logged-in")}
             </AppCheckbox>
+
+            {errorSignIn && (
+              <span className="mt-1 text-base leading-5 text-error">
+                {errorSignIn}
+              </span>
+            )}
 
             <AppButton
               size="m"

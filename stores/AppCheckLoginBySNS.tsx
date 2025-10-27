@@ -161,7 +161,7 @@ const AppCheckLoginBySNS = () => {
         KEY_STORAGE.SOCIAL_LOGIN_ERROR,
         t("social-login.account-deleted-message")
       );
-      window.close();
+      // window.close();
       return;
     }
 

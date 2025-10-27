@@ -33,6 +33,7 @@ export interface Content {
 export interface IGenreContent {
   id: number;
   name: string;
+  adultName: string;
   type: "display" | "content" | string;
   order: number;
   totalContentCount: number;

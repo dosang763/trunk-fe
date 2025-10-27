@@ -156,16 +156,10 @@ const AppCheckLoginBySNS = () => {
 
     // Handle deleted account error - store error and close popup
     if (error === "this_account_has_been_deleted") {
-      localStorage.setItem(
-        KEY_STORAGE.SOCIAL_LOGIN_ERROR,
-        "this_account_has_been_deleted"
-      );
-
       // Send error message to parent window via BroadcastChannel
       const channel = new BroadcastChannel("login_deleted_account_error");
       channel.postMessage({
         type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
-        error: "this_account_has_been_deleted",
       });
       channel.close();
 

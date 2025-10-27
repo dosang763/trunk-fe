@@ -187,45 +187,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     };
   }, []);
 
-  // Listen for social login sanction-not-expired errors via BroadcastChannel
-  useEffect(() => {
-    const channel = new BroadcastChannel("login_sanction_error");
-
-    channel.onmessage = (event) => {
-      if (event.data.type === "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED") {
-        const supportEmail = t("log-in.user-sanction-not-expired.support-email");
-        const subject = encodeURIComponent(
-          t("log-in.user-sanction-not-expired.mailto-subject")
-        );
-        const body = encodeURIComponent(
-          t("log-in.user-sanction-not-expired.mailto-body")
-        );
-        setErrorSignIn(
-          <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
-            {t("log-in.user-sanction-not-expired.title")}
-            <br />
-            <div className="max-w-[285px] m-auto">
-              {t("log-in.user-sanction-not-expired.message")}
-            </div>
-            <div className="text-blue mt-2.5">
-              {t("log-in.user-sanction-not-expired.support-label")} {" "}
-              <a
-                href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
-                className="text-blue hover:underline"
-              >
-                {supportEmail}
-              </a>
-            </div>
-          </div>
-        );
-      }
-    };
-
-    return () => {
-      channel.close();
-    };
-  }, [t]);
-
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div

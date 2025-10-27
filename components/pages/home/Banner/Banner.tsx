@@ -43,7 +43,7 @@ const Banner = () => {
         }
       }
     );
-  }, [isAuth, dispatch, safeMode]);
+  }, [isAuth, dispatch, safeMode, isAuth]);
 
   if (banner.length === 0) return null;
   return (

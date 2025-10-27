@@ -2,6 +2,7 @@ import AppleLoginIcon from "@/public/icons/apple.svg";
 import AppleLoginIconLight from "@/public/icons/apple-light.svg";
 import FacebookLoginIcon from "@/public/icons/facebook-blue.svg";
 import GoogleIcon from "@/public/icons/google.svg";
+import Google2Icon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import TwitterLoginIconDark from "@/public/icons/x-twitter-white.svg";
 import EmailIcon from "@/public/icons/email.svg";
@@ -15,7 +16,7 @@ export const getLoginMethodIcon = (
 ) => {
   switch (method) {
     case EUserLoginMethod.GOOGLE:
-      return <GoogleIcon className={className} />;
+      return <Google2Icon className={className} />;
 
     case EUserLoginMethod.FACEBOOK:
       return <FacebookLoginIcon className={`${className}`} />;
@@ -58,7 +59,7 @@ export const getSocialMethodWelcome = (
 ) => {
   switch (method) {
     case EUserLoginMethod.GOOGLE:
-      return <GoogleIcon className={className} />;
+      return <Google2Icon className={className} />;
 
     case EUserLoginMethod.FACEBOOK:
       return <FacebookLoginIcon className={`${className}`} />;

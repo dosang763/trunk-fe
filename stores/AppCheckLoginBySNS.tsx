@@ -159,7 +159,7 @@ const AppCheckLoginBySNS = () => {
       console.log(error, "error");
       localStorage.setItem(
         KEY_STORAGE.SOCIAL_LOGIN_ERROR,
-        t("social-login.account-deleted-message")
+        "this_account_has_been_deleted"
       );
       // window.close();
       return;

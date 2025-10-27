@@ -5,7 +5,11 @@ import useModal from "@/hooks/useModal";
 import classNames from "classnames";
 import { Link } from "@/i18n/routing";
 
-const FooterLink = () => {
+interface FooterLinkProps {
+  isRestrictPage?: boolean;
+}
+
+const FooterLink = ({ isRestrictPage = false }: FooterLinkProps) => {
   const { openModal } = useModal();
 
   return (
@@ -19,7 +23,10 @@ const FooterLink = () => {
             <Link passHref href={i.href}>
               <div
                 key={i.title}
-                className="font-medium text-base cursor-pointer dark:text-white  "
+                className={classNames(
+                  "font-medium text-base cursor-pointer",
+                  isRestrictPage ? "text-white" : "dark:text-white"
+                )}
               >
                 {i.title}
               </div>
@@ -27,7 +34,10 @@ const FooterLink = () => {
           ) : (
             <div
               key={i.title}
-              className="font-medium text-base cursor-pointer dark:text-white"
+              className={classNames(
+                "font-medium text-base cursor-pointer",
+                isRestrictPage ? "text-white" : "dark:text-white"
+              )}
               onClick={() =>
                 i.typeModal
                   ? openModal({
@@ -42,7 +52,8 @@ const FooterLink = () => {
           {/* <div className="w-[1px] h-[80%] not-first:px-[15px] first:pr-[15px] border-r border-red" /> */}
           <div
             className={classNames(
-              "absolute right-0 top-1/2 -translate-y-1/2 hidden h-[60%] min-h-[1em] w-px self-stretch border-t-0 bg-neutral-gray3/25 dark:bg-neutral-gray3/35   lg:block",
+              "absolute right-0 top-1/2 -translate-y-1/2 hidden h-[60%] min-h-[1em] w-px self-stretch border-t-0 lg:block",
+              isRestrictPage ? "bg-neutral-gray3/35" : "bg-neutral-gray3/25 dark:bg-neutral-gray3/35",
               {
                 "hidden!": index === FOOTER_LINKS.length - 1,
               }

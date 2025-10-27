@@ -1,7 +1,9 @@
 "use client";
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
+import UserProfile2Icon from "@/public/icons/user-profile-2.svg";
 import GoogleIcon from "@/public/icons/google.svg";
+import Google2Icon from "@/public/icons/google-2.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -42,12 +44,12 @@ const LoginLogout = () => {
   const loginMethod = loginInfo.method;
   const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
-    email: <UserProfile1Icon />,
-    google: <GoogleIcon />,
+    email: <UserProfile2Icon />,
+    google: <Google2Icon />,
   };
   const renderUserIcon = () => {
     if (!isAuth) {
-      return <UserProfile1Icon />;
+      return <UserProfile2Icon />;
     }
 
     return loginMethod && loginMethod !== "email" ? (
@@ -55,11 +57,11 @@ const LoginLogout = () => {
         <TwitterLoginIcon />
       ) : (
         getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
-          <UserProfile1Icon />
+          <UserProfile2Icon />
         )
       )
     ) : (
-      <UserProfile1Icon />
+      <UserProfile2Icon />
     );
   };
 
@@ -139,10 +141,12 @@ const LoginLogout = () => {
     <>
       <div ref={containerRef} className="relative">
         <div
-          className="rounded-xl border border-[#EBEBF5]/30 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
+          className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
-          {renderUserIcon()}
+          <div className="text-white/85">
+            {renderUserIcon()}
+          </div>
         </div>
 
         {isExpandQuickPanel && (

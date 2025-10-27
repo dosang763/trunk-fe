@@ -44,7 +44,7 @@ export default async function RootLayout({
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
         />
       </head>
-      <body className={montserrat.className}>
+      <body className={`${montserrat.className} bg-white dark:bg-primary2`}>
         <NextIntlClientProvider messages={messages}>
           <StoreProvider>
             <AppProvider>{children}</AppProvider>

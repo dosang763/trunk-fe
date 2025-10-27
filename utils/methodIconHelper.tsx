@@ -1,12 +1,12 @@
-import AppleLoginIcon from "@/public/icons/apple.svg";
-import AppleLoginIconLight from "@/public/icons/apple-light.svg";
-import FacebookLoginIcon from "@/public/icons/facebook-blue.svg";
+import AppleLoginIcon from "@/public/icons/apple-20.svg";
+import AppleLoginIconLight from "@/public/icons/apple-light-20.svg";
+import FacebookLoginIcon from "@/public/icons/facebook-blue-20.svg";
 import GoogleIcon from "@/public/icons/google.svg";
-import Google2Icon from "@/public/icons/google.svg";
-import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
-import TwitterLoginIconDark from "@/public/icons/x-twitter-white.svg";
-import EmailIcon from "@/public/icons/email.svg";
-import EmailIconWhite from "@/public/icons/email-white.svg";
+import Google2Icon from "@/public/icons/google-2.svg";
+import TwitterLoginIcon from "@/public/icons/x-twitter-20.svg";
+import TwitterLoginIconDark from "@/public/icons/x-twitter-white-20.svg";
+import EmailIcon from "@/public/icons/email-20.svg";
+import EmailIconWhite from "@/public/icons/email-white-20.svg";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 export const getLoginMethodIcon = (

@@ -174,8 +174,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           <SocialLogin />
 
           {errorDeletedAccount && (
-            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
-              <span className="text-sm leading-5 text-error whitespace-pre-line">
+            <div className="p-3 rounded-lg bg-red-1 dark:bg-red2 text-center">
+              <span className="text-sm leading-5 text-primary2 dark:text-white whitespace-pre-line">
                 {t("social-login.account-deleted-message")}
               </span>
             </div>

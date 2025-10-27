@@ -71,7 +71,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
     afterChange: handleAfterChange,
     responsive: [
       {
-        breakpoint: 1024,
+        breakpoint: 1180,
         settings: {
           slidesToShow: 1,
           centerPadding: "0px",

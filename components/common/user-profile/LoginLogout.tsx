@@ -2,7 +2,6 @@
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
 import UserProfile2Icon from "@/public/icons/user-profile-2.svg";
-import GoogleIcon from "@/public/icons/google.svg";
 import Google2Icon from "@/public/icons/google-2.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
@@ -29,7 +28,7 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 import { useTheme } from "@/hooks/useTheme";
-import TwitterLoginIcon from "@/public/icons/x-twitter-white.svg";
+import TwitterLoginIcon from "@/public/icons/x-twitter-white-20.svg";
 const LoginLogout = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(380);

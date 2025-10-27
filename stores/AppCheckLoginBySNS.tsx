@@ -13,12 +13,14 @@ import {
   authAsyncActions,
   EUserLoginMethod,
 } from "@/stores/auth/authSlice";
+import { useTranslations } from "next-intl";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
   const { setToken, setLoginInfo } = useAuth();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
+  const t = useTranslations();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token, refresh_token } = (message || {}) as {
       message: string;
@@ -33,7 +35,7 @@ const AppCheckLoginBySNS = () => {
       }
       setToken(token);
       setCookieToClient(KEY_STORAGE.SESSION, token);
-      
+
       // Set isAuth to true immediately after setting token for social login
       dispatch(authActions.setToken(token));
 
@@ -92,7 +94,7 @@ const AppCheckLoginBySNS = () => {
         }
         setToken(access_token);
         await setCookieToClient(KEY_STORAGE.SESSION, access_token);
-        
+
         // Set isAuth to true immediately after setting token for social login
         dispatch(authActions.setToken(access_token));
 
@@ -151,6 +153,17 @@ const AppCheckLoginBySNS = () => {
     const errorCode = searchParams.get("error_code");
     const errorDescription = searchParams.get("error_description");
     const errorReason = searchParams.get("error_reason");
+
+    // Handle deleted account error - store error and close popup
+    if (error === "this_account_has_been_deleted") {
+      console.log(error, "error");
+      localStorage.setItem(
+        KEY_STORAGE.SOCIAL_LOGIN_ERROR,
+        t("social-login.account-deleted-message")
+      );
+      window.close();
+      return;
+    }
 
     // Handle Facebook login error (user cancelled or denied permissions)
     if (

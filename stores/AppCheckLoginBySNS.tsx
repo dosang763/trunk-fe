@@ -170,6 +170,20 @@ const AppCheckLoginBySNS = () => {
       return;
     }
 
+    // Handle sanction not expired error - inform parent window and close popup
+    if (error === "user_sanction_not_expired") {
+      const channel = new BroadcastChannel("login_sanction_error");
+      channel.postMessage({
+        type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",
+      });
+      channel.close();
+
+      setTimeout(() => {
+        window.close();
+      }, 100);
+      return;
+    }
+
     // Handle Facebook login error (user cancelled or denied permissions)
     if (
       error === "access_denied" &&

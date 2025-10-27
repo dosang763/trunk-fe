@@ -142,14 +142,19 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
+  // Listen for social login errors via BroadcastChannel
   useEffect(() => {
-    const socialLoginError = localStorage.getItem(
-      KEY_STORAGE.SOCIAL_LOGIN_ERROR
-    );
-    console.log("socialLoginError", socialLoginError);
-    if (socialLoginError) {
-      setErrorSignIn(socialLoginError);
-    }
+    const channel = new BroadcastChannel("login_deleted_account_error");
+
+    channel.onmessage = (event) => {
+      if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
+        setErrorSignIn(event.data.error);
+      }
+    };
+
+    return () => {
+      channel.close();
+    };
   }, []);
 
   return (
@@ -166,6 +171,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
 
           <SocialLogin />
+
+          {errorSignIn && (
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
+              <span className="text-sm leading-5 text-error whitespace-pre-line">
+                {errorSignIn}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("log-in.login-with-email")}</AppDivider>
@@ -216,12 +229,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             <AppCheckbox className="mt-5 dark:text-white" size="l">
               {t("log-in.keep-me-logged-in")}
             </AppCheckbox>
-
-            {errorSignIn && (
-              <span className="mt-1 text-base leading-5 text-error">
-                {errorSignIn}
-              </span>
-            )}
 
             <AppButton
               size="m"

@@ -17,6 +17,7 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useTranslations } from "next-intl";
+import useModal from "@/hooks/useModal";
 
 const Account = () => {
   const t = useTranslations("common");
@@ -24,6 +25,7 @@ const Account = () => {
 
   const dispatch = useAppDispatch();
   const { isAuth, profile, loginInfo } = useAuth();
+  const { openModal } = useModal();
   const isLoginGoogle =
     isAuth &&
     (loginInfo?.method === EUserLoginMethod.GOOGLE ||
@@ -32,7 +34,13 @@ const Account = () => {
   const { isDarkMode } = useTheme();
   const [isMobile] = useWindowResizeMobile(400);
   const handleOpenLoginModal = () => {
-    dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    if (loginInfo?.email) {
+      openModal({
+        type: "popup/welcome-back-login",
+      });
+    } else {
+      dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    }
     setIsExpandQuickPanel();
   };
 

@@ -64,7 +64,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorSignIn, setErrorSignIn] = useState<string>("");
-  const [hasUserStartedTyping, setHasUserStartedTyping] =
+  const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
   const pathname = usePathname();
 
@@ -142,21 +142,26 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue]);
 
+  // Listen for social login errors via BroadcastChannel
   useEffect(() => {
-    const socialLoginError = localStorage.getItem(
-      KEY_STORAGE.SOCIAL_LOGIN_ERROR
-    );
-    console.log("socialLoginError", socialLoginError);
-    if (socialLoginError) {
-      setErrorSignIn(socialLoginError);
-    }
+    const channel = new BroadcastChannel("login_deleted_account_error");
+
+    channel.onmessage = (event) => {
+      if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
+        setErrorDeletedAccount(event.data.error);
+      }
+    };
+
+    return () => {
+      channel.close();
+    };
   }, []);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
         className={classNames(
-          "login-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto",
+          "login-form max-w-full pt-[14px] lg:pt-[17px] pb-[20px] px-5 lg:px-0 m-auto",
           props.className
         )}
       >
@@ -166,6 +171,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
 
           <SocialLogin />
+
+          {errorDeletedAccount && (
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20">
+              <span className="text-sm leading-5 text-error whitespace-pre-line">
+                {t("social-login.account-deleted-message")}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("log-in.login-with-email")}</AppDivider>

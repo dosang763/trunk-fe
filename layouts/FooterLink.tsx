@@ -7,9 +7,10 @@ import { Link } from "@/i18n/routing";
 
 interface FooterLinkProps {
   isRestrictPage?: boolean;
+  isDarkMode?: boolean;
 }
 
-const FooterLink = ({ isRestrictPage = false }: FooterLinkProps) => {
+const FooterLink = ({ isRestrictPage = false, isDarkMode = false }: FooterLinkProps) => {
   const { openModal } = useModal();
 
   return (
@@ -25,7 +26,9 @@ const FooterLink = ({ isRestrictPage = false }: FooterLinkProps) => {
                 key={i.title}
                 className={classNames(
                   "font-medium text-base cursor-pointer",
-                  isRestrictPage ? "text-white" : "dark:text-white"
+                  isRestrictPage 
+                    ? isDarkMode ? "text-white" : "text-black"
+                    : "dark:text-white"
                 )}
               >
                 {i.title}
@@ -36,7 +39,9 @@ const FooterLink = ({ isRestrictPage = false }: FooterLinkProps) => {
               key={i.title}
               className={classNames(
                 "font-medium text-base cursor-pointer",
-                isRestrictPage ? "text-white" : "dark:text-white"
+                isRestrictPage 
+                  ? isDarkMode ? "text-white" : "text-black"
+                  : "dark:text-white"
               )}
               onClick={() =>
                 i.typeModal
@@ -53,7 +58,9 @@ const FooterLink = ({ isRestrictPage = false }: FooterLinkProps) => {
           <div
             className={classNames(
               "absolute right-0 top-1/2 -translate-y-1/2 hidden h-[60%] min-h-[1em] w-px self-stretch border-t-0 lg:block",
-              isRestrictPage ? "bg-neutral-gray3/35" : "bg-neutral-gray3/25 dark:bg-neutral-gray3/35",
+              isRestrictPage 
+                ? isDarkMode ? "bg-neutral-gray3/35" : "bg-neutral-gray3/25"
+                : "bg-neutral-gray3/25 dark:bg-neutral-gray3/35",
               {
                 "hidden!": index === FOOTER_LINKS.length - 1,
               }

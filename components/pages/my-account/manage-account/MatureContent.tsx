@@ -84,7 +84,7 @@ const MatureContent = () => {
         </div>
         <AppToggle
           className="ml-auto"
-          checked={profile?.isMatureContent}
+          checked={disableSafeMode ? false : profile?.isMatureContent}
           onHandleChange={onHandleChange}
           disabled={disableSafeMode}
         />

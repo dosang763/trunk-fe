@@ -83,14 +83,14 @@ const LoginLogout = () => {
               setLoginInfo({
                 method: isSNS ? loginMethod : EUserLoginMethod.NORMAL,
                 email: profile.email,
-                showSignBackInModal: true,
+                showSignBackInModal: false,
               });
             }
 
             // Call logout API first, then clear tokens
             dispatch(
               authAsyncActions.logout({
-                showSignBackInModal: true,
+                showSignBackInModal: false,
               })
             );
             dispatch(contentWatchedActions.resetContentWatched());
@@ -144,9 +144,7 @@ const LoginLogout = () => {
           className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
-          <div className="text-white/85">
-            {renderUserIcon()}
-          </div>
+          <div className="text-white/85">{renderUserIcon()}</div>
         </div>
 
         {isExpandQuickPanel && (

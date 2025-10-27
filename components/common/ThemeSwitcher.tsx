@@ -293,6 +293,15 @@ export const ThemeSwitcher = ({
     dispatch(countryAsyncActions.detectCountry());
   }, [disableSafeMode]);
 
+  // // Enforce rule: when not logged in and disableSafeMode is true, isAdultVerified must be false
+  // useEffect(() => {
+  //   if (!isAuth && disableSafeMode === true && isAdultVerified === true) {
+  //     setIsAdultVerified(false);
+  //     localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+  //     dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+  //   }
+  // }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
+
   const handleChange = () => {
     // If user is not logged in and disableSafeMode is true, don't allow change
     if (!isAuth && disableSafeMode === true) {

@@ -3,24 +3,20 @@
 import DisplayCardList from "@/components/common/DisplayCardList";
 import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import Skeleton from "@/components/common/Skeleton";
-import {
-  contentActions,
-  contentAsyncActions,
-} from "@/stores/content/contentSlice";
+import { SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
+import useContent from "@/hooks/useContent";
+import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
+import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
-import useContent from "@/hooks/useContent";
-import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
-import { SETTING_KEY } from "@/constants/enum";
-import useAuth from "@/hooks/useAuth";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
   const { contentGenreList } = useContent();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
-  const { getReadTime } = UseRecentlyContentRead();
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     setIsLoading(true);
@@ -28,6 +24,8 @@ const GenreHomeList = () => {
       setIsLoading(false)
     );
   }, [dispatch]);
+
+  const isAdultVerified = safeMode === SAFE_MODE_VALUE.INACTIVE;
 
   // Fetch lại API khi isAuth thay đổi
   useEffect(() => {
@@ -53,7 +51,9 @@ const GenreHomeList = () => {
           className="container max-w-7xl mx-auto px-5 mt-[60px]"
         >
           <div className="container max-w-7xl mx-auto mt-[60px]">
-            <DisplayCardListWrapper title={genre.name}>
+            <DisplayCardListWrapper
+              title={isAdultVerified ? genre.name : genre.adultName}
+            >
               <DisplayCardList
                 data={genre?.contents?.map((item) => ({
                   imageUrl: item.imagePc,

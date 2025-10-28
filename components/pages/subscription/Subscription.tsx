@@ -219,7 +219,7 @@ const Subscription = () => {
       })}
     >
       <div className="container max-w-6xl1 px-5 pt-[30px] mx-auto min-h-screen flex flex-col justify-around">
-        <div className="pt-10 sm:pt-[100px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
+        <div className="pt-10 sm:pt-[30px] pb-[30px] sm:pb-[50px] relative flex items-center justify-center">
           <Star1Icon className="absolute right-[20%] -top-[10%] rotate-[58deg]" />
           <Star3Icon className="absolute left-[0%] -top-[10%] rotate-[58deg]" />
           <StarLargeIcon className="absolute right-[8%] top-[20%] rotate-[8deg]" />

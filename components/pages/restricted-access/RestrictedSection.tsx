@@ -6,10 +6,20 @@ import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
 import AppButton from "@/components/base/AppButton";
 import RestrictedImage from "@/public/images/bg-res.png";
 import { useRouter } from "next/navigation";
+import { authActions } from "@/stores/auth/authSlice";
+import useAuth from "@/hooks/useAuth";
+import { useEffect } from "react";
 
 const RestrictedSection = () => {
   const t = useTranslations("common");
   const router = useRouter();
+  const { isAuth } = useAuth();
+
+  useEffect(() => {
+    if (isAuth) {
+      router.back();
+    }
+  }, [isAuth, router]);
 
   return (
     <div className="container max-w-6xl1 mx-auto md:px-5 md:pt-5 sm:pt-[50px]">

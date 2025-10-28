@@ -9,17 +9,22 @@ import { useRouter } from "next/navigation";
 import { authActions } from "@/stores/auth/authSlice";
 import useAuth from "@/hooks/useAuth";
 import { useEffect } from "react";
+import { useAppSelector } from "@/stores/hook";
 
 const RestrictedSection = () => {
   const t = useTranslations("common");
   const router = useRouter();
-  const { isAuth } = useAuth();
-
+  const { isAuth, profile } = useAuth();
+  const { disableSafeMode } = useAppSelector((state) => state.country);
   useEffect(() => {
-    if (isAuth) {
+    if (
+      isAuth &&
+      profile?.safeModeAvailable === true &&
+      disableSafeMode === true
+    ) {
       router.back();
     }
-  }, [isAuth, router]);
+  }, [isAuth, router, profile?.safeModeAvailable, disableSafeMode]);
 
   return (
     <div className="container max-w-6xl1 mx-auto md:px-5 md:pt-5 sm:pt-[50px]">

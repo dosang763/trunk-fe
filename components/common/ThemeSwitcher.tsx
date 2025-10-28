@@ -260,18 +260,11 @@ export const ThemeSwitcher = ({
         profileStatus = false;
       }
 
-      // Handle case: disableSafeMode === true && safeModeAvailable === true
-      if (disableSafeMode === true && profile?.safeModeAvailable === true) {
-        profileStatus = false;
-      }
-
       if (profileStatus !== isAdultVerified) {
         setIsAdultVerified(profileStatus);
         localStorage.setItem(
           SAFE_MODE_KEY,
-          profileStatus === false
-            ? SAFE_MODE_VALUE.ACTIVE
-            : SAFE_MODE_VALUE.INACTIVE
+          profileStatus === false ? "active" : SAFE_MODE_VALUE.INACTIVE
         );
         dispatch(
           authActions.setSafeMode(
@@ -282,13 +275,7 @@ export const ThemeSwitcher = ({
         );
       }
     }
-  }, [
-    isAuth,
-    profile?.isAdultVerified,
-    disableSafeMode,
-    isAdultVerified,
-    profile?.safeModeAvailable,
-  ]);
+  }, [isAuth, profile?.isAdultVerified, disableSafeMode, isAdultVerified]);
 
   // Handle logout case - sync with localStorage when user logs out
   useEffect(() => {
@@ -325,16 +312,6 @@ export const ThemeSwitcher = ({
     // If user is logged in and disableSafeMode is false, allow change regardless of safeModeAvailable
     if (isAuth && disableSafeMode === false) {
       onHandleChange(!isAdultVerified);
-      return;
-    }
-
-    // If user is logged in and both disableSafeMode and safeModeAvailable are true, redirect to restrict
-    if (
-      isAuth &&
-      disableSafeMode === true &&
-      profile?.safeModeAvailable === true
-    ) {
-      router.push("/restrict");
       return;
     }
 

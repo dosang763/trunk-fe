@@ -62,17 +62,6 @@ const DailyCalendar = () => {
         key: dayFilter,
       })
     );
-  }, [dispatch, dayFilter]);
-
-  // Fetch lại API khi isAuth thay đổi
-  useEffect(() => {
-    dispatch(
-      contentAsyncActions.getDailyCalendar({
-        page: 1,
-        limit: 4,
-        key: dayFilter,
-      })
-    );
   }, [dispatch, dayFilter, isAuth, safeMode]);
 
   return (

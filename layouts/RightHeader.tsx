@@ -1,4 +1,4 @@
-import Search1 from "@/public/icons/search-1.svg";
+import Search1 from "@/public/icons/search-20.svg";
 import Star1Icon from "@/public/icons/star-1.svg";
 
 import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
@@ -41,7 +41,7 @@ export default function RightHeader() {
       <div className="flex flex-row gap-[10px] items-center">
         <ThemeSwitcher />
         <Link href="/search" passHref>
-          <div className="px-[9px] py-[8px] rounded-xl border border-[#EBEBF5]/30 cursor-pointer h-[36px] flex items-center justify-center">
+          <div className="w-[36px] h-[36px] rounded-xl border border-[#EBEBF5]/60 cursor-pointer flex items-center justify-center">
             <Search1 />
           </div>
         </Link>

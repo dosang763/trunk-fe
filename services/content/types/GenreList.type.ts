@@ -33,6 +33,7 @@ export interface Content {
 export interface IGenreContent {
   id: number;
   name: string;
+  adultName: string;
   type: "display" | "content" | string;
   order: number;
   totalContentCount: number;
@@ -54,6 +55,13 @@ export interface Content {
   isFifteen: boolean;
   isAdult: boolean;
   contentSettings?: ContentSettingInfo[];
+  haveNewEpisode: boolean;
+  isLiked: boolean;
+  language: Language;
+  countEpisode: number;
+  countUserContent: number;
+  paymentType?: string;
+  countView: number;
 }
 
 export type TResContentGenreList = IResponseData<IGenreContent[]>;

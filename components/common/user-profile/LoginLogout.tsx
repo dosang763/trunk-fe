@@ -1,7 +1,8 @@
 "use client";
 
 import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
-import GoogleIcon from "@/public/icons/google.svg";
+import UserProfile2Icon from "@/public/icons/user-profile-2.svg";
+import Google2Icon from "@/public/icons/google-2.svg";
 import CloseIcon from "@/public/icons/close.svg";
 
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -27,7 +28,7 @@ import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 import { useTheme } from "@/hooks/useTheme";
-
+import TwitterLoginIcon from "@/public/icons/x-twitter-white-20.svg";
 const LoginLogout = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(380);
@@ -42,18 +43,24 @@ const LoginLogout = () => {
   const loginMethod = loginInfo.method;
   const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
-    email: <UserProfile1Icon />,
-    google: <GoogleIcon />,
+    email: <UserProfile2Icon />,
+    google: <Google2Icon />,
   };
   const renderUserIcon = () => {
     if (!isAuth) {
-      return <UserProfile1Icon />;
+      return <UserProfile2Icon />;
     }
 
     return loginMethod && loginMethod !== "email" ? (
-      getLoginMethodIcon(loginMethod, isDarkMode) ?? <UserProfile1Icon />
+      loginMethod === "twitter" ? (
+        <TwitterLoginIcon />
+      ) : (
+        getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
+          <UserProfile2Icon />
+        )
+      )
     ) : (
-      <UserProfile1Icon />
+      <UserProfile2Icon />
     );
   };
 
@@ -75,14 +82,14 @@ const LoginLogout = () => {
               setLoginInfo({
                 method: isSNS ? loginMethod : EUserLoginMethod.NORMAL,
                 email: profile.email,
-                showSignBackInModal: true,
+                showSignBackInModal: false,
               });
             }
 
             // Call logout API first, then clear tokens
             dispatch(
               authAsyncActions.logout({
-                showSignBackInModal: true,
+                showSignBackInModal: false,
               })
             );
             dispatch(contentWatchedActions.resetContentWatched());
@@ -133,10 +140,10 @@ const LoginLogout = () => {
     <>
       <div ref={containerRef} className="relative">
         <div
-          className="rounded-xl border border-[#EBEBF5]/30 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
+          className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
-          {renderUserIcon()}
+          <div className="text-white/85">{renderUserIcon()}</div>
         </div>
 
         {isExpandQuickPanel && (

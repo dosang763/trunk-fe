@@ -155,8 +155,8 @@ export const RegisterForm = (): React.ReactElement => {
           <SocialLogin />
 
           {errorDeletedAccount && (
-            <div className="p-3 rounded-lg bg-red-1 dark:bg-red2 text-center">
-              <span className="text-sm leading-5 text-primary2 dark:text-white whitespace-pre-line">
+            <div className="px-[5px] py-[10px] rounded-lg bg-red-1 dark:bg-red2 text-center">
+              <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
                 {t("social-login.account-deleted-message")}
               </span>
             </div>

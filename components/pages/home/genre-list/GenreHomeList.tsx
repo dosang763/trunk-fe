@@ -23,17 +23,9 @@ const GenreHomeList = () => {
     dispatch(contentAsyncActions.getContentGenreList()).finally(() =>
       setIsLoading(false)
     );
-  }, [dispatch]);
+  }, [dispatch, isAuth, safeMode]);
 
   const isAdultVerified = safeMode === SAFE_MODE_VALUE.INACTIVE;
-
-  // Fetch lại API khi isAuth thay đổi
-  useEffect(() => {
-    setIsLoading(true);
-    dispatch(contentAsyncActions.getContentGenreList()).finally(() =>
-      setIsLoading(false)
-    );
-  }, [dispatch, isAuth, safeMode]);
 
   return (
     <Skeleton

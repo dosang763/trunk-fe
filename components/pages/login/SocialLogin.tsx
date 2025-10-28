@@ -1,15 +1,18 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import AppleLoginIcon from "@/public/icons/apple.svg";
 import FacebookLoginIcon from "@/public/icons/facebook.svg";
 import GoogleIcon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+import { useTranslations } from "next-intl";
 
 interface Props {
   title?: string;
 }
 
 const SocialLogin = ({ title }: Props) => {
+  const t = useTranslations("common");
+  const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
   // const {
   //   myProfile: { userProfile },
   // } = useAppSelector((state) => state.profile);
@@ -40,7 +43,6 @@ const SocialLogin = ({ title }: Props) => {
       class:
         "bg-black border-[1px] border-secondary/30 dark:border-Label-Quaternary/30 w-[60px] h-[60px] flex justify-center items-center rounded-[999px] cursor-pointer",
     },
-
 
     // {
     //   url: "/line",
@@ -79,6 +81,47 @@ const SocialLogin = ({ title }: Props) => {
     [refStorage]
   );
 
+  // Listen for social login sanction-not-expired errors via BroadcastChannel
+  useEffect(() => {
+    const channel = new BroadcastChannel("login_sanction_error");
+
+    channel.onmessage = (event) => {
+      if (event.data.type === "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED") {
+        const supportEmail = t(
+          "log-in.user-sanction-not-expired.support-email"
+        );
+        const subject = encodeURIComponent(
+          t("log-in.user-sanction-not-expired.mailto-subject")
+        );
+        const body = encodeURIComponent(
+          t("log-in.user-sanction-not-expired.mailto-body")
+        );
+        setErrorSignIn(
+          <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+            {t("log-in.user-sanction-not-expired.title")}
+            <br />
+            <div className="max-w-[285px] m-auto">
+              {t("log-in.user-sanction-not-expired.message")}
+            </div>
+            <div className="text-blue mt-2.5">
+              {t("log-in.user-sanction-not-expired.support-label")}{" "}
+              <a
+                href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+                className="text-blue hover:underline"
+              >
+                {supportEmail}
+              </a>
+            </div>
+          </div>
+        );
+      }
+    };
+
+    return () => {
+      channel.close();
+    };
+  }, [t]);
+
   return (
     <div>
       {title && (
@@ -102,6 +145,14 @@ const SocialLogin = ({ title }: Props) => {
           </div>
         ))}
       </div>
+      {errorSignIn &&
+        (typeof errorSignIn === "string" ? (
+          <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
+            {errorSignIn}
+          </span>
+        ) : (
+          errorSignIn
+        ))}
     </div>
   );
 };

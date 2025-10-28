@@ -44,7 +44,7 @@ const GenreHomeList = () => {
         >
           <div className="container max-w-7xl mx-auto mt-[60px]">
             <DisplayCardListWrapper
-              title={isAdultVerified ? genre.name : genre.adultName}
+              title={isAdultVerified ? genre.adultName : genre.name}
             >
               <DisplayCardList
                 data={genre?.contents?.map((item) => ({

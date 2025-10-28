@@ -8,8 +8,8 @@ import {
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
-import { useLayoutEffect, useEffect } from "react";
 import { useRouter } from "@/i18n/routing";
+import { useLayoutEffect, useEffect, useState, useRef } from "react";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
 
@@ -18,14 +18,43 @@ interface ComicDetailProps {
 }
 const ComicDetail = ({ id }: ComicDetailProps) => {
   const dispatch = useAppDispatch();
+  const { resetEpisodeList } = useContent();
+  const { contentDetail, safeMode } = useAppSelector((state) => ({
+    contentDetail: state.content.contentDetail,
+    safeMode: state.auth.safeMode,
+  }));
   const router = useRouter();
-  const { resetEpisodeList, contentDetail } = useContent();
-  const safeMode = useAppSelector((state) => state.auth.safeMode);
+  const hasRedirectedRef = useRef(false);
+
+  // Check if content should be blocked
+  const shouldBlock =
+    contentDetail?.content &&
+    contentDetail.content.isAdult &&
+    safeMode === SAFE_MODE_VALUE.ACTIVE;
+
+  useLayoutEffect(() => {
+    if (
+      shouldBlock &&
+      !hasRedirectedRef.current &&
+      id &&
+      contentDetail?.content?.id === Number(id)
+    ) {
+      const pathname = window.location.pathname;
+      const isOnEpisodePage = pathname.includes("/episode");
+
+      if (isOnEpisodePage) {
+        hasRedirectedRef.current = true;
+        dispatch(contentActions.resetContentDetail());
+        resetEpisodeList();
+        window.location.href = "/";
+      }
+    }
+  }, [shouldBlock, id, contentDetail, dispatch, resetEpisodeList, router]);
 
   useLayoutEffect(() => {
     (async () => {
       if (id) {
-        dispatch(accessibilityActions.setLoading(true))
+        dispatch(accessibilityActions.setLoading(true));
         await dispatch(
           contentAsyncActions.getContentDetail({ id: Number(id) })
         ).finally(() => dispatch(accessibilityActions.setLoading(false)));
@@ -40,7 +69,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
 
   useEffect(() => {
     if (!contentDetail) return;
-    
+
     if (
       safeMode === SAFE_MODE_VALUE.ACTIVE &&
       contentDetail.content.isAdult === true

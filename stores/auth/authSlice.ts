@@ -124,6 +124,7 @@ const _logout: CaseReducer<
   return {
     ...initialState,
     isAuth: false,
+    safeMode: SAFE_MODE_VALUE.ACTIVE,
     loginInfo: {
       method: state.loginInfo?.method || "email",
       email: state.loginInfo?.email || "",
@@ -446,6 +447,7 @@ const authSlice = createSlice({
         return {
           ...initialState,
           isAuth: false,
+          safeMode: SAFE_MODE_VALUE.ACTIVE,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,
@@ -466,6 +468,7 @@ const authSlice = createSlice({
         return {
           ...initialState,
           isAuth: false,
+          safeMode: SAFE_MODE_VALUE.ACTIVE,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,

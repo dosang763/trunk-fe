@@ -15,6 +15,7 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { savePreviousUrl } from "@/utils/previousUrl";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
@@ -293,18 +294,10 @@ export const ThemeSwitcher = ({
     dispatch(countryAsyncActions.detectCountry());
   }, [disableSafeMode]);
 
-  // // Enforce rule: when not logged in and disableSafeMode is true, isAdultVerified must be false
-  // useEffect(() => {
-  //   if (!isAuth && disableSafeMode === true && isAdultVerified === true) {
-  //     setIsAdultVerified(false);
-  //     localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-  //     dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
-  //   }
-  // }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
-
   const handleChange = () => {
     // If user is not logged in and disableSafeMode is true, don't allow change
     if (!isAuth && disableSafeMode === true) {
+      savePreviousUrl(); // Save current URL before redirecting to restrict
       router.push("/restrict");
       return;
     }
@@ -317,6 +310,7 @@ export const ThemeSwitcher = ({
 
     // If user is logged in, prioritize safeModeAvailable over disableSafeMode
     if (isAuth && profile?.safeModeAvailable === false) {
+      savePreviousUrl(); // Save current URL before redirecting to restrict
       router.push("/restrict");
       return;
     }

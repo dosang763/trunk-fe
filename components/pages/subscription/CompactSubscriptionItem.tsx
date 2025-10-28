@@ -84,11 +84,7 @@ const CompactSubcriptionItem = ({
         <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px]">
           {isMobile ? (
             <Tooltip
-              message={`${subheader} ${
-                duration > 1
-                  ? t("modal-subscription.months")
-                  : t("modal-subscription.month")
-              }`}
+              message={`${name}`}
               visible={showNameTooltip}
               containerClassName="!flex justify-center items-center"
             >
@@ -100,20 +96,12 @@ const CompactSubcriptionItem = ({
                   setShowNameTooltip(!showNameTooltip);
                 }}
               >
-                {/* {name || periodText} */}
-                {subheader}{" "}
-                {duration > 1
-                  ? t("modal-subscription.months")
-                  : t("modal-subscription.month")}
+                {name}
               </div>
             </Tooltip>
           ) : (
             <Tooltip
-              message={`${subheader} ${
-                duration > 1
-                  ? t("modal-subscription.months")
-                  : t("modal-subscription.month")
-              }`}
+              message={`${name}`}
               visible={showNameTooltip}
               containerClassName="!flex justify-center items-center"
             >
@@ -125,10 +113,7 @@ const CompactSubcriptionItem = ({
                   setShowNameTooltip(!showNameTooltip);
                 }}
               >
-                {subheader}{" "}
-                {duration > 1
-                  ? t("modal-subscription.months")
-                  : t("modal-subscription.month")}
+                {name}
               </div>
             </Tooltip>
           )}

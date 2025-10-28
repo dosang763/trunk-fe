@@ -10,10 +10,6 @@ import {
   SAFE_MODE_VALUE,
 } from "@/stores/auth/authSlice";
 import { countryAsyncActions } from "@/stores/auth/countrySlice";
-import {
-  contentActions,
-  contentAsyncActions,
-} from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
@@ -303,24 +299,29 @@ export const ThemeSwitcher = ({
   // }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
 
   const handleChange = () => {
-    // If user is not logged in and disableSafeMode is true, don't allow change
-    if (!isAuth && disableSafeMode === true) {
-      router.push("/restrict");
-      return;
-    }
-
-    // If user is logged in and disableSafeMode is false, allow change regardless of safeModeAvailable
-    if (isAuth && disableSafeMode === false) {
+    // Guest: if disableSafeMode is true -> go to restrict; else allow change
+    if (!isAuth) {
+      if (disableSafeMode === true) {
+        router.push("/restrict");
+        return;
+      }
       onHandleChange(!isAdultVerified);
       return;
     }
 
-    // If user is logged in, prioritize safeModeAvailable over disableSafeMode
-    if (isAuth && profile?.safeModeAvailable === false) {
-      router.push("/restrict");
+    // Logged-in: handle all combinations explicitly
+    if (disableSafeMode === true) {
+      // Case: logged-in + disableSafeMode true + safeModeAvailable false -> restrict
+      if (profile?.safeModeAvailable === false) {
+        router.push("/restrict");
+        return;
+      }
+      // Case: logged-in + disableSafeMode true + safeModeAvailable true -> allow change
+      onHandleChange(!isAdultVerified);
       return;
     }
 
+    // disableSafeMode === false -> allow change regardless of safeModeAvailable
     onHandleChange(!isAdultVerified);
   };
 

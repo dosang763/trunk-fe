@@ -13,12 +13,14 @@ import {
   authAsyncActions,
   EUserLoginMethod,
 } from "@/stores/auth/authSlice";
+import { useTranslations } from "next-intl";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
   const { setToken, setLoginInfo } = useAuth();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
+  const t = useTranslations();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token, refresh_token } = (message || {}) as {
       message: string;
@@ -151,6 +153,36 @@ const AppCheckLoginBySNS = () => {
     const errorCode = searchParams.get("error_code");
     const errorDescription = searchParams.get("error_description");
     const errorReason = searchParams.get("error_reason");
+
+    // Handle deleted account error - store error and close popup
+    if (error === "this_account_has_been_deleted") {
+      // Send error message to parent window via BroadcastChannel
+      const channel = new BroadcastChannel("login_deleted_account_error");
+      channel.postMessage({
+        type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
+      });
+      channel.close();
+
+      // Close the popup after a short delay to allow message to be sent
+      setTimeout(() => {
+        window.close();
+      }, 100);
+      return;
+    }
+
+    // Handle sanction not expired error - inform parent window and close popup
+    if (error === "user_sanction_not_expired") {
+      const channel = new BroadcastChannel("login_sanction_error");
+      channel.postMessage({
+        type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",
+      });
+      channel.close();
+
+      setTimeout(() => {
+        window.close();
+      }, 100);
+      return;
+    }
 
     // Handle Facebook login error (user cancelled or denied permissions)
     if (

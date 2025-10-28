@@ -5,7 +5,7 @@ import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import { useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
 
@@ -22,6 +22,11 @@ const MatureContent = () => {
 
   const onHandleChange = useCallback(
     async (checked: boolean) => {
+      // Prevent toggling if disableSafeMode is true and safeModeAvailable is false
+      if (disableSafeMode && profile?.safeModeAvailable === false) {
+        return;
+      }
+
       if (!checked) {
         setIsMatureContent(false);
         try {
@@ -68,8 +73,19 @@ const MatureContent = () => {
         });
       }
     },
-    [openModal, shift, onHandleSubmit, profile?.countAdultVerified]
+    [
+      openModal,
+      shift,
+      onHandleSubmit,
+      profile?.countAdultVerified,
+      disableSafeMode,
+      profile?.safeModeAvailable,
+    ]
   );
+
+  useEffect(() => {
+    setIsMatureContent(profile?.isMatureContent);
+  }, [profile?.isMatureContent]);
 
   return (
     <SectionGrid title={t("manage-account.mature-content")}>
@@ -84,12 +100,16 @@ const MatureContent = () => {
         </div>
         <AppToggle
           className="ml-auto"
-          checked={profile?.isMatureContent}
+          checked={
+            disableSafeMode && profile?.safeModeAvailable === false
+              ? false
+              : profile?.isMatureContent
+          }
           onHandleChange={onHandleChange}
-          // disabled={disableSafeMode}
+          disabled={disableSafeMode && profile?.safeModeAvailable === false}
         />
       </div>
-      {disableSafeMode && (
+      {disableSafeMode && profile?.safeModeAvailable === false && (
         <div className="py-[10px] bg-red1 dark:bg-red2  rounded-[10px] text-center mt-[10px]">
           <div className="text-[14px] text-primary2 dark:text-white font-medium">
             {t("manage-account.mature-content-restricted")}

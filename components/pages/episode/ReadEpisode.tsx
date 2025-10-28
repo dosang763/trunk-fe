@@ -62,7 +62,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   // ===================== 📌 DOCUMENT TITLE =====================
   useEffect(() => {
     if (!episodeDetail || !contentDetail) {
-      document.title = "SmileToon - 404";
+      document.title = "SmileToon";
       return;
     }
     const { title } = episodeDetail.content;

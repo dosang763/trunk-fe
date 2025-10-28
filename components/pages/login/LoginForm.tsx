@@ -18,7 +18,6 @@ import {
 } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { authActions } from "@/stores/auth/authSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
@@ -63,8 +62,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [errorSignIn, setErrorSignIn] = useState<string>("");
-  const [hasUserStartedTyping, setHasUserStartedTyping] =
+  const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
+  const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
   const pathname = usePathname();
 
@@ -117,8 +116,38 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       // window.location.href = `/${userLang}/${segments.join("/")}`;
       // window.location.reload();
     } catch (error) {
-      console.log(error);
-      setErrorSignIn((error as IErrorResponse).message);
+      const err = error as IErrorResponse;
+      if (err?.key === "user_sanction_not_expired") {
+        const supportEmail = t(
+          "log-in.user-sanction-not-expired.support-email"
+        );
+        const subject = encodeURIComponent(
+          t("log-in.user-sanction-not-expired.mailto-subject")
+        );
+        const body = encodeURIComponent(
+          t("log-in.user-sanction-not-expired.mailto-body")
+        );
+        setErrorSignIn(
+          <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+            {t("log-in.user-sanction-not-expired.title")}
+            <br />
+            <div className="max-w-[285px] m-auto">
+              {t("log-in.user-sanction-not-expired.message")}
+            </div>
+            <div className="text-blue mt-2.5">
+              {t("log-in.user-sanction-not-expired.support-label")}{" "}
+              <a
+                href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+                className="text-blue hover:underline"
+              >
+                {supportEmail}
+              </a>
+            </div>
+          </div>
+        );
+      } else {
+        setErrorSignIn(err.message);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -141,23 +170,29 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   };
   useEffect(() => {
     setErrorSignIn("");
+    setErrorDeletedAccount(false);
   }, [emailValue, passwordValue]);
 
+  // Listen for social login errors via BroadcastChannel
   useEffect(() => {
-    const socialLoginError = localStorage.getItem(
-      KEY_STORAGE.SOCIAL_LOGIN_ERROR
-    );
-    console.log("socialLoginError", socialLoginError);
-    if (socialLoginError) {
-      setErrorSignIn(socialLoginError);
-    }
+    const channel = new BroadcastChannel("login_deleted_account_error");
+
+    channel.onmessage = (event) => {
+      if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
+        setErrorDeletedAccount(true);
+      }
+    };
+
+    return () => {
+      channel.close();
+    };
   }, []);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
       <div
         className={classNames(
-          "login-form max-w-full pt-[50px] pb-[20px] px-5 lg:px-0 m-auto",
+          "login-form max-w-full pt-[14px] lg:pt-[17px] pb-[20px] px-5 lg:px-0 m-auto",
           props.className
         )}
       >
@@ -167,6 +202,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
 
           <SocialLogin />
+
+          {errorDeletedAccount && (
+            <div className="px-[5px] py-[10px] rounded-lg bg-red-1 dark:bg-red2 text-center">
+              <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
+                {t("social-login.account-deleted-message")}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("log-in.login-with-email")}</AppDivider>
@@ -192,6 +235,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 }
                 register("email").onChange(e);
               }}
+              onFocus={() => setErrorDeletedAccount(false)}
               error={errors.email?.message}
             />
             <AppInputPassword
@@ -211,6 +255,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 }
                 register("password").onChange(e);
               }}
+              onFocus={() => setErrorDeletedAccount(false)}
               error={errors.password?.message}
             />
 
@@ -218,11 +263,14 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               {t("log-in.keep-me-logged-in")}
             </AppCheckbox>
 
-            {errorSignIn && (
-              <span className="mt-1 text-base leading-5 text-error">
-                {errorSignIn}
-              </span>
-            )}
+            {errorSignIn &&
+              (typeof errorSignIn === "string" ? (
+                <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
+                  {errorSignIn}
+                </span>
+              ) : (
+                errorSignIn
+              ))}
 
             <AppButton
               size="m"

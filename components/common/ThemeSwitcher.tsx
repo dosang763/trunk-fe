@@ -266,6 +266,13 @@ export const ThemeSwitcher = ({
           SAFE_MODE_KEY,
           profileStatus === false ? "active" : SAFE_MODE_VALUE.INACTIVE
         );
+        dispatch(
+          authActions.setSafeMode(
+            profileStatus === false
+              ? SAFE_MODE_VALUE.ACTIVE
+              : SAFE_MODE_VALUE.INACTIVE
+          )
+        );
       }
     }
   }, [isAuth, profile?.isAdultVerified, disableSafeMode, isAdultVerified]);
@@ -285,6 +292,15 @@ export const ThemeSwitcher = ({
   useEffect(() => {
     dispatch(countryAsyncActions.detectCountry());
   }, [disableSafeMode]);
+
+  // // Enforce rule: when not logged in and disableSafeMode is true, isAdultVerified must be false
+  // useEffect(() => {
+  //   if (!isAuth && disableSafeMode === true && isAdultVerified === true) {
+  //     setIsAdultVerified(false);
+  //     localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+  //     dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+  //   }
+  // }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
 
   const handleChange = () => {
     // If user is not logged in and disableSafeMode is true, don't allow change
@@ -314,7 +330,7 @@ export const ThemeSwitcher = ({
         "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
         isAdultVerified === false
           ? " border-text-safe text-text-safe "
-          : " border-family-safe text-white ",
+          : " border-[#EBEBF5]/60 text-white/85 ",
         (isLoading || isProcessingRef.current) && "cursor-not-allowed",
 
         className

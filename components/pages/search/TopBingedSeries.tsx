@@ -5,6 +5,7 @@ import DisplayCardListWrapper from "@/components/common/DisplayCardListWrapper";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
+import useAuth from "@/hooks/useAuth";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { IContentContent } from "@/services/content/ContentService.type";
@@ -26,6 +27,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const { getReadTime } = UseRecentlyContentRead();
   const [genreFilter, setGenreFilter] = useState<number>(-1);
   const [isMobile] = useWindowResizeMobile(1100);
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
 
   useLayoutEffect(() => {
     setIsLoading(true);
@@ -38,7 +41,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     return () => {
       dispatch(contentActions.resetcontentClassification());
     };
-  }, [dispatch, genreFilter]);
+  }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // // Normalize and flatten to an array of content items
   // const normalizedItems: IContentContent[] = popularContent.flatMap((item) => {

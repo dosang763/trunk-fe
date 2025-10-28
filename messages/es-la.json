@@ -89,7 +89,15 @@
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
       "of-smiletoon": "of SmileToon",
-      "and": "and"
+      "and": "and",
+      "user-sanction-not-expired": {
+        "title": "Access Denied:",
+        "message": "Your account has been restricted and you are not allowed to use this platform.",
+        "support-label": "Support Team:",
+        "support-email": "en.help@smiletoon.com",
+        "mailto-subject": "Support Request",
+        "mailto-body": "Hello Support Team,"
+      }
     },
     "log-out": {
       "log-out": "Logout",
@@ -97,7 +105,8 @@
     },
     "sign-up": {
       "title": "Register with your SNS",
-      "sign-up-with-email": "Sign up with your email",
+      "sign-up-with-email": "Sign Up with email",
+      "email-placeholder": "Enter your E-mail",
       "create-account": "Create Account",
       "sign-up": "Sign Up",
       "are-you-member": "Are you a Member?"

@@ -1,4 +1,7 @@
-import { getLoginMethodIcon } from "@/utils/methodIconHelper";
+import {
+  getLoginMethodIcon,
+  getSocialMethodWelcome,
+} from "@/utils/methodIconHelper";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
@@ -10,6 +13,8 @@ import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTheme } from "@/hooks/useTheme";
+import TwitterLoginIcon from "@/public/icons/x-twitter-white.svg";
+import TwitterLoginIconDark from "@/public/icons/x-twitter.svg";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
@@ -60,10 +65,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             className="mx-auto w-full relative shadow-lg mt-2.5"
             onClick={onHandleLoginAgain}
           >
-            {getLoginMethodIcon(
+            {getSocialMethodWelcome(
               loginInfo?.method,
               isDarkMode,
-              `${!isMobile ? "mr-2 left-5 absolute " : "s"}`
+              `${!isMobile ? "mr-2 left-5 absolute " : "mr-[5px]"}`
             )}
             <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
               {loginInfo?.email}

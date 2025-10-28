@@ -49,7 +49,7 @@ const EpisodeDetailImages = ({
   }, [episodeDetail]);
 
   // Progressive image rendering: render 5 first, then reveal next batch when current batch finishes
-  const BATCH_SIZE = 10;
+  const BATCH_SIZE = 5;
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const [batchStart, setBatchStart] = useState<number>(0);
   const [loadedInBatch, setLoadedInBatch] = useState<number>(0);

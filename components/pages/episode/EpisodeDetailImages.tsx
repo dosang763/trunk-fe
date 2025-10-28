@@ -48,6 +48,37 @@ const EpisodeDetailImages = ({
     return sortedImageUrl(episodeDetail.images.map((i) => i.path));
   }, [episodeDetail]);
 
+  // Progressive image rendering: render 5 first, then reveal next batch when current batch finishes
+  const BATCH_SIZE = 10;
+  const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
+  const [batchStart, setBatchStart] = useState<number>(0);
+  const [loadedInBatch, setLoadedInBatch] = useState<number>(0);
+  const totalImages = listImage.length;
+
+  const currentBatchCount = useMemo(() => {
+    return Math.min(BATCH_SIZE, Math.max(0, totalImages - batchStart));
+  }, [batchStart, totalImages]);
+
+  useEffect(() => {
+    // Reset when list changes
+    setVisibleCount(Math.min(BATCH_SIZE, totalImages));
+    setBatchStart(0);
+    setLoadedInBatch(0);
+  }, [totalImages]);
+
+  useEffect(() => {
+    if (loadedInBatch >= currentBatchCount && visibleCount < totalImages) {
+      // Reveal next batch
+      setBatchStart(visibleCount);
+      setVisibleCount(Math.min(visibleCount + BATCH_SIZE, totalImages));
+      setLoadedInBatch(0);
+    }
+  }, [loadedInBatch, currentBatchCount, visibleCount, totalImages]);
+
+  const handleImageLoaded = useCallback(() => {
+    setLoadedInBatch((prev) => Math.min(prev + 1, currentBatchCount));
+  }, [currentBatchCount]);
+
   useEffect(() => {
     if (isAuth && pendingUrl) {
       if (isShowChaperPaid && isActiveMyPlan) {
@@ -165,18 +196,20 @@ const EpisodeDetailImages = ({
           className="flex flex-col items-center"
           onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}
         >
-          {listImage.map((img, index) => (
+          {listImage.slice(0, visibleCount).map((img, index) => (
             <React.Fragment key={index}>
               {img ? (
                 <div className="">
                   <Image
                     src={img}
                     alt=""
-                    priority
+                    priority={index === 0}
                     unoptimized
                     width={720}
                     height={405}
                     className="w-full h-full"
+                    onLoad={handleImageLoaded}
+                    onError={handleImageLoaded}
                   />
                 </div>
               ) : null}

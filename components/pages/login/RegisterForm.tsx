@@ -166,7 +166,7 @@ export const RegisterForm = (): React.ReactElement => {
             <AppInput
               label={t("log-in.email-label")}
               variant="outlined"
-              placeholder={t("log-in.email-placeholder")}
+              placeholder={t("sign-up.email-placeholder")}
               required
               {...register("email", {
                 required: t("validation.required"),

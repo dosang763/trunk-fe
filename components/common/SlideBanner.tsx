@@ -195,6 +195,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
 
             .slider-container .slick-dots li.slick-active button:before {
               color: #F44336;
+              opacity: 1 !important;
             }
 
             @media (max-width: 1024px) {

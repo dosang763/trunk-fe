@@ -105,7 +105,8 @@
     },
     "sign-up": {
       "title": "Register with your SNS",
-      "sign-up-with-email": "Sign up with your email",
+      "sign-up-with-email": "Sign Up with email",
+      "email-placeholder": "Enter your E-mail",
       "create-account": "Create Account",
       "sign-up": "Sign Up",
       "are-you-member": "Are you a Member?"

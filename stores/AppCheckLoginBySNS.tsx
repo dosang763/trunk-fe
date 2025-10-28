@@ -1,10 +1,6 @@
 "use client";
 import { useCallback, useEffect } from "react";
 import { accessTokenStorage, refreshTokenStorage } from "./storageManager";
-import {
-  getRedirectUrlAfterLogin,
-  clearPreviousUrl,
-} from "@/utils/previousUrl";
 import { useSearchParams } from "next/navigation";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
@@ -132,15 +128,7 @@ const AppCheckLoginBySNS = () => {
         }
 
         const locale = window.location.pathname.split("/")[1] || "en";
-
-        // Redirect to previous URL if available, otherwise redirect to home
-        const redirectUrl = getRedirectUrlAfterLogin();
-        if (redirectUrl !== "/") {
-          clearPreviousUrl(); // Clear the saved URL after redirecting
-          window.location.href = redirectUrl;
-        } else {
-          window.location.href = `/${locale}`;
-        }
+        window.location.href = `/${locale}`;
       } else {
         // on desktop
         setTimeout(() => {

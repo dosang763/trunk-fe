@@ -6,13 +6,17 @@ import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { useTranslations } from "next-intl";
 import { useAppDispatch } from "@/stores/hook";
-import { setSocialLoginError } from "@/stores/auth/socialService";
+import {
+  setSocialLoginError,
+  clearSocialLoginError,
+} from "@/stores/auth/socialService";
 
 interface Props {
   title?: string;
+  onClearErrors?: () => void;
 }
 
-const SocialLogin = ({ title }: Props) => {
+const SocialLogin = ({ title, onClearErrors }: Props) => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
@@ -63,6 +67,11 @@ const SocialLogin = ({ title }: Props) => {
 
   const handleLoginWithSNS = useCallback(
     (url: string) => {
+      // Clear all error states when clicking on SNS login
+      dispatch(clearSocialLoginError());
+      onClearErrors?.();
+      setErrorSignIn("");
+
       const loginUrl = `${
         process.env.NEXT_PUBLIC_API_URL
       }/auth/social${url}?ref=${refStorage ?? ""}`;
@@ -81,23 +90,8 @@ const SocialLogin = ({ title }: Props) => {
         );
       }
     },
-    [refStorage]
+    [refStorage, dispatch, onClearErrors]
   );
-
-  // Listen for social login sanction-not-expired errors via BroadcastChannel
-  useEffect(() => {
-    const channel = new BroadcastChannel("login_sanction_error");
-
-    channel.onmessage = (event) => {
-      if (event.data.type === "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED") {
-        dispatch(setSocialLoginError("user_sanction_not_expired"));
-      }
-    };
-
-    return () => {
-      channel.close();
-    };
-  }, [dispatch]);
 
   return (
     <div>
@@ -122,14 +116,6 @@ const SocialLogin = ({ title }: Props) => {
           </div>
         ))}
       </div>
-      {errorSignIn &&
-        (typeof errorSignIn === "string" ? (
-          <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
-            {errorSignIn}
-          </span>
-        ) : (
-          errorSignIn
-        ))}
     </div>
   );
 };

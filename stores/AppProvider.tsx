@@ -47,7 +47,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const params = useParams();
   const lang = params?.locale;
   const modalState = useModal();
-  const { getProfile, isAuth, profile } = useAuth();
+  const { getProfile, isAuth, profile, loginInfo } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
@@ -128,30 +128,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     const searchParams = new URLSearchParams(window.location.search);
     const error = searchParams.get("error");
     if (error === "this_account_has_been_deleted") {
-      // 1️⃣ Set Redux và localStorage trạng thái lỗi
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      // 2️⃣ Mở popup login
+      // Decide which modal to show: prefer sign-up if it's already open or no email present
+      const isSignUpOpen = modalState.queue.some(
+        (m) => m.type === "popup/sign-up"
+      );
+      const targetModal =
+        isSignUpOpen || !loginInfo?.email ? "popup/sign-up" : "popup/login";
       dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/login",
+        modalSliceActions.switchTo({
+          type: targetModal,
         })
       );
 
-      // 3️⃣ Xóa query param khỏi URL (để không bị xử lý lại)
       const newUrl = window.location.pathname;
       window.history.replaceState({}, "", newUrl);
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
+      const isSignUpOpen = modalState.queue.some(
+        (m) => m.type === "popup/sign-up"
+      );
+      const targetModal =
+        isSignUpOpen || !loginInfo?.email ? "popup/sign-up" : "popup/login";
       dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/login",
+        modalSliceActions.switchTo({
+          type: targetModal,
         })
       );
       const newUrl = window.location.pathname;
       window.history.replaceState({}, "", newUrl);
     }
-  }, [dispatch]);
+  }, [dispatch, modalState.queue, loginInfo?.email]);
 
   if (!isAppReady) return null;
 

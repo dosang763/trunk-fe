@@ -73,6 +73,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     useState<boolean>(false);
   const pathname = usePathname();
   const locale = useLocale();
+  const modalQueue = useAppSelector((state) => state.modal.queue);
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
@@ -123,6 +124,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     } catch (error) {
       const err = error as IErrorResponse;
       if (err?.key === "user_sanction_not_expired") {
+        setErrorSanctionNotExpired(true);
         const supportEmail = t(
           "log-in.user-sanction-not-expired.support-email"
         );
@@ -176,6 +178,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   useEffect(() => {
     setErrorSignIn("");
     setErrorDeletedAccount(false);
+    setErrorSanctionNotExpired(false);
   }, [emailValue, passwordValue]);
 
   // Listen for social login errors and route to Redux for global handling
@@ -227,14 +230,33 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   //     );
   //   }
   // }, [socialError, t]);
+
   ///check error login sns
 
-  //che kiem tra error login sns
   useEffect(() => {
     if (socialError === "this_account_has_been_deleted") {
+      // Ensure Login modal is open for displaying error context
+      const isLoginModalOpen = modalQueue.some((m) => m.type === "popup/login");
+      if (!isLoginModalOpen) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/login",
+          })
+        );
+      }
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
+      // Ensure Login modal is open for displaying error context
+      const isLoginModalOpen = modalQueue.some((m) => m.type === "popup/login");
+      if (!isLoginModalOpen) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/login",
+          })
+        );
+      }
+      setErrorSanctionNotExpired(true);
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")
@@ -262,7 +284,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       );
       dispatch(clearSocialLoginError());
     }
-  }, [socialError]);
+  }, [socialError, modalQueue, dispatch, t]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
@@ -277,7 +299,13 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             {t("log-in.log-in")}
           </div>
           <div>
-            <SocialLogin />
+            <SocialLogin
+              onClearErrors={() => {
+                setErrorDeletedAccount(false);
+                setErrorSanctionNotExpired(false);
+                setErrorSignIn("");
+              }}
+            />
 
             {errorDeletedAccount && (
               <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
@@ -313,7 +341,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 register("email").onChange(e);
               }}
               onFocus={() => setErrorDeletedAccount(false)}
-              error={errors.email?.message}
+              error={
+                errors.email?.message ||
+                (errorSanctionNotExpired ? " " : undefined)
+              }
             />
             <AppInputPassword
               label={t("log-in.password-label")}
@@ -333,13 +364,11 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 register("password").onChange(e);
               }}
               onFocus={() => setErrorDeletedAccount(false)}
-              error={errors.password?.message}
+              error={
+                errors.password?.message ||
+                (errorSanctionNotExpired ? " " : undefined)
+              }
             />
-
-            <AppCheckbox className="mt-5 dark:text-white" size="l">
-              {t("log-in.keep-me-logged-in")}
-            </AppCheckbox>
-
             {errorSignIn &&
               (typeof errorSignIn === "string" ? (
                 <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
@@ -348,6 +377,10 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               ) : (
                 errorSignIn
               ))}
+
+            <AppCheckbox className="mt-5 dark:text-white" size="l">
+              {t("log-in.keep-me-logged-in")}
+            </AppCheckbox>
 
             <AppButton
               size="m"

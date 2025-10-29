@@ -126,7 +126,7 @@ export const RegisterForm = (): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue, confirmPasswordValue]);
 
-  // Listen for social login errors via BroadcastChannel
+  // Listen for social login errors via BroadcastChannel (desktop) and URL parameters (mobile)
   useEffect(() => {
     const channel = new BroadcastChannel("login_deleted_account_error");
 
@@ -135,6 +135,21 @@ export const RegisterForm = (): React.ReactElement => {
         setErrorDeletedAccount(true);
       }
     };
+
+    // Handle mobile error from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get("error");
+
+    if (error === "this_account_has_been_deleted") {
+      setErrorDeletedAccount(true);
+      // Clean up URL parameters after handling
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.delete("error");
+      newUrl.searchParams.delete("error_code");
+      newUrl.searchParams.delete("error_description");
+      newUrl.searchParams.delete("error_reason");
+      window.history.replaceState({}, "", newUrl.toString());
+    }
 
     return () => {
       channel.close();

@@ -187,7 +187,7 @@ export const RegisterForm = (): React.ReactElement => {
     return () => {
       channel.close();
     };
-  }, []);
+  }, [t]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

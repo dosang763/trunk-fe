@@ -20,7 +20,7 @@ const GenreHomeList = () => {
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     setIsLoading(true);
-    dispatch(contentAsyncActions.getContentGenreList()).finally(() =>
+    dispatch(contentAsyncActions.getContentGenreList(isAdultVerified)).finally(() =>
       setIsLoading(false)
     );
   }, [dispatch, isAuth, safeMode]);
@@ -44,7 +44,7 @@ const GenreHomeList = () => {
         >
           <div className="container max-w-7xl mx-auto mt-[60px]">
             <DisplayCardListWrapper
-              title={isAdultVerified ? genre.adultName : genre.name}
+              title={genre.name}
             >
               <DisplayCardList
                 data={genre?.contents?.map((item) => ({

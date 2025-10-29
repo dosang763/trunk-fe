@@ -69,6 +69,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
   const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
+  const [errorSanctionNotExpired, setErrorSanctionNotExpired] =
+    useState<boolean>(false);
   const pathname = usePathname();
   const locale = useLocale();
   const { contentWatchedView } = useAppSelector(
@@ -233,7 +235,31 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
-      setErrorSignIn(socialError);
+      const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+      const subject = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-subject")
+      );
+      const body = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-body")
+      );
+      setErrorSignIn(
+        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+          {t("log-in.user-sanction-not-expired.title")}
+          <br />
+          <div className="max-w-[285px] m-auto">
+            {t("log-in.user-sanction-not-expired.message")}
+          </div>
+          <div className="text-blue mt-2.5">
+            {t("log-in.user-sanction-not-expired.support-label")}{" "}
+            <a
+              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+              className="text-blue hover:underline"
+            >
+              {supportEmail}
+            </a>
+          </div>
+        </div>
+      );
       dispatch(clearSocialLoginError());
     }
   }, [socialError]);

@@ -55,7 +55,7 @@ export const RegisterForm = (): React.ReactElement => {
   const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
   const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
   const actionSubmit = async (data: FormData) => {
@@ -142,6 +142,39 @@ export const RegisterForm = (): React.ReactElement => {
 
     if (error === "this_account_has_been_deleted") {
       setErrorDeletedAccount(true);
+      // Clean up URL parameters after handling
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.delete("error");
+      newUrl.searchParams.delete("error_code");
+      newUrl.searchParams.delete("error_description");
+      newUrl.searchParams.delete("error_reason");
+      window.history.replaceState({}, "", newUrl.toString());
+    } else if (error === "user_sanction_not_expired") {
+      const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+      const subject = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-subject")
+      );
+      const body = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-body")
+      );
+      setErrorSignIn(
+        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+          {t("log-in.user-sanction-not-expired.title")}
+          <br />
+          <div className="max-w-[285px] m-auto">
+            {t("log-in.user-sanction-not-expired.message")}
+          </div>
+          <div className="text-blue mt-2.5">
+            {t("log-in.user-sanction-not-expired.support-label")}{" "}
+            <a
+              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+              className="text-blue hover:underline"
+            >
+              {supportEmail}
+            </a>
+          </div>
+        </div>
+      );
       // Clean up URL parameters after handling
       const newUrl = new URL(window.location.href);
       newUrl.searchParams.delete("error");

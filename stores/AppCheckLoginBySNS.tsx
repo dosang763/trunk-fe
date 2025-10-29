@@ -156,31 +156,53 @@ const AppCheckLoginBySNS = () => {
 
     // Handle deleted account error - store error and close popup
     if (error === "this_account_has_been_deleted") {
-      // Send error message to parent window via BroadcastChannel
-      const channel = new BroadcastChannel("login_deleted_account_error");
-      channel.postMessage({
-        type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
-      });
-      channel.close();
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-      // Close the popup after a short delay to allow message to be sent
-      setTimeout(() => {
-        window.close();
-      }, 100);
+      if (isMobile) {
+        // On mobile, store error in localStorage and let the form handle it
+        localStorage.setItem(
+          "social_login_error",
+          "this_account_has_been_deleted"
+        );
+        // Don't redirect, just let the current page handle the error
+        return;
+      } else {
+        // On desktop, send error message to parent window via BroadcastChannel
+        const channel = new BroadcastChannel("login_deleted_account_error");
+        channel.postMessage({
+          type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
+        });
+        channel.close();
+
+        // Close the popup after a short delay to allow message to be sent
+        setTimeout(() => {
+          window.close();
+        }, 100);
+      }
       return;
     }
 
     // Handle sanction not expired error - inform parent window and close popup
     if (error === "user_sanction_not_expired") {
-      const channel = new BroadcastChannel("login_sanction_error");
-      channel.postMessage({
-        type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",
-      });
-      channel.close();
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-      setTimeout(() => {
-        window.close();
-      }, 100);
+      if (isMobile) {
+        // On mobile, store error in localStorage and let the form handle it
+        localStorage.setItem("social_login_error", "user_sanction_not_expired");
+        // Don't redirect, just let the current page handle the error
+        return;
+      } else {
+        // On desktop, send error message to parent window via BroadcastChannel
+        const channel = new BroadcastChannel("login_sanction_error");
+        channel.postMessage({
+          type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",
+        });
+        channel.close();
+
+        setTimeout(() => {
+          window.close();
+        }, 100);
+      }
       return;
     }
 

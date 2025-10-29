@@ -55,7 +55,7 @@ export const RegisterForm = (): React.ReactElement => {
   const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [errorSignIn, setErrorSignIn] = useState<string>("");
+  const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
   const [errorDeletedAccount, setErrorDeletedAccount] =
     useState<boolean>(false);
   const actionSubmit = async (data: FormData) => {
@@ -126,7 +126,7 @@ export const RegisterForm = (): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue, confirmPasswordValue]);
 
-  // Listen for social login errors via BroadcastChannel
+  // Listen for social login errors via BroadcastChannel (desktop) and URL parameters (mobile)
   useEffect(() => {
     const channel = new BroadcastChannel("login_deleted_account_error");
 
@@ -136,10 +136,47 @@ export const RegisterForm = (): React.ReactElement => {
       }
     };
 
+    // Handle mobile error from localStorage (set by AppCheckLoginBySNS)
+    const storedError = localStorage.getItem("social_login_error");
+
+    if (storedError === "this_account_has_been_deleted") {
+      setErrorDeletedAccount(true);
+      // Clean up localStorage after handling
+      localStorage.removeItem("social_login_error");
+    } else if (storedError === "user_sanction_not_expired") {
+      const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+      const subject = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-subject")
+      );
+      const body = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-body")
+      );
+      setErrorSignIn(
+        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+          {t("log-in.user-sanction-not-expired.title")}
+          <br />
+          <div className="max-w-[285px] m-auto">
+            {t("log-in.user-sanction-not-expired.message")}
+          </div>
+          <div className="text-blue mt-2.5">
+            {t("log-in.user-sanction-not-expired.support-label")}{" "}
+            <a
+              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+              className="text-blue hover:underline"
+            >
+              {supportEmail}
+            </a>
+          </div>
+        </div>
+      );
+      // Clean up localStorage after handling
+      localStorage.removeItem("social_login_error");
+    }
+
     return () => {
       channel.close();
     };
-  }, []);
+  }, [t]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>
@@ -152,15 +189,18 @@ export const RegisterForm = (): React.ReactElement => {
           <div className="text-huge font-bold text-center dark:text-white">
             {t("sign-up.title")}
           </div>
-          <SocialLogin />
+          <div>
+            <SocialLogin />
 
-          {errorDeletedAccount && (
-            <div className="px-[5px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
-              <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
-                {t("social-login.account-deleted-message")}
-              </span>
-            </div>
-          )}
+            {errorDeletedAccount && (
+              <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
+                <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
+                  {t("social-login.account-deleted-message")}
+                </span>
+              </div>
+            )}
+          </div>
+
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("sign-up.sign-up-with-email")}</AppDivider>
             <AppInput

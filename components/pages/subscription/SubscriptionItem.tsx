@@ -85,7 +85,7 @@ const SubscriptionItem = ({
               {formatSmartNumber(price)}
               <span className="text-base ml-1.5 font-normal">
                 ({getCurrencySymbol(languageCurrency as Currency)}
-                {pricePerDuration} / {t("subscription.month")})
+                {pricePerDuration} / {t("subscription.mo")})
               </span>
             </div>
             <div className="font-medium text-lg leading-full text-white/40 mt-[5px] line-through">

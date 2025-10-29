@@ -193,9 +193,13 @@ const getCompletedContent = createAsyncThunk(
 );
 const getContentGenreList = createAsyncThunk(
   "content/getContentGenreList",
-  async (_, { rejectWithValue }) => {
+  async (isAdultVerified: boolean | undefined, { rejectWithValue }) => {
     try {
-      const response = await ContentService.getContentGenreList();
+      const response = await ContentService.getContentGenreList({
+        params: {
+          type: isAdultVerified ? "display_adult" : "display",
+        },
+      });
       return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {

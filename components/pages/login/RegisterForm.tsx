@@ -136,20 +136,14 @@ export const RegisterForm = (): React.ReactElement => {
       }
     };
 
-    // Handle mobile error from URL parameters
-    const urlParams = new URLSearchParams(window.location.search);
-    const error = urlParams.get("error");
+    // Handle mobile error from localStorage (set by AppCheckLoginBySNS)
+    const storedError = localStorage.getItem("social_login_error");
 
-    if (error === "this_account_has_been_deleted") {
+    if (storedError === "this_account_has_been_deleted") {
       setErrorDeletedAccount(true);
-      // Clean up URL parameters after handling
-      const newUrl = new URL(window.location.href);
-      newUrl.searchParams.delete("error");
-      newUrl.searchParams.delete("error_code");
-      newUrl.searchParams.delete("error_description");
-      newUrl.searchParams.delete("error_reason");
-      window.history.replaceState({}, "", newUrl.toString());
-    } else if (error === "user_sanction_not_expired") {
+      // Clean up localStorage after handling
+      localStorage.removeItem("social_login_error");
+    } else if (storedError === "user_sanction_not_expired") {
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")
@@ -175,13 +169,8 @@ export const RegisterForm = (): React.ReactElement => {
           </div>
         </div>
       );
-      // Clean up URL parameters after handling
-      const newUrl = new URL(window.location.href);
-      newUrl.searchParams.delete("error");
-      newUrl.searchParams.delete("error_code");
-      newUrl.searchParams.delete("error_description");
-      newUrl.searchParams.delete("error_reason");
-      window.history.replaceState({}, "", newUrl.toString());
+      // Clean up localStorage after handling
+      localStorage.removeItem("social_login_error");
     }
 
     return () => {

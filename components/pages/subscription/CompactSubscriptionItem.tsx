@@ -63,12 +63,9 @@ const CompactSubcriptionItem = ({
         </span>
       )}
       <div className="flex items-center">
-        <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px]">
+        <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px] min-w-[115px]">
           {isMobile ? (
-            <div
-              className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center leading-[24px]"
-              style={isMobile ? getTitleTruncationStyles(1) : undefined}
-            >
+            <div className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center leading-[24px] truncate">
               {name}
             </div>
           ) : (
@@ -127,7 +124,7 @@ const CompactSubcriptionItem = ({
         </div>
         <div
           className={classNames(
-            "relative w-1/2 sm:w-[165px] h-[90px] flex items-center  rounded-r-[12px] justify-center",
+            "relative w-1/2 sm:w-[165px] h-[90px] min-w-[115px] flex items-center rounded-r-[12px] justify-center",
             isThreeMonths
               ? "bg-[#FFE9E9] dark:bg-tertiary/18"
               : "bg-tertiary/8 dark:bg-tertiary/18"

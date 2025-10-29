@@ -73,7 +73,6 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     useState<boolean>(false);
   const pathname = usePathname();
   const locale = useLocale();
-  const modalQueue = useAppSelector((state) => state.modal.queue);
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
@@ -235,27 +234,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
 
   useEffect(() => {
     if (socialError === "this_account_has_been_deleted") {
-      // Ensure Login modal is open for displaying error context
-      const isLoginModalOpen = modalQueue.some((m) => m.type === "popup/login");
-      if (!isLoginModalOpen) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/login",
-          })
-        );
-      }
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
-      // Ensure Login modal is open for displaying error context
-      const isLoginModalOpen = modalQueue.some((m) => m.type === "popup/login");
-      if (!isLoginModalOpen) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/login",
-          })
-        );
-      }
       setErrorSanctionNotExpired(true);
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
@@ -284,7 +265,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       );
       dispatch(clearSocialLoginError());
     }
-  }, [socialError, modalQueue, dispatch, t]);
+  }, [socialError]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

@@ -52,7 +52,6 @@ export const RegisterForm = (): React.ReactElement => {
     reValidateMode: "onSubmit",
   });
   const socialError = useAppSelector((state) => state.socialLogin.error);
-  const modalQueue = useAppSelector((state) => state.modal.queue);
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
   const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
@@ -97,18 +96,6 @@ export const RegisterForm = (): React.ReactElement => {
       console.error(error);
 
       const apiError = error as IErrorResponse | undefined;
-
-      // Check if sign-up modal is currently open, if not, open it
-      const isSignUpModalOpen = modalQueue.some(
-        (modal) => modal.type === "popup/sign-up"
-      );
-      if (!isSignUpModalOpen) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/sign-up",
-          })
-        );
-      }
 
       if (
         apiError &&
@@ -197,30 +184,10 @@ export const RegisterForm = (): React.ReactElement => {
   useEffect(() => {
     if (socialError === "this_account_has_been_deleted") {
       // Check if sign-up modal is currently open, if not, open it
-      const isSignUpModalOpen = modalQueue.some(
-        (modal) => modal.type === "popup/sign-up"
-      );
-      if (!isSignUpModalOpen) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/sign-up",
-          })
-        );
-      }
+
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
-      // Check if sign-up modal is currently open, if not, open it
-      const isSignUpModalOpen = modalQueue.some(
-        (modal) => modal.type === "popup/sign-up"
-      );
-      if (!isSignUpModalOpen) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/sign-up",
-          })
-        );
-      }
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")
@@ -248,7 +215,7 @@ export const RegisterForm = (): React.ReactElement => {
       );
       dispatch(clearSocialLoginError());
     }
-  }, [socialError, modalQueue, dispatch, t]);
+  }, [socialError, dispatch, t]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

@@ -47,7 +47,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const params = useParams();
   const lang = params?.locale;
   const modalState = useModal();
-  const { getProfile, isAuth, profile, loginInfo } = useAuth();
+  const { getProfile, isAuth, profile } = useAuth();
   const { isLoading, getLanguageSupportList } = useAccessibility();
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
@@ -130,15 +130,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     if (error === "this_account_has_been_deleted") {
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      // Decide which modal to show: prefer sign-up if it's already open or no email present
-      const isSignUpOpen = modalState.queue.some(
-        (m) => m.type === "popup/sign-up"
-      );
-      const targetModal =
-        isSignUpOpen || !loginInfo?.email ? "popup/sign-up" : "popup/login";
       dispatch(
-        modalSliceActions.switchTo({
-          type: targetModal,
+        modalSliceActions.addToQueue({
+          type: "popup/login",
         })
       );
 
@@ -146,20 +140,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       window.history.replaceState({}, "", newUrl);
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
-      const isSignUpOpen = modalState.queue.some(
-        (m) => m.type === "popup/sign-up"
-      );
-      const targetModal =
-        isSignUpOpen || !loginInfo?.email ? "popup/sign-up" : "popup/login";
       dispatch(
-        modalSliceActions.switchTo({
-          type: targetModal,
+        modalSliceActions.addToQueue({
+          type: "popup/login",
         })
       );
       const newUrl = window.location.pathname;
       window.history.replaceState({}, "", newUrl);
     }
-  }, [dispatch, modalState.queue, loginInfo?.email]);
+  }, [dispatch]);
 
   if (!isAppReady) return null;
 

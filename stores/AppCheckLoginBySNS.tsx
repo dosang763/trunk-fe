@@ -13,13 +13,15 @@ import {
   authAsyncActions,
   EUserLoginMethod,
 } from "@/stores/auth/authSlice";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { setSocialLoginError } from "./auth/socialService";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
   const { setToken, setLoginInfo } = useAuth();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
+  const locale = useLocale();
   const t = useTranslations();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token, refresh_token } = (message || {}) as {
@@ -156,15 +158,11 @@ const AppCheckLoginBySNS = () => {
 
     // Handle deleted account error - store error and close popup
     if (error === "this_account_has_been_deleted") {
+      dispatch(setSocialLoginError("this_account_has_been_deleted"));
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // On mobile, store error in localStorage and let the form handle it
-        localStorage.setItem(
-          "social_login_error",
-          "this_account_has_been_deleted"
-        );
-        // Don't redirect, just let the current page handle the error
+        window.location.href = `${window.location.origin}/${locale}/login`;
         return;
       } else {
         // On desktop, send error message to parent window via BroadcastChannel

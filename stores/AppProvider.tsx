@@ -21,6 +21,7 @@ import AppCookieSettings from "./AppCookieSettings";
 import AppDetectCounty from "./AppDetectCounty";
 import AppNotificationIndividual from "./AppNotificationIndividual";
 import AppRefHandler from "./AppRefHandler";
+import AppSocialLoginErrorSync from "./AppSocialLoginErrorSync";
 import AppResetPassword from "./AppResetPassword";
 import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
@@ -36,6 +37,8 @@ import {
   useListenLogoutDevice,
   ILogoutEvent,
 } from "@/hooks/useListenLogoutDevice";
+import { modalSliceActions } from "./modal/modalSlice";
+import { setSocialLoginError } from "./auth/socialService";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -120,6 +123,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
+  ///check error login sns
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const error = searchParams.get("error");
+    if (error === "this_account_has_been_deleted") {
+      // 1️⃣ Set Redux và localStorage trạng thái lỗi
+      dispatch(setSocialLoginError("this_account_has_been_deleted"));
+
+      // 2️⃣ Mở popup login
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/login",
+        })
+      );
+
+      // 3️⃣ Xóa query param khỏi URL (để không bị xử lý lại)
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, "", newUrl);
+    } else if (error === "user_sanction_not_expired") {
+      dispatch(setSocialLoginError("user_sanction_not_expired"));
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/login",
+        })
+      );
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, "", newUrl);
+    }
+  }, [dispatch]);
 
   if (!isAppReady) return null;
 
@@ -146,6 +178,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppNotificationIndividual />
       <AppTrackingAccessPage />
       <AppDetectCounty />
+      <AppSocialLoginErrorSync />
       <AppCheckLoginBySNS />
       <AppRefHandler />
 

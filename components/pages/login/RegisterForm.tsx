@@ -10,7 +10,7 @@ import { routing } from "@/i18n/routing";
 import { IErrorResponse } from "@/services/type";
 import { getCookieFromClient, setCookieToClient } from "@/stores/actions";
 import { authAsyncActions } from "@/stores/auth/authSlice";
-import { useAppDispatch } from "@/stores/hook";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,6 +18,7 @@ import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
+import { clearSocialLoginError } from "@/stores/auth/socialService";
 
 type FormData = {
   email: string;
@@ -50,6 +51,7 @@ export const RegisterForm = (): React.ReactElement => {
     defaultValues,
     reValidateMode: "onSubmit",
   });
+  const socialError = useAppSelector((state) => state.socialLogin.error);
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
   const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
@@ -139,44 +141,55 @@ export const RegisterForm = (): React.ReactElement => {
     // Handle mobile error from localStorage (set by AppCheckLoginBySNS)
     const storedError = localStorage.getItem("social_login_error");
 
-    if (storedError === "this_account_has_been_deleted") {
-      setErrorDeletedAccount(true);
-      // Clean up localStorage after handling
-      localStorage.removeItem("social_login_error");
-    } else if (storedError === "user_sanction_not_expired") {
-      const supportEmail = t("log-in.user-sanction-not-expired.support-email");
-      const subject = encodeURIComponent(
-        t("log-in.user-sanction-not-expired.mailto-subject")
-      );
-      const body = encodeURIComponent(
-        t("log-in.user-sanction-not-expired.mailto-body")
-      );
-      setErrorSignIn(
-        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
-          {t("log-in.user-sanction-not-expired.title")}
-          <br />
-          <div className="max-w-[285px] m-auto">
-            {t("log-in.user-sanction-not-expired.message")}
-          </div>
-          <div className="text-blue mt-2.5">
-            {t("log-in.user-sanction-not-expired.support-label")}{" "}
-            <a
-              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
-              className="text-blue hover:underline"
-            >
-              {supportEmail}
-            </a>
-          </div>
-        </div>
-      );
-      // Clean up localStorage after handling
-      localStorage.removeItem("social_login_error");
-    }
+    // if (storedError === "this_account_has_been_deleted") {
+    //   setErrorDeletedAccount(true);
+    //   // Clean up localStorage after handling
+    //   localStorage.removeItem("social_login_error");
+    // } else if (storedError === "user_sanction_not_expired") {
+    //   const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+    //   const subject = encodeURIComponent(
+    //     t("log-in.user-sanction-not-expired.mailto-subject")
+    //   );
+    //   const body = encodeURIComponent(
+    //     t("log-in.user-sanction-not-expired.mailto-body")
+    //   );
+    //   setErrorSignIn(
+    //     <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+    //       {t("log-in.user-sanction-not-expired.title")}
+    //       <br />
+    //       <div className="max-w-[285px] m-auto">
+    //         {t("log-in.user-sanction-not-expired.message")}
+    //       </div>
+    //       <div className="text-blue mt-2.5">
+    //         {t("log-in.user-sanction-not-expired.support-label")}{" "}
+    //         <a
+    //           href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+    //           className="text-blue hover:underline"
+    //         >
+    //           {supportEmail}
+    //         </a>
+    //       </div>
+    //     </div>
+    //   );
+    //   // Clean up localStorage after handling
+    //   localStorage.removeItem("social_login_error");
+    // }
 
     return () => {
       channel.close();
     };
   }, [t]);
+
+  //che kiem tra error login sns
+  useEffect(() => {
+    if (socialError === "this_account_has_been_deleted") {
+      setErrorDeletedAccount(true);
+      dispatch(clearSocialLoginError());
+    } else if (socialError === "user_sanction_not_expired") {
+      setErrorSignIn(socialError);
+      dispatch(clearSocialLoginError());
+    }
+  }, [socialError]);
 
   return (
     <form onSubmit={handleSubmit(actionSubmit)}>

@@ -199,16 +199,17 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           <div className="text-huge font-bold text-center dark:text-white">
             {t("log-in.log-in")}
           </div>
+          <div>
+            <SocialLogin />
 
-          <SocialLogin />
-
-          {errorDeletedAccount && (
-            <div className="px-[5px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
-              <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
-                {t("social-login.account-deleted-message")}
-              </span>
-            </div>
-          )}
+            {errorDeletedAccount && (
+              <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
+                <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
+                  {t("social-login.account-deleted-message")}
+                </span>
+              </div>
+            )}
+          </div>
 
           <div className="flex flex-col justify-start items-stretch">
             <AppDivider>{t("log-in.login-with-email")}</AppDivider>

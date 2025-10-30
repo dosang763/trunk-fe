@@ -123,19 +123,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       getProfile();
     }
   });
-  ///check error login sns
+
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const error = searchParams.get("error");
     if (error === "this_account_has_been_deleted") {
+      // 1️⃣ Set Redux và localStorage trạng thái lỗi
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      // Get the modal type that was saved before social login redirect
-      const savedModalType =
-        localStorage.getItem("social_login_modal_type") || "popup/login";
+      // 2️⃣ Mở popup login
+
       dispatch(
         modalSliceActions.addToQueue({
-          type: savedModalType as "popup/login" | "popup/sign-up",
+          type: "popup/login",
         })
       );
       // Clean up saved modal type
@@ -146,12 +146,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
 
-      // Get the modal type that was saved before social login redirect
-      const savedModalType =
-        localStorage.getItem("social_login_modal_type") || "popup/login";
       dispatch(
         modalSliceActions.addToQueue({
-          type: savedModalType as "popup/login" | "popup/sign-up",
+          type: "popup/login",
         })
       );
       // Clean up saved modal type

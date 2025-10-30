@@ -162,7 +162,8 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        window.location.href = `${window.location.origin}/${locale}/login`;
+        // Redirect with error param so AppProvider can detect and open correct modal
+        window.location.href = `${window.location.origin}/${locale}?error=this_account_has_been_deleted`;
         return;
       } else {
         // On desktop, send error message to parent window via BroadcastChannel
@@ -185,9 +186,8 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // On mobile, store error in localStorage and let the form handle it
-        localStorage.setItem("social_login_error", "user_sanction_not_expired");
-        // Don't redirect, just let the current page handle the error
+        // Redirect with error param so AppProvider can detect and open correct modal
+        window.location.href = `${window.location.origin}/${locale}?error=user_sanction_not_expired`;
         return;
       } else {
         // On desktop, send error message to parent window via BroadcastChannel

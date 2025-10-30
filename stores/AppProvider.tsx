@@ -39,6 +39,7 @@ import {
 } from "@/hooks/useListenLogoutDevice";
 import { modalSliceActions } from "./modal/modalSlice";
 import { setSocialLoginError } from "./auth/socialService";
+import { MODALS, TModal } from "@/classes/modals";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -131,11 +132,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       // 1️⃣ Set Redux và localStorage trạng thái lỗi
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      // 2️⃣ Mở popup login
+      // 2️⃣ Restore modal type from localStorage (the modal user clicked social login from)
+      const savedModalType = localStorage.getItem("social_login_modal_type");
+      const modalType: TModal = MODALS.includes(savedModalType as TModal)
+        ? (savedModalType as TModal)
+        : "popup/login";
 
       dispatch(
         modalSliceActions.addToQueue({
-          type: "popup/login",
+          type: modalType,
         })
       );
       // Clean up saved modal type
@@ -146,9 +151,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
 
+      // Restore modal type from localStorage (the modal user clicked social login from)
+      const savedModalType = localStorage.getItem("social_login_modal_type");
+      const modalType: TModal = MODALS.includes(savedModalType as TModal)
+        ? (savedModalType as TModal)
+        : "popup/login";
+
       dispatch(
         modalSliceActions.addToQueue({
-          type: "popup/login",
+          type: modalType,
         })
       );
       // Clean up saved modal type

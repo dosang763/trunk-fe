@@ -313,17 +313,20 @@ export const RegisterForm = (): React.ReactElement => {
               classNameRoot="mt-[20px]"
               classNameLabel="mb-[0px]"
             />
-            {(errors.password?.message ||
-              errors.confirmPassword?.message ||
-              errorSignIn) && (
+            {(errors.password?.message || errors.confirmPassword?.message) && (
               <span className="mt-2 text-sm leading-5 text-error">
-                {String(
-                  (errors.password?.message as string) ||
-                    (errors.confirmPassword?.message as string) ||
-                    errorSignIn
-                )}
+                {(errors.password?.message as string) ||
+                  (errors.confirmPassword?.message as string)}
               </span>
             )}
+            {errorSignIn &&
+              (typeof errorSignIn === "string" ? (
+                <span className="mt-2 text-sm leading-5 text-error">
+                  {errorSignIn}
+                </span>
+              ) : (
+                errorSignIn
+              ))}
 
             <AppButton
               size="m"

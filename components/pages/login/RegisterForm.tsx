@@ -18,7 +18,10 @@ import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import SocialLogin from "./SocialLogin";
 import { TermsAgreement } from "./TermsAgreement";
-import { clearSocialLoginError } from "@/stores/auth/socialService";
+import {
+  clearSocialLoginError,
+  setSocialLoginError,
+} from "@/stores/auth/socialService";
 
 type FormData = {
   email: string;
@@ -39,7 +42,7 @@ const defaultValues: FormData = {
 export const RegisterForm = (): React.ReactElement => {
   const localeI18n = useLocale();
   const t = useTranslations("common");
-
+  const locale = useLocale();
   const dispatch = useAppDispatch();
   const {
     control,
@@ -51,7 +54,6 @@ export const RegisterForm = (): React.ReactElement => {
     defaultValues,
     reValidateMode: "onSubmit",
   });
-  const socialError = useAppSelector((state) => state.socialLogin.error);
   const emailValue = useWatch({ control, name: "email" });
   const passwordValue = useWatch({ control, name: "password" });
   const confirmPasswordValue = useWatch({ control, name: "confirmPassword" });
@@ -128,57 +130,55 @@ export const RegisterForm = (): React.ReactElement => {
     setErrorSignIn("");
   }, [emailValue, passwordValue, confirmPasswordValue]);
 
-  // Listen for social login errors via BroadcastChannel (desktop) and URL parameters (mobile)
+  // Listen for social login errors and route to Redux for global handling
   useEffect(() => {
     const channel = new BroadcastChannel("login_deleted_account_error");
 
     channel.onmessage = (event) => {
       if (event.data.type === "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR") {
-        setErrorDeletedAccount(true);
+        dispatch(setSocialLoginError("this_account_has_been_deleted"));
       }
     };
-
-    // Handle mobile error from localStorage (set by AppCheckLoginBySNS)
-    const storedError = localStorage.getItem("social_login_error");
-
-    // if (storedError === "this_account_has_been_deleted") {
-    //   setErrorDeletedAccount(true);
-    //   // Clean up localStorage after handling
-    //   localStorage.removeItem("social_login_error");
-    // } else if (storedError === "user_sanction_not_expired") {
-    //   const supportEmail = t("log-in.user-sanction-not-expired.support-email");
-    //   const subject = encodeURIComponent(
-    //     t("log-in.user-sanction-not-expired.mailto-subject")
-    //   );
-    //   const body = encodeURIComponent(
-    //     t("log-in.user-sanction-not-expired.mailto-body")
-    //   );
-    //   setErrorSignIn(
-    //     <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
-    //       {t("log-in.user-sanction-not-expired.title")}
-    //       <br />
-    //       <div className="max-w-[285px] m-auto">
-    //         {t("log-in.user-sanction-not-expired.message")}
-    //       </div>
-    //       <div className="text-blue mt-2.5">
-    //         {t("log-in.user-sanction-not-expired.support-label")}{" "}
-    //         <a
-    //           href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
-    //           className="text-blue hover:underline"
-    //         >
-    //           {supportEmail}
-    //         </a>
-    //       </div>
-    //     </div>
-    //   );
-    //   // Clean up localStorage after handling
-    //   localStorage.removeItem("social_login_error");
-    // }
 
     return () => {
       channel.close();
     };
-  }, [t]);
+  }, [dispatch, locale]);
+
+  const socialError = useAppSelector((state) => state.socialLogin.error);
+
+  // useEffect(() => {
+  //   if (!socialError) return;
+  //   if (socialError === "this_account_has_been_deleted") {
+  //     setErrorDeletedAccount(true);
+  //   } else if (socialError === "user_sanction_not_expired") {
+  //     const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+  //     const subject = encodeURIComponent(
+  //       t("log-in.user-sanction-not-expired.mailto-subject")
+  //     );
+  //     const body = encodeURIComponent(
+  //       t("log-in.user-sanction-not-expired.mailto-body")
+  //     );
+  //     setErrorSignIn(
+  //       <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+  //         {t("log-in.user-sanction-not-expired.title")}
+  //         <br />
+  //         <div className="max-w-[285px] m-auto">
+  //           {t("log-in.user-sanction-not-expired.message")}
+  //         </div>
+  //         <div className="text-blue mt-2.5">
+  //           {t("log-in.user-sanction-not-expired.support-label")}{" "}
+  //           <a
+  //             href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+  //             className="text-blue hover:underline"
+  //           >
+  //             {supportEmail}
+  //           </a>
+  //         </div>
+  //       </div>
+  //     );
+  //   }
+  // }, [socialError, t]);
 
   //che kiem tra error login sns
   useEffect(() => {
@@ -188,6 +188,7 @@ export const RegisterForm = (): React.ReactElement => {
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
+      dispatch(setSocialLoginError("user_sanction_not_expired"));
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")

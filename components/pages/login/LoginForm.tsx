@@ -71,6 +71,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     useState<boolean>(false);
   const [errorSanctionNotExpired, setErrorSanctionNotExpired] =
     useState<boolean>(false);
+  const [errorSanctionFromSNS, setErrorSanctionFromSNS] =
+    useState<boolean>(false);
   const pathname = usePathname();
   const locale = useLocale();
   const { contentWatchedView } = useAppSelector(
@@ -124,6 +126,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       const err = error as IErrorResponse;
       if (err?.key === "user_sanction_not_expired") {
         setErrorSanctionNotExpired(true);
+        setErrorSanctionFromSNS(false);
         const supportEmail = t(
           "log-in.user-sanction-not-expired.support-email"
         );
@@ -178,6 +181,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     setErrorSignIn("");
     setErrorDeletedAccount(false);
     setErrorSanctionNotExpired(false);
+    setErrorSanctionFromSNS(false);
   }, [emailValue, passwordValue]);
 
   // Listen for social login errors and route to Redux for global handling
@@ -238,6 +242,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
       setErrorSanctionNotExpired(true);
+      setErrorSanctionFromSNS(true);
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")
@@ -285,6 +290,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               onClearErrors={() => {
                 setErrorDeletedAccount(false);
                 setErrorSanctionNotExpired(false);
+                setErrorSanctionFromSNS(false);
                 setErrorSignIn("");
               }}
             />
@@ -325,7 +331,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               onFocus={() => setErrorDeletedAccount(false)}
               error={
                 errors.email?.message ||
-                (errorSanctionNotExpired ? " " : undefined)
+                (errorSanctionNotExpired && !errorSanctionFromSNS
+                  ? " "
+                  : undefined)
               }
             />
             <AppInputPassword
@@ -348,7 +356,9 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
               onFocus={() => setErrorDeletedAccount(false)}
               error={
                 errors.password?.message ||
-                (errorSanctionNotExpired ? " " : undefined)
+                (errorSanctionNotExpired && !errorSanctionFromSNS
+                  ? " "
+                  : undefined)
               }
             />
             {errorSignIn &&

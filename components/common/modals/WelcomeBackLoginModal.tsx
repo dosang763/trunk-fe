@@ -11,6 +11,8 @@ import { Link } from "@/i18n/routing";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
+import { EUserLoginMethod } from "@/stores/auth/authSlice";
+import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
@@ -29,14 +31,40 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
 
   const onHandleLoginAgain = useCallback(() => {
-    shift();
-    openModal({
-      type: "popup/login",
-      propsState: {
-        email: loginInfo?.email,
-        method: loginInfo?.method,
-      },
-    });
+    const method = loginInfo?.method;
+
+    if (!method || method === EUserLoginMethod.NORMAL) {
+      shift();
+      openModal({
+        type: "popup/login",
+        propsState: {
+          email: loginInfo?.email,
+          method: loginInfo?.method,
+        },
+      });
+      return;
+    }
+
+    const provider = method as unknown as string;
+
+    localStorage.setItem("social_login_modal_type", "popup/welcome-back-login");
+
+    const refStorage = localStorage.getItem(LOCAL_STORAGE_KEYS.ref) || "";
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const loginUrl = `${baseUrl}/auth/social/${provider}?ref=${refStorage}`;
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = loginUrl;
+    } else {
+      const left = window.innerWidth / 2 - 250;
+      const top = window.innerHeight / 2 - 250;
+      window.open(
+        loginUrl,
+        "_blank",
+        `width=500,height=500,top=${top},left=${left},noopener,noreferrer`
+      );
+    }
   }, [loginInfo?.email, loginInfo?.method, openModal, shift]);
 
   useEffect(() => {

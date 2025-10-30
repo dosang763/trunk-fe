@@ -111,19 +111,19 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
               {loginInfo?.email}
             </span>
           </AppButton>
+          {errorSignIn && errorSignIn}
+          {errorDeletedAccount && (
+            <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
+              <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
+                {t("social-login.account-deleted-message")}
+              </span>
+            </div>
+          )}
           <div className="border-t border-[#545456]/16 mt-[30px] pt-[20px] flex flex-col gap-2.5">
             <div className="text-sm font-bold text-secondary/60 dark:text-neutral-gray8/60">
               {t("welcome-back-login-modal.log-in-with-different-account")}
             </div>
             <SocialLogin currentModalType="popup/welcome-back-login" />
-            {errorSignIn && errorSignIn}
-            {errorDeletedAccount && (
-              <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
-                <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
-                  {t("social-login.account-deleted-message")}
-                </span>
-              </div>
-            )}
           </div>
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/30">
             {t("log-in.log-in-note")}{" "}

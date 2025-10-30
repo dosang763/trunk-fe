@@ -129,10 +129,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     const searchParams = new URLSearchParams(window.location.search);
     const error = searchParams.get("error");
     if (error === "this_account_has_been_deleted") {
-      // 1️⃣ Set Redux và localStorage trạng thái lỗi
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      // 2️⃣ Restore modal type from localStorage (the modal user clicked social login from)
       const savedModalType = localStorage.getItem("social_login_modal_type");
       const modalType: TModal = MODALS.includes(savedModalType as TModal)
         ? (savedModalType as TModal)
@@ -141,6 +139,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       dispatch(
         modalSliceActions.addToQueue({
           type: modalType,
+          propsState: {
+            onCloseHandler: () => {
+              const newUrl = window.location.pathname;
+              window.history.replaceState({}, "", newUrl);
+            },
+          },
         })
       );
       // Clean up saved modal type
@@ -151,7 +155,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
 
-      // Restore modal type from localStorage (the modal user clicked social login from)
       const savedModalType = localStorage.getItem("social_login_modal_type");
       const modalType: TModal = MODALS.includes(savedModalType as TModal)
         ? (savedModalType as TModal)
@@ -160,9 +163,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       dispatch(
         modalSliceActions.addToQueue({
           type: modalType,
+          propsState: {
+            onCloseHandler: () => {
+              const newUrl = window.location.pathname;
+              window.history.replaceState({}, "", newUrl);
+            },
+          },
         })
       );
-      // Clean up saved modal type
       localStorage.removeItem("social_login_modal_type");
 
       const newUrl = window.location.pathname;

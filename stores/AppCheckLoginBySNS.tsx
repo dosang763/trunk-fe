@@ -165,11 +165,9 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // Check if we're already on the login page to avoid redirect loop
         dispatch(setSocialLoginError("this_account_has_been_deleted"));
         return;
       } else {
-        // On desktop, send error message to parent window via BroadcastChannel
         const channel = new BroadcastChannel("login_deleted_account_error");
         channel.postMessage({
           type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
@@ -189,21 +187,18 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // On mobile, store error in localStorage and let the form handle it
         dispatch(setSocialLoginError("user_sanction_not_expired"));
-        // Don't redirect, just let the current page handle the error
         return;
       } else {
-        // On desktop, send error message to parent window via BroadcastChannel
         const channel = new BroadcastChannel("login_sanction_error");
         channel.postMessage({
           type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",
         });
         channel.close();
 
-        // setTimeout(() => {
-        //   window.close();
-        // }, 100);
+        setTimeout(() => {
+          window.close();
+        }, 100);
       }
       return;
     }

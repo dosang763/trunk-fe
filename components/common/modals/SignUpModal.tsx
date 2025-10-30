@@ -21,11 +21,12 @@ export interface ISignUpModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   };
 }
 
-const SignUpModal = ({ container }: ISignUpModalProps) => {
+const SignUpModal = ({ container, propsState }: ISignUpModalProps) => {
   const [isLoading] = useState(false);
   return (
     <AppModal
       container={container}
+      onCloseHandler={propsState?.onCloseHandler}
       className={classNames(
         "!p-0",
         "!mx-0 !lg:mx-6",

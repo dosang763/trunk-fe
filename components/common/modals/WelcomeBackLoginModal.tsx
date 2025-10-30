@@ -1,24 +1,21 @@
-import {
-  getLoginMethodIcon,
-  getSocialMethodWelcome,
-} from "@/utils/methodIconHelper";
+import { getSocialMethodWelcome } from "@/utils/methodIconHelper";
 
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import SocialLogin from "@/components/pages/login/SocialLogin";
-import { Link } from "@/i18n/routing";
 import useAuth from "@/hooks/useAuth";
-import { useCallback } from "react";
 import useModal from "@/hooks/useModal";
-import { useTranslations } from "next-intl";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTheme } from "@/hooks/useTheme";
-import TwitterLoginIcon from "@/public/icons/x-twitter-white.svg";
-import TwitterLoginIconDark from "@/public/icons/x-twitter.svg";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { Link } from "@/i18n/routing";
+import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useState } from "react";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
 }
+import { clearSocialLoginError } from "@/stores/auth/socialService";
 
 const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const t = useTranslations("common");
@@ -26,6 +23,10 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const { loginInfo, setLoginInfo } = useAuth();
   const [isMobile] = useWindowResizeMobile(768);
   const { isDarkMode } = useTheme();
+  const socialError = useAppSelector((state) => state.socialLogin.error);
+  const dispatch = useAppDispatch();
+  const [errorDeletedAccount, setErrorDeletedAccount] = useState(false);
+  const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
 
   const onHandleLoginAgain = useCallback(() => {
     shift();
@@ -38,6 +39,40 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
     });
   }, [loginInfo?.email, loginInfo?.method, openModal, shift]);
 
+  useEffect(() => {
+    if (socialError === "this_account_has_been_deleted") {
+      setErrorDeletedAccount(true);
+      dispatch(clearSocialLoginError());
+    } else if (socialError === "user_sanction_not_expired") {
+      const supportEmail = t("log-in.user-sanction-not-expired.support-email");
+      const subject = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-subject")
+      );
+      const body = encodeURIComponent(
+        t("log-in.user-sanction-not-expired.mailto-body")
+      );
+      setErrorSignIn(
+        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+          {t("log-in.user-sanction-not-expired.title")}
+          <br />
+          <div className="max-w-[285px] m-auto">
+            {t("log-in.user-sanction-not-expired.message")}
+          </div>
+          <div className="text-blue mt-2.5">
+            {t("log-in.user-sanction-not-expired.support-label")}{" "}
+            <a
+              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+              className="text-blue hover:underline"
+            >
+              {supportEmail}
+            </a>
+          </div>
+        </div>
+      );
+      dispatch(clearSocialLoginError());
+    }
+  }, [socialError]);
+
   return (
     <AppModal
       container={container}
@@ -46,6 +81,8 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           ...loginInfo,
           showSignBackInModal: false,
         });
+        setErrorDeletedAccount(false);
+        setErrorSignIn("");
       }}
       className="w-[405px] px-3 xs:px-[30px] py-[30px] xs:py-10 "
       cssWelcome="!px-[30px] !py-[40px]"
@@ -79,6 +116,14 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
               {t("welcome-back-login-modal.log-in-with-different-account")}
             </div>
             <SocialLogin currentModalType="popup/welcome-back-login" />
+            {errorSignIn && errorSignIn}
+            {errorDeletedAccount && (
+              <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">
+                <span className="text-[14px] leading-[20px] text-primary2 dark:text-white whitespace-pre-line">
+                  {t("social-login.account-deleted-message")}
+                </span>
+              </div>
+            )}
           </div>
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/30">
             {t("log-in.log-in-note")}{" "}

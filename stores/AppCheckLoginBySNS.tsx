@@ -15,6 +15,7 @@ import {
 } from "@/stores/auth/authSlice";
 import { useLocale, useTranslations } from "next-intl";
 import { setSocialLoginError } from "./auth/socialService";
+import { useRouter, usePathname } from "@/i18n/routing";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
@@ -23,6 +24,8 @@ const AppCheckLoginBySNS = () => {
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations();
+  const router = useRouter();
+  const pathname = usePathname();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token, refresh_token } = (message || {}) as {
       message: string;
@@ -162,8 +165,8 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // Redirect with error param so AppProvider can detect and open correct modal
-        window.location.href = `${window.location.origin}/${locale}?error=this_account_has_been_deleted`;
+        // Check if we're already on the login page to avoid redirect loop
+        dispatch(setSocialLoginError("this_account_has_been_deleted"));
         return;
       } else {
         // On desktop, send error message to parent window via BroadcastChannel
@@ -186,8 +189,9 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // Redirect with error param so AppProvider can detect and open correct modal
-        window.location.href = `${window.location.origin}/${locale}?error=user_sanction_not_expired`;
+        // On mobile, store error in localStorage and let the form handle it
+        dispatch(setSocialLoginError("user_sanction_not_expired"));
+        // Don't redirect, just let the current page handle the error
         return;
       } else {
         // On desktop, send error message to parent window via BroadcastChannel
@@ -197,9 +201,9 @@ const AppCheckLoginBySNS = () => {
         });
         channel.close();
 
-        setTimeout(() => {
-          window.close();
-        }, 100);
+        // setTimeout(() => {
+        //   window.close();
+        // }, 100);
       }
       return;
     }

@@ -188,7 +188,6 @@ export const RegisterForm = (): React.ReactElement => {
       setErrorDeletedAccount(true);
       dispatch(clearSocialLoginError());
     } else if (socialError === "user_sanction_not_expired") {
-      dispatch(setSocialLoginError("user_sanction_not_expired"));
       const supportEmail = t("log-in.user-sanction-not-expired.support-email");
       const subject = encodeURIComponent(
         t("log-in.user-sanction-not-expired.mailto-subject")
@@ -230,7 +229,14 @@ export const RegisterForm = (): React.ReactElement => {
             {t("sign-up.title")}
           </div>
           <div>
-            <SocialLogin currentModalType="popup/sign-up" />
+            <SocialLogin
+              currentModalType="popup/sign-up"
+              onClearErrors={() => {
+                setErrorSignIn("");
+                setErrorDeletedAccount(false);
+                dispatch(clearSocialLoginError());
+              }}
+            />
 
             {errorDeletedAccount && (
               <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">

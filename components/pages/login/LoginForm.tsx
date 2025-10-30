@@ -281,6 +281,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
           </div>
           <div>
             <SocialLogin
+              currentModalType="popup/login"
               onClearErrors={() => {
                 setErrorDeletedAccount(false);
                 setErrorSanctionNotExpired(false);

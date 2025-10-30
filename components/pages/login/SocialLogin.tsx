@@ -14,9 +14,10 @@ import {
 interface Props {
   title?: string;
   onClearErrors?: () => void;
+  currentModalType?: string;
 }
 
-const SocialLogin = ({ title, onClearErrors }: Props) => {
+const SocialLogin = ({ title, onClearErrors, currentModalType }: Props) => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
@@ -72,6 +73,11 @@ const SocialLogin = ({ title, onClearErrors }: Props) => {
       onClearErrors?.();
       setErrorSignIn("");
 
+      // Save current modal type to localStorage before redirecting (for mobile error handling)
+      if (currentModalType) {
+        localStorage.setItem("social_login_modal_type", currentModalType);
+      }
+
       const loginUrl = `${
         process.env.NEXT_PUBLIC_API_URL
       }/auth/social${url}?ref=${refStorage ?? ""}`;
@@ -90,7 +96,7 @@ const SocialLogin = ({ title, onClearErrors }: Props) => {
         );
       }
     },
-    [refStorage, dispatch, onClearErrors]
+    [refStorage, dispatch, onClearErrors, currentModalType]
   );
 
   return (

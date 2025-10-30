@@ -130,21 +130,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     if (error === "this_account_has_been_deleted") {
       dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
+      // Get the modal type that was saved before social login redirect
+      const savedModalType =
+        localStorage.getItem("social_login_modal_type") || "popup/login";
       dispatch(
         modalSliceActions.addToQueue({
-          type: "popup/login",
+          type: savedModalType as "popup/login" | "popup/sign-up",
         })
       );
+      // Clean up saved modal type
+      localStorage.removeItem("social_login_modal_type");
 
       const newUrl = window.location.pathname;
       window.history.replaceState({}, "", newUrl);
     } else if (error === "user_sanction_not_expired") {
       dispatch(setSocialLoginError("user_sanction_not_expired"));
+
+      // Get the modal type that was saved before social login redirect
+      const savedModalType =
+        localStorage.getItem("social_login_modal_type") || "popup/login";
       dispatch(
         modalSliceActions.addToQueue({
-          type: "popup/login",
+          type: savedModalType as "popup/login" | "popup/sign-up",
         })
       );
+      // Clean up saved modal type
+      localStorage.removeItem("social_login_modal_type");
+
       const newUrl = window.location.pathname;
       window.history.replaceState({}, "", newUrl);
     }

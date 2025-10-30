@@ -229,7 +229,7 @@ export const RegisterForm = (): React.ReactElement => {
             {t("sign-up.title")}
           </div>
           <div>
-            <SocialLogin />
+            <SocialLogin currentModalType="popup/sign-up" />
 
             {errorDeletedAccount && (
               <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">

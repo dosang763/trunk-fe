@@ -78,7 +78,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             <div className="text-sm font-bold text-secondary/60 dark:text-neutral-gray8/60">
               {t("welcome-back-login-modal.log-in-with-different-account")}
             </div>
-            <SocialLogin />
+            <SocialLogin currentModalType="popup/welcome-back-login" />
           </div>
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/30">
             {t("log-in.log-in-note")}{" "}

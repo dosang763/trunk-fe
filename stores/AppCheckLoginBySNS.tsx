@@ -13,14 +13,19 @@ import {
   authAsyncActions,
   EUserLoginMethod,
 } from "@/stores/auth/authSlice";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { setSocialLoginError } from "./auth/socialService";
+import { useRouter, usePathname } from "@/i18n/routing";
 
 const AppCheckLoginBySNS = () => {
   const { shift } = useModal();
   const { setToken, setLoginInfo } = useAuth();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
+  const locale = useLocale();
   const t = useTranslations();
+  const router = useRouter();
+  const pathname = usePathname();
   const { postMessage } = useBroadcastChannel("login", async (message) => {
     const { token, refresh_token } = (message || {}) as {
       message: string;
@@ -156,18 +161,13 @@ const AppCheckLoginBySNS = () => {
 
     // Handle deleted account error - store error and close popup
     if (error === "this_account_has_been_deleted") {
+      dispatch(setSocialLoginError("this_account_has_been_deleted"));
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // On mobile, store error in localStorage and let the form handle it
-        localStorage.setItem(
-          "social_login_error",
-          "this_account_has_been_deleted"
-        );
-        // Don't redirect, just let the current page handle the error
+        dispatch(setSocialLoginError("this_account_has_been_deleted"));
         return;
       } else {
-        // On desktop, send error message to parent window via BroadcastChannel
         const channel = new BroadcastChannel("login_deleted_account_error");
         channel.postMessage({
           type: "SOCIAL_LOGIN_DELETED_ACCOUNT_ERROR",
@@ -187,12 +187,9 @@ const AppCheckLoginBySNS = () => {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
       if (isMobile) {
-        // On mobile, store error in localStorage and let the form handle it
-        localStorage.setItem("social_login_error", "user_sanction_not_expired");
-        // Don't redirect, just let the current page handle the error
+        dispatch(setSocialLoginError("user_sanction_not_expired"));
         return;
       } else {
-        // On desktop, send error message to parent window via BroadcastChannel
         const channel = new BroadcastChannel("login_sanction_error");
         channel.postMessage({
           type: "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED",

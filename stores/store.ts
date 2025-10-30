@@ -17,6 +17,7 @@ import notification from "./notifications/notificationsSlice";
 import questionAnswer from "./question-answer/questionAnswerSlice";
 import cookieSettings from "./cookie-settings/cookieSettingsSlice";
 import country from "./auth/countrySlice";
+import socialLogin from "./auth/socialService";
 import {
   persistReducer,
   persistStore,
@@ -41,12 +42,13 @@ const rootReducer = combineReducers({
   questionAnswer,
   cookieSettings,
   country,
+  socialLogin,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth", "contentWatched", "cookieSettings"], // only navigation will be persisted
+  whitelist: ["auth", "contentWatched", "cookieSettings", "socialLogin"], // only navigation will be persisted
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

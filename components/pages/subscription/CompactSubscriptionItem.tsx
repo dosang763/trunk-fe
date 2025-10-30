@@ -1,6 +1,5 @@
 "use client";
 
-import Tooltip from "@/components/base/Tooltip";
 import { Currency } from "@/constants/enum";
 import useAccessibility from "@/hooks/useAccessibility";
 import useAuth from "@/hooks/useAuth";
@@ -14,7 +13,6 @@ import {
 import { getCurrencySymbol } from "@/utils/utils";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
 
 type Props = ISubscriptionItemProps & {
@@ -26,14 +24,11 @@ const CompactSubcriptionItem = ({
   currency,
   isThreeMonths,
   name,
-  periodType,
-  period = 0,
   price,
   discountRate,
   isPopular,
   subheader,
   className,
-  duration,
   isCallingPopup = false,
   pricePerDuration,
   onHandleClickSelectPlan,
@@ -45,19 +40,6 @@ const CompactSubcriptionItem = ({
   const { isLoading, subscriptionPlanId } = useSubscription();
   const { isActiveMyPlan } = useAuth();
   const isCurrent = subscriptionPlanId === id;
-  const [showTooltip, setShowTooltip] = useState(false);
-  const [showNameTooltip, setShowNameTooltip] = useState(false);
-  const [showSubheaderTooltip, setShowSubheaderTooltip] = useState(false);
-
-  const periodText =
-    periodType === "D"
-      ? `${period} ${t("subscription.day")}${
-          period > 1 ? t("subscription.s") : ""
-        }`
-      : `${period} ${t("subscription.month")}${
-          period > 1 ? t("subscription.s") : ""
-        }`;
-  const monthlyPrice = price / duration;
 
   const disabled = isCurrent || isLoading || isActiveMyPlan;
 
@@ -81,75 +63,31 @@ const CompactSubcriptionItem = ({
         </span>
       )}
       <div className="flex items-center">
-        <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px]">
+        <div className="flex-1 px-[13px] sm:px-5 justify-center h-[52px] min-w-[115px]">
           {isMobile ? (
-            <Tooltip
-              message={`${name}`}
-              visible={showNameTooltip}
-              containerClassName="!flex justify-center items-center"
-            >
-              <div
-                className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center leading-[24px]"
-                style={isMobile ? getTitleTruncationStyles(1) : undefined}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowNameTooltip(!showNameTooltip);
-                }}
-              >
-                {name}
-              </div>
-            </Tooltip>
+            <div className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center leading-[24px] truncate">
+              {name}
+            </div>
           ) : (
-            <Tooltip
-              message={`${name}`}
-              visible={showNameTooltip}
-              containerClassName="!flex justify-center items-center"
-            >
+            <div className="!flex justify-center items-center">
               <div
                 className="font-bold text-[18px] text-gray-900 dark:text-white relative text-center cursor-pointer max-w-[172px] overflow-hidden whitespace-nowrap text-ellipsis"
                 style={isMobile ? getTitleTruncationStyles(1) : undefined}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowNameTooltip(!showNameTooltip);
-                }}
               >
                 {name}
               </div>
-            </Tooltip>
+            </div>
           )}
 
           {subheader && (
             <div className="mt-[3px] relative text-center">
               {isMobile ? (
-                <Tooltip
-                  message={
-                    <>
-                      <span className="line-through">
-                        {getCurrencySymbol(languageCurrency as Currency)}
-                        {formatSmartNumber(originalPrice)}
-                      </span>
-                      <span
-                        className={classNames("ml-1.5 text-primary", {
-                          "text-primary": isPopular || isThreeMonths,
-                        })}
-                      >
-                        {getCurrencySymbol(languageCurrency as Currency)}
-                        {formatSmartNumber(price)}
-                      </span>
-                    </>
-                  }
-                  visible={showSubheaderTooltip}
-                  containerClassName="!flex justify-center items-center mt-[4px]"
-                >
+                <div className="flex justify-center items-center">
                   <div
                     style={
                       isMobile ? getTitleTruncationStylesMobile(1) : undefined
                     }
-                    className="flex justify-center items-center px-4 sm:px-5 h-[24px] py-[4px]  rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowSubheaderTooltip(!showSubheaderTooltip);
-                    }}
+                    className="flex justify-center items-center px-4 sm:px-5 h-[24px] py-[4px] mt-[4px] rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer"
                   >
                     <span className="line-through">
                       {getCurrencySymbol(languageCurrency as Currency)}
@@ -164,7 +102,7 @@ const CompactSubcriptionItem = ({
                       {formatSmartNumber(price)}
                     </span>
                   </div>
-                </Tooltip>
+                </div>
               ) : (
                 <span className="inline-flex items-center justify-center h-6 px-4 rounded-full bg-tertiary/8 dark:bg-tertiary/18 text-secondary/60 dark:text-neutral-gray8/60 text-[12px] font-medium cursor-pointer">
                   <span className="line-through">
@@ -186,7 +124,7 @@ const CompactSubcriptionItem = ({
         </div>
         <div
           className={classNames(
-            "relative w-1/2 sm:w-[165px] h-[90px] flex items-center  rounded-r-[12px] justify-center",
+            "relative w-1/2 sm:w-[165px] h-[90px] min-w-[115px] flex items-center rounded-r-[12px] justify-center",
             isThreeMonths
               ? "bg-[#FFE9E9] dark:bg-tertiary/18"
               : "bg-tertiary/8 dark:bg-tertiary/18"
@@ -205,17 +143,6 @@ const CompactSubcriptionItem = ({
           </div>
         </div>
       </div>
-      {/* Full-row click, same behavior contract as SubscriptionItem */}
-      {/* <button
-        className="absolute inset-0 z-[1] outline-none focus:ring-0 cursor-pointer"
-        onClick={() =>
-          !disabled &&
-          onHandleClickSelectPlan &&
-          onHandleClickSelectPlan(id, currency)
-        }
-        disabled={disabled}
-        aria-label={t("subscription.select-plan")}
-      /> */}
     </div>
   );
 };

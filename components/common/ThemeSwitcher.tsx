@@ -271,7 +271,16 @@ export const ThemeSwitcher = ({
         );
       }
     }
-  }, [isAuth, profile?.isAdultVerified, disableSafeMode, isAdultVerified]);
+  }, [
+    isAuth,
+    profile?.isAdultVerified,
+    disableSafeMode,
+    isAdultVerified,
+    profile?.safeModeAvailable,
+    dispatch,
+    pathname,
+    router,
+  ]);
 
   // Handle logout case - sync with localStorage when user logs out
   useEffect(() => {

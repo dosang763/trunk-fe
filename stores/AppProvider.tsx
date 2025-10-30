@@ -21,6 +21,7 @@ import AppCookieSettings from "./AppCookieSettings";
 import AppDetectCounty from "./AppDetectCounty";
 import AppNotificationIndividual from "./AppNotificationIndividual";
 import AppRefHandler from "./AppRefHandler";
+import AppSocialLoginErrorSync from "./AppSocialLoginErrorSync";
 import AppResetPassword from "./AppResetPassword";
 import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
@@ -37,6 +38,9 @@ import {
   useListenLogoutDevice,
   ILogoutEvent,
 } from "@/hooks/useListenLogoutDevice";
+import { modalSliceActions } from "./modal/modalSlice";
+import { setSocialLoginError } from "./auth/socialService";
+import { MODALS, TModal } from "@/classes/modals";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -122,33 +126,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   });
 
-  // Listen for messages from social login popup
   useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      // Verify the message is from the same origin
-      if (event.origin !== window.location.origin) {
-        return;
-      }
+    const searchParams = new URLSearchParams(window.location.search);
+    const error = searchParams.get("error");
+    if (error === "this_account_has_been_deleted") {
+      dispatch(setSocialLoginError("this_account_has_been_deleted"));
 
-      const { type, data } = event.data || {};
+      const savedModalType = localStorage.getItem("social_login_modal_type");
+      const modalType: TModal = MODALS.includes(savedModalType as TModal)
+        ? (savedModalType as TModal)
+        : "popup/login";
 
-      if (type === "SOCIAL_LOGIN_ERROR") {
-        console.log("Facebook login cancelled or failed:", data.message);
-      } else if (
-        type === "FACEBOOK_LOGIN_CANCELLED" ||
-        type === "FACEBOOK_LOGIN_FAILED"
-      ) {
-        // Handle Facebook login cancellation/failure if needed
-        // Currently these are just informational, but we could set an error message here too
-        console.log("Facebook login cancelled or failed:", data.message);
-      }
-    };
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: modalType,
+          propsState: {
+            onCloseHandler: () => {
+              const newUrl = window.location.pathname;
+              window.history.replaceState({}, "", newUrl);
+            },
+          },
+        })
+      );
+      // Clean up saved modal type
+      localStorage.removeItem("social_login_modal_type");
 
-    window.addEventListener("message", handleMessage);
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, "", newUrl);
+    } else if (error === "user_sanction_not_expired") {
+      dispatch(setSocialLoginError("user_sanction_not_expired"));
 
-    return () => {
-      window.removeEventListener("message", handleMessage);
-    };
+      const savedModalType = localStorage.getItem("social_login_modal_type");
+      const modalType: TModal = MODALS.includes(savedModalType as TModal)
+        ? (savedModalType as TModal)
+        : "popup/login";
+
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: modalType,
+          propsState: {
+            onCloseHandler: () => {
+              const newUrl = window.location.pathname;
+              window.history.replaceState({}, "", newUrl);
+            },
+          },
+        })
+      );
+      localStorage.removeItem("social_login_modal_type");
+
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, "", newUrl);
+    }
   }, [dispatch]);
 
   if (!isAppReady) return null;
@@ -176,6 +204,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       <AppNotificationIndividual />
       <AppTrackingAccessPage />
       <AppDetectCounty />
+      <AppSocialLoginErrorSync />
       <AppCheckLoginBySNS />
       <AppRefHandler />
 

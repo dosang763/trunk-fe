@@ -45,6 +45,7 @@ const LoginModal = ({ container, propsState }: ILoginModalProps) => {
   return (
     <AppModal
       container={container}
+      onCloseHandler={propsState?.onCloseHandler}
       className={classNames(
         "!p-0",
         "!mx-0 !lg:mx-6",
@@ -54,7 +55,7 @@ const LoginModal = ({ container, propsState }: ILoginModalProps) => {
         "absolute lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:!rounded-[20px]",
+        "rounded-none lg:!rounded-[20px]"
       )}
     >
       <div className="flex w-full items-stretch">
@@ -77,7 +78,10 @@ const LoginModal = ({ container, propsState }: ILoginModalProps) => {
           </div>
         ) : (
           <div className="flex-1 flex-col justify-center items-center grow shrink min-h-[716px]">
-            <LoginForm email={email} onConfirmHandler={propsState?.onConfirmHandler} />
+            <LoginForm
+              email={email}
+              onConfirmHandler={propsState?.onConfirmHandler}
+            />
             {/* {Number(accessPage.accessPage) ? (
               <LoginForm />
             ) : (

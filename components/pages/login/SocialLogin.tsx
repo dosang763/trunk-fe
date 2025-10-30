@@ -5,13 +5,21 @@ import GoogleIcon from "@/public/icons/google.svg";
 import TwitterLoginIcon from "@/public/icons/x-twitter.svg";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
 import { useTranslations } from "next-intl";
+import { useAppDispatch } from "@/stores/hook";
+import {
+  setSocialLoginError,
+  clearSocialLoginError,
+} from "@/stores/auth/socialService";
 
 interface Props {
   title?: string;
+  onClearErrors?: () => void;
+  currentModalType?: string;
 }
 
-const SocialLogin = ({ title }: Props) => {
+const SocialLogin = ({ title, onClearErrors, currentModalType }: Props) => {
   const t = useTranslations("common");
+  const dispatch = useAppDispatch();
   const [errorSignIn, setErrorSignIn] = useState<React.ReactNode>("");
   // const {
   //   myProfile: { userProfile },
@@ -60,6 +68,16 @@ const SocialLogin = ({ title }: Props) => {
 
   const handleLoginWithSNS = useCallback(
     (url: string) => {
+      // Clear all error states when clicking on SNS login
+      dispatch(clearSocialLoginError());
+      onClearErrors?.();
+      setErrorSignIn("");
+
+      // Save current modal type to localStorage before redirecting (for mobile error handling)
+      if (currentModalType) {
+        localStorage.setItem("social_login_modal_type", currentModalType);
+      }
+
       const loginUrl = `${
         process.env.NEXT_PUBLIC_API_URL
       }/auth/social${url}?ref=${refStorage ?? ""}`;
@@ -78,49 +96,8 @@ const SocialLogin = ({ title }: Props) => {
         );
       }
     },
-    [refStorage]
+    [refStorage, dispatch, onClearErrors, currentModalType]
   );
-
-  // Listen for social login sanction-not-expired errors via BroadcastChannel
-  useEffect(() => {
-    const channel = new BroadcastChannel("login_sanction_error");
-
-    channel.onmessage = (event) => {
-      if (event.data.type === "SOCIAL_LOGIN_SANCTION_NOT_EXPIRED") {
-        const supportEmail = t(
-          "log-in.user-sanction-not-expired.support-email"
-        );
-        const subject = encodeURIComponent(
-          t("log-in.user-sanction-not-expired.mailto-subject")
-        );
-        const body = encodeURIComponent(
-          t("log-in.user-sanction-not-expired.mailto-body")
-        );
-        setErrorSignIn(
-          <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
-            {t("log-in.user-sanction-not-expired.title")}
-            <br />
-            <div className="max-w-[285px] m-auto">
-              {t("log-in.user-sanction-not-expired.message")}
-            </div>
-            <div className="text-blue mt-2.5">
-              {t("log-in.user-sanction-not-expired.support-label")}{" "}
-              <a
-                href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
-                className="text-blue hover:underline"
-              >
-                {supportEmail}
-              </a>
-            </div>
-          </div>
-        );
-      }
-    };
-
-    return () => {
-      channel.close();
-    };
-  }, [t]);
 
   return (
     <div>
@@ -145,14 +122,6 @@ const SocialLogin = ({ title }: Props) => {
           </div>
         ))}
       </div>
-      {errorSignIn &&
-        (typeof errorSignIn === "string" ? (
-          <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
-            {errorSignIn}
-          </span>
-        ) : (
-          errorSignIn
-        ))}
     </div>
   );
 };

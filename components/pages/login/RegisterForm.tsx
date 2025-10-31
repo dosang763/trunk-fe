@@ -203,24 +203,24 @@ export const RegisterForm = (): React.ReactElement => {
     } else if (socialError === "user_sanction_not_expired") {
       setErrorSanctionNotExpired(true);
 
-      setErrorSignIn(
-        <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
-          {t("log-in.user-sanction-not-expired.title")}
-          <br />
-          <div className="max-w-[285px] m-auto">
-            {t("log-in.user-sanction-not-expired.message")}
-          </div>
-          <div className="text-blue mt-2.5">
-            {t("log-in.user-sanction-not-expired.support-label")}{" "}
-            <a
-              href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
-              className="text-blue hover:underline"
-            >
-              {supportEmail}
-            </a>
-          </div>
-        </div>
-      );
+      // setErrorSignIn(
+      //   <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
+      //     {t("log-in.user-sanction-not-expired.title")}
+      //     <br />
+      //     <div className="max-w-[285px] m-auto">
+      //       {t("log-in.user-sanction-not-expired.message")}
+      //     </div>
+      //     <div className="text-blue mt-2.5">
+      //       {t("log-in.user-sanction-not-expired.support-label")}{" "}
+      //       <a
+      //         href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+      //         className="text-blue hover:underline"
+      //       >
+      //         {supportEmail}
+      //       </a>
+      //     </div>
+      //   </div>
+      // );
       dispatch(clearSocialLoginError());
     }
   }, [socialError, dispatch, t]);
@@ -259,6 +259,15 @@ export const RegisterForm = (): React.ReactElement => {
                 <br />
                 <div className="max-w-[285px] m-auto">
                   {t("log-in.user-sanction-not-expired.message")}
+                </div>
+                <div className="text-blue mt-2.5">
+                  {t("log-in.user-sanction-not-expired.support-label")}{" "}
+                  <a
+                    href={`mailto:${supportEmail}?subject=${subject}&body=${body}`}
+                    className="text-blue hover:underline"
+                  >
+                    {supportEmail}
+                  </a>
                 </div>
               </div>
             )}

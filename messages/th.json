@@ -420,7 +420,8 @@
     "welcome-back-login-modal": {
       "title": "Sign back in!",
       "note": "You last signed in using this method.",
-      "log-in-with-different-account": "Log in with a different account"
+      "log-in-with-different-account": "Log in with a different account",
+      "log-in-with-different-email": "Log in with a different Email"
     },
 
     "cookie-settings-modal": {

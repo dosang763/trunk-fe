@@ -242,6 +242,7 @@ export const RegisterForm = (): React.ReactElement => {
               onClearErrors={() => {
                 setErrorSignIn("");
                 setErrorDeletedAccount(false);
+                setErrorSanctionNotExpired(false);
                 dispatch(clearSocialLoginError());
               }}
             />

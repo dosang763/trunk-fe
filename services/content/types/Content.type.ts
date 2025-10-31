@@ -54,6 +54,8 @@ export type TContentSearchData = {
   genre: GenreInfo;
   author: AuthorInfo;
   episodeCount: number;
+  countUserContent: number;
+
   settingLanguage: Setting;
   settingClassification: Setting[];
   settingDate: Setting[];

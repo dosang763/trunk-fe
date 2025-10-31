@@ -78,6 +78,7 @@ export default function AppModal({
           className,
           cssWelcome
         )}
+        style={{ WebkitOverflowScrolling: "touch" }}
       >
         {bCloseBtn && (
           <div

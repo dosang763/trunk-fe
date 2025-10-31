@@ -67,6 +67,15 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
     }
   }, [loginInfo?.email, loginInfo?.method, openModal, shift]);
 
+  const onHandleLoginWithDifferentEmail = useCallback(() => {
+    // Close this modal and open the email login popup
+    shift();
+    openModal({
+      type: "popup/login",
+      propsState: {},
+    });
+  }, [openModal, shift]);
+
   useEffect(() => {
     if (socialError === "this_account_has_been_deleted") {
       setErrorDeletedAccount(true);
@@ -139,6 +148,15 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
               {loginInfo?.email}
             </span>
           </AppButton>
+          <div className="mt-2.5">
+            <button
+              type="button"
+              onClick={onHandleLoginWithDifferentEmail}
+              className="text-blue text-sm font-bold underline text-center leading-[130%] tracking-[-0.5%]"
+            >
+              {t("welcome-back-login-modal.log-in-with-different-email")}
+            </button>
+          </div>
           {errorSignIn && errorSignIn}
           {errorDeletedAccount && (
             <div className="px-[5px] mt-[10px] py-[10px] rounded-lg bg-red1 dark:bg-red2 text-center">

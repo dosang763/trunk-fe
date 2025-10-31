@@ -1,7 +1,6 @@
 "use client";
 
 import CloseIcon from "@/public/icons/close.svg";
-
 import ReactDOM from "react-dom";
 import cn from "classnames";
 import { useCallback, useEffect, useState } from "react";
@@ -20,6 +19,7 @@ type Props = {
   classNameClose?: string;
   cssWelcome?: string;
 };
+
 export default function AppModal({
   children,
   className,
@@ -45,15 +45,31 @@ export default function AppModal({
   }, [handleOnCloseBtnClicked, bBlockClickBGCloseModal]);
 
   useEffect(() => {
-    const scrollBarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    document.body.classList.add("overflow-hidden");
-    document.body.style.paddingRight = `${scrollBarWidth}px`;
+    const scrollY = window.scrollY;
+
+    if (isMobile) {
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
+    } else {
+      const scrollBarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.body.classList.add("overflow-hidden");
+      document.body.style.paddingRight = `${scrollBarWidth}px`;
+    }
+
     return () => {
-      document.body.classList.remove("overflow-hidden");
-      document.body.style.paddingRight = "";
+      if (isMobile) {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        window.scrollTo(0, scrollY);
+      } else {
+        document.body.classList.remove("overflow-hidden");
+        document.body.style.paddingRight = "";
+      }
     };
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 10);
@@ -69,8 +85,9 @@ export default function AppModal({
     >
       <div
         onClick={handleClickBackground}
-        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40"
+        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40 touch-none"
       ></div>
+
       <div
         className={cn(
           "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full lg:rounded-[20px] px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",

@@ -152,7 +152,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             <button
               type="button"
               onClick={onHandleLoginWithDifferentEmail}
-              className="text-blue text-sm font-bold underline text-center leading-[130%] tracking-[-0.5%]"
+              className="text-blue text-sm font-bold underline decoration-blue/50 decoration-1 text-center leading-[130%] tracking-[-0.5%]"
             >
               {t("welcome-back-login-modal.log-in-with-different-email")}
             </button>

@@ -35,8 +35,8 @@ const DailyCalendar = () => {
             imageUrl: item.imagePc,
             title: item.title,
             id: item.id,
-            totalEpisode: item.episodeCount,
-            readPageEpisode: getReadTime(item.id),
+            totalEpisode: item.countEpisode,
+            readPageEpisode: item.countUserContent,
             isNew:
               item.contentSettings.findIndex(
                 (i) => i.setting?.key === SETTING_KEY.NEW

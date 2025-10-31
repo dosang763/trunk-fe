@@ -147,7 +147,7 @@ const RecentSection = () => {
                   title={e.title}
                   imageUrl={e.imagePc}
                   totalEpisode={e.episodeCount}
-                  readPageEpisode={getReadTime(e.id)}
+                  readPageEpisode={e.countUserContent}
                   isNew={isNew > -1}
                   // topRank={i + 1}
                   isEnd={isEnd(e)}

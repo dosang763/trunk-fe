@@ -78,7 +78,7 @@
       "login-with-email": "Log in with your email",
       "email-label": "Email",
       "password-label": "Password",
-      "email-placeholder": "Enter your email",
+      "email-placeholder": "Enter your Email",
       "password-placeholder": "Password",
       "keep-me-logged-in": "Keep me logged in",
       "log-in-now": "Log In Now",
@@ -465,6 +465,7 @@
       "description": "We apologize. ‘Family Safe’ mode can't be turned off in your area. Thank you for understanding.",
       "button": "Return to Homepage"
     },
+
     "social-login": {
       "account-deleted-message": "This Social Account is a deleted account\nso it can't be used.\nPlease use a different Social Account"
     }

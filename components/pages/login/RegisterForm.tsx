@@ -233,7 +233,7 @@ export const RegisterForm = (): React.ReactElement => {
         )}
       >
         <div className="max-w-full lg:max-w-[335px] w-full m-auto flex flex-col gap-[50px]">
-          <div className="text-huge font-bold text-center dark:text-white">
+          <div className="text-huge font-bold text-center dark:text-white mr-2 sm:mr-0">
             {t("sign-up.title")}
           </div>
           <div>

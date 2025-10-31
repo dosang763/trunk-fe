@@ -143,7 +143,7 @@ const LoginLogout = () => {
           className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
-          <div className="text-white/85">{renderUserIcon()}</div>
+          <div className="[&_path]:!stroke-[#FFFFFFD9]">{renderUserIcon()}</div>
         </div>
 
         {isExpandQuickPanel && (

@@ -125,8 +125,8 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
     } catch (error) {
       const err = error as IErrorResponse;
       if (err?.key === "user_sanction_not_expired") {
-        setErrorSanctionNotExpired(false);
-        setErrorSanctionFromSNS(true);
+        setErrorSanctionNotExpired(true);
+        setErrorSanctionFromSNS(false);
         const supportEmail = t(
           "log-in.user-sanction-not-expired.support-email"
         );
@@ -304,7 +304,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
                 </span>
               </div>
             )}
-            {errorSanctionNotExpired && (
+            {errorSanctionFromSNS && (
               <div className="text-sm text-center leading-5 text-primary2 dark:text-white bg-red1 dark:bg-red2 px-[5px] py-2.5 mt-4 rounded-lg">
                 {t("log-in.user-sanction-not-expired.title")}
                 <br />

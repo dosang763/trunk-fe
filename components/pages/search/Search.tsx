@@ -123,7 +123,7 @@ const Search = () => {
                     imageUrl={content.imagePc}
                     title={content.title}
                     totalEpisode={content.episodeCount}
-                    readPageEpisode={getReadTime(content.id)}
+                    readPageEpisode={content.countUserContent}
                     isFifteen={content.isFifteen}
                     isAdult={content.isAdult}
                     isNew={isNew(content)}

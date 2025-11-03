@@ -36,7 +36,8 @@ const SignUpModal = ({ container, propsState }: ISignUpModalProps) => {
         "fixed lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:!rounded-[20px]"
+        "rounded-none lg:!rounded-[20px]",
+        "overflow-y-auto"
       )}
     >
       <div className="flex w-full items-stretch">

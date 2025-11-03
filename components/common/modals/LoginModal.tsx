@@ -50,12 +50,13 @@ const LoginModal = ({ container, propsState }: ILoginModalProps) => {
         "!p-0",
         "!mx-0 !lg:mx-6",
         "w-full lg:w-[800px]",
-        "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
+        // "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
         "lg:max-h-[80vh] lg:h-[auto]",
         "fixed lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:!rounded-[20px]"
+        "rounded-none lg:!rounded-[20px]",
+        "max-h-[80vh] overflow-y-auto"
       )}
     >
       <div className="flex w-full items-stretch">

@@ -31,7 +31,7 @@ const SignUpModal = ({ container, propsState }: ISignUpModalProps) => {
         "!p-0",
         "!mx-0 !lg:mx-6",
         "w-full lg:w-[800px]",
-        "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
+        // "h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]",
         "lg:max-h-[80vh] lg:h-[auto]",
         "fixed lg:relative",
         "top-[30px] lg:top-0",

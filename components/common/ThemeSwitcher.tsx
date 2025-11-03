@@ -294,26 +294,34 @@ export const ThemeSwitcher = ({
     }
   }, [isAuth, isAdultVerified]);
 
+  // Enforce rule: when not logged in and disableSafeMode is true, isAdultVerified must be false
   useEffect(() => {
-    dispatch(countryAsyncActions.detectCountry());
-  }, [disableSafeMode]);
-
-  // // Enforce rule: when not logged in and disableSafeMode is true, isAdultVerified must be false
-  // useEffect(() => {
-  //   if (!isAuth && disableSafeMode === true && isAdultVerified === true) {
-  //     setIsAdultVerified(false);
-  //     localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-  //     dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
-  //   }
-  // }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
+    if (
+      !isAuth &&
+      disableSafeMode === true &&
+      isAdultVerified === true &&
+      isInitializedRef.current &&
+      !isManualChangeRef.current
+    ) {
+      setIsAdultVerified(false);
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+      dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+    }
+  }, [isAuth, disableSafeMode, isAdultVerified, dispatch]);
 
   const handleChange = () => {
+    // Prevent clicks if processing
+    if (isProcessingRef.current || isLoading) {
+      return;
+    }
+
     // Guest: if disableSafeMode is true -> go to restrict; else allow change
     if (!isAuth) {
       if (disableSafeMode === true) {
         router.push("/restrict");
         return;
       }
+      // Allow change when disableSafeMode is false or undefined
       onHandleChange(!isAdultVerified);
       return;
     }
@@ -330,7 +338,7 @@ export const ThemeSwitcher = ({
       return;
     }
 
-    // disableSafeMode === false -> allow change regardless of safeModeAvailable
+    // disableSafeMode === false or undefined -> allow change regardless of safeModeAvailable
     onHandleChange(!isAdultVerified);
   };
 

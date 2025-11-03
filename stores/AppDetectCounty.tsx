@@ -1,17 +1,16 @@
 "use client";
 import { useEffect } from "react";
-import { AuthService } from "./auth/AuthService";
 import { usePathname } from "@/i18n/routing";
+import { useAppDispatch } from "@/stores/hook";
+import { countryAsyncActions } from "./auth/countrySlice";
 
 const AppDetectCounty = () => {
   const pathname = usePathname();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    const detectCountry = async () => {
-      await AuthService.detectCountry();
-    };
-    detectCountry();
-  }, [pathname]);
+    dispatch(countryAsyncActions.detectCountry());
+  }, [pathname, dispatch]);
 
   return <></>;
 };

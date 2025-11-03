@@ -85,7 +85,7 @@ export default function AppModal({
     >
       <div
         onClick={handleClickBackground}
-        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40 touch-none"
+        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40"
       ></div>
 
       <div
@@ -95,6 +95,7 @@ export default function AppModal({
           className,
           cssWelcome
         )}
+        style={{ WebkitOverflowScrolling: "touch" }}
       >
         {bCloseBtn && (
           <div

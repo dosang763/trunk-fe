@@ -168,7 +168,6 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
     },
     [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode, isActiveMyPlan]
   );
-  console.log("list ===> ", list);
   return (
     <div className={classNames("h-full w-full xl:pt-0 ", className)}>
       <div className="flex justify-between px-5 xl:px-0 py-[12px] border-t-2 border-primary2">

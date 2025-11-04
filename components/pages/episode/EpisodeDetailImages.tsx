@@ -38,7 +38,8 @@ const EpisodeDetailImages = ({
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
   const dispatch = useAppDispatch();
-  const { isActiveMyPlan, isAuth, user, profile, loginInfo } = useAuth();
+  const { isActiveMyPlan, activeVip, isAuth, user, profile, loginInfo } =
+    useAuth();
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
   const [isShowChaperPaid, setIsShowChaperPaid] = useState<boolean>(false);
   const [isMdDown] = useWindowResizeMobile(1025);
@@ -81,7 +82,7 @@ const EpisodeDetailImages = ({
 
   useEffect(() => {
     if (isAuth && pendingUrl) {
-      if (isShowChaperPaid && isActiveMyPlan) {
+      if (isShowChaperPaid && (isActiveMyPlan || activeVip)) {
         router.push(pendingUrl);
         setPendingUrl(null);
         setIsShowChaperPaid(false);
@@ -107,6 +108,7 @@ const EpisodeDetailImages = ({
     router,
     isShowChaperPaid,
     isActiveMyPlan,
+    activeVip,
     profile,
     dispatch,
   ]);
@@ -157,7 +159,10 @@ const EpisodeDetailImages = ({
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
-        if (!isActiveMyPlan) {
+        if (activeVip) {
+          router.push(episodeDetailUrl);
+          return;
+        } else if (!isActiveMyPlan && !activeVip) {
           handleOpenSubscriptionModal();
           return;
         } else {
@@ -179,7 +184,15 @@ const EpisodeDetailImages = ({
         }
       }
     },
-    [contentDetail?.content?.id, dispatch, isAuth, isActiveMyPlan, router, user]
+    [
+      contentDetail?.content?.id,
+      dispatch,
+      isAuth,
+      isActiveMyPlan,
+      activeVip,
+      router,
+      user,
+    ]
   );
 
   return (

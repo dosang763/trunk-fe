@@ -36,7 +36,6 @@ const EpisodeItem = ({
 }: EpisodeItemProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
-  console.log("isUp ===> ", isUp);
 
   return (
     <div

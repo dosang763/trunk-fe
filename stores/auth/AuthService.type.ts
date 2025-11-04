@@ -104,6 +104,7 @@ export interface IProfile {
   payments: Payment[];
   safeModeAvailable: boolean;
   currentSession: ICurrentSession;
+  activeVip: boolean;
 }
 
 export interface Payment {

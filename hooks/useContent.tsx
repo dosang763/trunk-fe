@@ -12,7 +12,8 @@ const useContent = () => {
   const dispatch = useAppDispatch();
   const [isMdDown] = useWindowResizeMobile(1025);
   const contentState = useAppSelector((state) => state.content);
-  const { user, isAuth, isActiveMyPlan, profile, loginInfo } = useAuth();
+  const { user, isAuth, isActiveMyPlan, profile, loginInfo, activeVip } =
+    useAuth();
   const { contentDetail, episodes } = contentState;
   const episodeCurrentIndex = episodes.findIndex((i) => i.isRead);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
@@ -22,7 +23,7 @@ const useContent = () => {
 
   useEffect(() => {
     if (isAuth && pendingUrl) {
-      if (isShowChaperPaid && isActiveMyPlan) {
+      if (isShowChaperPaid && (isActiveMyPlan || activeVip)) {
         router.push(pendingUrl);
         setPendingUrl(null);
         setIsShowChaperPaid(false);
@@ -49,6 +50,7 @@ const useContent = () => {
     isShowChaperPaid,
     profile,
     isActiveMyPlan,
+    activeVip,
     dispatch,
   ]);
 
@@ -81,7 +83,10 @@ const useContent = () => {
           dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           return;
         }
-        if (!isActiveMyPlan) {
+        if (activeVip) {
+          router.push(episodeDetailUrl);
+          return;
+        } else if (!isActiveMyPlan) {
           handleOpenSubscriptionModal();
         } else {
           router.push(episodeDetailUrl);
@@ -104,7 +109,15 @@ const useContent = () => {
         }
       }
     },
-    [contentDetail?.content?.id, dispatch, isAuth, isActiveMyPlan, router, user]
+    [
+      contentDetail?.content?.id,
+      dispatch,
+      isAuth,
+      isActiveMyPlan,
+      activeVip,
+      router,
+      user,
+    ]
   );
   const onHandleBackList = () => {
     router.push(`/episode/${contentDetail?.content.id}`);

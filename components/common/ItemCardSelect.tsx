@@ -23,8 +23,8 @@ const ItemCardSelect = ({
     <div className="relative">
       {isEdit && (
         <AppCheckbox
-          className="absolute z-10 top-2.5 left-2.5 select-none"
-          classNameInput="bg-white"
+          className="absolute z-10 top-2.5 left-2.5 select-none "
+          classNameInput="bg-white dark:bg-primary2"
           size="l"
           checked={checked}
           onChange={(e) => {

@@ -86,7 +86,7 @@ const FilterLibrary = ({
                 className={classNames(
                   "text-base leading-[22px] font-bold text-primary2 dark:text-white",
                   {
-                    "text-error": totalSelected > 0,
+                    "!text-error": Number(totalSelected) > 0,
                   }
                 )}
               >

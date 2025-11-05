@@ -48,9 +48,11 @@ export default function AppModal({
     const scrollY = window.scrollY;
 
     if (isMobile) {
+      // ✅ Lock body scroll nhưng lưu vị trí
       document.body.style.position = "fixed";
       document.body.style.top = `-${scrollY}px`;
       document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
     } else {
       const scrollBarWidth =
         window.innerWidth - document.documentElement.clientWidth;
@@ -58,16 +60,25 @@ export default function AppModal({
       document.body.style.paddingRight = `${scrollBarWidth}px`;
     }
 
+    // ✅ Fix khi bàn phím xuất hiện trên mobile
+    const handleResize = () => {
+      document.body.style.height = `${window.innerHeight}px`;
+    };
+    window.addEventListener("resize", handleResize);
+
     return () => {
       if (isMobile) {
         document.body.style.position = "";
         document.body.style.top = "";
         document.body.style.width = "";
+        document.body.style.overflow = "";
+        document.body.style.height = "";
         window.scrollTo(0, scrollY);
       } else {
         document.body.classList.remove("overflow-hidden");
         document.body.style.paddingRight = "";
       }
+      window.removeEventListener("resize", handleResize);
     };
   }, [isMobile]);
 
@@ -80,21 +91,28 @@ export default function AppModal({
     <div
       className={classNames(
         "fixed top-0 left-0 bottom-0 right-0 z-50 flex justify-center items-center transition-all duration-300 ease-in-out w-[100vw] h-[100vh]",
+        "overflow-y-auto",
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >
       <div
         onClick={handleClickBackground}
-        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40 touch-none"
+        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40"
       ></div>
 
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px] max-h-[80vh] overflow-auto lg:max-h-full lg:rounded-[20px] px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",
+          "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px]",
+          "max-h-[80vh] overflow-y-auto lg:max-h-full lg:rounded-[20px]",
+          "px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",
           visible ? "scale-100" : "scale-95",
           className,
           cssWelcome
         )}
+        style={{
+          WebkitOverflowScrolling: "touch",
+          touchAction: "pan-y",
+        }}
       >
         {bCloseBtn && (
           <div

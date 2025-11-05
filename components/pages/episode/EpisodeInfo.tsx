@@ -29,7 +29,8 @@ const EpisodeInfo = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail } = useAppSelector((state) => state.content);
-  const { isAuth, isActiveMyPlan, profile, user, loginInfo } = useAuth();
+  const { isAuth, isActiveMyPlan, activeVip, profile, user, loginInfo } =
+    useAuth();
   const { openModal } = useModal();
   const { isDarkMode } = useTheme();
 
@@ -132,7 +133,7 @@ const EpisodeInfo = () => {
 
   useEffect(() => {
     if (isAuth && pendingUrl) {
-      if (isShowChaperPaid && isActiveMyPlan) {
+      if (isShowChaperPaid && (isActiveMyPlan || activeVip)) {
         router.push(pendingUrl);
         setPendingUrl(null);
         setIsShowChaperPaid(false);
@@ -158,6 +159,7 @@ const EpisodeInfo = () => {
     router,
     isShowChaperPaid,
     isActiveMyPlan,
+    activeVip,
     profile,
     dispatch,
   ]);
@@ -232,7 +234,10 @@ const EpisodeInfo = () => {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
         return;
       }
-      if (!isActiveMyPlan) {
+      if (activeVip) {
+        setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+        return;
+      } else if (!isActiveMyPlan) {
         handleOpenSubscriptionModal();
       } else {
         setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
@@ -264,7 +269,15 @@ const EpisodeInfo = () => {
       default:
         return showNoEpisodeToast();
     }
-  }, [dispatch, isActiveMyPlan, getNextEpisode, contentDetail, isAuth, user]);
+  }, [
+    dispatch,
+    isActiveMyPlan,
+    activeVip,
+    getNextEpisode,
+    contentDetail,
+    isAuth,
+    user,
+  ]);
 
   const handleLike = async () => {
     if (!isAuth) {

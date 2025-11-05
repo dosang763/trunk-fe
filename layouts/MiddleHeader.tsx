@@ -32,7 +32,7 @@ export default function MiddleHeader({ menu }: { menu: IMenuHeaderItem[] }) {
               key={i}
               to={urlPath}
               className={classNames(
-                "text-base py-1.5",
+                "text-[18px] py-1.5",
                 isActive ? "text-primary" : "text-white"
               )}
             >

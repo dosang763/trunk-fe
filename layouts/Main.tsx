@@ -10,6 +10,7 @@ export default function Main(
   const pathname = usePathname();
   const isHelpPage = pathname?.includes("/help");
   const isRestrictPage = pathname?.includes("/restrict");
+  const isSubscriptionPage = pathname?.includes("/subscription");
   return (
     <main
       {...props}
@@ -18,7 +19,8 @@ export default function Main(
         isHelpPage ? "dark:bg-white" : "dark:bg-primary2",
         isRestrictPage && "bg-primary2  lg:min-h-auto",
         isHelpPage && "lg:min-h-auto ",
-        !isRestrictPage && "bg-white pb-[50px]",
+        !isRestrictPage && "bg-white",
+        !isRestrictPage && !isSubscriptionPage && "pb-[50px]",
         props.className
       )} // pb-[55px] md:pb-[60px]
     />

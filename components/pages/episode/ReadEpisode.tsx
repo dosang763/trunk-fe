@@ -32,7 +32,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const t = useTranslations("common");
   const { openModal } = useModal();
   const { episodeDetail, contentDetail, onHandleBackList } = useContent();
-  const { isAuth, isActiveMyPlan } = useAuth();
+  const { isAuth, isActiveMyPlan, activeVip } = useAuth();
 
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const [isLastEpisode, setIsLastEpisode] = useState(false);
@@ -106,13 +106,14 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     const isFreeForGuest = episodeDetail.noneUserViewing === true;
 
     const noAccess =
-      (!isAuth && !isFreeForGuest) || (isAuth && isPaid && !isActiveMyPlan);
+      (!isAuth && !isFreeForGuest) ||
+      (isAuth && isPaid && !isActiveMyPlan && !activeVip);
 
     setIsNoAccess(noAccess || false);
     if (noAccess) {
       onHandleBackList();
     }
-  }, [episodeDetail, isAuth, isActiveMyPlan]);
+  }, [episodeDetail, isAuth, isActiveMyPlan, activeVip]);
 
   // ===================== 📌 SCROLL EVENT =====================
   useLayoutEffect(() => {

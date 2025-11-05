@@ -199,6 +199,9 @@ export const ThemeSwitcher = ({
       inactiveCount,
       isLoading,
       disableSafeMode,
+      profile,
+      pathname,
+      router,
     ]
   );
 
@@ -269,6 +272,9 @@ export const ThemeSwitcher = ({
               : SAFE_MODE_VALUE.INACTIVE
           )
         );
+      } else {
+        // Profile is already in sync, reset the flag
+        isProfileSyncing.current = false;
       }
     }
   }, [

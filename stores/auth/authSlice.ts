@@ -57,6 +57,7 @@ export type TAuthState = {
   social?: string;
   isPayingSubscription?: boolean;
   safeMode: SAFE_MODE_VALUE;
+  activeVip: boolean;
   // loginError?: TLoginError;
   // loginErrorMessage?: string;
   // previousRoute?: TRoute;
@@ -83,6 +84,7 @@ const initialState: TAuthState = {
     localStorage.getItem(SAFE_MODE_KEY) === SAFE_MODE_VALUE.INACTIVE
       ? SAFE_MODE_VALUE.INACTIVE
       : SAFE_MODE_VALUE.ACTIVE,
+  activeVip: false,
 };
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -414,6 +416,7 @@ const authSlice = createSlice({
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;
         state.isAuth = true;
+        state.activeVip = action.payload.activeVip;
       })
       .addCase(getProfile.rejected, (state) => {
         state.profile = undefined;
@@ -421,17 +424,20 @@ const authSlice = createSlice({
         state.isActiveMyPlan = false;
         state.token = undefined;
         state.isAuth = false;
+        state.activeVip = false;
       });
     builder
       .addCase(getProfileWithLang.fulfilled, (state, action) => {
         state.profile = action.payload;
         state.subscriptions = action.payload.subscriptions;
         state.isActiveMyPlan = !!action.payload.myPlan;
+        state.activeVip = action.payload.activeVip;
       })
       .addCase(getProfileWithLang.rejected, (state) => {
         state.profile = undefined;
         state.isActiveMyPlan = false;
         state.subscriptions = [];
+        state.activeVip = false;
       });
     // Add logout async thunk handlers
     builder
@@ -448,6 +454,7 @@ const authSlice = createSlice({
           ...initialState,
           isAuth: false,
           safeMode: SAFE_MODE_VALUE.ACTIVE,
+          activeVip: false,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,
@@ -468,6 +475,7 @@ const authSlice = createSlice({
         return {
           ...initialState,
           isAuth: false,
+          activeVip: false,
           safeMode: SAFE_MODE_VALUE.ACTIVE,
           loginInfo: {
             method: state.loginInfo?.method,
@@ -489,6 +497,7 @@ const authSlice = createSlice({
         state.token = undefined;
         state.refreshToken = undefined;
         state.isAuth = false;
+        state.activeVip = false;
         state.profile = undefined;
       });
   },

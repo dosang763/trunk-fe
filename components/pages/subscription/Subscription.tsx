@@ -292,7 +292,7 @@ const Subscription = () => {
               />
             ))}
           </div>
-          <div className="lg:px-5 pt-5 pb-[30px] lg:pb-[60px]">
+          <div className="lg:px-5 pt-5 pb-[30px] lg:pb-[50px]">
             <div className="bg-tertiary/8 text-white/40 p-[10px] lg:p-[30px] rounded-[20px]">
               <ul className="list-disc list-inside">
                 <li className="flex items-start gap-2 text-sm leading-5">

@@ -41,7 +41,7 @@ const ComicsListHome = ({
                 />
               </div>
             )} */}
-            <div className="text-huge text-primary2 font-bold dark:text-white">
+            <div className="text-[20px] text-primary2 font-bold dark:text-white">
               {title}
             </div>
           </div>

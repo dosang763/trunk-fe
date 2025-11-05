@@ -138,16 +138,7 @@ const EpisodeInfo = () => {
         setPendingUrl(null);
         setIsShowChaperPaid(false);
       } else if (isShowChaperPaid && profile && !isActiveMyPlan) {
-        dispatch(
-          modalSliceActions.addToQueue({
-            type: "popup/compactSubscription",
-            propsState: {
-              onCloseHandler: () => {
-                dispatch(modalSliceActions.shiftFromQueue());
-              },
-            },
-          })
-        );
+        handleOpenSubscriptionModal();
       } else if (!isShowChaperPaid) {
         router.push(pendingUrl);
         setPendingUrl(null);
@@ -172,6 +163,7 @@ const EpisodeInfo = () => {
         propsState: {
           onCloseHandler: () => {
             dispatch(modalSliceActions.shiftFromQueue());
+            setPendingUrl(null);
           },
         },
       })

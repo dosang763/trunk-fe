@@ -125,17 +125,17 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
           <>
             <button
               onClick={handleNext}
-              className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+              className="custom-next-button hidden md:flex w-11 h-11 rounded-full bg-white dark:bg-primary2 justify-center items-center border border-secondary/60 dark:border-neutral-gray8/60 z-[1] absolute right-[calc(12%-20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
               aria-label="Next slide"
             >
-              <ChevronRight18Icon />
+              <ChevronRight18Icon className="dark:text-white" />
             </button>
             <button
               onClick={handlePrev}
-              className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white justify-center items-center border border-secondary/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+              className="custom-prev-button hidden md:flex w-11 h-11 rounded-full bg-white dark:bg-primary2 justify-center items-center border border-secondary/60 dark:border-neutral-gray8/60 z-[1] absolute left-[calc(12%+20px)] top-[calc(50%-30px)] -translate-x-1/2 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
               aria-label="Previous slide"
             >
-              <ChevronRight18Icon className="rotate-180" />
+              <ChevronRight18Icon className="rotate-180 dark:text-white" />
             </button>
           </>
 

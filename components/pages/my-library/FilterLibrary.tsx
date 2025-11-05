@@ -71,7 +71,7 @@ const FilterLibrary = ({
   return (
     <>
       {isEditLibrary ? (
-        <div className="flex flex-row items-center justify-between py-1 mt-3.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 mt-3.5 gap-2.5">
           <div className="flex flex-row items-center gap-3.5">
             <AppCheckbox
               className=""
@@ -92,7 +92,7 @@ const FilterLibrary = ({
               >
                 {totalSelected}
               </span>
-              <span className="hidden sm:inline ml-1 text-secondary/60 dark:text-neutral-gray8/60 text-base">
+              <span className="inline ml-1 text-secondary/60 dark:text-neutral-gray8/60 text-base">
                 Title Selected
               </span>
             </div>

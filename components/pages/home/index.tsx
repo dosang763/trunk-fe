@@ -14,7 +14,7 @@ const Home = () => {
       <Banner />
       <RecentlyRead />
       {/* <RealTimeRankings /> */}
-      <DailyCalendar />
+      {/* <DailyCalendar /> */}
       {/* <NewRelease /> */}
       {/* <BestCompletedSeries /> */}
       {/* <NotifiedBanner /> */}

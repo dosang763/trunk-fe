@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import FAQ from "./FAQ";
 import QuestionAnswer from "./question-answer/QuestionAnswer";
 import AppSelectBox from "@/components/base/AppSelectBox";
-import { useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo } from "react";
 import TermOfService from "./TermOfService";
 import PrivacyPolicy from "./PrivacyPolicy";
 import CookiePolicy from "./CookiePolicy";
@@ -17,9 +17,10 @@ import { useTranslations } from "next-intl";
 
 interface HelpProps {
   tab: string;
+  id?: string;
 }
 
-const Help = ({ tab }: HelpProps) => {
+const Help = ({ tab, id }: HelpProps) => {
   const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
@@ -29,15 +30,19 @@ const Help = ({ tab }: HelpProps) => {
   const tabSelected = useMemo(() => {
     return tabList.find((i) => i.value === tab)?.value || tabList[0].value;
   }, [tab]);
+
   const onHandleChange = (value: string | number) => {
-    if ((value === tabList[1].value || value === tabList[2].value) && (!isAuth || !token)) {
+    if (
+      (value === tabList[1].value || value === tabList[2].value) &&
+      (!isAuth || !token)
+    ) {
       openModal({
         type: "popup/login",
         propsState: {
           onConfirmHandler: () => {
             router.push(`${pathname}?tab=${value}`);
-          }
-        }
+          },
+        },
       });
       return false;
     } else {
@@ -70,14 +75,17 @@ const Help = ({ tab }: HelpProps) => {
           customTextHelp="text-primary2"
           customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
-            if ((tab === tabList[1].value || tab === tabList[2].value) && (!isAuth || !token)) {
+            if (
+              (tab === tabList[1].value || tab === tabList[2].value) &&
+              (!isAuth || !token)
+            ) {
               openModal({
                 type: "popup/login",
                 propsState: {
                   onConfirmHandler: () => {
                     router.push(`${pathname}?tab=${tab}`);
-                  }
-                }
+                  },
+                },
               });
               return false;
             }
@@ -96,7 +104,7 @@ const Help = ({ tab }: HelpProps) => {
       </div>
       {tabSelected === tabList[0].value && <Notifications />}
       {tabSelected === tabList[1].value && <FAQ />}
-      {tabSelected === tabList[2].value && <QuestionAnswer />}
+      {tabSelected === tabList[2].value && <QuestionAnswer id={id} />}
       {tabSelected === tabList[3].value && <TermOfService />}
       {tabSelected === tabList[4].value && <PrivacyPolicy />}
       {tabSelected === tabList[5].value && <CookiePolicy />}

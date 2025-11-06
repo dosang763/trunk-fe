@@ -102,7 +102,7 @@ const FilterLibrary = ({
               variant="outlined"
               color="tertiary"
               size="s"
-              className="w-[124px] transition-none"
+              className="w-[50%] sm:w-[124px] h-10 transition-none"
               onClick={onHandleCancel}
             >
               {t("button.cancel")}
@@ -111,7 +111,7 @@ const FilterLibrary = ({
               variant="contained"
               color="primary"
               size="s"
-              className="w-[124px] transition-none"
+              className="w-[50%] sm:w-[124px] h-10 transition-none"
               onClick={onHandleDelete}
             >
               Delete

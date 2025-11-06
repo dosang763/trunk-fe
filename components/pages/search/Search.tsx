@@ -2,7 +2,7 @@
 
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SearchEmpty from "./SearchEmpty";
 import { TContentSearchData } from "@/services/content/types/Content.type";
 import { ContentService } from "@/services/content/ContentService";
@@ -15,6 +15,8 @@ import { useTranslations } from "next-intl";
 import TopBingedSeries from "./TopBingedSeries";
 import { SETTING_KEY } from "@/constants/enum";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import useAuth from "@/hooks/useAuth";
+import { useAppSelector } from "@/stores/hook";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -29,6 +31,9 @@ const Search = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile] = useWindowResizeMobile(1100);
+  const { isAuth } = useAuth();
+  const { safeMode } = useAppSelector((state) => state.auth);
+  const prevSafeModeRef = useRef(safeMode);
 
   const reset = useCallback(() => {
     setQuery("");
@@ -71,6 +76,13 @@ const Search = () => {
     },
     [reset]
   );
+
+  useEffect(() => {
+    if (prevSafeModeRef.current !== safeMode && query) {
+      handleSearch(query);
+    }
+    prevSafeModeRef.current = safeMode;
+  }, [safeMode, query, handleSearch]);
 
   const isNew = (content: TContentSearchData) => {
     return (

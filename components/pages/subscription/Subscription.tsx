@@ -26,7 +26,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useManageAccount from "../my-account/hooks/useManageAccount";
 import SubscriptionItem, { ISubscriptionItemProps } from "./SubscriptionItem";
 
@@ -45,6 +45,8 @@ const Subscription = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const [popup, setPopup] = useState<Window | null>(null);
+  const paymentStartedRef = useRef(false);
+  const isSynPayingRef = useRef(false);
 
   const list = subscriptionPlansData
     // .sort((a, b) => a.duration - b.duration)
@@ -64,6 +66,7 @@ const Subscription = () => {
 
   const openPopup = (url: string) => {
     setIsPaying(true);
+    paymentStartedRef.current = true;
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
     const isSafari =
@@ -84,6 +87,7 @@ const Subscription = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      // On iOS, new tab cannot be monitored; rely on focus/visibility fallback
       return;
     }
 
@@ -105,9 +109,19 @@ const Subscription = () => {
           setPopup(null);
           setIsPaying(false);
           setIsLoading(false);
+          paymentStartedRef.current = false;
         }
       }, 1000);
     }
+
+    // Safety timeout: auto-clear if user closes external tab without callback
+    setTimeout(() => {
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    }, 120000); // 2 minutes
   };
 
   useListenPaymentCompleted((data: IResponsePayment) => {
@@ -205,12 +219,54 @@ const Subscription = () => {
   );
 
   useEffect(() => {
+    isSynPayingRef.current = isSynPaying;
+  }, [isSynPaying]);
+
+  // Fallback to clear loading when user returns focus (external tab closed)
+  useEffect(() => {
+    const onFocus = () => {
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (!document.hidden && paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    const onPageShow = () => {
+      // Handles Safari/iOS back-forward cache when returning from external page
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
+
+  useEffect(() => {
     if (isPaying || isSynPaying) {
       dispatch(accessibilityActions.setLoading(true));
     } else {
       dispatch(accessibilityActions.setLoading(false));
     }
-  }, [isPaying || isSynPaying]);
+  }, [isPaying, isSynPaying, dispatch]);
 
   return (
     <div

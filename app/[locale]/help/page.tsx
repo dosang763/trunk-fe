@@ -11,13 +11,13 @@ export async function generateMetadata(): Promise<Metadata> {
 const Page = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ tab: string }>;
+  searchParams: Promise<{ tab: string; id?: string }>;
 }) => {
-  const { tab } = await searchParams;
+  const { tab, id } = await searchParams;
 
   return (
     <UserLayout>
-      <Help tab={tab} />
+      <Help tab={tab} id={id} />
     </UserLayout>
   );
 };

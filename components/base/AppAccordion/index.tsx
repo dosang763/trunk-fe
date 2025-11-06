@@ -28,14 +28,21 @@ interface AppAccordionProps {
   list: IAccordionItem[];
   children?: (item: IAccordionItem) => React.ReactNode;
   onClickItem?: (id: number, expanded?: boolean) => void;
+  // Open these IDs by default when component mounts or list changes
+  defaultOpenIds?: number[];
+  // Open and scroll to this ID when provided
+  openAndScrollId?: number;
 }
 const AppAccordion = ({
   list,
   trick = TRICK_ACCORDION.MULTI,
   children,
   onClickItem,
+  defaultOpenIds,
+  openAndScrollId,
 }: AppAccordionProps) => {
   const [itemExpan, setItemExpan] = useState<number[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleExpan = (id: number) => {
     setItemExpan((prev) => {
@@ -46,14 +53,49 @@ const AppAccordion = ({
     });
   };
 
+  // Initialize default opened items
+  useEffect(() => {
+    if (defaultOpenIds && defaultOpenIds.length) {
+      setItemExpan(trick === "multi" ? defaultOpenIds : [defaultOpenIds[0]]);
+    }
+  }, [defaultOpenIds, trick]);
+
+  // Open and scroll to specific item by ID
+  useEffect(() => {
+    if (!openAndScrollId) return;
+    const exists = list.some((i) => i.id === openAndScrollId);
+    if (!exists) return;
+
+    setItemExpan((prev) => {
+      const next = trick === "multi" ? Array.from(new Set([...prev, openAndScrollId])) : [openAndScrollId];
+      return next;
+    });
+
+    // Notify expansion for side-effects like markRead
+    onClickItem?.(openAndScrollId, true);
+
+    // Scroll into view after DOM updates
+    const scroll = () => {
+      const el = containerRef.current?.querySelector(
+        `[data-accordion-item-id="${openAndScrollId}"]`
+      ) as HTMLElement | null;
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    // Use rAF to ensure layout is updated
+    requestAnimationFrame(scroll);
+  }, [openAndScrollId, list, trick, onClickItem]);
+
   return (
-    <div className="flex flex-col items-start gap-2.5">
+    <div ref={containerRef} className="flex flex-col items-start gap-2.5">
       {list.map((item) =>
         children ? (
           children(item)
         ) : (
           <AccordionItem
             key={item.id}
+            itemId={item.id}
             title={item.title}
             content={item.content}
             status={item.status}
@@ -79,6 +121,7 @@ const AppAccordion = ({
 export default AppAccordion;
 
 interface AccordionItemProps {
+  itemId: number;
   title?: string;
   time?: string;
   content?: React.ReactNode;
@@ -89,6 +132,7 @@ interface AccordionItemProps {
   onToggle: (open: boolean) => void;
 }
 const AccordionItem = ({
+  itemId,
   open,
   time,
   title = "Title",
@@ -129,7 +173,11 @@ const AccordionItem = ({
     }
   }, []);
   return (
-    <div className="w-full border border-secondary/18 rounded-lg dark:border-secondary/18">
+    <div
+      className="w-full border border-secondary/18 rounded-lg dark:border-secondary/18"
+      data-accordion-item-id={itemId}
+      tabIndex={-1}
+    >
       <button
         onClick={() => onToggle(!open)}
         className="w-full flex justify-between items-center p-5 cursor-pointer"

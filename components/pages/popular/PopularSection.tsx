@@ -15,8 +15,10 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
+import classNames from "classnames";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -27,8 +29,7 @@ const PopularSection = () => {
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
-  const { getReadTime } = UseRecentlyContentRead();
-
+  const [isMobile] = useWindowResizeMobile(640);
   // Pagination states
   const [content, setContent] = useState<IContentContent[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -122,7 +123,15 @@ const PopularSection = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
+          <div
+            className={classNames(
+              "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+              {
+                "mt-[0px]": isMobile,
+                "mt-[30px]": !isMobile,
+              }
+            )}
+          >
             <DisplayEmptyItems
               lengthItem={8}
               className="h-[230px] md:h-[455px]"
@@ -130,7 +139,15 @@ const PopularSection = () => {
           </div>
         }
       >
-        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
+        <div
+          className={classNames(
+            "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+            {
+              "mt-[0px]": isMobile,
+              "mt-[30px]": !isMobile,
+            }
+          )}
+        >
           {content.map((e, i) => {
             const isNew = e.contentSettings.findIndex(
               (i) => i.setting?.key === SETTING_KEY.NEW

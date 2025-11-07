@@ -4,7 +4,7 @@ import { getTimeAgo } from "@/utils/utils";
 import { useCallback, useEffect } from "react";
 import { useTranslations } from "next-intl";
 
-const MyQueries = () => {
+const MyQueries = ({ openId }: { openId?: number }) => {
   const { qaList, fetchQuestionAnswerList, markReadQA } = useQuestionAnswer();
   const t = useTranslations("common");
 
@@ -56,6 +56,7 @@ const MyQueries = () => {
         })),
         files: i.files.map((file) => file),
       }))}
+      openAndScrollId={openId}
       onClickItem={handleClickItem}
     />
   );

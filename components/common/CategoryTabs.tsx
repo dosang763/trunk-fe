@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AppButton from "../base/AppButton";
 
 export interface ICategoryTab {
@@ -18,6 +18,12 @@ const CategoryTabs = ({
   onTabChange,
 }: CategoryTabsProps) => {
   const [tab, setTab] = useState(tabSelected);
+  // Sync internal state when parent changes selected tab
+  useEffect(() => {
+    if (typeof tabSelected !== "undefined") {
+      setTab(tabSelected);
+    }
+  }, [tabSelected]);
   if (listTab.length === 0) return null;
   return (
     <div className="flex flex-row flex-wrap items-center gap-2.5">

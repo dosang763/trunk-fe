@@ -44,7 +44,7 @@ export default function Header({
             sticky: bAlwaysOnTop,
             "top-0": bAlwaysOnTop,
           },
-          "bg-primary2 dark:bg-primary2 dark:border-b dark:border-neutral-gray8/16 transition-colors",
+          "bg-primary2 dark:bg-primary2 lg:dark:border-b lg:dark:border-neutral-gray8/16 transition-colors",
           className
         )}
       >

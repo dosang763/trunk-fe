@@ -122,7 +122,7 @@ const PopularSection = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
             <DisplayEmptyItems
               lengthItem={8}
               className="h-[230px] md:h-[455px]"
@@ -130,7 +130,7 @@ const PopularSection = () => {
           </div>
         }
       >
-        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]">
           {content.map((e, i) => {
             const isNew = e.contentSettings.findIndex(
               (i) => i.setting?.key === SETTING_KEY.NEW
@@ -162,7 +162,6 @@ const PopularSection = () => {
               </Link>
             );
           })}
-          {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm và không đang loading more */}
           {!isLoading &&
             !isLoadingMore &&
             hasMore &&

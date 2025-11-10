@@ -46,7 +46,7 @@ const initialState: TAccessibilityState = {
   bMobileSidebarOn: false,
   bLanguagePanelOn: false,
   isLoading: false,
-  theme: ThemeMode.LIGHT,
+  theme: ThemeMode.DARK,
 
   isExpandQuickPanel: false,
   languageDisplayList: [

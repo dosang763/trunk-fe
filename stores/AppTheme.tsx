@@ -9,18 +9,18 @@ const AppTheme = () => {
 
   useEffect(() => {
     const savedTheme = themeLocalStorage.get();
-
-    if (
-      savedTheme &&
-      (savedTheme === ThemeMode.LIGHT ||
-        savedTheme === ThemeMode.DARK ||
-        savedTheme === ThemeMode.SYSTEM)
-    ) {
-      setThemeMode(savedTheme as ThemeMode);
-    } else {
-      // Default to dark theme if no theme is saved
-      setThemeMode(ThemeMode.DARK);
-    }
+    setThemeMode(ThemeMode.DARK);
+    // if (
+    //   savedTheme &&
+    //   (savedTheme === ThemeMode.LIGHT ||
+    //     savedTheme === ThemeMode.DARK ||
+    //     savedTheme === ThemeMode.SYSTEM)
+    // ) {
+    //   setThemeMode(savedTheme as ThemeMode);
+    // } else {
+    //   // Default to dark theme if no theme is saved
+    //   setThemeMode(ThemeMode.DARK);
+    // }
   }, [setThemeMode]);
 
   return <></>;

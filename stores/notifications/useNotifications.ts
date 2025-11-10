@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../hook";
 import {
   notificationActions,
@@ -71,6 +71,11 @@ const useNotifications = () => {
   const resetNotificationSystemDetailState = useCallback(() => {
     dispatch(notificationActions.resetNotificationSystemDetailState());
   }, [dispatch]);
+
+  useEffect(() => {
+    updateFilters({ page: 1 });
+  }, []);
+
   return {
     ...notificationState,
     individualOneByUser,

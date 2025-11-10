@@ -18,8 +18,8 @@ const AppTheme = () => {
     ) {
       setThemeMode(savedTheme as ThemeMode);
     } else {
-      // Default to system theme if no theme is saved
-      setThemeMode(ThemeMode.SYSTEM);
+      // Default to dark theme if no theme is saved
+      setThemeMode(ThemeMode.DARK);
     }
   }, [setThemeMode]);
 

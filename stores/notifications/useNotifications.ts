@@ -34,6 +34,15 @@ const useNotifications = () => {
     },
     [dispatch]
   );
+  const fetchNotificationsNewFlag = useCallback(() => {
+    return dispatch(notificationAsyncActions.getNotificationsNewFlag());
+  }, [dispatch]);
+
+  const clearNotificationsNewFlag = useCallback(() => {
+    // Set global new-flag to false when user visits Notifications screen
+    dispatch(notificationActions.setIsNewNotification(false));
+  }, [dispatch]);
+
   const getIndividualOneByUser = useCallback(async () => {
     try {
       const res = await NotificationsService.getNotificationsUserList({
@@ -84,6 +93,8 @@ const useNotifications = () => {
     fetchNotificationsSystemDetail,
     resetNotificationSystemDetailState,
     getIndividualOneByUser,
+    fetchNotificationsNewFlag,
+    clearNotificationsNewFlag,
   };
 };
 

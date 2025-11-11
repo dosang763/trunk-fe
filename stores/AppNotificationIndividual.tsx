@@ -5,12 +5,8 @@ import useModal from "@/hooks/useModal";
 
 const AppNotificationIndividual = () => {
   const { openModal } = useModal();
-  const { individualOneByUser, getIndividualOneByUser } = useNotifications();
+  const { individualOneByUser } = useNotifications();
 
-  useEffect(() => {
-    getIndividualOneByUser();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   useEffect(() => {
     if (individualOneByUser) {
       openModal({

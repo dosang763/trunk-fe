@@ -24,9 +24,8 @@ import {
   IReqContentList,
   IDataContentList,
 } from "@/services/content/ContentService.type";
-import { TContentSearchData } from "@/services/content/types/Content.type";
 import { ContentService } from "@/services/content/ContentService";
-import { EDAYS, SETTING_KEY, SORT_BY } from "@/constants/enum";
+import { EDAYS, SETTING_KEY, SORT_BY, STATUS } from "@/constants/enum";
 import { IGenreContent } from "@/services/content/types/GenreList.type";
 import {
   IEpisode,
@@ -59,7 +58,7 @@ export type TAuthState = {
   contentDetail?: IContentDetail;
   contentRecentlyReads: IRecentlyWatched[];
   episodes: (EpisodeInfo & { isRead?: boolean })[];
-  popularSameGenre: TContentSearchData[];
+  popularSameGenre: IContentContent[];
   isLoadingPopularSameGenre: boolean;
 };
 
@@ -287,51 +286,20 @@ const getPopularSameGenre = createAsyncThunk(
         return [];
       }
 
-      const contentMap = new Map<number, TContentSearchData & { _genreMatchCount?: number }>();
+      const genreId = options.genreIds[0];
+      
+      const response = await ContentService.getComicPopular({
+        page: 1,
+        limit: 3,
+        genreId: genreId,
+      } as any);
 
-      for (const genreId of options.genreIds) {
-        try {
-          const response = await ContentService.searchContentList({
-            genreId: genreId,
-            limit: 10,
-            page: 1,
-          });
-
-          if (response.status === 200 && response.data.data.contents.length > 0) {
-            response.data.data.contents.forEach((content) => {
-              if (content.id === options.currentContentId) {
-                return;
-              }
-              
-              if (!contentMap.has(content.id)) {
-                contentMap.set(content.id, { ...content, _genreMatchCount: 1 });
-              } else {
-
-                const existing = contentMap.get(content.id);
-                if (existing) {
-                  existing._genreMatchCount = (existing._genreMatchCount || 1) + 1;
-                }
-              }
-            });
-          }
-        } catch (err) {
-          console.error(`Error fetching genre ${genreId}:`, err);
-        }
+      if (response.status === 200 && response.data.data.contents.length > 0) {
+        return response.data.data.contents
+          .filter((content) => content.id !== options.currentContentId)
+          .slice(0, 3);
       }
-
-      const sortedContents = Array.from(contentMap.values())
-        .sort((a, b) => {
-          const aCount = a._genreMatchCount || 0;
-          const bCount = b._genreMatchCount || 0;
-          return bCount - aCount;
-        })
-        .slice(0, 3)
-        .map((content) => {
-          const { _genreMatchCount, ...rest } = content;
-          return rest as TContentSearchData;
-        });
-
-      return sortedContents;
+      return [];
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);

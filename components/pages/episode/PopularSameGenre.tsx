@@ -2,7 +2,7 @@
 
 import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
-import { TContentSearchData } from "@/services/content/types/Content.type";
+import { IContentContent } from "@/services/content/ContentService.type";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { Link } from "@/i18n/routing";
@@ -62,17 +62,17 @@ const PopularSameGenre = () => {
     return null;
   }
 
-  const isNew = (content: TContentSearchData) => {
+  const isNew = (content: IContentContent) => {
     return (
-      content.settingClassification.findIndex(
+      content.contentSettings.findIndex(
         (i) => i.setting?.key === SETTING_KEY.NEW
       ) > -1
     );
   };
 
-  const isEnd = (content: TContentSearchData) => {
+  const isEnd = (content: IContentContent) => {
     return (
-      content.settingClassification.findIndex(
+      content.contentSettings.findIndex(
         (i) => i.setting?.key === SETTING_KEY.COMPLETED
       ) > -1
     );
@@ -86,7 +86,7 @@ const PopularSameGenre = () => {
           isMobile ? "text-white px-5" : "text-primary2 dark:text-white xl:px-0"
         )}
       >
-        You Might Like This Too
+        {t("episode.you-might-like")}
       </h3>
       <Skeleton
         loading={isLoadingPopularSameGenre}

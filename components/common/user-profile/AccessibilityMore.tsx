@@ -36,7 +36,7 @@ const themeList: IFilterOption[] = [
 
 const AccessibilityMore = () => {
   const t = useTranslations("common");
-  const { hasUnread } = useQuestionAnswer() as any;
+  const { hasUnread } = useQuestionAnswer();
   const { isNewNotification } = useNotifications();
 
   const dispatch = useAppDispatch();
@@ -67,8 +67,6 @@ const AccessibilityMore = () => {
       })
     );
   };
-
-  // Use global QA unread state
 
   return (
     <div className="flex flex-col gap-2.5 ">

@@ -51,11 +51,15 @@ import {
   INotificationsRefreshUsersPayload,
   useListenNotificationsRefreshUsers,
 } from "@/hooks/useListenNotificationsRefreshUsers";
-import { IQaReplyEvent, useListenQaReplyUser } from "@/hooks/useListenQaReplyUser";
+import {
+  IQaReplyEvent,
+  useListenQaReplyUser,
+} from "@/hooks/useListenQaReplyUser";
 import {
   questionAnswerActions,
   questionAnswerAsyncActions,
 } from "./question-answer/questionAnswerSlice";
+import useQuestionAnswer from "./question-answer/useQuestionAnswer";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -70,6 +74,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isAppReady, setIsAppReady] = useState(true);
   const authState = useAppSelector((state) => state.auth);
   const { fetchNotificationsNewFlag } = useNotifications();
+  const { fetchQuestionAnswerList } = useQuestionAnswer();
 
   const dispatch = useAppDispatch();
   const pathname = usePathname();
@@ -150,14 +155,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   });
 
   // Listen socket: notificationsRefreshUsers => { userIds: number[] }
-  useListenNotificationsRefreshUsers((payload: INotificationsRefreshUsersPayload) => {
-    const myId = Number(profile?.id);
-    if (isAuth && myId && Array.isArray(payload.userIds)) {
-      if (payload.userIds.includes(myId)) {
-        fetchNotificationsNewFlag();
+  useListenNotificationsRefreshUsers(
+    (payload: INotificationsRefreshUsersPayload) => {
+      const myId = Number(profile?.id);
+      if (isAuth && myId && Array.isArray(payload.userIds)) {
+        if (payload.userIds.includes(myId)) {
+          fetchNotificationsNewFlag();
+        }
       }
     }
-  });
+  );
 
   // Listen socket: qaReplyUser => { userId, ticketId, responseId }
   useListenQaReplyUser((data: IQaReplyEvent) => {
@@ -223,6 +230,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     fetchNotificationsNewFlag();
+    fetchQuestionAnswerList();
   }, [isAuth]);
 
   if (!isAppReady) return null;

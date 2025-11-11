@@ -51,6 +51,7 @@ const useQuestionAnswer = () => {
       if (res.status === 201) {
         // Immediately flag there is a new item so the N shows without reload
         dispatch(questionAnswerActions.setHasLocalNew(true));
+        dispatch(questionAnswerActions.setHasUnread(true));
         // Optionally refetch list to reflect the new ticket
         dispatch(questionAnswerAsyncActions.getQuestionAnswerList({
           isRead: qaFilter.isRead,

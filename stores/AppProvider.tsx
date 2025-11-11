@@ -14,7 +14,12 @@ import { useModalQueue } from "@/hooks/useModalQueue";
 import { injectStore } from "@/services/AxiosSetup";
 import { setCookieToClient } from "@/stores/actions";
 import { useParams, usePathname } from "next/navigation";
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { ToastContainer } from "react-toastify";
 import AppCheckLoginBySNS from "./AppCheckLoginBySNS";
 import AppCookieSettings from "./AppCookieSettings";
@@ -40,6 +45,17 @@ import {
 import { modalSliceActions } from "./modal/modalSlice";
 import { setSocialLoginError } from "./auth/socialService";
 import { MODALS, TModal } from "@/classes/modals";
+import useNotifications from "./notifications/useNotifications";
+import { useListenNotificationsRefresh } from "@/hooks/useListenNotificationsRefresh";
+import {
+  INotificationsRefreshUsersPayload,
+  useListenNotificationsRefreshUsers,
+} from "@/hooks/useListenNotificationsRefreshUsers";
+import { IQaReplyEvent, useListenQaReplyUser } from "@/hooks/useListenQaReplyUser";
+import {
+  questionAnswerActions,
+  questionAnswerAsyncActions,
+} from "./question-answer/questionAnswerSlice";
 
 injectStore(store);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -53,6 +69,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const modalQueue = useModalQueue(modalState.queue);
   const [isAppReady, setIsAppReady] = useState(true);
   const authState = useAppSelector((state) => state.auth);
+  const { fetchNotificationsNewFlag } = useNotifications();
 
   const dispatch = useAppDispatch();
   const pathname = usePathname();
@@ -125,6 +142,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   });
 
+  // Listen socket: notificationsRefresh => no payload
+  useListenNotificationsRefresh(() => {
+    if (isAuth) {
+      fetchNotificationsNewFlag();
+    }
+  });
+
+  // Listen socket: notificationsRefreshUsers => { userIds: number[] }
+  useListenNotificationsRefreshUsers((payload: INotificationsRefreshUsersPayload) => {
+    const myId = Number(profile?.id);
+    if (isAuth && myId && Array.isArray(payload.userIds)) {
+      if (payload.userIds.includes(myId)) {
+        fetchNotificationsNewFlag();
+      }
+    }
+  });
+
+  // Listen socket: qaReplyUser => { userId, ticketId, responseId }
+  useListenQaReplyUser((data: IQaReplyEvent) => {
+    if (isAuth && Number(data.userId) === Number(profile?.id)) {
+      // Mark has local new for immediate badge update, then optionally refresh list
+      dispatch(questionAnswerActions.setHasLocalNew(true));
+      dispatch(questionAnswerAsyncActions.getQuestionAnswerList({}));
+    }
+  });
+
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const error = searchParams.get("error");
@@ -177,6 +220,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       window.history.replaceState({}, "", newUrl);
     }
   }, [dispatch]);
+
+  useEffect(() => {
+    fetchNotificationsNewFlag();
+  }, [isAuth]);
 
   if (!isAppReady) return null;
 

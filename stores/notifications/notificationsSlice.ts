@@ -12,6 +12,7 @@ import {
 } from "./NotificationsService.type";
 import { NotificationsService } from "./NotificationsService";
 import { IMetaPage } from "@/services/type";
+import { AxiosRequestConfig } from "axios";
 
 export type TNotificationsState = {
   notificationSystemList: INotificationSystem[];
@@ -19,6 +20,7 @@ export type TNotificationsState = {
   notificationSystemMeta: IMetaPage | undefined;
 
   notificationSystemDetail: INotificationSystem | undefined;
+  isNewNotification: boolean;
 };
 
 const initialState: TNotificationsState = {
@@ -29,6 +31,7 @@ const initialState: TNotificationsState = {
   },
   notificationSystemMeta: undefined,
   notificationSystemDetail: undefined,
+  isNewNotification: false,
 };
 
 const _setFilter: CaseReducer<
@@ -80,6 +83,23 @@ const getNotificationsSystemDetail = createAsyncThunk(
   }
 );
 
+const getNotificationsNewFlag = createAsyncThunk(
+  "notifications/getNotificationsNewFlag",
+  async (config: AxiosRequestConfig | undefined, { rejectWithValue }) => {
+    try {
+      const response = await NotificationsService.getNotificationsNewFlag(
+        config
+      );
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const notificationsSlice = createSlice({
   name: "notificationsSlice",
   initialState,
@@ -87,6 +107,9 @@ const notificationsSlice = createSlice({
     setFilter: _setFilter,
     resetNotificationSystemState: _resetNotificationSystemState,
     resetNotificationSystemDetailState: _resetNotificationSystemDetailState,
+    setIsNewNotification: (state, action: PayloadAction<boolean>) => {
+      state.isNewNotification = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -108,6 +131,13 @@ const notificationsSlice = createSlice({
       .addCase(getNotificationsSystemDetail.rejected, (state) => {
         state.notificationSystemDetail = undefined;
       });
+    builder
+      .addCase(getNotificationsNewFlag.fulfilled, (state, action) => {
+        state.isNewNotification = !!action.payload?.data?.isNewNotification;
+      })
+      .addCase(getNotificationsNewFlag.rejected, (state) => {
+        state.isNewNotification = false;
+      });
   },
 });
 
@@ -117,6 +147,7 @@ export const notificationActions = actions;
 export const notificationAsyncActions = {
   getNotificationsSystemList,
   getNotificationsSystemDetail,
+  getNotificationsNewFlag,
 };
 
 export default reducer;

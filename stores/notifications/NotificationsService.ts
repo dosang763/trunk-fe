@@ -9,6 +9,7 @@ import {
   TNotificationUserDetailResponse,
   TNotificationUserParams,
   TNotificationUserResponse,
+  TNotificationNewFlagResponse,
 } from "./NotificationsService.type";
 
 export const NotificationsService = {
@@ -47,6 +48,14 @@ export const NotificationsService = {
   ) => {
     return axiosInstance.get<TNotificationUserDetailResponse>(
       `/notifications/${id}`,
+      {
+        ...config,
+      }
+    );
+  },
+  getNotificationsNewFlag: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<TNotificationNewFlagResponse>(
+      `/notifications/new-flag`,
       {
         ...config,
       }

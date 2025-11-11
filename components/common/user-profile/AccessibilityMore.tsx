@@ -1,4 +1,5 @@
 import Bell24Icon from "@/public/icons/bell24.svg";
+import NotificationSquare01Icon from "@/public/icons/notification-square-01.svg";
 import Moon24Icon from "@/public/icons/moon24.svg";
 
 import MenuItem from "./MenuItem";
@@ -6,9 +7,12 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
 import useAccessibility from "@/hooks/useAccessibility";
-import { ThemeMode } from "@/constants/enum";
+import { QAA_STATUS, ThemeMode } from "@/constants/enum";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { useMemo } from "react";
+import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
+import { IQuestionAnswer } from "@/stores/question-answer/QuestionAnswerService.type";
 
 const themeList: IFilterOption[] = [
   {
@@ -33,10 +37,12 @@ const themeList: IFilterOption[] = [
 
 const AccessibilityMore = () => {
   const t = useTranslations("common");
+  const { qaList, hasLocalNew } = useQuestionAnswer() as any;
 
   const dispatch = useAppDispatch();
   const { setIsExpandQuickPanel, setThemeMode } = useAccessibility();
   const accessibilityState = useAppSelector((state) => state.accessibility);
+
   const onHandleClickTheme = () => {
     setIsExpandQuickPanel();
     dispatch(
@@ -61,8 +67,34 @@ const AccessibilityMore = () => {
     );
   };
 
+  const hasUnread = useMemo(
+    () =>
+      hasLocalNew ||
+      qaList.some(
+        (i: IQuestionAnswer) => i.status === QAA_STATUS.COMPLETE && !i.isRead
+      ),
+    [qaList, hasLocalNew]
+  );
+
   return (
     <div className="flex flex-col gap-2.5 ">
+      <Link
+        href="/help?tab=question-answer&id=question-answer"
+        passHref
+        onClick={() => setIsExpandQuickPanel()}
+        className="relative"
+      >
+        <MenuItem
+          title={t("help.question-answer")}
+          icon={<NotificationSquare01Icon className="dark:text-white" />}
+        >
+          {hasUnread && (
+            <span className=" -right-2.5 w-5 h-5 bg-primary rounded-full text-white! font-extrabold text-tiny flex justify-center items-center">
+              N
+            </span>
+          )}
+        </MenuItem>
+      </Link>
       <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
         <MenuItem
           title={t("my-profile.notification")}

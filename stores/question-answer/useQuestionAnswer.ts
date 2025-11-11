@@ -38,6 +38,7 @@ const useQuestionAnswer = () => {
       return action;
     });
   }, [dispatch, qaFilter]);
+
   const markReadQA = useCallback(
     (params: TQuestionAnswerMarkReadParams) => {
       return dispatch(questionAnswerAsyncActions.markReadQA(params));
@@ -53,9 +54,11 @@ const useQuestionAnswer = () => {
         dispatch(questionAnswerActions.setHasLocalNew(true));
         dispatch(questionAnswerActions.setHasUnread(true));
         // Optionally refetch list to reflect the new ticket
-        dispatch(questionAnswerAsyncActions.getQuestionAnswerList({
-          isRead: qaFilter.isRead,
-        }));
+        dispatch(
+          questionAnswerAsyncActions.getQuestionAnswerList({
+            isRead: qaFilter.isRead,
+          })
+        );
         return true;
       }
     } catch (err) {

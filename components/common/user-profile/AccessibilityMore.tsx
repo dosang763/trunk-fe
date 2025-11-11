@@ -62,18 +62,18 @@ const AccessibilityMore = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2.5 mb-5">
+    <div className="flex flex-col gap-2.5 ">
       <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
         <MenuItem
           title={t("my-profile.notification")}
           icon={<Bell24Icon className="dark:text-white" />}
         />
       </Link>
-      <MenuItem
+      {/* <MenuItem
         title={t("my-profile.theme")}
         icon={<Moon24Icon className="dark:text-white" />}
         onHandleClick={onHandleClickTheme}
-      />
+      /> */}
     </div>
   );
 };

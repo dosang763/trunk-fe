@@ -111,8 +111,9 @@ const FilterLibrary = ({
               variant="contained"
               color="primary"
               size="s"
-              className="w-[50%] sm:w-[124px] h-10 transition-none"
+              className="w-[50%] sm:w-[124px] h-10 transition-none  dark:disabled:text-neutral-gray8/30"
               onClick={onHandleDelete}
+              disabled={totalSelected === 0}
             >
               Delete
             </AppButton>

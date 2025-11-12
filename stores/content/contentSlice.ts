@@ -278,27 +278,26 @@ const deleteRecentlyReads = createAsyncThunk(
 const getPopularSameGenre = createAsyncThunk(
   "content/getPopularSameGenre",
   async (
-    options: { genreIds: number[]; currentContentId: number },
+    options: { genreId: number; currentContentId: number },
     { rejectWithValue }
   ) => {
     try {
-      if (options.genreIds.length === 0) {
+      if (!options.genreId) {
         return [];
       }
 
-      const genreId = options.genreIds[0];
-      
       const response = await ContentService.getComicPopular({
         page: 1,
         limit: 3,
-        genreId: genreId,
-      } as any);
+        genreId: options.genreId,
+      });
 
       if (response.status === 200 && response.data.data.contents.length > 0) {
         return response.data.data.contents
           .filter((content) => content.id !== options.currentContentId)
           .slice(0, 3);
       }
+
       return [];
     } catch (err) {
       if (err instanceof AxiosError) {

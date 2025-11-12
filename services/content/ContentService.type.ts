@@ -215,7 +215,9 @@ export type IDataContentList = IMetaPage & {
 };
 export type TResContentList = IResponseData<IDataContentList>;
 
-export type IReqComicPopular = Partial<TRequestPage>;
+export type IReqComicPopular = Partial<TRequestPage> & {
+  genreId?: number;
+};
 export type IComicPopularData = IMetaPage & {
   contents: IContentContent[];
 };

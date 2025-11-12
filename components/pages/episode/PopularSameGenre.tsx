@@ -18,25 +18,23 @@ const PopularSameGenre = () => {
   const { contentDetail, popularSameGenre, isLoadingPopularSameGenre } = useAppSelector((state) => state.content);
   const [isMobile] = useWindowResizeMobile(1280);
 
-  // Get all genre IDs from the current content
-  const genreIds = useMemo(() => {
-    const ids: number[] = [];
-    
-    // Get from contentGenres (multiple genres)
-    if (contentDetail?.content?.contentGenres && contentDetail.content.contentGenres.length > 0) {
-      contentDetail.content.contentGenres.forEach((contentGenre) => {
-        if (contentGenre?.genreId) {
-          ids.push(contentGenre.genreId);
-        }
-      });
+  const genreId = useMemo(() => {
+    if (!contentDetail?.content) {
+      return undefined;
+    }
+
+    if (contentDetail.content.genre?.id) {
+      return contentDetail.content.genre.id;
+    }
+
+    if (contentDetail.content.contentGenres && contentDetail.content.contentGenres.length > 0) {
+      const firstGenre = contentDetail.content.contentGenres.find(
+        (contentGenre) => contentGenre?.genreId
+      );
+      return firstGenre?.genreId;
     }
     
-    // Fallback to single genre if contentGenres is empty
-    if (ids.length === 0 && contentDetail?.content?.genre?.id) {
-      ids.push(contentDetail.content.genre.id);
-    }
-    
-    return ids;
+    return undefined;
   }, [contentDetail]);
 
   const currentContentId = useMemo(() => {
@@ -44,21 +42,21 @@ const PopularSameGenre = () => {
   }, [contentDetail]);
 
   useEffect(() => {
-    if (genreIds.length === 0 || !currentContentId) {
+    if (!genreId || !currentContentId) {
       return;
     }
 
     dispatch(
       contentAsyncActions.getPopularSameGenre({
-        genreIds,
+        genreId,
         currentContentId,
       })
     );
-  }, [dispatch, genreIds, currentContentId]);
+  }, [dispatch, genreId, currentContentId]);
 
   const popularWorks = popularSameGenre || [];
 
-  if (genreIds.length === 0 || (!isLoadingPopularSameGenre && popularWorks.length === 0)) {
+  if (!genreId || (!isLoadingPopularSameGenre && popularWorks.length === 0)) {
     return null;
   }
 

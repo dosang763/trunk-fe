@@ -15,6 +15,7 @@ const PopularSameGenre = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
   const { contentDetail, popularSameGenre } = useAppSelector((state) => state.content);
+  const { safeMode } = useAppSelector((state) => state.auth);
   const [isMobile] = useWindowResizeMobile(1280);
 
   const genreId = useMemo(() => {
@@ -48,7 +49,7 @@ const PopularSameGenre = () => {
         currentContentId,
       })
     );
-  }, [dispatch, genreId, currentContentId]);
+  }, [dispatch, genreId, currentContentId, safeMode]);
 
   const popularWorks = popularSameGenre || [];
 

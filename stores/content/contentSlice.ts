@@ -21,9 +21,11 @@ import {
   IComicPopularData,
   IComicForYouData,
   IComicRecentData,
+  IReqContentList,
+  IDataContentList,
 } from "@/services/content/ContentService.type";
 import { ContentService } from "@/services/content/ContentService";
-import { EDAYS, SETTING_KEY, SORT_BY } from "@/constants/enum";
+import { EDAYS, SETTING_KEY, SORT_BY, STATUS } from "@/constants/enum";
 import { IGenreContent } from "@/services/content/types/GenreList.type";
 import {
   IEpisode,
@@ -56,6 +58,8 @@ export type TAuthState = {
   contentDetail?: IContentDetail;
   contentRecentlyReads: IRecentlyWatched[];
   episodes: (EpisodeInfo & { isRead?: boolean })[];
+  popularSameGenre: IContentContent[];
+  isLoadingPopularSameGenre: boolean;
 };
 
 const initialState: TAuthState = {
@@ -69,6 +73,8 @@ const initialState: TAuthState = {
   contentRecentlyReads: [],
   sortBy: SORT_BY.LATEST,
   episodes: [],
+  popularSameGenre: [],
+  isLoadingPopularSameGenre: false,
 };
 
 const _setDay: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
@@ -103,6 +109,10 @@ const _resetEpisodeList: CaseReducer<TAuthState> = (state) => {
 };
 const _resetcontentClassification: CaseReducer<TAuthState> = (state) => {
   state.contentClassification = [];
+};
+const _resetPopularSameGenre: CaseReducer<TAuthState> = (state) => {
+  state.popularSameGenre = [];
+  state.isLoadingPopularSameGenre = false;
 };
 const getDailyCalendar = createAsyncThunk(
   "content/getDailyCalendar",
@@ -265,6 +275,39 @@ const deleteRecentlyReads = createAsyncThunk(
   }
 );
 
+const getPopularSameGenre = createAsyncThunk(
+  "content/getPopularSameGenre",
+  async (
+    options: { genreId: number; currentContentId: number },
+    { rejectWithValue }
+  ) => {
+    try {
+      if (!options.genreId) {
+        return [];
+      }
+
+      const response = await ContentService.getComicPopular({
+        page: 1,
+        limit: 3,
+        genreId: options.genreId,
+      });
+
+      if (response.status === 200 && response.data.data.contents.length > 0) {
+        return response.data.data.contents
+          .filter((content) => content.id !== options.currentContentId)
+          .slice(0, 3);
+      }
+
+      return [];
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const contentSlice = createSlice({
   name: "contentSlice",
   initialState,
@@ -276,6 +319,7 @@ const contentSlice = createSlice({
     resetContentDetail: _resetContentDetail,
     resetEpisodeList: _resetEpisodeList,
     resetcontentClassification: _resetcontentClassification,
+    resetPopularSameGenre: _resetPopularSameGenre,
   },
   extraReducers: (builder) => {
     builder
@@ -356,6 +400,18 @@ const contentSlice = createSlice({
       .addCase(getComicRecent.rejected, (state) => {
         state.comicRecent = undefined;
       });
+    builder
+      .addCase(getPopularSameGenre.pending, (state) => {
+        state.isLoadingPopularSameGenre = true;
+      })
+      .addCase(getPopularSameGenre.fulfilled, (state, action) => {
+        state.popularSameGenre = action.payload;
+        state.isLoadingPopularSameGenre = false;
+      })
+      .addCase(getPopularSameGenre.rejected, (state) => {
+        state.popularSameGenre = [];
+        state.isLoadingPopularSameGenre = false;
+      });
   },
 });
 
@@ -373,6 +429,7 @@ export const contentAsyncActions = {
   getComicPopular,
   getComicForYou,
   getComicRecent,
+  getPopularSameGenre,
 };
 
 export default reducer;

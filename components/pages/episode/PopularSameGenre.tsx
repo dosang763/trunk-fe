@@ -1,6 +1,5 @@
 "use client";
 
-import Skeleton from "@/components/common/Skeleton";
 import { SETTING_KEY } from "@/constants/enum";
 import { IContentContent } from "@/services/content/ContentService.type";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -15,7 +14,7 @@ import Image from "next/image";
 const PopularSameGenre = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const { contentDetail, popularSameGenre, isLoadingPopularSameGenre } = useAppSelector((state) => state.content);
+  const { contentDetail, popularSameGenre } = useAppSelector((state) => state.content);
   const [isMobile] = useWindowResizeMobile(1280);
 
   const genreId = useMemo(() => {
@@ -53,7 +52,7 @@ const PopularSameGenre = () => {
 
   const popularWorks = popularSameGenre || [];
 
-  if (!genreId || (!isLoadingPopularSameGenre && popularWorks.length === 0)) {
+  if (!genreId || popularWorks.length === 0) {
     return null;
   }
 
@@ -83,89 +82,64 @@ const PopularSameGenre = () => {
       >
         {t("episode.you-might-like")}
       </h3>
-      <Skeleton
-        loading={isLoadingPopularSameGenre}
-        items={
-          <div
-            className={classNames(
-              "flex flex-col gap-5",
-              {
-                "px-5": isMobile,
-              }
-            )}
-          >
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex gap-3">
-                <div className="w-[90px] h-[128px] xl:w-[110px] xl:h-[156px] bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-20 animate-pulse" />
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                </div>
-              </div>
-            ))}
-          </div>
-        }
+      <div
+        className={classNames(
+          "flex flex-col gap-5",
+          {
+            "px-5": isMobile,
+          }
+        )}
       >
-        <div
-          className={classNames(
-            "flex flex-col gap-5",
-            {
-              "px-5": isMobile,
-            }
-          )}
-        >
-          {popularWorks.map((content, index) => (
-            <Link
-              href={`/episode/${content.id}`}
-              passHref
-              key={`${content.id}-${index}`}
-              className="flex gap-3 hover:opacity-80 transition-opacity"
-            >
-              {/* Image with badges */}
-              <div className="relative w-[90px] h-[128px] lg:w-[110px] lg:h-[156px] shrink-0 rounded overflow-hidden">
-                <Image
-                  src={content.imagePc || content.imageMobile || ""}
-                  alt={content.title}
-                  fill
-                  sizes="(max-width: 1280px) 90px, 110px"
-                  className="object-cover"
-                  unoptimized
-                />
-                <div className="absolute inset-0">
-                  {isEnd(content) && (
-                    <div className="absolute top-1.5 left-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                      END
-                    </div>
-                  )}
-                  {(content.isFifteen || content.isAdult) && (
-                    <div className="absolute top-1.5 right-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                      {content.isFifteen ? "15+" : "18+"}
-                    </div>
-                  )}
-                  {content.haveNewEpisode && (
-                    <div className="absolute bottom-1.5 right-1.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                      UP
-                    </div>
-                  )}
-                </div>
+        {popularWorks.map((content, index) => (
+          <Link
+            href={`/episode/${content.id}`}
+            passHref
+            key={`${content.id}-${index}`}
+            className="flex gap-3 hover:opacity-80 transition-opacity"
+          >
+            {/* Image with badges */}
+            <div className="relative w-[90px] h-[128px] lg:w-[110px] lg:h-[156px] shrink-0 rounded overflow-hidden">
+              <Image
+                src={content.imagePc || content.imageMobile || ""}
+                alt={content.title}
+                fill
+                sizes="(max-width: 1280px) 90px, 110px"
+                className="object-cover"
+                unoptimized
+              />
+              <div className="absolute inset-0">
+                {isEnd(content) && (
+                  <div className="absolute top-1.5 left-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    END
+                  </div>
+                )}
+                {(content.isFifteen || content.isAdult) && (
+                  <div className="absolute top-1.5 right-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    {content.isFifteen ? "15+" : "18+"}
+                  </div>
+                )}
+                {content.haveNewEpisode && (
+                  <div className="absolute bottom-1.5 right-1.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    UP
+                  </div>
+                )}
               </div>
+            </div>
 
-              <div className="flex-1 flex flex-col min-w-0">
-                <h4 className="font-bold text-sm text-primary2 dark:text-white line-clamp-1 mb-1">
-                  {content.title}
-                </h4>
-                <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 mb-1.5">
-                  {content.author?.name || ""}
-                </p>
-                <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 line-clamp-3">
-                  {content.description || ""}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Skeleton>
+            <div className="flex-1 flex flex-col min-w-0">
+              <h4 className="font-bold text-sm text-primary2 dark:text-white line-clamp-1 mb-1">
+                {content.title}
+              </h4>
+              <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 mb-1.5">
+                {content.author?.name || ""}
+              </p>
+              <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 line-clamp-3">
+                {content.description || ""}
+              </p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

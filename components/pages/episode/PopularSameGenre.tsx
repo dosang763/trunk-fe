@@ -23,15 +23,12 @@ const PopularSameGenre = () => {
       return undefined;
     }
 
-    if (contentDetail.content.genre?.id) {
-      return contentDetail.content.genre.id;
+    if (contentDetail.content.contentGenres && contentDetail.content.contentGenres.length > 0) {
+      return contentDetail.content.contentGenres[0]?.genreId;
     }
 
-    if (contentDetail.content.contentGenres && contentDetail.content.contentGenres.length > 0) {
-      const firstGenre = contentDetail.content.contentGenres.find(
-        (contentGenre) => contentGenre?.genreId
-      );
-      return firstGenre?.genreId;
+    if (contentDetail.content.genre?.id) {
+      return contentDetail.content.genre.id;
     }
     
     return undefined;

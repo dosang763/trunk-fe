@@ -32,9 +32,10 @@ export default function MiddleHeader({ menu }: { menu: IMenuHeaderItem[] }) {
               key={i}
               to={urlPath}
               className={classNames(
-                "text-[18px] py-1.5",
+                "text-[18px] py-1.5 font-metropolitano",
                 isActive ? "text-primary" : "text-white"
               )}
+              style={{ fontFamily: "var(--font-metropolitano), sans-serif" }}
             >
               {t(`menu-header.${nav.key || nav.value}`)}
             </AppLink>

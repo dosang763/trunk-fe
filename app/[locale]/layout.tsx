@@ -14,6 +14,20 @@ import { AppProvider } from "@/stores/AppProvider";
 import StoreProvider from "@/stores/StoreProvider";
 import { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
+
+const Metropolitano = localFont({
+  src: [
+    {
+      path: "../../public/font/Metropolitano/Metropolitano-Bold.woff2",
+      weight: "bold",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  fallback: ["sans-serif"],
+  variable: "--font-metropolitano",
+});
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -44,7 +58,9 @@ export default async function RootLayout({
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
         />
       </head>
-      <body className={`${montserrat.className} bg-white dark:bg-primary2`}>
+      <body
+        className={`${montserrat.className} ${Metropolitano.variable} ${Metropolitano.className} bg-white dark:bg-primary2`}
+      >
         <NextIntlClientProvider messages={messages}>
           <StoreProvider>
             <AppProvider>{children}</AppProvider>

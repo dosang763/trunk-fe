@@ -13,6 +13,7 @@ interface AppLinkProps {
   activeClassName?: string;
   exact?: boolean;
   onClick?: () => void;
+  style?: React.CSSProperties;
 }
 
 function AppLink({

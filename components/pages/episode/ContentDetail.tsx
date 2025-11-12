@@ -91,7 +91,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
             </div>
             <PopularSameGenre />
           </div>
-          <div className="hidden xl:block">
+          <div className="hidden xl:block h-full w-full">
             <EpisodeList />
           </div>
         </div>

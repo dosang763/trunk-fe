@@ -73,9 +73,10 @@ export default function Header({
               key={i}
               to={urlPath}
               className={classNames(
-                "text-base py-1.5",
+                "text-[15px] py-1.5",
                 isActive ? "text-primary" : "text-white"
               )}
+              style={{ fontFamily: "var(--font-metropolitano), sans-serif" }}
             >
               {t(`menu-header.${nav.value}`)}
             </AppLink>

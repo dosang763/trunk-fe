@@ -76,6 +76,16 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
     });
   }, [openModal, shift]);
 
+  const handleLinkClick = useCallback(() => {
+    shift();
+    setLoginInfo({
+      ...loginInfo,
+      showSignBackInModal: false,
+    });
+    setErrorDeletedAccount(false);
+    setErrorSignIn("");
+  }, [shift, loginInfo, setLoginInfo]);
+
   useEffect(() => {
     if (socialError === "this_account_has_been_deleted") {
       setErrorDeletedAccount(true);
@@ -173,11 +183,19 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           </div>
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/30">
             {t("log-in.log-in-note")}{" "}
-            <Link href="#" className="underline">
+            <Link
+              href="/help?tab=terms"
+              className="underline"
+              onClick={handleLinkClick}
+            >
               {t("log-in.terms")}
             </Link>{" "}
             {t("log-in.and")}{" "}
-            <Link href="#" className="underline">
+            <Link
+              href="/help?tab=privacy"
+              className="underline"
+              onClick={handleLinkClick}
+            >
               {t("log-in.privacy")}
             </Link>
             . {t("log-in.of-smiletoon")}

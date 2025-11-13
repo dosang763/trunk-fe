@@ -170,7 +170,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   );
   return (
     <div className={classNames("h-full w-full xl:pt-0 ", className)}>
-      <div className="flex justify-between px-5 xl:px-0 py-[12px] border-t-2 border-primary2">
+      <div className="flex justify-between px-5 xl:px-0 py-[12px] lg:py-[18px] border-t-[1px] border-[#38383A] lg:border-t-[1.5px] lg:border-white">
         <div
           className={classNames(
             "font-bold dark:text-white",

@@ -74,7 +74,7 @@ const PopularSameGenre = () => {
   };
 
   return (
-    <div className="w-full xl:w-[375px] mt-8 xl:mt-8">
+    <div className="w-full lg:w-[375px] pt-[50px] pb-[60px]">
       <h3
         className={classNames(
           "font-bold text-lg mb-5",
@@ -85,7 +85,7 @@ const PopularSameGenre = () => {
       </h3>
       <div
         className={classNames(
-          "flex flex-col gap-5",
+          "flex flex-col gap-[15px]",
           {
             "px-5": isMobile,
           }
@@ -128,13 +128,13 @@ const PopularSameGenre = () => {
             </div>
 
             <div className="flex-1 flex flex-col min-w-0">
-              <h4 className="font-bold text-sm text-primary2 dark:text-white line-clamp-1 mb-1">
+              <h4 className="font-bold text-base text-primary2 dark:text-white line-clamp-1 mb-1">
                 {content.title}
               </h4>
-              <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 mb-1.5">
+              <p className="text-xs text-secondary/60 dark:text-neutral-gray8/30 mb-1.5">
                 {content.author?.name || ""}
               </p>
-              <p className="text-xs text-secondary/60 dark:text-neutral-gray8/60 line-clamp-3">
+              <p className="text-sm text-secondary/60 dark:text-neutral-gray8/60 line-clamp-3">
                 {content.description || ""}
               </p>
             </div>

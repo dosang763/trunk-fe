@@ -74,7 +74,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
           maxLength={maxLength}
           className={classNames(
             "w-full px-4 py-2",
-            `border border-secondary1 rounded-[inherit] text-btn-base font-normal placeholder:text-secondary/60 dark:placeholder:text-secondary/60 focus:ring-0`,
+            `border border-secondary1 rounded-[inherit] text-btn-base  placeholder:text-secondary/60 dark:placeholder:text-secondary/60 focus:ring-0`,
             "dark:text-primary2",
             height,
             {
@@ -88,7 +88,7 @@ const AppInputTextArea = forwardRef<HTMLTextAreaElement, AppInputTextAreaProps>(
         {typeof error === "string" ? (
           <p className="text-base mt-2 text-error ">{error}</p>
         ) : hintMessage ? (
-          <p className="text-base mt-2 text-secondary/60 dark:text-secondary/60 font-normal">
+          <p className="text-base mt-2 text-secondary/60 dark:text-secondary/60 ">
             {hintMessage}
           </p>
         ) : null}

@@ -59,7 +59,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${montserrat.className} ${Metropolitano.variable} ${Metropolitano.className} bg-white dark:bg-primary2`}
+        className={`${montserrat.className} ${Metropolitano.variable}  bg-white dark:bg-primary2`}
       >
         <NextIntlClientProvider messages={messages}>
           <StoreProvider>

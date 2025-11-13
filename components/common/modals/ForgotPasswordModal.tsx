@@ -1,7 +1,8 @@
 import AppModal from "@/components/base/AppModal";
-import { toastSuccess } from "@/components/base/Toast";
+import { toastError, toastSuccess } from "@/components/base/Toast";
 import ForgotPassword from "@/components/pages/login/ForgotPassword";
 import ResendPassword from "@/components/pages/login/ResendPassword";
+import { IErrorResponse } from "@/services/type";
 import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import classNames from "classnames";
@@ -38,16 +39,15 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
     };
   }, []);
 
-
   const onResend = async () => {
     try {
       await dispatch(authAsyncActions.resendForgotPassword({ email })).unwrap();
       toastSuccess(t("resend-password.resend-link-successfully"));
     } catch (error) {
+      toastError((error as IErrorResponse).message);
       console.log(error);
     }
   };
-
 
   return (
     <AppModal
@@ -61,7 +61,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
         "absolute lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:!rounded-[20px]",
+        "rounded-none lg:!rounded-[20px]"
       )}
     >
       <div className="flex w-full items-stretch">
@@ -91,7 +91,11 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
                 setEmail={setEmail}
               />
             ) : (
-              <ResendPassword email={email} setStep={setStep} onResend={onResend} />
+              <ResendPassword
+                email={email}
+                setStep={setStep}
+                onResend={onResend}
+              />
             )}
           </div>
         )}

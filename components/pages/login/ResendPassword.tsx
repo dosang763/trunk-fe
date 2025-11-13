@@ -25,7 +25,9 @@ const ResendPassword: React.FC<Props> = ({ email, setStep, onResend }) => {
               <EmailIcon className="text-[#2196F3]" />
             </div>
 
-            <h2 className="font-bold dark:text-white">Check your email! </h2>
+            <h2 className="font-bold dark:text-white">
+              {t("resend-password.title")} 
+            </h2>
           </div>
           <div className="text-sm text-primary2 font-medium mt-[30px] dark:text-white">
             {t("resend-password.note")}

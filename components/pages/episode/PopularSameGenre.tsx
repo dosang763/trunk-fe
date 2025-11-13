@@ -14,7 +14,9 @@ import Image from "next/image";
 const PopularSameGenre = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const { contentDetail, popularSameGenre } = useAppSelector((state) => state.content);
+  const { contentDetail, popularSameGenre } = useAppSelector(
+    (state) => state.content
+  );
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isMobile] = useWindowResizeMobile(1280);
 
@@ -23,14 +25,17 @@ const PopularSameGenre = () => {
       return undefined;
     }
 
-    if (contentDetail.content.contentGenres && contentDetail.content.contentGenres.length > 0) {
+    if (
+      contentDetail.content.contentGenres &&
+      contentDetail.content.contentGenres.length > 0
+    ) {
       return contentDetail.content.contentGenres[0]?.genreId;
     }
 
     if (contentDetail.content.genre?.id) {
       return contentDetail.content.genre.id;
     }
-    
+
     return undefined;
   }, [contentDetail]);
 
@@ -84,12 +89,9 @@ const PopularSameGenre = () => {
         {t("episode.you-might-like")}
       </h3>
       <div
-        className={classNames(
-          "flex flex-col gap-[15px]",
-          {
-            "px-5": isMobile,
-          }
-        )}
+        className={classNames("flex flex-col gap-[15px]", {
+          "px-5": isMobile,
+        })}
       >
         {popularWorks.map((content, index) => (
           <Link
@@ -104,25 +106,62 @@ const PopularSameGenre = () => {
                 src={content.imagePc || content.imageMobile || ""}
                 alt={content.title}
                 fill
-                sizes="(max-width: 1280px) 90px, 110px"
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 unoptimized
+                priority
+                className="w-full h-full"
               />
-              <div className="absolute inset-0">
-                {isEnd(content) && (
-                  <div className="absolute top-1.5 left-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    END
-                  </div>
-                )}
-                {(content.isFifteen || content.isAdult) && (
-                  <div className="absolute top-1.5 right-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    {content.isFifteen ? "15+" : "18+"}
-                  </div>
-                )}
-                {content.haveNewEpisode && (
-                  <div className="absolute bottom-1.5 right-1.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    UP
-                  </div>
+              <div className="absolute top-[5px] flex flex-row w-full">
+                <div className="flex gap-[2px] ml-[5px]">
+                  {isNew(content) && (
+                    <Image
+                      src="/images/lable-NEW.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                  {isEnd(content) && (
+                    <Image
+                      src="/images/lable-END.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                </div>
+                <div className="absolute right-[5px]">
+                  {/* {renderAgeRating(isFifteen || false, isAdult || false)}
+            {} */}
+                  {content.isFifteen && (
+                    <Image
+                      src="/images/lable-more-15.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                  {content.isAdult && (
+                    <Image
+                      src="/images/lable-more-18.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="absolute bottom-[5px] right-[5px]">
+                {content.haveNewEpisode === true && (
+                  <img
+                    src="/images/lable-UP.png"
+                    alt="up"
+                    className="w-[24px] h-[18px]"
+                  />
                 )}
               </div>
             </div>
@@ -146,4 +185,3 @@ const PopularSameGenre = () => {
 };
 
 export default PopularSameGenre;
-

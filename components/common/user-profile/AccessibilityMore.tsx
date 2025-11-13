@@ -7,12 +7,11 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { IFilterOption } from "../modals/FilterOptionByModal";
 import useAccessibility from "@/hooks/useAccessibility";
-import { QAA_STATUS, ThemeMode } from "@/constants/enum";
+import { ThemeMode } from "@/constants/enum";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { useMemo } from "react";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
-import { IQuestionAnswer } from "@/stores/question-answer/QuestionAnswerService.type";
+import useNotifications from "@/stores/notifications/useNotifications";
 
 const themeList: IFilterOption[] = [
   {
@@ -37,7 +36,8 @@ const themeList: IFilterOption[] = [
 
 const AccessibilityMore = () => {
   const t = useTranslations("common");
-  const { qaList, hasLocalNew } = useQuestionAnswer() as any;
+  const { hasUnread } = useQuestionAnswer();
+  const { isNewNotification } = useNotifications();
 
   const dispatch = useAppDispatch();
   const { setIsExpandQuickPanel, setThemeMode } = useAccessibility();
@@ -67,15 +67,6 @@ const AccessibilityMore = () => {
     );
   };
 
-  const hasUnread = useMemo(
-    () =>
-      hasLocalNew ||
-      qaList.some(
-        (i: IQuestionAnswer) => i.status === QAA_STATUS.COMPLETE && !i.isRead
-      ),
-    [qaList, hasLocalNew]
-  );
-
   return (
     <div className="flex flex-col gap-2.5 ">
       <Link
@@ -99,7 +90,13 @@ const AccessibilityMore = () => {
         <MenuItem
           title={t("my-profile.notification")}
           icon={<Bell24Icon className="dark:text-white" />}
-        />
+        >
+          {isNewNotification && (
+            <span className=" -right-2.5 w-5 h-5 bg-primary rounded-full text-white! font-extrabold text-tiny flex justify-center items-center">
+              N
+            </span>
+          )}
+        </MenuItem>
       </Link>
       {/* <MenuItem
         title={t("my-profile.theme")}

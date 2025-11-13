@@ -61,3 +61,13 @@ export type TNotificationUserDetailResponse = IResponseData<{
   message: string;
   data: INotificationSystem;
 }>;
+
+// New-flag response type based on provided JSON structure
+export interface INotificationNewFlagData {
+  status: string;
+  message: string;
+  data: {
+    isNewNotification: boolean;
+  };
+}
+export type TNotificationNewFlagResponse = IResponseData<INotificationNewFlagData>;

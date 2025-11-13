@@ -17,12 +17,14 @@ export type TQuestionAnswerState = {
   qaList: IQuestionAnswer[];
   qaFilter: TQuestionAnswerParams;
   hasLocalNew: boolean;
+  hasUnread: boolean;
 };
 
 const initialState: TQuestionAnswerState = {
   qaFilter: {},
   qaList: [],
   hasLocalNew: false,
+  hasUnread: false,
 };
 
 const _setFilter: CaseReducer<
@@ -70,6 +72,9 @@ const questionAnswerSlice = createSlice({
     setHasLocalNew: (state, action: PayloadAction<boolean>) => {
       state.hasLocalNew = action.payload;
     },
+    setHasUnread: (state, action: PayloadAction<boolean>) => {
+      state.hasUnread = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -102,6 +107,7 @@ const questionAnswerSlice = createSlice({
         state.hasLocalNew = state.qaList.some(
           (q) => q.status === QAA_STATUS.COMPLETE && !q.isRead
         );
+        state.hasUnread = state.hasLocalNew;
       })
       .addCase(getQuestionAnswerList.rejected, () => {});
     builder
@@ -137,6 +143,7 @@ const questionAnswerSlice = createSlice({
         state.hasLocalNew = state.qaList.some(
           (q) => q.status === QAA_STATUS.COMPLETE && !q.isRead
         );
+        state.hasUnread = state.hasLocalNew;
       })
       .addCase(markReadQA.rejected, () => {});
   },

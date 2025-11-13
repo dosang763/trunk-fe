@@ -7,6 +7,7 @@ import NotificationsTable from "./NotificationsTable";
 import NotificationsDetail from "./NotificationsDetail";
 import Loading from "@/components/common/Loading";
 import { useTranslations } from "next-intl";
+import useAuth from "@/hooks/useAuth";
 
 const Notifications = () => {
   const t = useTranslations("common");
@@ -14,19 +15,24 @@ const Notifications = () => {
     notificationSystemDetail,
     fetchNotificationsSystemList,
     fetchNotificationsSystemDetail,
+    clearNotificationsNewFlag,
   } = useNotifications();
   const [isViewDetail, setIsViewDetail] = useState<number | undefined>(
     undefined
   );
 
   useEffect(() => {
+    // Clear new notifications badge when entering Notifications screen
+    clearNotificationsNewFlag();
     fetchNotificationsSystemList();
-  }, [fetchNotificationsSystemList]);
+  }, [fetchNotificationsSystemList, clearNotificationsNewFlag]);
+
   useEffect(() => {
     if (isViewDetail) {
       fetchNotificationsSystemDetail({ id: isViewDetail });
     }
   }, [fetchNotificationsSystemDetail, isViewDetail]);
+
   return (
     <div className="container max-w-6xl1 mx-auto px-5 pb-[0px] mt-[30px] flex flex-col gap-[30px] min-h-[50vh] bg-white dark:bg-white">
       <h1 className="font-extrabold text-[20px] sm:text-[28px] text-primary2 dark:text-primary2">

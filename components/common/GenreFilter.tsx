@@ -69,7 +69,6 @@ const GenreFilter = ({
     (async () => {
       await ContentService.getContentGenreListPopular()
         .then((res) => {
-          console.log(res.data);
           setList(
             res.data.data.map((i) => ({
               value: i.id,

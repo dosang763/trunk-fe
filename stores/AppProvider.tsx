@@ -32,6 +32,7 @@ import AppTheme from "./AppTheme";
 import AppTrackingAccessPage from "./AppTrackingAccessPage";
 import AppWelcomeBackLogin from "./AppWelcomeBackLogin";
 import {
+  authActions,
   authAsyncActions,
   SAFE_MODE_KEY,
   SAFE_MODE_VALUE,

@@ -59,7 +59,6 @@ const AccessibilityMore = () => {
             dispatch(modalSliceActions.shiftFromQueue());
           },
           onConfirmHandler: (value: string) => {
-            console.log("Theme modal confirmed with value:", value);
             dispatch(modalSliceActions.shiftFromQueue());
             setThemeMode(value as ThemeMode);
           },

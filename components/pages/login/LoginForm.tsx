@@ -99,6 +99,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
         ...(refStorage && { ref: refStorage }),
       };
       await dispatch(authAsyncActions.login(loginData)).unwrap();
+      // dispatch(authActions.setSocialLoginError(undefined)); // Clear social login error on successful login
       dispatch(modalSliceActions.shiftFromQueue());
 
       await dispatch(authAsyncActions.getUserInfo({ email: data.email }));
@@ -377,7 +378,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             />
             {errorSignIn &&
               (typeof errorSignIn === "string" ? (
-                <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
+                <span className="mt-1 text-[14px] leading-5 text-error whitespace-pre-line">
                   {errorSignIn}
                 </span>
               ) : (

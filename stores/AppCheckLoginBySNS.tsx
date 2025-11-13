@@ -112,10 +112,10 @@ const AppCheckLoginBySNS = () => {
             authAsyncActions.getProfile()
           ).unwrap();
           if (profileRes?.email) {
-            const social = localStorage.getItem(KEY_STORAGE.SOCIAL);
+            const socialMethod = social;
 
             setLoginInfo({
-              method: social as EUserLoginMethod,
+              method: socialMethod as EUserLoginMethod,
               email: profileRes.email,
               showSignBackInModal: false,
             });
@@ -209,22 +209,24 @@ const AppCheckLoginBySNS = () => {
       errorCode === "200" &&
       errorReason === "user_denied"
     ) {
+      // Set error message in store
+
       // Send message to parent window to close popup
-      // if (window.opener) {
-      //   window.opener.postMessage(
-      //     {
-      //       type: "FACEBOOK_LOGIN_CANCELLED",
-      //       data: {
-      //         message: "Facebook login was cancelled by user",
-      //         error: error,
-      //         errorCode: errorCode,
-      //         errorDescription: errorDescription,
-      //         errorReason: errorReason,
-      //       },
-      //     },
-      //     window.location.origin
-      //   );
-      // }
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: {
+              message: "Facebook login was cancelled. Please try again.",
+              error: error,
+              errorCode: errorCode,
+              errorDescription: errorDescription,
+              errorReason: errorReason,
+            },
+          },
+          window.location.origin
+        );
+      }
       // Close the popup
       window.close();
       return;
@@ -232,18 +234,46 @@ const AppCheckLoginBySNS = () => {
 
     // Handle case where Facebook login returns no token
     if (!access_token && social === "facebook") {
+      // Set error message in store
+
       // Send message to parent window to close popup
-      // if (window.opener) {
-      //   window.opener.postMessage(
-      //     {
-      //       type: "FACEBOOK_LOGIN_FAILED",
-      //       data: { message: "No token returned from Facebook login" },
-      //     },
-      //     window.location.origin
-      //   );
-      // }
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: { message: "Facebook login failed. Please try again." },
+          },
+          window.location.origin
+        );
+      }
       // Close the popup
       window.close();
+      return;
+    }
+
+    // Handle any other error cases
+    if (error && !access_token) {
+      // Send error message to parent window
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            type: "SOCIAL_LOGIN_ERROR",
+            data: {
+              message: `Social login failed: ${
+                errorDescription || error
+              }. Please try again.`,
+              error: error,
+              errorDescription: errorDescription,
+            },
+          },
+          window.location.origin
+        );
+      }
+
+      // Close the popup after sending message
+      setTimeout(() => {
+        window.close();
+      }, 100);
       return;
     }
 

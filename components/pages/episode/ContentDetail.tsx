@@ -12,6 +12,7 @@ import { useRouter } from "@/i18n/routing";
 import { useLayoutEffect, useEffect, useState, useRef } from "react";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
+import PopularSameGenre from "./PopularSameGenre";
 
 interface ComicDetailProps {
   id: string;
@@ -63,6 +64,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
 
     return () => {
       dispatch(contentActions.resetContentDetail());
+      dispatch(contentActions.resetPopularSameGenre());
       resetEpisodeList();
     };
   }, [dispatch, id, resetEpisodeList]);
@@ -82,8 +84,16 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
     <>
       <div className="container max-w-6xl1 mx-auto xl:px-5 xl:pt-[30px] xl:pb-10 md:pb-[60px]">
         <div className="flex flex-col items-center xl:flex-row xl:items-start xl:justify-between xl:gap-10">
-          <EpisodeInfo />
-          <EpisodeList />
+          <div className="flex flex-col w-full xl:w-auto">
+            <EpisodeInfo />
+            <div className="xl:hidden">
+              <EpisodeList />
+            </div>
+            <PopularSameGenre />
+          </div>
+          <div className="hidden xl:block h-full w-full">
+            <EpisodeList />
+          </div>
         </div>
       </div>
     </>

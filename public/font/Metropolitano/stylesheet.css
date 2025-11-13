@@ -1,0 +1,108 @@
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-LightItalic.woff2') format('woff2'),
+        url('Metropolitano-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-ThinItalic.woff2') format('woff2'),
+        url('Metropolitano-ThinItalic.woff') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Medium.woff2') format('woff2'),
+        url('Metropolitano-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Regular.woff2') format('woff2'),
+        url('Metropolitano-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Thin.woff2') format('woff2'),
+        url('Metropolitano-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-MediumItalic.woff2') format('woff2'),
+        url('Metropolitano-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-BoldItalic.woff2') format('woff2'),
+        url('Metropolitano-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Light.woff2') format('woff2'),
+        url('Metropolitano-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-BlackItalic.woff2') format('woff2'),
+        url('Metropolitano-BlackItalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Italic.woff2') format('woff2'),
+        url('Metropolitano-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Bold.woff2') format('woff2'),
+        url('Metropolitano-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Metropolitano';
+    src: url('Metropolitano-Black.woff2') format('woff2'),
+        url('Metropolitano-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+

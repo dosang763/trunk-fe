@@ -78,7 +78,11 @@ const questionAnswerSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getQuestionAnswerList.pending, () => {})
+      .addCase(getQuestionAnswerList.pending, (state) => {
+        // Optionally reset unread markers while loading to avoid stale badges
+        state.hasLocalNew = false;
+        state.hasUnread = false;
+      })
       .addCase(getQuestionAnswerList.fulfilled, (state, action) => {
         const payload = action.payload.data.data as IQuestionAnswer[];
         // Use per-ticket last viewed timestamps so new admin replies become unread again
@@ -109,8 +113,14 @@ const questionAnswerSlice = createSlice({
         );
         state.hasUnread = state.hasLocalNew;
       })
-      .addCase(getQuestionAnswerList.rejected, () => {});
+      .addCase(getQuestionAnswerList.rejected, (state) => {
+        // On failure, clear list and unread state to avoid inconsistent badges
+        state.qaList = [];
+        state.hasLocalNew = false;
+        state.hasUnread = false;
+      });
     builder
+      .addCase(markReadQA.pending, () => {})
       .addCase(markReadQA.fulfilled, (state, action) => {
         // Optimistically update read state for the item
         const id = (action.meta.arg as TQuestionAnswerMarkReadParams).id;

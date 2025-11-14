@@ -112,7 +112,7 @@ const PopularSameGenre = () => {
                 className="w-full h-full"
               />
               <div className="absolute top-[5px] flex flex-row w-full">
-                <div className="flex gap-[2px] ml-[5px]">
+                <div className=" gap-[2px] ml-[5px] hidden lg:flex">
                   {isNew(content) && (
                     <Image
                       src="/images/lable-NEW.png"
@@ -132,7 +132,7 @@ const PopularSameGenre = () => {
                     />
                   )}
                 </div>
-                <div className="absolute right-[5px]">
+                <div className="absolute right-[5px] hidden lg:block">
                   {/* {renderAgeRating(isFifteen || false, isAdult || false)}
             {} */}
                   {content.isFifteen && (

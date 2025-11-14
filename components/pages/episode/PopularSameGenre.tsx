@@ -79,7 +79,7 @@ const PopularSameGenre = () => {
   };
 
   return (
-    <div className="w-full lg:w-[375px] pt-[50px] pb-[60px]">
+    <div className="w-full lg:w-[375px] pt-[50px] lg:pb-[60px]">
       <h3
         className={classNames(
           "font-bold text-lg mb-5",

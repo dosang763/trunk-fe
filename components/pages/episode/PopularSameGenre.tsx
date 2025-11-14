@@ -158,7 +158,7 @@ const PopularSameGenre = () => {
               <div className="absolute bottom-[5px] right-[5px]">
                 {content.haveNewEpisode === true && (
                   <img
-                    src="/images/lable-UP.png"
+                    src="/images/lable-up.png"
                     alt="up"
                     className="w-[24px] h-[18px]"
                   />

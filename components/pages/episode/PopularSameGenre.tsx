@@ -14,7 +14,9 @@ import Image from "next/image";
 const PopularSameGenre = () => {
   const t = useTranslations("common");
   const dispatch = useAppDispatch();
-  const { contentDetail, popularSameGenre } = useAppSelector((state) => state.content);
+  const { contentDetail, popularSameGenre } = useAppSelector(
+    (state) => state.content
+  );
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isMobile] = useWindowResizeMobile(1280);
 
@@ -23,14 +25,17 @@ const PopularSameGenre = () => {
       return undefined;
     }
 
-    if (contentDetail.content.contentGenres && contentDetail.content.contentGenres.length > 0) {
+    if (
+      contentDetail.content.contentGenres &&
+      contentDetail.content.contentGenres.length > 0
+    ) {
       return contentDetail.content.contentGenres[0]?.genreId;
     }
 
     if (contentDetail.content.genre?.id) {
       return contentDetail.content.genre.id;
     }
-    
+
     return undefined;
   }, [contentDetail]);
 
@@ -74,7 +79,7 @@ const PopularSameGenre = () => {
   };
 
   return (
-    <div className="w-full lg:w-[375px] pt-[50px] pb-[60px]">
+    <div className="w-full lg:w-[375px] pt-[50px] lg:pb-[60px]">
       <h3
         className={classNames(
           "font-bold text-lg mb-5",
@@ -84,12 +89,9 @@ const PopularSameGenre = () => {
         {t("episode.you-might-like")}
       </h3>
       <div
-        className={classNames(
-          "flex flex-col gap-[15px]",
-          {
-            "px-5": isMobile,
-          }
-        )}
+        className={classNames("flex flex-col gap-[15px]", {
+          "px-5": isMobile,
+        })}
       >
         {popularWorks.map((content, index) => (
           <Link
@@ -108,7 +110,7 @@ const PopularSameGenre = () => {
                 className="object-cover"
                 unoptimized
               />
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 hidden lg:block">
                 {isEnd(content) && (
                   <div className="absolute top-1.5 left-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
                     END
@@ -146,4 +148,3 @@ const PopularSameGenre = () => {
 };
 
 export default PopularSameGenre;
-

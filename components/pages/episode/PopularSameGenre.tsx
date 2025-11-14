@@ -106,9 +106,10 @@ const PopularSameGenre = () => {
                 src={content.imagePc || content.imageMobile || ""}
                 alt={content.title}
                 fill
-                sizes="(max-width: 1280px) 90px, 110px"
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 unoptimized
+                priority
+                className="w-full h-full"
               />
               <div className="absolute top-[5px] flex flex-row w-full">
                 <div className=" gap-[2px] ml-[5px] hidden lg:flex">

@@ -378,7 +378,7 @@ const LoginForm = (props: ILoginFormProps): React.ReactElement => {
             />
             {errorSignIn &&
               (typeof errorSignIn === "string" ? (
-                <span className="mt-1 text-base leading-5 text-error whitespace-pre-line">
+                <span className="mt-1 text-[14px] leading-5 text-error whitespace-pre-line">
                   {errorSignIn}
                 </span>
               ) : (

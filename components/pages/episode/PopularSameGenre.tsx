@@ -110,21 +110,57 @@ const PopularSameGenre = () => {
                 className="object-cover"
                 unoptimized
               />
-              <div className="absolute inset-0 hidden lg:block">
-                {isEnd(content) && (
-                  <div className="absolute top-1.5 left-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    END
-                  </div>
-                )}
-                {(content.isFifteen || content.isAdult) && (
-                  <div className="absolute top-1.5 right-1.5 bg-gray-800/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    {content.isFifteen ? "15+" : "18+"}
-                  </div>
-                )}
-                {content.haveNewEpisode && (
-                  <div className="absolute bottom-1.5 right-1.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                    UP
-                  </div>
+              <div className="absolute top-[5px] flex flex-row w-full">
+                <div className=" gap-[2px] ml-[5px] hidden lg:flex">
+                  {isNew(content) && (
+                    <Image
+                      src="/images/lable-NEW.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                  {isEnd(content) && (
+                    <Image
+                      src="/images/lable-END.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                </div>
+                <div className="absolute right-[5px] hidden lg:block">
+                  {/* {renderAgeRating(isFifteen || false, isAdult || false)}
+            {} */}
+                  {content.isFifteen && (
+                    <Image
+                      src="/images/lable-more-15.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                  {content.isAdult && (
+                    <Image
+                      src="/images/lable-more-18.png"
+                      alt="end"
+                      width={34.6}
+                      height={20.7}
+                      className="w-[30px] h-[18px]"
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="absolute bottom-[5px] right-[5px]">
+                {content.haveNewEpisode === true && (
+                  <img
+                    src="/images/lable-up.png"
+                    alt="up"
+                    className="w-[24px] h-[18px]"
+                  />
                 )}
               </div>
             </div>

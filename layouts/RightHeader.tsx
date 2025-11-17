@@ -1,3 +1,5 @@
+"use client";
+
 import Search1 from "@/public/icons/search-20.svg";
 import Star1Icon from "@/public/icons/star-1.svg";
 
@@ -10,6 +12,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import useAuth from "@/hooks/useAuth";
+import { useEffect, useState } from "react";
 
 export default function RightHeader() {
   const dispatch = useAppDispatch();
@@ -17,6 +20,16 @@ export default function RightHeader() {
   const { isActiveMyPlan, isAuth } = useAuth();
   const t = useTranslations("common");
   const [isMdDown] = useWindowResizeMobile(1025);
+  const [shouldShowFamilySafe, setShouldShowFamilySafe] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const hostname = window.location.hostname;
+      // Ẩn nút family safe nếu domain kết thúc bằng .xyz
+      setShouldShowFamilySafe(!hostname.endsWith(".xyz"));
+    }
+  }, []);
+
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());
     if (!isAuth) {
@@ -39,7 +52,7 @@ export default function RightHeader() {
   return (
     <div>
       <div className="flex flex-row gap-[10px] items-center">
-        <ThemeSwitcher />
+        {shouldShowFamilySafe && <ThemeSwitcher />}
         <Link href="/search" passHref>
           <div className="w-[36px] h-[36px] rounded-xl border border-[#EBEBF5]/60 cursor-pointer flex items-center justify-center [&_path]:!stroke-[#FFFFFFD9]">
             <Search1 />

@@ -25,14 +25,8 @@ export default function RightHeader() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const currentUrl = window.location.origin + window.location.pathname;
-    if (
-      currentUrl === "https://smiletoon.xyz/en" ||
-      currentUrl === "https://smiletoon.xyz/en/"
-    ) {
+    if (window.location.href.includes("https://smiletoon.xyz")) {
       setShouldShowFamilySafe(false);
-    } else {
-      setShouldShowFamilySafe(true);
     }
   }, [pathname]);
 

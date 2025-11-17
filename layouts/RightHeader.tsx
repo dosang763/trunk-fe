@@ -6,7 +6,7 @@ import Star1Icon from "@/public/icons/star-1.svg";
 import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import AppButton from "@/components/base/AppButton";
 import LoginLogout from "@/components/common/user-profile/LoginLogout";
-import { Link, useRouter } from "@/i18n/routing";
+import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations } from "next-intl";
@@ -22,13 +22,19 @@ export default function RightHeader() {
   const [isMdDown] = useWindowResizeMobile(1025);
   const [shouldShowFamilySafe, setShouldShowFamilySafe] = useState(true);
 
+  const pathname = usePathname();
+
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hostname = window.location.hostname;
-      // Ẩn nút family safe nếu domain kết thúc bằng .xyz
-      setShouldShowFamilySafe(!hostname.endsWith(".xyz"));
+    const currentUrl = window.location.origin + window.location.pathname;
+    if (
+      currentUrl === "https://smiletoon.xyz/en" ||
+      currentUrl === "https://smiletoon.xyz/en/"
+    ) {
+      setShouldShowFamilySafe(false);
+    } else {
+      setShouldShowFamilySafe(true);
     }
-  }, []);
+  }, [pathname]);
 
   const handleOpenSubscriptionModal = () => {
     dispatch(modalSliceActions.shiftFromQueue());

@@ -109,7 +109,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={5}
-              className="h-[230px] sm:h-[455px]"
+              className="h-[230px] sm:h-[338px]"
             />
           </div>
         }

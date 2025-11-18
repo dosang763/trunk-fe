@@ -119,11 +119,11 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          customClassNameCard={
-            !isMobile ? "sm:h-[338px] sm:w-[238px]" : "sm:w-full"
-          }
+          customClassNameCard={!isMobile ? "h-[338px] w-[238px]" : "sm:w-full"}
           cssTitle={"!text-[14px] !leading-[18.2px]"}
           cssAuthor={"!text-[12px] !leading-[15.6px]"}
+          isTopSeries
+          isMobile={isMobile}
         />
       </Skeleton>
     </DisplayCardListWrapper>

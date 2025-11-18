@@ -72,7 +72,7 @@ const DisplayCardList = ({
       {iterationsLength > 0 && (
         <DisplayEmptyItems
           lengthItem={iterationsLength}
-          className="h-[230px] sm:h-[427px]"
+          className="h-[230px] sm:h-[338px]"
         />
       )}
     </div>

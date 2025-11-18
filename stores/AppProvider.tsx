@@ -234,6 +234,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     fetchQuestionAnswerList();
   }, [isAuth]);
 
+  useEffect(() => {
+    // Block context menu (right click)
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      return false;
+    };
+
+    //Block text selection (optional)
+    const handleSelectStart = (e: Event) => {
+      e.preventDefault();
+      return false;
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("selectstart", handleSelectStart);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("selectstart", handleSelectStart);
+    };
+  }, []);
+
   if (!isAppReady) return null;
 
   return (

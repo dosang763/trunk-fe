@@ -13,6 +13,7 @@ import {
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useMemo, useState } from "react";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface TopBingedSeriesProps {
   className?: string;
@@ -24,6 +25,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
+  const [isMobile] = useWindowResizeMobile(1100);
+
   const [genreFilter, setGenreFilter] = useState<number>(-1);
 
   useLayoutEffect(() => {
@@ -61,7 +64,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={5}
-              className="h-[230px] sm:h-[455px]"
+              className="h-[230px] sm:h-[338px]"
             />
           </div>
         }
@@ -70,9 +73,13 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           data={content}
           itemLength={5}
           withTopRank
-          className="min-lg:grid-cols-5 "
-          classNameEmptyItems="h-[230px] sm:h-[340px] sm:w-[240px]"
-          cssTitle="!text-[14px]"
+          className="min-lg:grid-cols-5"
+          customClassNameCard={!isMobile ? "h-[338px] w-[238px]" : "sm:w-full"}
+          cssTitle={"!text-[14px] !leading-[18.2px]"}
+          cssAuthor={"!text-[12px] !leading-[15.6px]"}
+          // classNameEmptyItems="h-[230px] sm:h-[340px] sm:w-[238px]"
+          isTopSeries
+          isMobile={isMobile}
         />
       </Skeleton>
     </DisplayCardListWrapper>

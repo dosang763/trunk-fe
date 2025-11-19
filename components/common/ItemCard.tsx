@@ -130,7 +130,7 @@ const ItemCard = ({
   return (
     <div
       className={classNames(
-        "flex flex-col items-start relative lg:hover:scale-[1.04] transition-all rounded-[10px]",
+        "flex flex-col items-start relative  rounded-[10px]",
         className
       )}
     >

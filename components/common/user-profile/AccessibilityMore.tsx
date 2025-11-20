@@ -1,6 +1,7 @@
 import Bell24Icon from "@/public/icons/bell24.svg";
 import NotificationSquare01Icon from "@/public/icons/notification-square-01.svg";
 import Moon24Icon from "@/public/icons/moon24.svg";
+import Faq24Icon from "@/public/icons/faq24.svg";
 
 import MenuItem from "./MenuItem";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
@@ -69,6 +70,16 @@ const AccessibilityMore = () => {
 
   return (
     <div className="flex flex-col gap-2.5 ">
+      <Link
+        href="/help?tab=faq"
+        passHref
+        onClick={() => setIsExpandQuickPanel()}
+      >
+        <MenuItem
+          title={t("help.faq")}
+          icon={<Faq24Icon className="dark:text-white" />}
+        />
+      </Link>
       <Link
         href="/help?tab=question-answer&id=question-answer"
         passHref

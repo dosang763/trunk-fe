@@ -34,6 +34,8 @@ interface IDisplayCardListProps {
   cssTitle?: string;
   cssAuthor?: string;
   classNameEmptyItems?: string;
+  isTopSeries?: boolean;
+  isMobile?: boolean;
 }
 
 const DisplayCardList = ({
@@ -45,6 +47,8 @@ const DisplayCardList = ({
   cssTitle,
   cssAuthor,
   classNameEmptyItems,
+  isTopSeries,
+  isMobile,
 }: IDisplayCardListProps) => {
   const list = data && data.length ? data.slice(0, itemLength) : [];
   const iterationsLength =
@@ -69,12 +73,18 @@ const DisplayCardList = ({
           </Link>
         );
       })}
-      {iterationsLength > 0 && (
-        <DisplayEmptyItems
-          lengthItem={iterationsLength}
-          className="h-[230px] sm:h-[427px]"
-        />
-      )}
+      {iterationsLength > 0 &&
+        (isTopSeries ? (
+          <DisplayEmptyItems
+            lengthItem={iterationsLength}
+            className={isMobile ? "h-[230px] w-full" : "h-[230px] md:h-[338px]"}
+          />
+        ) : (
+          <DisplayEmptyItems
+            lengthItem={iterationsLength}
+            className="h-[230px] sm:h-[427px]"
+          />
+        ))}
     </div>
   );
 };

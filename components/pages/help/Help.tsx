@@ -33,7 +33,7 @@ const Help = ({ tab, id }: HelpProps) => {
 
   const onHandleChange = (value: string | number) => {
     if (
-      (value === tabList[1].value || value === tabList[2].value) &&
+      value === tabList[2].value &&
       (!isAuth || !token)
     ) {
       openModal({
@@ -76,7 +76,7 @@ const Help = ({ tab, id }: HelpProps) => {
           customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
             if (
-              (tab === tabList[1].value || tab === tabList[2].value) &&
+              tab === tabList[2].value &&
               (!isAuth || !token)
             ) {
               openModal({

@@ -142,10 +142,10 @@ const EpisodeItem = ({
                 <div
                   className={classNames(
                     "bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] text-primary items-center",
-                    !isMobile ? "min-w-[102px]" : undefined
+                    !isMobile ? "min-w-[84px]" : undefined
                   )}
                 >
-                  <IconSmile />
+                  {/* <IconSmile /> */}
                   {isMobile ? (
                     <span className="text-center">VIP</span>
                   ) : (

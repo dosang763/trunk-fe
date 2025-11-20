@@ -54,6 +54,7 @@ const EpisodeDetailImages = ({
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const [batchStart, setBatchStart] = useState<number>(0);
   const [loadedInBatch, setLoadedInBatch] = useState<number>(0);
+  const [isFirstBatchLoaded, setIsFirstBatchLoaded] = useState<boolean>(false);
   const totalImages = listImage.length;
 
   const currentBatchCount = useMemo(() => {
@@ -65,16 +66,23 @@ const EpisodeDetailImages = ({
     setVisibleCount(Math.min(BATCH_SIZE, totalImages));
     setBatchStart(0);
     setLoadedInBatch(0);
+    setIsFirstBatchLoaded(false);
   }, [totalImages]);
 
   useEffect(() => {
-    if (loadedInBatch >= currentBatchCount && visibleCount < totalImages) {
-      // Reveal next batch
-      setBatchStart(visibleCount);
-      setVisibleCount(Math.min(visibleCount + BATCH_SIZE, totalImages));
-      setLoadedInBatch(0);
+    if (loadedInBatch >= currentBatchCount) {
+      // Mark first batch as loaded when it finishes
+      if (batchStart === 0) {
+        setIsFirstBatchLoaded(true);
+      }
+      // Reveal next batch if there are more images
+      if (visibleCount < totalImages) {
+        setBatchStart(visibleCount);
+        setVisibleCount(Math.min(visibleCount + BATCH_SIZE, totalImages));
+        setLoadedInBatch(0);
+      }
     }
-  }, [loadedInBatch, currentBatchCount, visibleCount, totalImages]);
+  }, [loadedInBatch, currentBatchCount, visibleCount, totalImages, batchStart]);
 
   const handleImageLoaded = useCallback(() => {
     setLoadedInBatch((prev) => Math.min(prev + 1, currentBatchCount));
@@ -305,33 +313,36 @@ const EpisodeDetailImages = ({
               </div>
             </div>
           )}
-          <div className="flex flex-col justify-center items-center py-[80px]">
-            <div
-              className={classNames("text-lg font-bold text-center", {
-                "text-black": isBGWhite,
-                "text-white": !isBGWhite,
-              })}
-            >
-              {t("episode.webtoon-protected-by-copyright-law")}
+
+          {listImage.length > 0 && isFirstBatchLoaded && (
+            <div className="flex flex-col justify-center items-center py-[80px]">
+              <div
+                className={classNames("text-lg font-bold text-center", {
+                  "text-black": isBGWhite,
+                  "text-white": !isBGWhite,
+                })}
+              >
+                {t("episode.webtoon-protected-by-copyright-law")}
+              </div>
+              <div
+                className={classNames(
+                  `text-sm leading-5 font-medium mb-[30px] mt-2.5 text-center`,
+                  {
+                    "text-secondary/60": isBGWhite,
+                    "text-neutral-gray8/60": !isBGWhite,
+                  }
+                )}
+              >
+                {t("episode.note-1")}
+              </div>
+              <LogoIcon
+                className={classNames(
+                  "w-[100px] h-[51px]",
+                  isBGWhite ? "text-black " : "text-white "
+                )}
+              />
             </div>
-            <div
-              className={classNames(
-                `text-sm leading-5 font-medium mb-[30px] mt-2.5 text-center`,
-                {
-                  "text-secondary/60": isBGWhite,
-                  "text-neutral-gray8/60": !isBGWhite,
-                }
-              )}
-            >
-              {t("episode.note-1")}
-            </div>
-            <LogoIcon
-              className={classNames(
-                "w-[100px] h-[51px]",
-                isBGWhite ? "text-black " : "text-white "
-              )}
-            />
-          </div>
+          )}
         </div>
       </div>
     </div>

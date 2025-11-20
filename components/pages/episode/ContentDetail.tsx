@@ -1,7 +1,6 @@
 "use client";
 
 import useContent from "@/hooks/useContent";
-import { accessibilityActions } from "@/stores/accessibility/accessibilitySlice";
 import {
   contentActions,
   contentAsyncActions,
@@ -53,14 +52,9 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   }, [shouldBlock, id, contentDetail, dispatch, resetEpisodeList, router]);
 
   useLayoutEffect(() => {
-    (async () => {
-      if (id) {
-        dispatch(accessibilityActions.setLoading(true));
-        await dispatch(
-          contentAsyncActions.getContentDetail({ id: Number(id) })
-        ).finally(() => dispatch(accessibilityActions.setLoading(false)));
-      }
-    })();
+    if (id) {
+      dispatch(contentAsyncActions.getContentDetail({ id: Number(id) }));
+    }
 
     return () => {
       dispatch(contentActions.resetContentDetail());

@@ -112,7 +112,7 @@ const PopularSection = () => {
     <div className="container max-w-6xl1 mx-auto px-5 pt-5 sm:pt-[30px]">
       <NoticeSection
         title={t("popular.popular-title")}
-        description={t("daily.daily-calendar-description")}
+        description={t("popular.popular-description")}
         className="hidden sm:flex"
       />
       {/* <GenreFilter

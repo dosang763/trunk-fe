@@ -67,7 +67,10 @@ const AppAccordion = ({
     if (!exists) return;
 
     setItemExpan((prev) => {
-      const next = trick === "multi" ? Array.from(new Set([...prev, openAndScrollId])) : [openAndScrollId];
+      const next =
+        trick === "multi"
+          ? Array.from(new Set([...prev, openAndScrollId]))
+          : [openAndScrollId];
       return next;
     });
 
@@ -180,9 +183,9 @@ const AccordionItem = ({
     >
       <button
         onClick={() => onToggle(!open)}
-        className="w-full flex justify-between items-center p-5 cursor-pointer"
+        className="w-full flex justify-between items-start md:items-center p-5 md cursor-pointer"
       >
-        <div className="flex flex-row items-center gap-[30px]">
+        <div className="flex flex-row items-start md:items-center gap-[30px]">
           <span className="text-primary font-bold text-huge">
             {t("notifications.q")}
           </span>
@@ -196,10 +199,12 @@ const AccordionItem = ({
                 {time}
               </span>
             )}
+            {isMobile && !open && renderStatus(status)}
           </div>
         </div>
+
         <span className="flex flex-row items-center gap-[30px]">
-          {renderStatus(status)}
+          {!isMobile && renderStatus(status)}
           <ChevronDown24Icon
             className={classNames(
               "transition-transform duration-300 rotate-0 dark:text-primary2",
@@ -219,9 +224,9 @@ const AccordionItem = ({
         )}
       >
         <div
-          className={classNames("p-5 flex items-start gap-[15px]", {
-            "flex-col": isMobile,
-            "flex-row": !isMobile,
+          className={classNames("flex items-start gap-[15px]", {
+            "flex-col p-5": isMobile,
+            "flex-row p-10": !isMobile,
           })}
         >
           <div className="shrink-0 w-10 h-10 bg-blue flex items-center justify-center rounded-full text-huge font-bold text-[#E3F2FD]">
@@ -252,7 +257,7 @@ const AccordionItem = ({
             {replies.map((item) => (
               <div
                 key={item.id}
-                className="p-10 flex flex-row items-start gap-[15px] border-t border-dashed border-secondary/18 dark:border-secondary/18"
+                className="p-5 md:p-10 flex flex-col md:flex-row items-start gap-[15px] border-t border-dashed border-secondary/18 dark:border-secondary/18"
               >
                 <LabelReply40Icon className="shrink-0" />
                 <div className="flex flex-col items-start gap-[5px]">

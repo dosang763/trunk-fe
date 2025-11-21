@@ -54,6 +54,7 @@ const EpisodeDetailImages = ({
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const [batchStart, setBatchStart] = useState<number>(0);
   const [loadedInBatch, setLoadedInBatch] = useState<number>(0);
+  const [isFirstBatchLoaded, setIsFirstBatchLoaded] = useState<boolean>(false);
   const totalImages = listImage.length;
 
   const currentBatchCount = useMemo(() => {
@@ -65,16 +66,23 @@ const EpisodeDetailImages = ({
     setVisibleCount(Math.min(BATCH_SIZE, totalImages));
     setBatchStart(0);
     setLoadedInBatch(0);
+    setIsFirstBatchLoaded(false);
   }, [totalImages]);
 
   useEffect(() => {
-    if (loadedInBatch >= currentBatchCount && visibleCount < totalImages) {
-      // Reveal next batch
-      setBatchStart(visibleCount);
-      setVisibleCount(Math.min(visibleCount + BATCH_SIZE, totalImages));
-      setLoadedInBatch(0);
+    if (loadedInBatch >= currentBatchCount) {
+      // Mark first batch as loaded when it finishes
+      if (batchStart === 0) {
+        setIsFirstBatchLoaded(true);
+      }
+      // Reveal next batch if there are more images
+      if (visibleCount < totalImages) {
+        setBatchStart(visibleCount);
+        setVisibleCount(Math.min(visibleCount + BATCH_SIZE, totalImages));
+        setLoadedInBatch(0);
+      }
     }
-  }, [loadedInBatch, currentBatchCount, visibleCount, totalImages]);
+  }, [loadedInBatch, currentBatchCount, visibleCount, totalImages, batchStart]);
 
   const handleImageLoaded = useCallback(() => {
     setLoadedInBatch((prev) => Math.min(prev + 1, currentBatchCount));
@@ -222,116 +230,127 @@ const EpisodeDetailImages = ({
           ))}
         </div>
         <div className="mt-[100px] px-5 sm:px-0">
-          {episodeNext && (
-            <div className="flex justify-center py-[20px] h-[108px] items-center">
-              <div
-                className={classNames(
-                  "flex justify-between items-center w-full p-4 border rounded-[5px] cursor-pointer",
-                  {
-                    "bg-neutral-gray8/16": !isBGWhite,
-                    "border-neutral-gray8/16": !isBGWhite,
-                    "border-secondary/18": isBGWhite,
-                  }
-                )}
-                onClick={handleNextPageEpisode}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleNextPageEpisode();
-                  }
-                }}
-              >
-                <div className="flex gap-[10px]">
+          {listImage.length > 0 && isFirstBatchLoaded && (
+            <>
+              {episodeNext && (
+                <div className="flex justify-center py-[20px] h-[108px] items-center">
                   <div
                     className={classNames(
-                      "rounded-[3px] overflow-hidden relative shrink-0",
+                      "flex justify-between items-center w-full p-4 border rounded-[5px] cursor-pointer",
                       {
-                        "w-[90px] h-[54px]": isMobile,
-                        "w-[130px] h-[78px]": !isMobile,
+                        "bg-neutral-gray8/16": !isBGWhite,
+                        "border-neutral-gray8/16": !isBGWhite,
+                        "border-secondary/18": isBGWhite,
                       }
                     )}
+                    onClick={handleNextPageEpisode}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleNextPageEpisode();
+                      }
+                    }}
                   >
-                    <Skeleton
-                      loading={!episodeNext?.thumbnail}
-                      className="h-full"
-                      items={<div className="h-full bg-skeleton"></div>}
-                      time={0}
-                    >
-                      <Image
-                        src={episodeNext?.thumbnail}
-                        alt=""
-                        priority
-                        width={isMobile ? 90 : 130}
-                        height={isMobile ? 54 : 78}
-                        className="w-full h-full object-cover"
-                      />
-                    </Skeleton>
-                  </div>
-                  <div className="flex flex-col justify-center gap-1">
-                    <div
+                    <div className="flex gap-[10px]">
+                      <div
+                        className={classNames(
+                          "rounded-[3px] overflow-hidden relative shrink-0",
+                          {
+                            "w-[90px] h-[54px]": isMobile,
+                            "w-[130px] h-[78px]": !isMobile,
+                          }
+                        )}
+                      >
+                        <Skeleton
+                          loading={!episodeNext?.thumbnail}
+                          className="h-full"
+                          items={<div className="h-full bg-skeleton"></div>}
+                          time={0}
+                        >
+                          <Image
+                            src={episodeNext?.thumbnail}
+                            alt=""
+                            priority
+                            width={isMobile ? 90 : 130}
+                            height={isMobile ? 54 : 78}
+                            className="w-full h-full object-cover"
+                          />
+                        </Skeleton>
+                      </div>
+                      <div className="flex flex-col justify-center gap-1">
+                        <div
+                          className={classNames(
+                            "font-bold text-base leading-[22px] text-primary2",
+                            {
+                              "text-white": !isBGWhite,
+                              "text-black": isBGWhite,
+                            }
+                          )}
+                        >
+                          {episodeNext?.title}
+                        </div>
+                        <div
+                          className={classNames(
+                            "text-sm leading-5 font-medium",
+                            {
+                              "text-neutral-gray8/60": !isBGWhite,
+                              "text-primary2/60": isBGWhite,
+                            }
+                          )}
+                        >
+                          {t("episode.episode")}{" "}
+                          {episodeNext?.episodeNumber ||
+                            episodeNext?.episodeString}
+                        </div>
+                      </div>
+                    </div>
+                    <AppButton
+                      variant="custom"
                       className={classNames(
-                        "font-bold text-base leading-[22px] text-primary2",
+                        "btn-primary text-[12px] rotate-180",
                         {
                           "text-white": !isBGWhite,
-                          "text-black": isBGWhite,
+                          "text-primary2": isBGWhite,
                         }
                       )}
+                      onClick={handleNextPageEpisode}
                     >
-                      {episodeNext?.title}
-                    </div>
-                    <div
-                      className={classNames("text-sm leading-5 font-medium", {
-                        "text-neutral-gray8/60": !isBGWhite,
-                        "text-primary2/60": isBGWhite,
-                      })}
-                    >
-                      {t("episode.episode")}{" "}
-                      {episodeNext?.episodeNumber || episodeNext?.episodeString}
-                    </div>
+                      <ChevronLeft24Icon />
+                    </AppButton>
                   </div>
                 </div>
-                <AppButton
-                  variant="custom"
-                  className={classNames("btn-primary text-[12px] rotate-180", {
+              )}
+              <div className="flex flex-col justify-center items-center py-[80px]">
+                <div
+                  className={classNames("text-lg font-bold text-center", {
+                    "text-black": isBGWhite,
                     "text-white": !isBGWhite,
-                    "text-primary2": isBGWhite,
                   })}
-                  onClick={handleNextPageEpisode}
                 >
-                  <ChevronLeft24Icon />
-                </AppButton>
+                  {t("episode.webtoon-protected-by-copyright-law")}
+                </div>
+                <div
+                  className={classNames(
+                    `text-sm leading-5 font-medium mb-[30px] mt-2.5 text-center`,
+                    {
+                      "text-secondary/60": isBGWhite,
+                      "text-neutral-gray8/60": !isBGWhite,
+                    }
+                  )}
+                >
+                  {t("episode.note-1")}
+                </div>
+                <LogoIcon
+                  className={classNames(
+                    "w-[100px] h-[51px]",
+                    isBGWhite ? "text-black " : "text-white "
+                  )}
+                />
               </div>
-            </div>
+            </>
           )}
-          <div className="flex flex-col justify-center items-center py-[80px]">
-            <div
-              className={classNames("text-lg font-bold text-center", {
-                "text-black": isBGWhite,
-                "text-white": !isBGWhite,
-              })}
-            >
-              {t("episode.webtoon-protected-by-copyright-law")}
-            </div>
-            <div
-              className={classNames(
-                `text-sm leading-5 font-medium mb-[30px] mt-2.5 text-center`,
-                {
-                  "text-secondary/60": isBGWhite,
-                  "text-neutral-gray8/60": !isBGWhite,
-                }
-              )}
-            >
-              {t("episode.note-1")}
-            </div>
-            <LogoIcon
-              className={classNames(
-                "w-[100px] h-[51px]",
-                isBGWhite ? "text-black " : "text-white "
-              )}
-            />
-          </div>
         </div>
       </div>
     </div>

@@ -48,6 +48,9 @@ const EpisodeItem = ({
         {
           "py-[10px]": isMobile,
         },
+        {
+          "!pr-[5px]": isMobile && paidType === "Free After Log-in",
+        },
         className
       )}
       onClick={() => onClick()}
@@ -131,7 +134,9 @@ const EpisodeItem = ({
             {paidType === "Free" && (
               <span
                 className={classNames(
-                  isMobile ? "px-3.5" : "w-[110px] text-center justify-center"
+                  isMobile
+                    ? "w-[60px] text-center"
+                    : "w-[110px] text-center justify-center"
                 )}
               >
                 {t("episode.free")}
@@ -141,20 +146,29 @@ const EpisodeItem = ({
               (paidType === "VIP Only" && (
                 <div
                   className={classNames(
-                    "bg-primary1 flex py-[7px] px-[10px] rounded-[5px] font-extrabold text-[14px] text-primary items-center",
-                    !isMobile ? "min-w-[102px]" : undefined
+                    isMobile && "w-[60px] flex justify-center"
                   )}
                 >
-                  <IconSmile />
-                  {isMobile ? (
-                    <span className="text-center">VIP</span>
-                  ) : (
-                    <span className="text-center">{t("episode.vip")}</span>
-                  )}
+                  <div
+                    className={classNames(
+                      "bg-primary1 flex rounded-[5px] font-extrabold text-[14px] text-primary items-center",
+                      !isMobile ? "min-w-[84px]" : "",
+                      isMobile
+                        ? "h-[24px] w-[40px] text-center justify-center"
+                        : "py-[7px] px-[10px]"
+                    )}
+                  >
+                    {/* <IconSmile /> */}
+                    {isMobile ? (
+                      <span className="text-center text-[11px]">VIP</span>
+                    ) : (
+                      <span className="text-center">{t("episode.vip")}</span>
+                    )}
+                  </div>
                 </div>
               ))}
             {paidType === "Free After Log-in" && (
-              <span
+              <div
                 className={classNames(
                   "text-center",
                   isMobile
@@ -163,17 +177,19 @@ const EpisodeItem = ({
                 )}
               >
                 {t("episode.free-after-log-in")}
-              </span>
+              </div>
             )}
             {paidType === "Recently Read" && (
-              <span className="w-[62px] xl:w-auto text-center">
+              <span className="w-[60px] xl:w-auto text-center">
                 {t("episode.recently-read")}
               </span>
             )}
             {paidType === "Read" && (
               <span
                 className={classNames(
-                  isMobile ? "px-3.5" : "w-[110px] text-center justify-center"
+                  isMobile
+                    ? "w-[60px] text-center"
+                    : "w-[110px] text-center justify-center"
                 )}
               >
                 {t("episode.read")}

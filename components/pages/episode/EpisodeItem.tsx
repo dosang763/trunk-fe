@@ -48,6 +48,9 @@ const EpisodeItem = ({
         {
           "py-[10px]": isMobile,
         },
+        {
+          "!pr-[5px]": isMobile && paidType === "Free After Log-in",
+        },
         className
       )}
       onClick={() => onClick()}
@@ -143,7 +146,7 @@ const EpisodeItem = ({
               (paidType === "VIP Only" && (
                 <div
                   className={classNames(
-                    isMobile && "w-[70px] flex justify-center"
+                    isMobile && "w-[60px] flex justify-center"
                   )}
                 >
                   <div
@@ -165,7 +168,7 @@ const EpisodeItem = ({
                 </div>
               ))}
             {paidType === "Free After Log-in" && (
-              <span
+              <div
                 className={classNames(
                   "text-center",
                   isMobile
@@ -174,7 +177,7 @@ const EpisodeItem = ({
                 )}
               >
                 {t("episode.free-after-log-in")}
-              </span>
+              </div>
             )}
             {paidType === "Recently Read" && (
               <span className="w-[60px] xl:w-auto text-center">

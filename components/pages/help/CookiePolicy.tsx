@@ -22,7 +22,7 @@ const CookiePolicy = () => {
     cookie.createdAt &&
     cookie.updatedAt !== cookie.createdAt;
   return (
-    <div className="container max-w-6xl1 mx-auto px-5 pb-[0px] mt-[30px] flex flex-col gap-[30px]">
+    <div className="container max-w-6xl1 mx-auto px-5 pb-[0px] mt-[20px] sm:mt-[30px] flex flex-col gap-[20px] sm:gap-[30px]">
       <h1 className="font-extrabold text-[20px] sm:text-[28px] text-primary2 dark:text-primary2">
         {t("help.cookie")}
       </h1>

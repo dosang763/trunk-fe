@@ -67,7 +67,10 @@ const AppAccordion = ({
     if (!exists) return;
 
     setItemExpan((prev) => {
-      const next = trick === "multi" ? Array.from(new Set([...prev, openAndScrollId])) : [openAndScrollId];
+      const next =
+        trick === "multi"
+          ? Array.from(new Set([...prev, openAndScrollId]))
+          : [openAndScrollId];
       return next;
     });
 
@@ -187,7 +190,7 @@ const AccordionItem = ({
             {t("notifications.q")}
           </span>
           <div className="flex flex-col items-start gap-[5px]">
-            <span className="font-medium text-base text-primary2 dark:text-primary2">
+            <span className="font-medium text-base text-primary2 dark:text-primary2 text-left">
               {title}
             </span>
 

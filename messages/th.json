@@ -167,7 +167,8 @@
       "my-library": "My Library"
     },
     "popular": {
-      "popular-title": "Popular"
+      "popular-title": "Popular",
+      "popular-description": "The most popular stories right now"
     },
     "completed": {
       "completed-title": "Completed",

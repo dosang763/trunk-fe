@@ -24,6 +24,12 @@ const Metropolitano = localFont({
       style: "normal",
     },
     {
+      path: "../../public/font/Metropolitano/Metropolitano-Black.woff2",
+      weight: "900",
+      style: "normal",
+    },
+
+    {
       path: "../../public/font/Metropolitano/Metropolitano-Medium.woff2",
       weight: "500",
       style: "normal",

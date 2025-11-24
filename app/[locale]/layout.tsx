@@ -23,6 +23,11 @@ const Metropolitano = localFont({
       weight: "bold",
       style: "normal",
     },
+    {
+      path: "../../public/font/Metropolitano/Metropolitano-Medium.woff2",
+      weight: "medium",
+      style: "normal",
+    },
   ],
   display: "swap",
   fallback: ["sans-serif"],

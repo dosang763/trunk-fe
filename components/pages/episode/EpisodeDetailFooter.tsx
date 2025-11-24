@@ -23,7 +23,7 @@ const EpisodeDetailFooter = ({
   return (
     <div
       className={classNames(
-        "fixed bottom-0 left-0 right-0 transition-transform duration-300 text-white flex justify-center items-center gap-2 bg-[rgba(47,47,47,1)] h-[44px] lg:h-[66px] w-full transform",
+        "fixed bottom-0 left-0 right-0 transition-transform duration-300 text-white flex justify-center items-center gap-2 bg-episode-nav-bar h-[44px] lg:h-[66px] w-full transform",
         {
           "translate-y-full": isHiddenHeaderFooter,
         }

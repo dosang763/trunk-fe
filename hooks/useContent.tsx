@@ -114,6 +114,9 @@ const useContent = () => {
   const onHandleBackList = () => {
     router.push(`/episode/${contentDetail?.content.id}`);
   };
+  const onHandleBackHome = () => {
+    router.push("/");
+  };
   const onHandlePrev = () => {
     const episodePrev =
       episodeCurrentIndex > -1 && episodes[episodeCurrentIndex - 1];
@@ -135,6 +138,7 @@ const useContent = () => {
     ...contentState,
     goViewEpisode,
     onHandleBackList,
+    onHandleBackHome,
     onHandlePrev,
     onHandleNext,
     resetEpisodeList,

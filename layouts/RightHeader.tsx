@@ -54,22 +54,34 @@ export default function RightHeader() {
         {shouldShowFamilySafe && <ThemeSwitcher />}
         {!isActiveMyPlan && (
           <AppButton
-            className="hidden sm:flex w-[63px] h-[36px] rounded-xl border border-[#EBEBF5]/60 cursor-pointer items-center justify-center bg-transparent px-[12px]"
+            className="hidden sm:flex w-[63px] max-h-[36px]  rounded-[10px] border border-[#EBEBF5]/60 cursor-pointer items-center justify-center bg-transparent px-[12px] py-[7px] "
             variant="custom"
             onClick={handleOpenSubscriptionModal}
           >
             <div className="flex flex-col leading-none text-center text-white">
-              <span className="text-[12px] leading-[100%] font-black tracking-[0.12em] uppercase">
+              <span
+                className="text-[12px] leading-[100%] tracking-[0.12em] uppercase"
+                style={{
+                  fontFamily: "var(--font-metropolitano), sans-serif",
+                  fontWeight: "900",
+                }}
+              >
                 {t("menu-header.vip")}
               </span>
-              <span className="text-[8px] leading-[100%] font-medium tracking-[0.02em]">
+              <span
+                className="text-[8px] leading-[100%] tracking-[0.02em]"
+                style={{
+                  fontFamily: "var(--font-metropolitano), sans-serif",
+                  fontWeight: "500",
+                }}
+              >
                 {t("menu-header.unlimited")}
               </span>
             </div>
           </AppButton>
         )}
         <Link href="/search" passHref>
-          <div className="w-[36px] h-[36px] rounded-xl border border-[#EBEBF5]/60 cursor-pointer flex items-center justify-center [&_path]:!stroke-[#FFFFFFD9]">
+          <div className="w-[36px] h-[36px] rounded-[10px] border border-[#EBEBF5]/60 cursor-pointer flex items-center justify-center [&_path]:!stroke-[#FFFFFFD9]">
             <Search1 />
           </div>
         </Link>

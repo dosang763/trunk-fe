@@ -13,6 +13,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import useQuestionAnswer from "@/stores/question-answer/useQuestionAnswer";
 import useNotifications from "@/stores/notifications/useNotifications";
+import useModal from "@/hooks/useModal";
+import useAuth from "@/hooks/useAuth";
+import { useRouter } from "next/navigation";
 
 const themeList: IFilterOption[] = [
   {
@@ -43,6 +46,9 @@ const AccessibilityMore = () => {
   const dispatch = useAppDispatch();
   const { setIsExpandQuickPanel, setThemeMode } = useAccessibility();
   const accessibilityState = useAppSelector((state) => state.accessibility);
+  const { openModal } = useModal();
+  const { isAuth, token } = useAuth();
+  const router = useRouter();
 
   const onHandleClickTheme = () => {
     setIsExpandQuickPanel();
@@ -68,6 +74,24 @@ const AccessibilityMore = () => {
     );
   };
 
+  const onHandleClickQuestionAnswer = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsExpandQuickPanel();
+    
+    if (!isAuth || !token) {
+      openModal({
+        type: "popup/login",
+        propsState: {
+          onConfirmHandler: () => {
+            router.push("/help?tab=question-answer&id=question-answer");
+          },
+        },
+      });
+    } else {
+      router.push("/help?tab=question-answer&id=question-answer");
+    }
+  };
+
   return (
     <div className="flex flex-col gap-2.5 ">
       <Link
@@ -80,12 +104,7 @@ const AccessibilityMore = () => {
           icon={<Faq24Icon className="dark:text-white" />}
         />
       </Link>
-      <Link
-        href="/help?tab=question-answer&id=question-answer"
-        passHref
-        onClick={() => setIsExpandQuickPanel()}
-        className="relative"
-      >
+      <div className="relative cursor-pointer" onClick={onHandleClickQuestionAnswer}>
         <MenuItem
           title={t("help.question-answer")}
           icon={<NotificationSquare01Icon className="dark:text-white" />}
@@ -96,7 +115,7 @@ const AccessibilityMore = () => {
             </span>
           )}
         </MenuItem>
-      </Link>
+      </div>
       <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
         <MenuItem
           title={t("my-profile.notification")}

@@ -54,7 +54,7 @@ export default function RightHeader() {
         {shouldShowFamilySafe && <ThemeSwitcher />}
         {!isActiveMyPlan && (
           <AppButton
-            className="hidden sm:flex w-[63px] h-[36px] rounded-xl border border-[#EBEBF5]/60 cursor-pointer items-center justify-center bg-transparent px-[12px]"
+            className="hidden sm:flex w-[63px] h-[36px] rounded-[10px] border border-[#EBEBF5]/60 cursor-pointer items-center justify-center bg-transparent px-[12px] gap-[5px]"
             variant="custom"
             onClick={handleOpenSubscriptionModal}
           >

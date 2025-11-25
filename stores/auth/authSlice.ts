@@ -29,7 +29,7 @@ export enum SAFE_MODE_VALUE {
 }
 
 export enum EUserLoginMethod {
-  NORMAL = "email",
+  NORMAL = "normal",
   GOOGLE = "google",
   FACEBOOK = "facebook",
   TWITTER = "twitter",

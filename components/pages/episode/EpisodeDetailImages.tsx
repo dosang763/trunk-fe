@@ -8,7 +8,7 @@ import { BACKGROUND_COLOR, PAYMENT_TYPE } from "@/constants/enum";
 import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useRouter } from "@/i18n/routing";
-import LogoIcon from "@/public/logos/logo-detail-episode.svg";
+import LogoIcon from "@/public/logos/logo-detail-episode2.svg";
 import {
   EpisodeInfo,
   IContentDetail,
@@ -344,7 +344,10 @@ const EpisodeDetailImages = ({
                 </div>
                 <LogoIcon
                   className={classNames(
-                    "w-[100px] h-[51px]",
+                    {
+                      "w-[109px] h-[38px]": isMobile,
+                      "w-[144px] h-[50px]": !isMobile,
+                    },
                     isBGWhite ? "text-black " : "text-white "
                   )}
                 />

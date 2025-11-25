@@ -1,8 +1,8 @@
 "use client";
 
-import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon-mobile.svg";
-import LogoMobileDarkIcon from "@/public/logos/logo-footer-smiletoon-mobile-dark.svg";
-import LogoIcon from "@/public/logos/logo-footer-smiletoon.svg";
+import LogoMobileIcon from "@/public/logos/logo-footer-smiletoon2.svg";
+import LogoMobileDarkIcon from "@/public/logos/logo-footer-smiletoon2.svg";
+import LogoIcon from "@/public/logos/logo-footer-smiletoon2.svg";
 
 import classNames from "classnames";
 import { DetailedHTMLProps, HTMLAttributes } from "react";

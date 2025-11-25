@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { EUserLoginMethod } from "@/stores/auth/authSlice";
 import { LOCAL_STORAGE_KEYS } from "@/classes/Storage";
+import classNames from "classnames";
 
 export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
@@ -154,7 +155,12 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
               isDarkMode,
               `${!isMobile ? "mr-2 left-5 absolute " : "mr-[5px]"}`
             )}
-            <span className="text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]">
+            <span
+              className={classNames(
+                "text-nowrap overflow-hidden text-ellipsis max-w-[calc(100%_-_40px)]",
+                !isMobile ? "ml-[20px]" : "ml-0"
+              )}
+            >
               {loginInfo?.email}
             </span>
           </AppButton>

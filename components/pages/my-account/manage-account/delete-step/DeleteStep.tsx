@@ -7,12 +7,13 @@ import { useState } from "react";
 import SectionGrid from "../../components/SectionGrid";
 import StepConfirm from "./StepConfirm";
 import StepEnterPassword from "./StepEnterPassword";
+import { EUserLoginMethod } from "@/stores/auth/authSlice";
 
 const DeleteStep = () => {
   const t = useTranslations("common");
   const { loginInfo } = useAuth();
   const loginMethod = loginInfo.method;
-  const isSNS = loginMethod !== "email";
+  const isSNS = loginMethod !== EUserLoginMethod.NORMAL;
   const [step, setStep] = useState<DELETE_STEP>(
     isSNS ? DELETE_STEP.CONFIRM : DELETE_STEP.ENTER_PASSWORD
   );

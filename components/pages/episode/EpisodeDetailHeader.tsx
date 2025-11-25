@@ -49,11 +49,13 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
               <LogoHeaderMobileIcon />
             </div>
           )}
-          <div className="flex flex-col lg:flex-row items-start lg:items-center min-w-0 gap-[2px] lg:gap-0 justify-center">
+          <div
+            className="flex flex-col lg:flex-row items-start lg:items-center min-w-0 gap-[2px] lg:gap-0 justify-center"
+            onClick={onHandleBackList}
+          >
             <div
               className="ml-0 lg:ml-[15px] text-white font-bold lg:font-medium   cursor-pointer"
               style={getTitleTruncationStyles(isMobile ? 1 : 2)}
-              onClick={onHandleBackList}
             >
               {content?.title}
             </div>

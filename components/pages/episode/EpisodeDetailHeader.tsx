@@ -1,5 +1,7 @@
-import SiteBasicIcon from "@/public/logos/logo-smiletoon-gray.svg";
+
+import SiteBasicIcon from "@/public/logos/logo-smiletoon-gray2.svg";
 import LogoHeaderMobileIcon from "@/public/logos/logo-header-mobile.svg";
+
 
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";

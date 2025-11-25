@@ -31,7 +31,7 @@ const ManageDevices = () => {
   const [total, setTotal] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
   const loginMethod = loginInfo.method;
-  const isSNS = loginMethod !== "email";
+  const isSNS = loginMethod !== EUserLoginMethod.NORMAL;
   const router = useRouter();
 
   const fetchDevices = useCallback(async () => {

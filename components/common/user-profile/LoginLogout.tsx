@@ -1,36 +1,29 @@
 "use client";
 
-import UserProfile1Icon from "@/public/icons/user-profile-1.svg";
-import UserProfile2Icon from "@/public/icons/user-profile-2.svg";
-import Google2Icon from "@/public/icons/google-2.svg";
 import CloseIcon from "@/public/icons/close.svg";
+import Google2Icon from "@/public/icons/google-2.svg";
+import UserProfile2Icon from "@/public/icons/user-profile-2.svg";
 
-import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { useEffect, useRef } from "react";
-import classNames from "classnames";
-import Account from "./Account";
-import Subscription from "./Subscription";
-import LanguageSelect from "./LanguageSelect";
-import AccessibilityMore from "./AccessibilityMore";
-import { useClickOutside } from "@/hooks/useClickOutside";
 import AppButton from "@/components/base/AppButton";
-import { authActions, authAsyncActions } from "@/stores/auth/authSlice";
-import MyLibrary from "./MyLibrary";
-import Setting from "./Setting";
-import { modalSliceActions } from "@/stores/modal/modalSlice";
-import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
-import { usePathname, useRouter } from "next/navigation";
 import useAccessibility from "@/hooks/useAccessibility";
-import { useTranslations } from "next-intl";
-import { JSX } from "react";
 import useAuth from "@/hooks/useAuth";
-import { EUserLoginMethod } from "@/stores/auth/authSlice";
-import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import { getLoginMethodIcon } from "@/utils/methodIconHelper";
+import { useClickOutside } from "@/hooks/useClickOutside";
 import { useTheme } from "@/hooks/useTheme";
-import TwitterLoginIcon from "@/public/icons/x-twitter-white-20.svg";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import IconMenu from "@/public/icons/icon-menu.svg";
 import IconUser from "@/public/icons/icon-user.svg";
+import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import classNames from "classnames";
+import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import { JSX, useEffect, useRef } from "react";
+import AccessibilityMore from "./AccessibilityMore";
+import Account from "./Account";
+import Setting from "./Setting";
+import Subscription from "./Subscription";
 const LoginLogout = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(380);
@@ -44,7 +37,7 @@ const LoginLogout = () => {
   const { setLoginInfo, isAuth, profile, loginInfo } = useAuth();
   const { isDarkMode } = useTheme();
   const loginMethod = loginInfo.method;
-  const isSNS = loginMethod !== "email";
+  const isSNS = loginMethod !== EUserLoginMethod.NORMAL;
   const socialIconMap: Record<string, JSX.Element> = {
     email: <UserProfile2Icon />,
     google: <Google2Icon />,
@@ -54,17 +47,19 @@ const LoginLogout = () => {
       return isMdDown ? <IconMenu /> : <UserProfile2Icon />;
     }
 
-    return loginMethod && loginMethod !== "email" ? (
-      loginMethod === "twitter" ? (
-        <TwitterLoginIcon />
-      ) : (
-        getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
-          <IconUser />
-        )
-      )
-    ) : (
-      <IconUser />
-    );
+    // return loginMethod && loginMethod !== "email" ? (
+    //   loginMethod === "twitter" ? (
+    //     <TwitterLoginIcon />
+    //   ) : (
+    //     getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
+    //       <IconUser />
+    //     )
+    //   )
+    // ) : (
+    //   <IconUser />
+    // );
+
+    return <IconUser />;
   };
 
   const handleLogout = () => {

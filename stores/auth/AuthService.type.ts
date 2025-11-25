@@ -1,5 +1,6 @@
 import { STATUS } from "@/constants/enum";
 import { IData, IDataWithPage, IResponseData } from "@/services/type";
+import { EUserLoginMethod } from "./authSlice";
 
 export interface IReqLogin {
   email: string;
@@ -105,6 +106,7 @@ export interface IProfile {
   safeModeAvailable: boolean;
   currentSession: ICurrentSession;
   activeVip: boolean;
+  signUpMethod: EUserLoginMethod;
 }
 
 export interface Payment {

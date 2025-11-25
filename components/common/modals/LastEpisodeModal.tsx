@@ -31,7 +31,7 @@ const LastEpisodeModal = ({
           <h2 className="leading-[130%] font-bold dark:text-white">
             {t("episode.last-episode")}
           </h2>
-          <div className="flex flex-col gap-4 dark:text-white mt-2.5">
+          <div className="flex flex-col gap-4 dark:text-neutral-gray8/60 mt-2.5">
             {description}
           </div>
         </div>

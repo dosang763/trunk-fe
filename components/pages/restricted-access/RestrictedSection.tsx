@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
+import LogoSmiletoon from "@/public/logos/logo-smiletoon2.svg";
 import AppButton from "@/components/base/AppButton";
 import RestrictedImage from "@/public/images/bg-res.png";
 import { useRouter } from "next/navigation";

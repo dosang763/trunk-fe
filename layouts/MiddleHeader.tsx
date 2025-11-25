@@ -1,4 +1,4 @@
-import LogoSmiletoon from "@/public/logos/logo-smiletoon.svg";
+import LogoSmiletoon from "@/public/logos/logo-smiletoon2.svg";
 
 import AppLink from "@/components/base/AppLink";
 import { HEADER_NAV_LINKS } from "@/constants/links";

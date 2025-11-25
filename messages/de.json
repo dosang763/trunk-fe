@@ -28,6 +28,8 @@
       "completed": "Completed",
       "Completed": "Completed",
       "subscribe": "Subscribe",
+      "vip": "VIP",
+      "unlimited": "Unlimited",
       "home": "Home",
       "Home": "Home",
       "search": "Search",
@@ -167,7 +169,8 @@
       "my-library": "My Library"
     },
     "popular": {
-      "popular-title": "Popular"
+      "popular-title": "Popular",
+      "popular-description": "The most popular stories right now."
     },
     "completed": {
       "completed-title": "Completed",
@@ -387,7 +390,7 @@
       "first-episode": "First Episode",
       "log-in-now-and-enjoy-free-comics": "Log in now and enjoy free comics",
       "episode-info-note": "New stories are added every day—your next favorite is waiting!",
-      "sort": "Sort",
+      "sort": "Sort Order",
       "episodes": "Episodes",
       "episode": "Episode",
       "recently-read": "Recently Read",

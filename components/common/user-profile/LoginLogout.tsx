@@ -29,9 +29,12 @@ import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { getLoginMethodIcon } from "@/utils/methodIconHelper";
 import { useTheme } from "@/hooks/useTheme";
 import TwitterLoginIcon from "@/public/icons/x-twitter-white-20.svg";
+import IconMenu from "@/public/icons/icon-menu.svg";
+import IconUser from "@/public/icons/icon-user.svg";
 const LoginLogout = () => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(380);
+  const [isMdDown] = useWindowResizeMobile(768);
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
@@ -48,7 +51,7 @@ const LoginLogout = () => {
   };
   const renderUserIcon = () => {
     if (!isAuth) {
-      return <UserProfile2Icon />;
+      return isMdDown ? <IconMenu /> : <UserProfile2Icon />;
     }
 
     return loginMethod && loginMethod !== "email" ? (
@@ -56,11 +59,11 @@ const LoginLogout = () => {
         <TwitterLoginIcon />
       ) : (
         getLoginMethodIcon(loginMethod, isDarkMode, "fill-white") ?? (
-          <UserProfile2Icon />
+          <IconUser />
         )
       )
     ) : (
-      <UserProfile2Icon />
+      <IconUser />
     );
   };
 
@@ -140,7 +143,7 @@ const LoginLogout = () => {
     <>
       <div ref={containerRef} className="relative">
         <div
-          className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
+          className="rounded-[10px] border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
           <div>{renderUserIcon()}</div>

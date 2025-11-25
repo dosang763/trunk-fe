@@ -50,11 +50,11 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
             </div>
           )}
           <div
-            className="flex flex-col lg:flex-row items-start lg:items-center min-w-0 gap-[2px] lg:gap-0 justify-center"
+            className="flex flex-col lg:flex-row items-start lg:items-center min-w-0 gap-[2px] lg:gap-0 justify-center cursor-pointer"
             onClick={onHandleBackList}
           >
             <div
-              className="ml-0 lg:ml-[15px] text-white font-bold lg:font-medium   cursor-pointer"
+              className="ml-0 lg:ml-[15px] text-white font-bold lg:font-medium"
               style={getTitleTruncationStyles(isMobile ? 1 : 2)}
             >
               {content?.title}

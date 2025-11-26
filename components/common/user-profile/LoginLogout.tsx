@@ -140,7 +140,7 @@ const LoginLogout = () => {
     <>
       <div ref={containerRef} className="relative">
         <div
-          className="rounded-xl border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
+          className="rounded-[10px] border border-[#EBEBF5]/60 cursor-pointer h-[36px] flex items-center justify-center w-[36px]"
           onClick={() => setIsExpandQuickPanel()}
         >
           <div>{renderUserIcon()}</div>

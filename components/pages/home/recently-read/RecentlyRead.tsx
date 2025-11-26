@@ -81,7 +81,7 @@ const RecentlyRead = () => {
     () =>
       contentRecentlyReads.map((item) => ({
         ...item.content,
-        imageUrl: item.content.imagePc,
+        imageUrl: item.content.imageMobile,
         watchedEpisodes: item.content.countUserContent,
         totalEpisodes: item.content.countEpisode,
       })),

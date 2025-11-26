@@ -49,11 +49,7 @@ const Account = () => {
       return isDarkMode ? <SmileyHappyBlackIcon /> : <SmileyHappyIcon />;
     }
 
-    if (social) {
-      return getLoginMethodIcon(social, isDarkMode);
-    }
-
-    return isDarkMode ? <UserProfile1Icon /> : <UserProfile1BlackIcon />;
+    return getLoginMethodIcon(social, isDarkMode);
   };
 
   return (

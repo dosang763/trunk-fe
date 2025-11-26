@@ -128,7 +128,7 @@ const _logout: CaseReducer<
     isAuth: false,
     safeMode: SAFE_MODE_VALUE.ACTIVE,
     loginInfo: {
-      method: state.loginInfo?.method || "email",
+      method: state.loginInfo?.method || EUserLoginMethod.NORMAL,
       email: state.loginInfo?.email || "",
       showSignBackInModal: action.payload?.showSignBackInModal || false,
       id: state.loginInfo?.id,

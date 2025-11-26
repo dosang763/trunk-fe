@@ -63,7 +63,7 @@ export default function Footer(
         </div>
         <div
           className={classNames(
-            "flex justify-center lg:justify-start text-xs font-medium leading-[130%] text-[#757575] pt-0 lg:pt-5 mt-[30px] lg:mt-5 lg:border-t border-neutral-gray3/25",
+            "flex justify-center lg:justify-start text-xs md:text-sm font-medium leading-[130%] text-[#757575] pt-0 lg:pt-5 mt-[30px] lg:mt-5 lg:border-t border-neutral-gray3/25",
             isRestrictPage
               ? isDarkMode
                 ? "border-neutral-gray3/25"

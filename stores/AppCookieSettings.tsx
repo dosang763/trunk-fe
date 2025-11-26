@@ -9,6 +9,7 @@ import { useCallback, useEffect } from "react";
 import useCookieSettings from "./cookie-settings/useCookieSettings";
 
 const AppCookieSettings = () => {
+  return null;
   const {
     isFirstVisit,
     setIsAnalyticalCookies,

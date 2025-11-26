@@ -138,6 +138,7 @@ const MyLibrary = () => {
                 imageUrl={e.content.imagePc}
                 totalEpisode={e.content.countEpisode}
                 readPageEpisode={e.content.countUserContent}
+                isLike={e.content.isLiked ?? false}
                 checked={
                   selected.findIndex((i) => i.contentId === e.content.id) > -1
                 }

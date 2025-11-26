@@ -20,6 +20,7 @@ export interface IContent {
   countEpisode: number;
   countUserContent: number;
   paymentType?: string;
+  isLiked?: boolean;
 }
 
 export type TComic = {

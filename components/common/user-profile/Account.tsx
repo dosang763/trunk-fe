@@ -21,18 +21,18 @@ import useModal from "@/hooks/useModal";
 
 const Account = () => {
   const t = useTranslations("common");
-  const { isAuth, profile, loginInfo } = useAuth();
-
-  const signUpMethod = profile?.signUpMethod;
+  const social = localStorage.getItem(KEY_STORAGE.SOCIAL) as EUserLoginMethod;
 
   const dispatch = useAppDispatch();
+  const { isAuth, profile, loginInfo } = useAuth();
   const { openModal } = useModal();
   const isLoginGoogle =
     isAuth &&
     (loginInfo?.method === EUserLoginMethod.GOOGLE ||
-      signUpMethod === EUserLoginMethod.GOOGLE);
+      social === EUserLoginMethod.GOOGLE);
   const { setIsExpandQuickPanel } = useAccessibility();
   const { isDarkMode } = useTheme();
+  const [isMobile] = useWindowResizeMobile(400);
   const handleOpenLoginModal = () => {
     if (loginInfo?.email) {
       openModal({
@@ -49,13 +49,8 @@ const Account = () => {
       return isDarkMode ? <SmileyHappyBlackIcon /> : <SmileyHappyIcon />;
     }
 
-    return getLoginMethodIcon(
-      signUpMethod || EUserLoginMethod.NORMAL,
-      isDarkMode
-    );
+    return getLoginMethodIcon(social, isDarkMode);
   };
-
-  console.log("signUpMethod", signUpMethod);
 
   return (
     <div className="flex flex-row items-center justify-between gap-3">

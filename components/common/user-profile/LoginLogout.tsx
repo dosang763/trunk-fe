@@ -37,7 +37,7 @@ const LoginLogout = () => {
   const { setLoginInfo, isAuth, profile, loginInfo } = useAuth();
   const { isDarkMode } = useTheme();
   const loginMethod = loginInfo.method;
-  const isSNS = loginMethod !== EUserLoginMethod.NORMAL;
+  const isSNS = loginMethod !== "email";
   const socialIconMap: Record<string, JSX.Element> = {
     email: <UserProfile2Icon />,
     google: <Google2Icon />,

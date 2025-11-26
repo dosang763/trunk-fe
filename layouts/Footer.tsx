@@ -19,15 +19,15 @@ export default function Footer(
   const { isDarkMode } = useTheme();
   const pathname = usePathname();
   const isRestrictPage = pathname.includes("/restrict");
-  
+
   return (
     <footer
       {...props}
       className={classNames(
         "border-t",
-        isRestrictPage 
-          ? isDarkMode 
-            ? "border-neutral-gray3/25 bg-primary2" 
+        isRestrictPage
+          ? isDarkMode
+            ? "border-neutral-gray3/25 bg-primary2"
             : "border-neutral-gray3/25 bg-white"
           : "border-neutral-gray3/25 bg-white dark:bg-primary2",
         props.className,
@@ -36,12 +36,16 @@ export default function Footer(
     >
       <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
-          <LogoIcon className={classNames(
-            "hidden lg:block",
-            isRestrictPage 
-              ? isDarkMode ? "text-white" : "text-black"
-              : "dark:text-white"
-          )} />
+          <LogoIcon
+            className={classNames(
+              "hidden lg:block",
+              isRestrictPage
+                ? isDarkMode
+                  ? "text-white"
+                  : "text-black"
+                : "dark:text-white"
+            )}
+          />
 
           {isDarkMode ? (
             <LogoMobileDarkIcon className="block lg:hidden" />
@@ -50,19 +54,27 @@ export default function Footer(
           )}
 
           <div className="flex flex-col md:flex-row items-center max-md:gap-[30px]">
-            <FooterLink isRestrictPage={isRestrictPage} isDarkMode={isDarkMode} />
+            <FooterLink
+              isRestrictPage={isRestrictPage}
+              isDarkMode={isDarkMode}
+            />
             {/* <SwitchLocale /> */}
           </div>
         </div>
-        <div className={classNames(
-          "text-sm leading-5 font-medium flex flex-col md:flex-row items-center justify-between pt-[30px] md:pt-5 mt-[30px] md:mt-5 gap-2.5 border-t",
-          isRestrictPage 
-            ? isDarkMode 
-              ? "text-neutral-gray8/60 border-neutral-gray3/25" 
-              : "text-secondary/60 border-neutral-gray3/25"
-            : "text-secondary/60 dark:text-neutral-gray8/60 border-neutral-gray3/25"
-        )}>
-          <div>©2025 SMILETOON. All Rights Reserved.</div>
+        <div
+          className={classNames(
+            "flex justify-center lg:justify-start text-xs md:text-sm font-medium leading-[130%] text-[#757575] pt-0 lg:pt-5 mt-[30px] lg:mt-5 lg:border-t border-neutral-gray3/25",
+            isRestrictPage
+              ? isDarkMode
+                ? "border-neutral-gray3/25"
+                : "border-neutral-gray3/25"
+              : "border-neutral-gray3/25"
+          )}
+        >
+          <div className="flex flex-col gap-0 text-center lg:text-left">
+            <p>©2025 SmileToon. Co., Ltd. All Rights Reserved.</p>
+            <p>397 Seocho-daero, Seocho-gu, Seoul, Republic of Korea</p>
+          </div>
           {/* <div className="flex flex-row items-center gap-3.5">
             <div className="bg-tertiary/20 rounded-[10px] w-9 h-9 flex items-center justify-center">
               <InstagramWhiteIcon />

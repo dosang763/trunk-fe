@@ -45,9 +45,9 @@ export const getLoginMethodIcon = (
 
     default:
       return isDarkMode ? (
-        <EmailIcon className={`${className}`} />
-      ) : (
         <EmailIconWhite className={`${className}`} />
+      ) : (
+        <EmailIcon className={`${className}`} />
       );
   }
 };

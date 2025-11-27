@@ -491,7 +491,7 @@ const EpisodeInfo = () => {
               <div
                 key={favoriteToastKey}
                 className={classNames(
-                  "favorite-toast absolute left-0 px-[15px] py-[10px] leading-5 rounded-[5px] text-[14px] tracking-[-0.1px] font-medium bg-secondary shadow-sm whitespace-nowrap pointer-events-none",
+                  "favorite-toast absolute left-0 px-[15px] py-[10px] leading-[20px] rounded-[5px] text-[14px] tracking-[-0.1px] font-medium bg-secondary shadow-sm whitespace-nowrap pointer-events-none",
                   {
                     "text-text-safe": favoriteToast === "added",
                     "text-white": favoriteToast === "removed",

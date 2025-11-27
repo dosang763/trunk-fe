@@ -1,5 +1,5 @@
-import Logotype from "@/public/logos/logo-detail-episode.svg";
-import LogotypeDark from "@/public/logos/logo-modal-dark.svg";
+import Logotype from "@/public/logos/logo-detail-episode2.svg";
+import LogotypeDark from "@/public/logos/logo-modal-dark2.svg";
 import AppButton from "@/components/base/AppButton";
 import AppModal from "@/components/base/AppModal";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";

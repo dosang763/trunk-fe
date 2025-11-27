@@ -97,6 +97,7 @@ const DailySection = () => {
                       readPageEpisode={getReadTime(e.id)}
                       isNew={isNewRelease(e)}
                       isPopular={getStatus(SETTING_KEY.POPULAR, e)}
+                      isLike={e.isLiked}
                     />
                   </Link>
                 ))

@@ -51,18 +51,27 @@ const DailySection = () => {
       })
     )
       .unwrap()
-      .then((data) => {
-        const allContents = data.contents?.reduce((prev, curr) => {
-          return [...prev, ...curr.contents];
-        }, [] as IContentContent[]);
+      .then((response) => {
+        // getContentClassification returns { data: IContentData; key: string }
+        const allContents = response.data.contents?.reduce(
+          (prev: IContentContent[], curr) => {
+            return [...prev, ...curr.contents];
+          },
+          [] as IContentContent[]
+        );
 
         // Loại bỏ duplicate dựa trên id
         const uniqueContents = allContents
           ?.filter(
-            (content, index, self) =>
-              index === self.findIndex((c) => c.id === content.id)
+            (
+              content: IContentContent,
+              index: number,
+              self: IContentContent[]
+            ) =>
+              index ===
+              self.findIndex((c: IContentContent) => c.id === content.id)
           )
-          .sort((a, b) => b.id - a.id);
+          .sort((a: IContentContent, b: IContentContent) => b.id - a.id);
 
         setContent(uniqueContents || []);
         setHasMore((uniqueContents?.length || 0) >= ITEMS_PER_PAGE);
@@ -73,9 +82,8 @@ const DailySection = () => {
       })
       .finally(() => setIsLoading(false));
 
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed
   }, [dataFilter.dayFilter, dispatch, isAuth, safeMode]);
 
   // Load more function
@@ -95,25 +103,36 @@ const DailySection = () => {
       })
     )
       .unwrap()
-      .then((data) => {
-        const allContents = data.contents?.reduce((prev, curr) => {
-          return [...prev, ...curr.contents];
-        }, [] as IContentContent[]);
+      .then((response) => {
+        // getContentClassification returns { data: IContentData; key: string }
+        const allContents = response.data.contents?.reduce(
+          (prev: IContentContent[], curr) => {
+            return [...prev, ...curr.contents];
+          },
+          [] as IContentContent[]
+        );
 
         // Loại bỏ duplicate dựa trên id
         const uniqueContents = allContents
           ?.filter(
-            (content, index, self) =>
-              index === self.findIndex((c) => c.id === content.id)
+            (
+              content: IContentContent,
+              index: number,
+              self: IContentContent[]
+            ) =>
+              index ===
+              self.findIndex((c: IContentContent) => c.id === content.id)
           )
-          .sort((a, b) => b.id - a.id);
+          .sort((a: IContentContent, b: IContentContent) => b.id - a.id);
 
         if (uniqueContents && uniqueContents.length > 0) {
           setContent((prev) => {
             // Filter out duplicates from previous content
-            const prevIds = new Set(prev.map((item) => item.id));
+            const prevIds = new Set(
+              prev.map((item: IContentContent) => item.id)
+            );
             const newItems = uniqueContents.filter(
-              (item) => !prevIds.has(item.id)
+              (item: IContentContent) => !prevIds.has(item.id)
             );
             return [...prev, ...newItems];
           });

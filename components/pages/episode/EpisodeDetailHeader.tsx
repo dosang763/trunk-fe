@@ -16,7 +16,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
     useContent();
   const content = contentDetail?.content;
   const t = useTranslations("common");
-  const [isMobile] = useWindowResizeMobile(768);
+  const [isMobile] = useWindowResizeMobile(1024);
 
   return (
     <div

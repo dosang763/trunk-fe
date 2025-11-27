@@ -62,7 +62,7 @@ const NewRelease = () => {
   };
 
   return (
-    <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
+    <div className="container max-w-7xl mx-auto px-5 mt-[20px] md:mt-[30px]">
       <DisplayCardListWrapper title={t("home.new_release")}>
         <Skeleton
           loading={false}

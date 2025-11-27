@@ -23,7 +23,7 @@ const NewSection = () => {
   const { getReadTime } = UseRecentlyContentRead();
 
   const content = useMemo(() => {
-    // settingKey로 고유한 key 생성
+    // Generate unique key using settingKey
     const classificationKey = SETTING_KEY.NEW;
     const classificationData = contentClassification?.[classificationKey] || [];
     return classificationData[0]?.contents || [];
@@ -38,8 +38,8 @@ const NewSection = () => {
         })
       ).finally(() => setIsLoading(false));
     })();
-    // contentClassification이 settingKey별로 분리 저장되므로
-    // cleanup에서 reset할 필요가 없습니다.
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed
   }, [dispatch]);
 
   return (

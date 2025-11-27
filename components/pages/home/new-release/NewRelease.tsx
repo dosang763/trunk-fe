@@ -20,7 +20,7 @@ const NewRelease = () => {
   const t = useTranslations("common");
   const { isAuth } = useAuth();
   const content = useMemo(() => {
-    // settingKey로 고유한 key 생성
+    // Generate unique key using settingKey
     const classificationKey = SETTING_KEY.NEW;
     const classificationData = contentClassification?.[classificationKey] || [];
     return classificationData[0]?.contents || [];

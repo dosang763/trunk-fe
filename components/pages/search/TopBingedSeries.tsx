@@ -38,8 +38,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
         genreId: genreFilter === -1 ? undefined : genreFilter,
       })
     ).finally(() => setIsLoading(false));
-    // contentClassification이 settingKey별로 분리 저장되므로
-    // cleanup에서 reset할 필요가 없습니다. 각 컴포넌트가 독립적으로 데이터를 관리합니다.
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed. Each component manages data independently.
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // // Normalize and flatten to an array of content items
@@ -80,13 +80,13 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   };
 
   const content = useMemo(() => {
-    // settingKey와 genreId로 고유한 key 생성
+    // Generate unique key using settingKey and genreId
     const classificationKey = `popular${
       genreFilter === -1 ? "" : `-${genreFilter}`
     }`;
     const classificationData = contentClassification?.[classificationKey] || [];
 
-    // key가 "popular"인 항목 찾기
+    // Find item with key "popular"
     const popularContent = classificationData.find(
       (item) => item.key === "popular"
     );

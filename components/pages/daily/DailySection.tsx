@@ -52,7 +52,7 @@ const DailySection = () => {
     )
       .unwrap()
       .then((response) => {
-        // getContentClassification이 { data: IContentData; key: string } 형태로 반환
+        // getContentClassification returns { data: IContentData; key: string }
         const allContents = response.data.contents?.reduce(
           (prev: IContentContent[], curr) => {
             return [...prev, ...curr.contents];
@@ -82,8 +82,8 @@ const DailySection = () => {
       })
       .finally(() => setIsLoading(false));
 
-    // contentClassification이 settingKey별로 분리 저장되므로
-    // cleanup에서 reset할 필요가 없습니다.
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed
   }, [dataFilter.dayFilter, dispatch, isAuth, safeMode]);
 
   // Load more function
@@ -104,7 +104,7 @@ const DailySection = () => {
     )
       .unwrap()
       .then((response) => {
-        // getContentClassification이 { data: IContentData; key: string } 형태로 반환
+        // getContentClassification returns { data: IContentData; key: string }
         const allContents = response.data.contents?.reduce(
           (prev: IContentContent[], curr) => {
             return [...prev, ...curr.contents];

@@ -42,7 +42,7 @@ export type TAuthState = {
   dailyCalendarPreview?: IDataContent;
   dayFilter: EDAYS | string;
 
-  // settingKey와 genreId 조합으로 분리 저장 (예: "POPULAR", "POPULAR-1", "NEW")
+  // Store contentClassification by settingKey and genreId combination (e.g., "POPULAR", "POPULAR-1", "NEW")
   contentClassification?: Record<string, IDataContent[]>;
   contentCompletedPreview: IContentContent[];
   comicPopular?: IComicPopularData;
@@ -108,18 +108,18 @@ const _resetContentDetail: CaseReducer<TAuthState> = (state) => {
 const _resetEpisodeList: CaseReducer<TAuthState> = (state) => {
   state.episodes = [];
 };
-// 특정 key의 contentClassification만 reset
+// Reset contentClassification for a specific key
 const _resetcontentClassification: CaseReducer<
   TAuthState,
   PayloadAction<string | undefined>
 > = (state, action) => {
   if (action.payload) {
-    // 특정 key만 삭제
+    // Delete only the specific key
     if (state.contentClassification) {
       delete state.contentClassification[action.payload];
     }
   } else {
-    // key가 없으면 전체 삭제
+    // Delete all if no key is provided
     state.contentClassification = {};
   }
 };
@@ -141,8 +141,8 @@ const getDailyCalendar = createAsyncThunk(
     }
   }
 );
-// contentClassification의 key를 생성하는 헬퍼 함수
-// settingKey와 genreId를 조합하여 고유한 key 생성
+// Helper function to generate contentClassification key
+// Combines settingKey and genreId to create a unique key
 const getContentClassificationKey = (
   settingKey?: string,
   genreId?: number
@@ -365,7 +365,7 @@ const contentSlice = createSlice({
         if (!state.contentClassification) {
           state.contentClassification = {};
         }
-        // 특정 key에만 데이터 저장 (다른 key의 데이터는 유지)
+        // Store data only for the specific key (preserve data for other keys)
         state.contentClassification[action.payload.key] =
           action.payload.data.contents;
       })

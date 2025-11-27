@@ -61,8 +61,8 @@ const RecentSection = () => {
       })
       .finally(() => setIsLoading(false));
 
-    // contentClassification이 settingKey별로 분리 저장되므로
-    // cleanup에서 reset할 필요가 없습니다.
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // Load more function

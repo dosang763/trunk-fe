@@ -15,6 +15,7 @@ import StoreProvider from "@/stores/StoreProvider";
 import { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 
 const Metropolitano = localFont({
   src: [
@@ -68,6 +69,20 @@ export default async function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
         />
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4GEYH8ZP62"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);} 
+            gtag('js', new Date());
+
+            gtag('config', 'G-4GEYH8ZP62');
+          `}
+        </Script>
       </head>
       <body
         className={`${montserrat.className} ${Metropolitano.variable}  bg-white dark:bg-primary2`}

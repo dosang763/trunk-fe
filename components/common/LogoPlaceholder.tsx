@@ -1,5 +1,5 @@
 import LogoTrunkIcon from "@/public/icons/logo-card-light.svg";
-import LogoTrunkDarkIcon from "@/public/icons/logo-card-dark.svg";
+import LogoTrunkDarkIcon from "@/public/icons/logo-card-dark2.svg";
 import classNames from "classnames";
 import { useTheme } from "@/hooks/useTheme";
 interface LogoPlaceholderProps {

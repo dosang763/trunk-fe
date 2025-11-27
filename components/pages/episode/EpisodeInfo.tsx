@@ -499,8 +499,8 @@ const EpisodeInfo = () => {
                 )}
               >
                 {favoriteToast === "added"
-                  ? "Added to Favorites"
-                  : "Removed from Favorites"}
+                  ? t("episode.added-to-favorites")
+                  : t("episode.removed-from-favorites")}
               </div>
             )}
             <AppButton

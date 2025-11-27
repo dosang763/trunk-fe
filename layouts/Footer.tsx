@@ -34,7 +34,7 @@ export default function Footer(
         isRestrictPage && "hidden md:block"
       )}
     >
-      <div className="container max-w-6xl1 mx-auto px-5 pt-[60px] pb-[100px]">
+      <div className="container max-w-6xl1 mx-auto px-5 pt-[30px] pb-[30px] lg:pt-[60px] lg:pb-[100px]">
         <div className="flex flex-col lg:flex-row items-center justify-between max-lg:gap-[30px]">
           <LogoIcon
             className={classNames(

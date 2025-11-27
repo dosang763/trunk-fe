@@ -81,7 +81,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   };
 
   const content = useMemo(() => {
-    // Tìm content có key là "popular" thay vì lấy item đầu tiên
+    // Find content with key "popular" instead of taking the first item
     const popularContent = contentClassification?.find(
       (item) => item.key === "popular"
     );

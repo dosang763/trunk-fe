@@ -61,7 +61,7 @@ export const getCurrencySymbol = (currency: Currency = Currency.EN): string => {
     case Currency.KO: // KRW
       return "₩";
     default:
-      return "$"; // fallback: trả về mã tiền tệ nếu không có mapping
+      return "$"; // fallback: return currency symbol if no mapping exists
   }
 };
 
@@ -98,11 +98,11 @@ export function getLocaleFromUrl(
   if (!pathname || pathname === "/") return defaultLocale;
 
   const segments = pathname.split("/").filter(Boolean);
-  // ví dụ: "/en/new" => ["en", "new"]
+  // example: "/en/new" => ["en", "new"]
 
   if (segments.length > 0 && locales.includes(segments[0])) {
-    return segments[0]; // nếu có locale ở đầu url
+    return segments[0]; // if locale is at the start of the URL
   }
 
-  return defaultLocale; // fallback nếu không có locale
+  return defaultLocale; // fallback when no locale is found
 }

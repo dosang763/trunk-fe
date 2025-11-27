@@ -34,7 +34,7 @@ const NewRelease = () => {
     );
   }, [dispatch]);
 
-  // Fetch lại API khi isAuth thay đổi
+  // Refetch API when isAuth changes
   useEffect(() => {
     dispatch(
       contentAsyncActions.getContentClassification({

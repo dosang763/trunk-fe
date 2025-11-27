@@ -48,7 +48,7 @@ export default function AppModal({
     const scrollY = window.scrollY;
 
     if (isMobile) {
-      // ✅ Lock body scroll nhưng lưu vị trí
+      // ✅ Lock body scroll but preserve the scroll position
       document.body.style.position = "fixed";
       document.body.style.top = `-${scrollY}px`;
       document.body.style.width = "100%";
@@ -60,7 +60,7 @@ export default function AppModal({
       document.body.style.paddingRight = `${scrollBarWidth}px`;
     }
 
-    // ✅ Fix khi bàn phím xuất hiện trên mobile
+    // ✅ Fix when the keyboard appears on mobile
     const handleResize = () => {
       document.body.style.height = `${window.innerHeight}px`;
     };

@@ -225,6 +225,11 @@ export const ThemeSwitcher = ({
   // Update localStorage when isAdultVerified changes (but not during profile sync or manual changes)
   const isProfileSyncing = useRef(false);
   useEffect(() => {
+    // Don't sync until we've hydrated initial value
+    if (isAdultVerified === null) {
+      return;
+    }
+
     if (
       isProfileSyncing.current ||
       isManualChangeRef.current ||
@@ -236,13 +241,21 @@ export const ThemeSwitcher = ({
       return;
     }
 
-    if (isAdultVerified === false) {
-      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-      dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
-    } else {
-      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
-      dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
+    // Tính giá trị safeMode mong muốn từ isAdultVerified
+    const desiredSafeMode =
+      isAdultVerified === false
+        ? SAFE_MODE_VALUE.ACTIVE
+        : SAFE_MODE_VALUE.INACTIVE;
+
+    const currentSafeMode = localStorage.getItem(SAFE_MODE_KEY);
+
+    // Nếu localStorage đã đúng rồi thì không cần ghi lại để tránh cảm giác "nhảy"
+    if (currentSafeMode !== desiredSafeMode) {
+      localStorage.setItem(SAFE_MODE_KEY, desiredSafeMode);
     }
+
+    // Redux vẫn được sync (nếu state giống nhau thì Redux không thay đổi gì)
+    dispatch(authActions.setSafeMode(desiredSafeMode));
   }, [isAdultVerified]);
 
   useEffect(() => {
@@ -309,6 +322,7 @@ export const ThemeSwitcher = ({
       isInitializedRef.current &&
       !isManualChangeRef.current
     ) {
+      console.log("set ACTIVE");
       setIsAdultVerified(false);
       localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
       dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));

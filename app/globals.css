@@ -200,6 +200,29 @@ a {
     line-height: 34px;
   }
 
+  @keyframes favorite-toast {
+    0% {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    90% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .favorite-toast {
+    animation: favorite-toast 2s ease-out forwards;
+  }
+
   h2 {
     font-size: 24px;
     line-height: 28px;

@@ -8,6 +8,7 @@ export const getTitleTruncationStyles = (lines: number = 2) => ({
   WebkitBoxOrient: "vertical" as const,
   overflow: "hidden",
   textOverflow: "ellipsis",
+  wordBreak: "break-all" as const,
   maxHeight: `calc(1.3em * ${lines})`,
 });
 
@@ -17,6 +18,7 @@ export const getTitleTruncationStylesMobile = (lines: number = 2) => ({
   WebkitBoxOrient: "vertical" as const,
   overflow: "hidden",
   textOverflow: "ellipsis",
+  wordBreak: "break-all" as const,
   // maxHeight: `calc(1.5em * ${lines})`,
 });
 

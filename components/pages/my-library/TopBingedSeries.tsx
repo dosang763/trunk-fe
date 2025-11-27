@@ -14,6 +14,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { IContentContent } from "@/services/content/ContentService.type";
 
 interface TopBingedSeriesProps {
   className?: string;
@@ -29,6 +30,22 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
 
   const [genreFilter, setGenreFilter] = useState<number>(-1);
 
+  const isNew = (content: IContentContent) => {
+    return (
+      (content.contentSettings?.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.NEW
+      ) ?? -1) > -1
+    );
+  };
+
+  const isEnd = (content: IContentContent) => {
+    return (
+      (content.contentSettings?.findIndex(
+        (i) => i.setting?.key === SETTING_KEY.COMPLETED
+      ) ?? -1) > -1
+    );
+  };
+
   useLayoutEffect(() => {
     setIsLoading(true);
     dispatch(
@@ -37,13 +54,19 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
         genreId: genreFilter === -1 ? undefined : genreFilter,
       })
     ).finally(() => setIsLoading(false));
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification이 settingKey별로 분리 저장되므로
+    // cleanup에서 reset할 필요가 없습니다. 각 컴포넌트가 독립적으로 데이터를 관리합니다.
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   const content = useMemo(() => {
-    const popularContent = contentClassification?.find(
+    // settingKey와 genreId로 고유한 key 생성
+    const classificationKey = `popular${
+      genreFilter === -1 ? "" : `-${genreFilter}`
+    }`;
+    const classificationData = contentClassification?.[classificationKey] || [];
+
+    // key가 "popular"인 항목 찾기
+    const popularContent = classificationData.find(
       (item) => item.key === "popular"
     );
     const contents = popularContent?.contents || [];
@@ -53,8 +76,14 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       title: item.title || "",
       totalEpisode: item.episodeCount,
       readPageEpisode: getReadTime(item.id),
+      isNew: isNew(item),
+      isEnd: isEnd(item),
+      isFifteen: item.isFifteen,
+      isAdult: item.isAdult,
+      isLike: item.isLiked ?? false,
+      haveNewEpisode: item.haveNewEpisode,
     }));
-  }, [contentClassification, getReadTime]);
+  }, [contentClassification, getReadTime, genreFilter]);
 
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>

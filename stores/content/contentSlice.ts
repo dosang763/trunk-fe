@@ -42,7 +42,8 @@ export type TAuthState = {
   dailyCalendarPreview?: IDataContent;
   dayFilter: EDAYS | string;
 
-  contentClassification?: IDataContent[];
+  // settingKey와 genreId 조합으로 분리 저장 (예: "POPULAR", "POPULAR-1", "NEW")
+  contentClassification?: Record<string, IDataContent[]>;
   contentCompletedPreview: IContentContent[];
   comicPopular?: IComicPopularData;
   comicForYou?: IComicForYouData;
@@ -66,7 +67,7 @@ const initialState: TAuthState = {
   dailyCalendar: undefined,
   dailyCalendarPreview: undefined,
   dayFilter: DAYS[new Date().getDay()],
-  contentClassification: undefined,
+  contentClassification: {},
   contentCompletedPreview: [],
   contentGenreList: [],
   episodeRecentlyRead: undefined,
@@ -107,8 +108,20 @@ const _resetContentDetail: CaseReducer<TAuthState> = (state) => {
 const _resetEpisodeList: CaseReducer<TAuthState> = (state) => {
   state.episodes = [];
 };
-const _resetcontentClassification: CaseReducer<TAuthState> = (state) => {
-  state.contentClassification = [];
+// 특정 key의 contentClassification만 reset
+const _resetcontentClassification: CaseReducer<
+  TAuthState,
+  PayloadAction<string | undefined>
+> = (state, action) => {
+  if (action.payload) {
+    // 특정 key만 삭제
+    if (state.contentClassification) {
+      delete state.contentClassification[action.payload];
+    }
+  } else {
+    // key가 없으면 전체 삭제
+    state.contentClassification = {};
+  }
 };
 const _resetPopularSameGenre: CaseReducer<TAuthState> = (state) => {
   state.popularSameGenre = [];
@@ -128,12 +141,25 @@ const getDailyCalendar = createAsyncThunk(
     }
   }
 );
+// contentClassification의 key를 생성하는 헬퍼 함수
+// settingKey와 genreId를 조합하여 고유한 key 생성
+const getContentClassificationKey = (
+  settingKey?: string,
+  genreId?: number
+): string => {
+  if (!settingKey) return "ALL";
+  return genreId !== undefined ? `${settingKey}-${genreId}` : settingKey;
+};
+
 const getContentClassification = createAsyncThunk(
   "content/getContentClassification",
   async (options: IReqContentClassification, { rejectWithValue }) => {
     try {
       const response = await ContentService.getContentClassification(options);
-      return response.data.data;
+      return {
+        data: response.data.data,
+        key: getContentClassificationKey(options.settingKey, options.genreId),
+      };
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -336,7 +362,12 @@ const contentSlice = createSlice({
     builder
       .addCase(getContentClassification.pending, () => {})
       .addCase(getContentClassification.fulfilled, (state, action) => {
-        state.contentClassification = action.payload.contents;
+        if (!state.contentClassification) {
+          state.contentClassification = {};
+        }
+        // 특정 key에만 데이터 저장 (다른 key의 데이터는 유지)
+        state.contentClassification[action.payload.key] =
+          action.payload.data.contents;
       })
       .addCase(getContentClassification.rejected, () => {});
 

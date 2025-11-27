@@ -22,10 +22,12 @@ const NewSection = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { getReadTime } = UseRecentlyContentRead();
 
-  const content = useMemo(
-    () => contentClassification?.[0]?.contents || [],
-    [contentClassification]
-  );
+  const content = useMemo(() => {
+    // settingKey로 고유한 key 생성
+    const classificationKey = SETTING_KEY.NEW;
+    const classificationData = contentClassification?.[classificationKey] || [];
+    return classificationData[0]?.contents || [];
+  }, [contentClassification]);
 
   useLayoutEffect(() => {
     (async () => {
@@ -36,9 +38,8 @@ const NewSection = () => {
         })
       ).finally(() => setIsLoading(false));
     })();
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification이 settingKey별로 분리 저장되므로
+    // cleanup에서 reset할 필요가 없습니다.
   }, [dispatch]);
 
   return (
@@ -78,6 +79,7 @@ const NewSection = () => {
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew > -1}
                   isPopular={isPopular > -1}
+                  isLike={e.isLiked}
                 />
               </Link>
             );

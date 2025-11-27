@@ -38,9 +38,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
         genreId: genreFilter === -1 ? undefined : genreFilter,
       })
     ).finally(() => setIsLoading(false));
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification이 settingKey별로 분리 저장되므로
+    // cleanup에서 reset할 필요가 없습니다. 각 컴포넌트가 독립적으로 데이터를 관리합니다.
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // // Normalize and flatten to an array of content items
@@ -81,8 +80,14 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   };
 
   const content = useMemo(() => {
-    // Tìm content có key là "popular" thay vì lấy item đầu tiên
-    const popularContent = contentClassification?.find(
+    // settingKey와 genreId로 고유한 key 생성
+    const classificationKey = `popular${
+      genreFilter === -1 ? "" : `-${genreFilter}`
+    }`;
+    const classificationData = contentClassification?.[classificationKey] || [];
+
+    // key가 "popular"인 항목 찾기
+    const popularContent = classificationData.find(
       (item) => item.key === "popular"
     );
     const contents = popularContent?.contents || [];
@@ -96,10 +101,10 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       isEnd: isEnd(item),
       isFifteen: item.isFifteen,
       isAdult: item.isAdult,
-      isLike: item.isLiked,
+      isLike: item.isLiked ?? false,
       haveNewEpisode: item.haveNewEpisode,
     }));
-  }, [contentClassification, getReadTime]);
+  }, [contentClassification, getReadTime, genreFilter]);
 
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>

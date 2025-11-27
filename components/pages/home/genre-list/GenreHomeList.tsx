@@ -20,8 +20,8 @@ const GenreHomeList = () => {
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     setIsLoading(true);
-    dispatch(contentAsyncActions.getContentGenreList(isAdultVerified)).finally(() =>
-      setIsLoading(false)
+    dispatch(contentAsyncActions.getContentGenreList(isAdultVerified)).finally(
+      () => setIsLoading(false)
     );
   }, [dispatch, isAuth, safeMode]);
 
@@ -40,12 +40,10 @@ const GenreHomeList = () => {
       {contentGenreList?.map((genre) => (
         <div
           key={genre.id}
-          className="container max-w-7xl mx-auto px-5 mt-[60px]"
+          className="container max-w-7xl mx-auto px-5 mt-[20px] md:mt-[30px]"
         >
-          <div className="container max-w-7xl mx-auto mt-[60px]">
-            <DisplayCardListWrapper
-              title={genre.name}
-            >
+          <div className="container max-w-7xl mx-auto">
+            <DisplayCardListWrapper title={genre.name}>
               <DisplayCardList
                 data={genre?.contents?.map((item) => ({
                   imageUrl: item.imagePc,

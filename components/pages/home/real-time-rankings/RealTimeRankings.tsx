@@ -23,7 +23,7 @@ const RealTimeRankings = () => {
   const t = useTranslations("common");
   const router = useRouter();
   return (
-    <div className="container max-w-7xl mx-auto px-5 mt-[60px]">
+    <div className="container max-w-7xl mx-auto px-5 mt-[20px] md:mt-[30px]">
       <DisplayCardListWrapper
         title={t("home.real_time_rank")}
         onClickButtonRight={() => router.push("/popular")}

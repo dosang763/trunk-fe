@@ -1,5 +1,5 @@
 import SiteBasicIcon from "@/public/logos/logo-detail-header.svg";
-import LogoHeaderMobileIcon from "@/public/logos/logo-header-mobile.svg";
+import LogoHeaderMobileIcon from "@/public/logos/logo-header-mobile2.svg";
 
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";
@@ -43,7 +43,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
         <div className="flex flex-row items-center lg:justify-center lg:ml-[30px] gap-[12px] lg:gap-0 w-full">
           {isMobile && (
             <div
-              className="bg-primary w-[76px] h-[60px] flex items-center justify-center flex-shrink-0"
+              className="bg-primary w-[60px] h-[60px] flex items-center justify-center flex-shrink-0"
               onClick={onHandleBackHome}
             >
               <LogoHeaderMobileIcon />

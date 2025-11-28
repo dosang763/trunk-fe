@@ -18,8 +18,6 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(768);
 
-  console.log(contentDetail, episodeDetail);
-
   return (
     <div
       className={classNames(

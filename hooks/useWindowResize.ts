@@ -19,7 +19,7 @@ export const useWindowResize = (callback?: () => void) => {
       callback?.();
     };
 
-    updateDimensions(); // Cập nhật lần đầu tiên
+    updateDimensions(); // Initial update
     window.addEventListener("resize", updateDimensions);
 
     return () => {

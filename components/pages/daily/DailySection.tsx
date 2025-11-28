@@ -60,7 +60,7 @@ const DailySection = () => {
           [] as IContentContent[]
         );
 
-        // Loại bỏ duplicate dựa trên id
+        // Remove duplicates based on id
         const uniqueContents = allContents
           ?.filter(
             (
@@ -112,7 +112,7 @@ const DailySection = () => {
           [] as IContentContent[]
         );
 
-        // Loại bỏ duplicate dựa trên id
+        // Remove duplicates based on id
         const uniqueContents = allContents
           ?.filter(
             (
@@ -227,7 +227,7 @@ const DailySection = () => {
                 />
               </Link>
             ))}
-            {/* Hiển thị skeleton cho item lẻ ở cuối - chỉ khi còn có thể load thêm */}
+            {/* Display skeleton for the trailing items when more can be loaded */}
             {!isLoading &&
               hasMore &&
               content.length > 0 &&

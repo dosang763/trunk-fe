@@ -129,11 +129,11 @@ export enum Locale {
 export enum Currency {
   EN = "USD", // English → US
   ZH_CN = "CNY", // 中文(简体) → China
-  ZH_TW = "TWD", // 中文(繁體) → Taiwan (nếu cần HongKong thì dùng HKD)
-  ES_LA = "MXN", // Español (LA) → mặc định Mexico Peso (có thể thay bằng ARS/CLP/COP tuỳ nước)
+  ZH_TW = "TWD", // 中文(繁體) → Taiwan (use HKD if targeting Hong Kong)
+  ES_LA = "MXN", // Español (LA) → default to Mexican Peso (can use ARS/CLP/COP depending on country)
   ES_ES = "EUR", // Español (ES) → Spain
   IT = "EUR", // Italiano → Italy
-  PT = "BRL", // Português → Brazil (pt-PT thì EUR)
+  PT = "BRL", // Português → Brazil (use EUR for pt-PT)
   DE = "EUR", // Deutsch → Germany
   FR = "EUR", // Français → France
   JA = "JPY", // 日本語 → Japan

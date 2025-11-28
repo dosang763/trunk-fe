@@ -21,7 +21,7 @@ const socketInit = (token: string, uuid?: string): Socket | undefined => {
   socket.on("connect", () => {
     console.log("Connected to Socket.IO server");
 
-    // Join session room để có thể nhận các event từ BE
+    // Join session room to receive events from the backend
     socket.emit(
       "joinSessionRoom",
       {

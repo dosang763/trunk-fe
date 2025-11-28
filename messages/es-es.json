@@ -408,7 +408,9 @@
       "every": "Every",
       "free-after-log-in": "Free After Log-in",
       "vip": "VIP Only",
-      "you-might-like": "😍 You Might Like This Too"
+      "you-might-like": "😍 You Might Like This Too",
+      "added-to-favorites": "Added to Favorites",
+      "removed-from-favorites": "Removed from Favorites"
     },
 
     "validation": {

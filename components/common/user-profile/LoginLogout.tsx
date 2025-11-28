@@ -12,7 +12,13 @@ import { useTheme } from "@/hooks/useTheme";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import IconMenu from "@/public/icons/icon-menu.svg";
 import IconUser from "@/public/icons/icon-user.svg";
-import { authAsyncActions, EUserLoginMethod } from "@/stores/auth/authSlice";
+import {
+  authActions,
+  authAsyncActions,
+  EUserLoginMethod,
+  SAFE_MODE_KEY,
+  SAFE_MODE_VALUE,
+} from "@/stores/auth/authSlice";
 import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
@@ -83,6 +89,12 @@ const LoginLogout = () => {
                 showSignBackInModal: false,
               });
             }
+
+            // Explicit logout from user action: reset safe mode về ACTIVE
+            if (typeof window !== "undefined") {
+              localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+            }
+            dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
 
             // Call logout API first, then clear tokens
             dispatch(

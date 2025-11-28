@@ -253,7 +253,7 @@ const EpisodeDetailImages = ({
                       }
                     }}
                   >
-                    <div className="flex gap-[10px]">
+                    <div className="flex gap-[10px] min-w-0 flex-1">
                       <div
                         className={classNames(
                           "rounded-[3px] overflow-hidden relative shrink-0",
@@ -279,10 +279,10 @@ const EpisodeDetailImages = ({
                           />
                         </Skeleton>
                       </div>
-                      <div className="flex flex-col justify-center gap-1">
+                      <div className="flex flex-col justify-center gap-1 min-w-0 flex-1 overflow-hidden">
                         <div
                           className={classNames(
-                            "font-bold text-base leading-[22px] text-primary2",
+                            "font-bold text-base leading-[22px] text-primary2 truncate",
                             {
                               "text-white": !isBGWhite,
                               "text-black": isBGWhite,

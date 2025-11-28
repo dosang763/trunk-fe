@@ -205,7 +205,7 @@ const EpisodeDetailImages = ({
         "px-5 mx-auto": !isMobile,
       })}
     >
-      <div className="max-w-[720px] mx-auto pb-[161px] lg:pb-[66px]">
+      <div className="max-w-[720px] mx-auto pb-[44px] lg:pb-[66px]">
         <div
           className="flex flex-col items-center"
           onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}

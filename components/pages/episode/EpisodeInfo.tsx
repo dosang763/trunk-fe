@@ -45,6 +45,9 @@ const EpisodeInfo = () => {
     "added" | "removed" | null
   >(null);
   const [favoriteToastKey, setFavoriteToastKey] = useState(0);
+  const [pendingLikeAction, setPendingLikeAction] = useState<
+    "like" | "unlike" | null
+  >(null);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentWatchedView } = useAppSelector(
@@ -277,8 +280,32 @@ const EpisodeInfo = () => {
 
   const handleLike = async () => {
     if (!isAuth) {
+      setPendingLikeAction("like");
       openModal({
         type: "popup/login",
+        propsState: {
+          onConfirmHandler: async () => {
+            try {
+              const res = await LikeService.likeContent(content?.id!);
+              if (res) {
+                dispatch(
+                  contentAsyncActions.getContentDetail({ id: content?.id! })
+                );
+                setFavoriteToast("added");
+                setFavoriteToastKey((prev) => prev + 1);
+              }
+            } catch (error: any) {
+              const err = error as AxiosError;
+              if (err.response?.data) {
+                toastError((err.response.data as any).message);
+              } else {
+                toastError(err.message);
+              }
+            } finally {
+              setPendingLikeAction(null);
+            }
+          },
+        },
       });
       return;
     }
@@ -301,8 +328,32 @@ const EpisodeInfo = () => {
 
   const handleUnlike = async () => {
     if (!isAuth) {
+      setPendingLikeAction("unlike");
       openModal({
         type: "popup/login",
+        propsState: {
+          onConfirmHandler: async () => {
+            try {
+              const res = await LikeService.unlikeContent(content?.id!);
+              if (res) {
+                dispatch(
+                  contentAsyncActions.getContentDetail({ id: content?.id! })
+                );
+                setFavoriteToast("removed");
+                setFavoriteToastKey((prev) => prev + 1);
+              }
+            } catch (error: any) {
+              const err = error as AxiosError;
+              if (err.response?.data) {
+                toastError((err.response.data as any).message);
+              } else {
+                toastError(err.message);
+              }
+            } finally {
+              setPendingLikeAction(null);
+            }
+          },
+        },
       });
       return;
     }
@@ -325,6 +376,45 @@ const EpisodeInfo = () => {
   useEffect(() => {
     setIsLiked(contentDetail?.likeInfo.isLiked || false);
   }, [contentDetail]);
+
+  // Handle pending like action after login (for social login or other cases)
+  useEffect(() => {
+    if (isAuth && pendingLikeAction && content?.id) {
+      const executePendingAction = async () => {
+        try {
+          if (pendingLikeAction === "like") {
+            const res = await LikeService.likeContent(content.id);
+            if (res) {
+              dispatch(
+                contentAsyncActions.getContentDetail({ id: content.id })
+              );
+              setFavoriteToast("added");
+              setFavoriteToastKey((prev) => prev + 1);
+            }
+          } else if (pendingLikeAction === "unlike") {
+            const res = await LikeService.unlikeContent(content.id);
+            if (res) {
+              dispatch(
+                contentAsyncActions.getContentDetail({ id: content.id })
+              );
+              setFavoriteToast("removed");
+              setFavoriteToastKey((prev) => prev + 1);
+            }
+          }
+        } catch (error: any) {
+          const err = error as AxiosError;
+          if (err.response?.data) {
+            toastError((err.response.data as any).message);
+          } else {
+            toastError(err.message);
+          }
+        } finally {
+          setPendingLikeAction(null);
+        }
+      };
+      executePendingAction();
+    }
+  }, [isAuth, pendingLikeAction, content?.id, dispatch]);
 
   return (
     <div className="relative">

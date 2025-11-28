@@ -18,6 +18,8 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1024);
 
+  console.log(contentDetail, episodeDetail);
+
   return (
     <div
       className={classNames(
@@ -57,7 +59,7 @@ const EpisodeDetailHeader = ({ isHiddenHeader }: EpisodeDetailHeaderProps) => {
               className="ml-0 lg:ml-[15px] text-white font-bold lg:font-medium"
               style={getTitleTruncationStyles(isMobile ? 1 : 2)}
             >
-              {content?.title}
+              {episodeDetail?.title || content?.title}
             </div>
             <div
               className={classNames(

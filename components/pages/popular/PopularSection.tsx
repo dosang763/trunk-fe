@@ -60,9 +60,8 @@ const PopularSection = () => {
       })
       .finally(() => setIsLoading(false));
 
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // Load more function

@@ -38,9 +38,8 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
         genreId: genreFilter === -1 ? undefined : genreFilter,
       })
     ).finally(() => setIsLoading(false));
-    return () => {
-      dispatch(contentActions.resetcontentClassification());
-    };
+    // contentClassification is stored separately by settingKey,
+    // so cleanup reset is not needed. Each component manages data independently.
   }, [dispatch, genreFilter, isAuth, safeMode]);
 
   // // Normalize and flatten to an array of content items
@@ -81,8 +80,14 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   };
 
   const content = useMemo(() => {
-    // Find content with key "popular" instead of taking the first item
-    const popularContent = contentClassification?.find(
+    // Generate unique key using settingKey and genreId
+    const classificationKey = `popular${
+      genreFilter === -1 ? "" : `-${genreFilter}`
+    }`;
+    const classificationData = contentClassification?.[classificationKey] || [];
+
+    // Find item with key "popular"
+    const popularContent = classificationData.find(
       (item) => item.key === "popular"
     );
     const contents = popularContent?.contents || [];
@@ -96,10 +101,10 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       isEnd: isEnd(item),
       isFifteen: item.isFifteen,
       isAdult: item.isAdult,
-      isLike: item.isLiked,
+      isLike: item.isLiked ?? false,
       haveNewEpisode: item.haveNewEpisode,
     }));
-  }, [contentClassification, getReadTime]);
+  }, [contentClassification, getReadTime, genreFilter]);
 
   return (
     <DisplayCardListWrapper title="Top Binged Series" className={className}>

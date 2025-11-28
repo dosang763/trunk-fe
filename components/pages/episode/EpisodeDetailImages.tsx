@@ -322,7 +322,7 @@ const EpisodeDetailImages = ({
                   </div>
                 </div>
               )}
-              <div className="flex flex-col justify-center items-center py-[80px]">
+              <div className="flex flex-col justify-center items-center py-[60px] lg:py-[80px]">
                 <div
                   className={classNames("text-lg font-bold text-center", {
                     "text-black": isBGWhite,

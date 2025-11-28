@@ -30,6 +30,7 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
     >
       {data.imageUrl ? (
         <Image
+          key={`${data.id}-${data.imageUrl}`}
           src={data.imageUrl}
           alt=""
           priority

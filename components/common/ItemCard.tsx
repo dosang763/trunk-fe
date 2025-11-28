@@ -269,7 +269,7 @@ const ItemCard = ({
         </div>
       )}
       {/* <div className="mt-[2px]">{renderCategory()}</div> */}
-      {/* Thêm render genres */}
+      {/* Add render genres */}
       {genres && genres.length > 0 && (
         <div className="mt-[2px]">{renderGenres()}</div>
       )}

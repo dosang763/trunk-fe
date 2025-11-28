@@ -3,18 +3,18 @@ import { useEffect } from "react";
 
 export default function DisableZoom() {
   useEffect(() => {
-    // 1️⃣ Chặn gesture zoom (với độ ưu tiên cao hơn)
+    // 1️⃣ Block gesture zoom (with higher priority)
     const handleGesture = (e: Event) => {
       e.preventDefault();
       (document.body.style as any).zoom = "reset";
     };
 
-    // 2️⃣ Chặn pinch (touchmove 2 ngón)
+    // 2️⃣ Block pinch (two-finger touchmove)
     const handleTouchMove = (e: TouchEvent) => {
       if (e.touches.length > 1) e.preventDefault();
     };
 
-    // 3️⃣ Chặn double-tap zoom
+    // 3️⃣ Block double-tap zoom
     let lastTouchEnd = 0;
     const handleDoubleTap = (e: TouchEvent) => {
       const now = Date.now();
@@ -22,12 +22,12 @@ export default function DisableZoom() {
       lastTouchEnd = now;
     };
 
-    // 4️⃣ Chặn ctrl+wheel zoom
+    // 4️⃣ Block ctrl+wheel zoom
     const handleWheel = (e: WheelEvent) => {
       if (e.ctrlKey) e.preventDefault();
     };
 
-    // Gắn listener mạnh hơn (capture phase)
+    // Attach stronger listeners (capture phase)
     window.addEventListener("gesturestart", handleGesture, {
       passive: false,
       capture: true,
@@ -53,7 +53,7 @@ export default function DisableZoom() {
       capture: true,
     });
 
-    // 5️⃣ "Reset zoom" trick trên iOS — ép scale = 1 mỗi frame
+    // 5️⃣ iOS "reset zoom" trick — force scale = 1 every frame
     const preventZoom = () => {
       document.documentElement.style.transform = "scale(1)";
       document.documentElement.style.transformOrigin = "0 0";

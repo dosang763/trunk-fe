@@ -1,13 +1,13 @@
 const LanguageSwitch = ({ ...props }) => {
   return (
-    // <Box component="label"> được thay bằng <label>
+    // <Box component="label"> replaced with <label>
     <label className="inline-flex relative items-center cursor-pointer">
       {/* 
-        CustomizedSwitch được thay bằng input với các class Tailwind.
-        - `peer` để đánh dấu đây là element sẽ được các element khác "lắng nghe".
-        - `appearance-none` để loại bỏ giao diện mặc định của checkbox.
-        - `before:*` và `after:*` để tạo kiểu cho phần "đường ray" và "nút trượt".
-        - `peer-checked:*` để thay đổi style khi được check.
+        CustomizedSwitch replaced by an input with Tailwind classes.
+        - `peer` marks the element for other elements to react to.
+        - `appearance-none` removes the default checkbox UI.
+        - `before:*` and `after:*` style the track and the thumb.
+        - `peer-checked:*` changes styles when checked.
       */}
       <input
         type="checkbox"
@@ -51,9 +51,8 @@ const LanguageSwitch = ({ ...props }) => {
       />
 
       {/* 
-        <Typography component="span"> được thay bằng <span>.
-        - Các class `peer-checked:*` sẽ thay đổi style của span này
-          khi input (peer) ở trạng thái checked.
+        <Typography component="span"> replaced with <span>.
+        - `peer-checked:*` classes change the span styles when the input (peer) is checked.
       */}
       <span
         className="

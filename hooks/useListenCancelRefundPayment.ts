@@ -16,11 +16,11 @@ export const useListenCancelRefundPayment = (
       }
     };
 
-    // Lắng nghe cả 2 sự kiện
+    // Listen to both events
     socket.on("paymentCancelled", handler);
     socket.on("paymentRefunded", handler);
 
-    // Cleanup khi component unmount
+    // Cleanup when the component unmounts
     return () => {
       socket.off("paymentCancelled", handler);
       socket.off("paymentRefunded", handler);

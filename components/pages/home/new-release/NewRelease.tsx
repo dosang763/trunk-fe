@@ -19,10 +19,12 @@ const NewRelease = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const t = useTranslations("common");
   const { isAuth } = useAuth();
-  const content = useMemo(
-    () => contentClassification?.[0]?.contents || [],
-    [contentClassification]
-  );
+  const content = useMemo(() => {
+    // Generate unique key using settingKey
+    const classificationKey = SETTING_KEY.NEW;
+    const classificationData = contentClassification?.[classificationKey] || [];
+    return classificationData[0]?.contents || [];
+  }, [contentClassification]);
 
   useEffect(() => {
     dispatch(
@@ -34,7 +36,7 @@ const NewRelease = () => {
     );
   }, [dispatch]);
 
-  // Fetch lại API khi isAuth thay đổi
+  // Refetch API when isAuth changes
   useEffect(() => {
     dispatch(
       contentAsyncActions.getContentClassification({

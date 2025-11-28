@@ -1,5 +1,5 @@
 import SiteBasicIcon from "@/public/logos/logo-detail-header.svg";
-import LogoHeaderMobileIcon from "@/public/logos/logo-header-mobile2.svg";
+import LogoHeaderMobileIcon from "@/public/logos/logo-header-mobile3.svg";
 
 import useContent from "@/hooks/useContent";
 import classNames from "classnames";

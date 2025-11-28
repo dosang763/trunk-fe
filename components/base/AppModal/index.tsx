@@ -102,7 +102,7 @@ export default function AppModal({
 
       <div
         className={cn(
-          "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px]",
+          "flex flex-col items-start relative mx-6 bg-white dark:bg-primary2 rounded-[20px] border-[1px] border-neutral-gray8/16 box-shadow-[0px_0px_40px_0px_#0000004D]",
           "max-h-[80vh] overflow-y-auto lg:max-h-full lg:rounded-[20px]",
           "px-[20px] py-[30px] lg:px-[40px] lg:py-[30px]",
           visible ? "scale-100" : "scale-95",

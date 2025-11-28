@@ -121,12 +121,12 @@ const _logout: CaseReducer<
   accessTokenStorage.set(undefined);
   deleteCookieToClient(KEY_STORAGE.SESSION);
   localStorage.removeItem(KEY_STORAGE.SOCIAL);
-  // Reset safe mode to active (safe mode) on logout
-  localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+  // Do NOT touch SAFE MODE here – keep current preference (guest or user)
   return {
     ...initialState,
     isAuth: false,
-    safeMode: SAFE_MODE_VALUE.ACTIVE,
+    // Preserve current safeMode from state so UI/localStorage stay consistent
+    safeMode: state.safeMode,
     loginInfo: {
       method: state.loginInfo?.method || EUserLoginMethod.NORMAL,
       email: state.loginInfo?.email || "",
@@ -448,12 +448,11 @@ const authSlice = createSlice({
         accessTokenStorage.set(undefined);
         deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
-        // Reset safe mode to active (safe mode) on logout
-        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        // Do NOT reset safe mode here – keep existing preference
         return {
           ...initialState,
           isAuth: false,
-          safeMode: SAFE_MODE_VALUE.ACTIVE,
+          safeMode: state.safeMode,
           activeVip: false,
           loginInfo: {
             method: state.loginInfo?.method,
@@ -470,13 +469,12 @@ const authSlice = createSlice({
         accessTokenStorage.set(undefined);
         deleteCookieToClient(KEY_STORAGE.SESSION);
         localStorage.removeItem(KEY_STORAGE.SOCIAL);
-        // Reset safe mode to active (safe mode) on logout
-        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        // Do NOT reset safe mode here – keep existing preference
         return {
           ...initialState,
           isAuth: false,
           activeVip: false,
-          safeMode: SAFE_MODE_VALUE.ACTIVE,
+          safeMode: state.safeMode,
           loginInfo: {
             method: state.loginInfo?.method,
             email: state.loginInfo?.email,

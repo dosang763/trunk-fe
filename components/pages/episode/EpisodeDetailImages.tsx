@@ -234,93 +234,88 @@ const EpisodeDetailImages = ({
           {listImage.length > 0 && isFirstBatchLoaded && (
             <>
               {episodeNext && (
-                <div className="flex justify-center py-[20px] h-[108px] items-center">
-                  <div
-                    className={classNames(
-                      "flex justify-between items-center w-full p-4 border rounded-[5px] cursor-pointer",
-                      {
-                        "bg-neutral-gray8/16": !isBGWhite,
-                        "border-neutral-gray8/16": !isBGWhite,
-                        "border-secondary/18": isBGWhite,
-                      }
-                    )}
-                    onClick={handleNextPageEpisode}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleNextPageEpisode();
-                      }
-                    }}
-                  >
-                    <div className="flex gap-[10px]">
+                <div
+                  className={classNames(
+                    "flex justify-between items-center w-full p-4 border rounded-[5px] cursor-pointer",
+                    {
+                      "bg-neutral-gray8/16": !isBGWhite,
+                      "border-neutral-gray8/16": !isBGWhite,
+                      "border-secondary/18": isBGWhite,
+                    }
+                  )}
+                  onClick={handleNextPageEpisode}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleNextPageEpisode();
+                    }
+                  }}
+                >
+                  <div className="flex gap-[10px]">
+                    <div
+                      className={classNames(
+                        "rounded-[3px] overflow-hidden relative shrink-0",
+                        {
+                          "w-[90px] h-[54px]": isMobile,
+                          "w-[130px] h-[78px]": !isMobile,
+                        }
+                      )}
+                    >
+                      <Skeleton
+                        loading={!episodeNext?.thumbnail}
+                        className="h-full"
+                        items={<div className="h-full bg-skeleton"></div>}
+                        time={0}
+                      >
+                        <Image
+                          src={episodeNext?.thumbnail}
+                          alt=""
+                          priority
+                          width={isMobile ? 90 : 130}
+                          height={isMobile ? 54 : 78}
+                          className="w-full h-full object-cover"
+                        />
+                      </Skeleton>
+                    </div>
+                    <div className="flex flex-col justify-center gap-1">
                       <div
                         className={classNames(
-                          "rounded-[3px] overflow-hidden relative shrink-0",
+                          "font-bold text-base leading-[22px] text-primary2",
                           {
-                            "w-[90px] h-[54px]": isMobile,
-                            "w-[130px] h-[78px]": !isMobile,
+                            "text-white": !isBGWhite,
+                            "text-black": isBGWhite,
                           }
                         )}
                       >
-                        <Skeleton
-                          loading={!episodeNext?.thumbnail}
-                          className="h-full"
-                          items={<div className="h-full bg-skeleton"></div>}
-                          time={0}
-                        >
-                          <Image
-                            src={episodeNext?.thumbnail}
-                            alt=""
-                            priority
-                            width={isMobile ? 90 : 130}
-                            height={isMobile ? 54 : 78}
-                            className="w-full h-full object-cover"
-                          />
-                        </Skeleton>
+                        {episodeNext?.title}
                       </div>
-                      <div className="flex flex-col justify-center gap-1">
-                        <div
-                          className={classNames(
-                            "font-bold text-base leading-[22px] text-primary2",
-                            {
-                              "text-white": !isBGWhite,
-                              "text-black": isBGWhite,
-                            }
-                          )}
-                        >
-                          {episodeNext?.title}
-                        </div>
-                        <div
-                          className={classNames(
-                            "text-sm leading-5 font-medium",
-                            {
-                              "text-neutral-gray8/60": !isBGWhite,
-                              "text-primary2/60": isBGWhite,
-                            }
-                          )}
-                        >
-                          {t("episode.episode")}{" "}
-                          {episodeNext?.episodeNumber ||
-                            episodeNext?.episodeString}
-                        </div>
+                      <div
+                        className={classNames("text-sm leading-5 font-medium", {
+                          "text-neutral-gray8/60": !isBGWhite,
+                          "text-primary2/60": isBGWhite,
+                        })}
+                      >
+                        {t("episode.episode")}{" "}
+                        {episodeNext?.episodeNumber ||
+                          episodeNext?.episodeString}
                       </div>
                     </div>
-                    <AppButton
-                      variant="custom"
-                      className={classNames(
-                        "btn-primary text-[12px] rotate-180",
-                        {
-                          "text-white": !isBGWhite,
-                          "text-primary2": isBGWhite,
-                        }
-                      )}
-                      onClick={handleNextPageEpisode}
-                    >
-                      <ChevronLeft24Icon />
-                    </AppButton>
                   </div>
+                  <AppButton
+                    variant="custom"
+                    className={classNames(
+                      "btn-primary text-[12px] rotate-180",
+                      {
+                        "text-white": !isBGWhite,
+                        "text-primary2": isBGWhite,
+                      }
+                    )}
+                    onClick={handleNextPageEpisode}
+                  >
+                    <ChevronLeft24Icon />
+                  </AppButton>
                 </div>
               )}
               <div className="flex flex-col justify-center items-center py-[60px] lg:py-[80px]">

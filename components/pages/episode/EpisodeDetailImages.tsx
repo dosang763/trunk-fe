@@ -9,6 +9,7 @@ import useAuth from "@/hooks/useAuth";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useRouter } from "@/i18n/routing";
 import LogoIcon from "@/public/logos/logo-detail-episode2.svg";
+import LogoIconDark from "@/public/logos/logo-detail-episode2-dark.svg";
 import {
   EpisodeInfo,
   IContentDetail,
@@ -342,15 +343,21 @@ const EpisodeDetailImages = ({
                 >
                   {t("episode.note-1")}
                 </div>
-                <LogoIcon
-                  className={classNames(
-                    {
+                {isBGWhite ? (
+                  <LogoIcon
+                    className={classNames({
                       "w-[109px] h-[38px]": isMobile,
                       "w-[144px] h-[50px]": !isMobile,
-                    },
-                    isBGWhite ? "text-black " : "text-white "
-                  )}
-                />
+                    })}
+                  />
+                ) : (
+                  <LogoIconDark
+                    className={classNames({
+                      "w-[109px] h-[38px]": isMobile,
+                      "w-[144px] h-[50px]": !isMobile,
+                    })}
+                  />
+                )}
               </div>
             </>
           )}

@@ -205,7 +205,7 @@ const EpisodeDetailImages = ({
         "px-5 mx-auto": !isMobile,
       })}
     >
-      <div className="max-w-[720px] mx-auto pb-[161px] lg:pb-[66px]">
+      <div className="max-w-[720px] mx-auto pb-[44px] lg:pb-[66px]">
         <div
           className="flex flex-col items-center"
           onClick={() => setIsHiddenHeaderFooter((prev) => !prev)}
@@ -323,7 +323,7 @@ const EpisodeDetailImages = ({
                   </div>
                 </div>
               )}
-              <div className="flex flex-col justify-center items-center py-[80px]">
+              <div className="flex flex-col justify-center items-center py-[60px] lg:py-[80px]">
                 <div
                   className={classNames("text-lg font-bold text-center", {
                     "text-black": isBGWhite,

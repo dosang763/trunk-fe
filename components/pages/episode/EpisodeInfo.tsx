@@ -23,7 +23,7 @@ import { AxiosError } from "axios";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const EpisodeInfo = ({ id }: { id: string }) => {
   const t = useTranslations("common");
@@ -48,6 +48,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
   const [pendingLikeAction, setPendingLikeAction] = useState<
     "like" | "unlike" | null
   >(null);
+  const prevIsAuthRef = useRef(isAuth);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentWatchedView } = useAppSelector(
@@ -138,6 +139,14 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     }
   }, [contentDetail, contentWatchedLastByContentId]);
 
+  // Fetch content detail when user logs in to update like status
+  useEffect(() => {
+    if (isAuth && !prevIsAuthRef.current && content?.id) {
+      dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+    }
+    prevIsAuthRef.current = isAuth;
+  }, [isAuth, content?.id, dispatch]);
+
   useEffect(() => {
     if (isAuth && pendingUrl) {
       if (isShowChaperPaid && (isActiveMyPlan || activeVip)) {
@@ -167,14 +176,15 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       const executePendingAction = async () => {
         try {
           if (pendingLikeAction === "like") {
-            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
             const res = await LikeService.likeContent(content.id);
             if (res) {
+              dispatch(
+                contentAsyncActions.getContentDetail({ id: content.id })
+              );
               setFavoriteToast("added");
               setFavoriteToastKey((prev) => prev + 1);
             }
           } else if (pendingLikeAction === "unlike") {
-            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
             const res = await LikeService.unlikeContent(content.id);
             if (res) {
               dispatch(

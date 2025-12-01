@@ -79,7 +79,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
       <div className="container max-w-6xl1 mx-auto xl:px-5 xl:pt-[30px] xl:pb-10 md:pb-[60px]">
         <div className="flex flex-col items-center xl:flex-row xl:items-start xl:justify-between xl:gap-10">
           <div className="flex flex-col w-full xl:w-auto">
-            <EpisodeInfo />
+            <EpisodeInfo id={id} />
             <div className="xl:hidden">
               <EpisodeList />
             </div>

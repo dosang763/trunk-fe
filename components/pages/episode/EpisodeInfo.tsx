@@ -25,7 +25,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-const EpisodeInfo = () => {
+const EpisodeInfo = ({ id }: { id: string }) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail } = useAppSelector((state) => state.content);
@@ -161,6 +161,13 @@ const EpisodeInfo = () => {
     profile,
     dispatch,
   ]);
+
+  useEffect(() => {
+    if (isAuth && pendingLikeAction && content?.id) {
+      dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+      setPendingLikeAction(null);
+    }
+  }, [isAuth, pendingLikeAction, content?.id, dispatch]);
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());

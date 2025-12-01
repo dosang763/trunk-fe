@@ -167,15 +167,14 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       const executePendingAction = async () => {
         try {
           if (pendingLikeAction === "like") {
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
             const res = await LikeService.likeContent(content.id);
             if (res) {
-              dispatch(
-                contentAsyncActions.getContentDetail({ id: content.id })
-              );
               setFavoriteToast("added");
               setFavoriteToastKey((prev) => prev + 1);
             }
           } else if (pendingLikeAction === "unlike") {
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
             const res = await LikeService.unlikeContent(content.id);
             if (res) {
               dispatch(

@@ -37,7 +37,7 @@ const AdultVerificationModal = ({
   return (
     <AppModal
       container={container}
-      className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
+      className="w-[405px] md:h-[393px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex flex-col text-center w-full">
         <Logotype className="mx-auto dark:hidden" />
@@ -50,7 +50,7 @@ const AdultVerificationModal = ({
             {t("adult-verification-modal.note")}
           </div>
           <div className="mt-5 flex justify-center">
-            <div className="text-base font-bold text-primary">
+            <div className="text-xl font-bold text-primary">
               {t("adult-verification-modal.checkbox-label")}
             </div>
           </div>

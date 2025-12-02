@@ -42,6 +42,7 @@ const ConfirmModal = ({ container, propsState }: IConfirmModalProps) => {
               variant="outlined"
               color="tertiary"
               size="m"
+              className="text-[18px] leading-[24px]"
             >
               {cancelText}
             </AppButton>
@@ -50,7 +51,7 @@ const ConfirmModal = ({ container, propsState }: IConfirmModalProps) => {
               variant="contained"
               color="primary"
               size="m"
-              className="flex-1"
+              className="flex-1 text-[18px] leading-[24px]"
             >
               {confirmText}
             </AppButton>

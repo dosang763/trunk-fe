@@ -77,6 +77,7 @@ const FilterOptionByModal = ({
               variant="outlined"
               color="tertiary"
               size="m"
+              className="text-[18px] leading-[24px]"
             >
               {t("button.cancel")}
             </AppButton>
@@ -85,7 +86,7 @@ const FilterOptionByModal = ({
               variant="contained"
               color="primary"
               size="m"
-              className="flex-1"
+              className="flex-1 text-[18px] leading-[24px]"
             >
               {t("button.apply")}
             </AppButton>

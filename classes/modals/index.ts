@@ -282,7 +282,6 @@ class Modal implements IModal {
             container,
             propsState: this._propsState as {
               onConfirmHandler?: () => void;
-              onCancelHandler?: () => void;
             },
           }
         );

@@ -10,7 +10,6 @@ export interface IAdultVerificationModalProps {
   container: HTMLElement;
   propsState?: {
     onConfirmHandler?: () => void;
-    onCancelHandler?: () => void;
   };
 }
 
@@ -18,7 +17,7 @@ const AdultVerificationModal = ({
   container,
   propsState,
 }: IAdultVerificationModalProps) => {
-  const { onConfirmHandler, onCancelHandler } = propsState || {};
+  const { onConfirmHandler } = propsState || {};
   const { onHandleSubmit } = useManageAccount();
   const { isAuth } = useAuth();
   const t = useTranslations("common");
@@ -39,7 +38,6 @@ const AdultVerificationModal = ({
     <AppModal
       container={container}
       className="w-[405px] px-5 xs:px-[30px] py-[30px] xs:py-10"
-      onCloseHandler={onCancelHandler}
     >
       <div className="flex flex-col text-center w-full">
         <Logotype className="mx-auto dark:hidden" />

@@ -32,7 +32,7 @@ const GoodbyeModal = ({ container, propsState }: IGoodbyeModalProps) => {
             variant="contained"
             color="secondary"
             size="m"
-            className="mx-auto w-full !dark:text-primary2"
+            className="mx-auto w-full !dark:text-primary2 text-[18px] leading-[24px]"
           >
             {t("button.ok")}
           </AppButton>

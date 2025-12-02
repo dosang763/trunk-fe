@@ -60,7 +60,7 @@ const AdultVerificationModal = ({
         variant="contained"
         color="primary"
         size="m"
-        className="mx-auto w-full mt-14"
+        className="mx-auto w-full mt-14 text-[18px] leading-[24px]"
         onClick={handleConfirm}
       >
         {t("adult-verification-modal.button")}

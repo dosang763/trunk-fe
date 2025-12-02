@@ -161,7 +161,7 @@ const LoginLogout = () => {
             className={classNames(
               "absolute -right-2 lg:right-0 pt-[25px] pb-[20px] px-[20px] top-[calc(100%+16px)]",
               "min-w-[360px] flex-col gap-5",
-              "bg-white dark:bg-primary2 rounded-xl shadow-lg border border-secondary/60",
+              "bg-white dark:bg-primary2 rounded-xl shadow-lg border border-neutral-gray8/60",
               "hidden sm:flex"
             )}
           >

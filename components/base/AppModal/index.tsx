@@ -18,6 +18,7 @@ type Props = {
   onCloseHandler?: () => void;
   classNameClose?: string;
   cssWelcome?: string;
+  cssBg?: string;
 };
 
 export default function AppModal({
@@ -29,6 +30,7 @@ export default function AppModal({
   onCloseHandler,
   classNameClose,
   cssWelcome,
+  cssBg,
 }: Props): React.ReactElement {
   const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
@@ -97,7 +99,10 @@ export default function AppModal({
     >
       <div
         onClick={handleClickBackground}
-        className="absolute top-0 left-0 bottom-0 right-0 bg-black/40"
+        className={classNames(
+          "absolute top-0 left-0 bottom-0 right-0 bg-black/40",
+          cssBg
+        )}
       ></div>
 
       <div

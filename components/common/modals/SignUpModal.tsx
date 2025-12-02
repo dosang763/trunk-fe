@@ -5,6 +5,7 @@ import classNames from "classnames";
 import AppModal from "@/components/base/AppModal";
 import { RegisterForm } from "@/components/pages/login/RegisterForm";
 import { Rock_Salt } from "next/font/google";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const rockSalt = Rock_Salt({
   subsets: ["latin"],
@@ -23,6 +24,7 @@ export interface ISignUpModalProps extends BaseHTMLAttributes<HTMLDivElement> {
 
 const SignUpModal = ({ container, propsState }: ISignUpModalProps) => {
   const [isLoading] = useState(false);
+  const isMobile = useWindowResizeMobile(768);
   return (
     <AppModal
       container={container}
@@ -37,8 +39,10 @@ const SignUpModal = ({ container, propsState }: ISignUpModalProps) => {
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
         "rounded-none lg:!rounded-[20px]",
-        "overflow-y-auto"
+        "overflow-y-auto",
+        "!border-l-0 !border-r-0 lg:!border-l-[1px] lg:!border-r-[1px]"
       )}
+      cssBg={isMobile ? "!bg-transparent" : "bg-black/40"}
     >
       <div className="flex w-full items-stretch">
         <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/sign-up-banner.png)] bg-right-top bg-size-[69%] bg-white lg:rounded-l-[20px]">

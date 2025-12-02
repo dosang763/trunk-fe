@@ -9,6 +9,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import { Rock_Salt } from "next/font/google";
 import { BaseHTMLAttributes, useEffect, useState } from "react";
+import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 const rockSalt = Rock_Salt({
   subsets: ["latin"],
@@ -32,7 +33,7 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
   const [isLoading] = useState(false);
   const [step, setStep] = useState(0);
   const [email, setEmail] = useState<string>("");
-
+  const isMobile = useWindowResizeMobile(768);
   useEffect(() => {
     return () => {
       setEmail("");
@@ -61,8 +62,10 @@ const ForgotPasswordModal = ({ container }: IForgotPasswordModalProps) => {
         "absolute lg:relative",
         "top-[30px] lg:top-0",
         "left-0 lg:left-0",
-        "rounded-none lg:!rounded-[20px]"
+        "rounded-none lg:!rounded-[20px]",
+        "!border-l-0 !border-r-0 lg:!border-l-[1px] lg:!border-r-[1px]"
       )}
+      cssBg={isMobile ? "!bg-transparent" : "bg-black/40"}
     >
       <div className="flex w-full items-stretch">
         <div className="w-[350px] bg-cover bg-no-repeat bg-center font-rock hidden lg:flex bg-[url(/images/welcome-login.png)] bg-top-left bg-size-[113%] bg-white">

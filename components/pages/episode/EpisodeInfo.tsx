@@ -161,6 +161,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       isAuth &&
       contentDetail?.likeInfo.isLiked === true
     ) {
+      setIsLiked(true);
       setFavoriteToast("added");
       setFavoriteToastKey((prev) => prev + 1);
       justLoggedInRef.current = false;
@@ -197,6 +198,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
         try {
           if (pendingLikeAction === "like") {
             const res = await LikeService.likeContent(content.id);
+            setIsLiked(true);
             if (res) {
               dispatch(
                 contentAsyncActions.getContentDetail({ id: content.id })
@@ -356,6 +358,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     }
     try {
       const res = await LikeService.likeContent(content?.id!);
+      setIsLiked(true);
       if (res) {
         dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
         setFavoriteToast("added");
@@ -382,6 +385,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     }
     try {
       const res = await LikeService.unlikeContent(content?.id!);
+      setIsLiked(false);
       if (res) {
         dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
         setFavoriteToast("removed");

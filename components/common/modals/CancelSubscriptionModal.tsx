@@ -35,7 +35,7 @@ const CancelSubscriptionModal = ({
       className="w-[460px] px-5 xs:px-[30px] py-[30px] xs:py-10"
     >
       <div className="flex flex-col text-center w-full">
-        <div className="w-full mt-[30px]">
+        <div className="w-full">
           <h2 className="leading-[130%] font-bold dark:text-white whitespace-pre-line mb-[15px]">
             {t("manage-account.cancel-subscription-modal.title")}
           </h2>
@@ -52,7 +52,7 @@ const CancelSubscriptionModal = ({
         variant="contained"
         color="secondary"
         size="m"
-        className="mx-auto w-full mt-[50px] font-semibold"
+        className="mx-auto w-full mt-[50px] font-semibold text-[18px]"
         onClick={handleConfirm}
       >
         {t("manage-account.cancel-subscription-modal.button-confirm")}

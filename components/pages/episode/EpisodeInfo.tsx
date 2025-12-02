@@ -49,6 +49,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     "like" | "unlike" | null
   >(null);
   const prevIsAuthRef = useRef(isAuth);
+  const justLoggedInRef = useRef(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentWatchedView } = useAppSelector(
@@ -141,11 +142,30 @@ const EpisodeInfo = ({ id }: { id: string }) => {
 
   // Fetch content detail when user logs in to update like status
   useEffect(() => {
-    if (isAuth && !prevIsAuthRef.current && content?.id) {
-      dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+    if (isAuth && !prevIsAuthRef.current) {
+      justLoggedInRef.current = true;
+      if (content?.id) {
+        dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+      }
+    } else if (!isAuth && prevIsAuthRef.current) {
+      // Reset ref when user logs out
+      justLoggedInRef.current = false;
     }
     prevIsAuthRef.current = isAuth;
   }, [isAuth, content?.id, dispatch]);
+
+  // Show favorite toast when user logs in and content is already liked
+  useEffect(() => {
+    if (
+      justLoggedInRef.current &&
+      isAuth &&
+      contentDetail?.likeInfo.isLiked === true
+    ) {
+      setFavoriteToast("added");
+      setFavoriteToastKey((prev) => prev + 1);
+      justLoggedInRef.current = false;
+    }
+  }, [isAuth, contentDetail?.likeInfo.isLiked]);
 
   useEffect(() => {
     if (isAuth && pendingUrl) {
@@ -196,12 +216,12 @@ const EpisodeInfo = ({ id }: { id: string }) => {
           }
         } catch (error: any) {
           const err = error as AxiosError;
-          if (err.response?.data) {
-            toastError((err.response.data as any).message);
-          } else {
-            toastError(err.message);
-          }
-        } finally {
+          console.log("err", err);
+          // if (err.response?.data) {
+          //   toastError((err.response.data as any).message);
+          // } else {
+          //   toastError(err.message);
+          // }
           setPendingLikeAction(null);
         }
       };
@@ -343,11 +363,12 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       }
     } catch (error: any) {
       const err = error as AxiosError;
-      if (err.response?.data) {
-        toastError((err.response.data as any).message);
-      } else {
-        toastError(err.message);
-      }
+      console.log("err", err);
+      // if (err.response?.data) {
+      //   toastError((err.response.data as any).message);
+      // } else {
+      //   toastError(err.message);
+      // }
     }
   };
 
@@ -368,11 +389,12 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       }
     } catch (error: any) {
       const err = error as AxiosError;
-      if (err.response?.data) {
-        toastError((err.response.data as any).message);
-      } else {
-        toastError(err.message);
-      }
+      console.log("err", err);
+      // if (err.response?.data) {
+      //   toastError((err.response.data as any).message);
+      // } else {
+      //   toastError(err.message);
+      // }
     }
   };
   useEffect(() => {

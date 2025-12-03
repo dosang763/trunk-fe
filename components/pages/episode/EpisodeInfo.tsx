@@ -202,11 +202,11 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       const executePendingAction = async () => {
         try {
           if (pendingLikeAction === "like") {
+            const res = await LikeService.likeContent(content.id);
             setIsLiked(true);
 
-            const res = await LikeService.likeContent(content.id);
-
             dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+            setFavoriteToast("added");
             setFavoriteToastKey((prev) => prev + 1);
             setPendingLikeAction(null);
           } else if (pendingLikeAction === "unlike") {

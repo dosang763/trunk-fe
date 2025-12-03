@@ -17,7 +17,7 @@ import { authAsyncActions } from "@/stores/auth/authSlice";
 import { useAppDispatch } from "@/stores/hook";
 import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useManageAccount from "../my-account/hooks/useManageAccount";
 import CompactSubcriptionItem from "./CompactSubscriptionItem";
 import { ISubscriptionItemProps } from "./SubscriptionItem";
@@ -40,6 +40,8 @@ const CompactSubscription = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const [popup, setPopup] = useState<Window | null>(null);
+  const paymentStartedRef = useRef(false);
+  const isSynPayingRef = useRef(false);
 
   const router = useRouter();
   const [isMdDown] = useWindowResizeMobile(1025);
@@ -64,10 +66,11 @@ const CompactSubscription = () => {
 
   // useEffect(() => {
   //   getAllSubscription();
-  // }, [getAllSubscription]);
+  // }, [getAllSubscription])
 
   const openPopup = (url: string) => {
     setIsPaying(true);
+    paymentStartedRef.current = true;
     const userAgent = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
     const isSafari =
@@ -88,6 +91,7 @@ const CompactSubscription = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      // On iOS, new tab cannot be monitored; rely on focus/visibility fallback
       return;
     }
 
@@ -109,10 +113,61 @@ const CompactSubscription = () => {
           setPopup(null);
           setIsPaying(false);
           setIsLoading(false);
+          paymentStartedRef.current = false;
         }
       }, 1000);
     }
+
+    // Safety timeout: auto-clear if user closes external tab without callback
+    setTimeout(() => {
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    }, 120000); // 2 minutes
   };
+
+  useEffect(() => {
+    const onFocus = () => {
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (
+        !document.hidden &&
+        paymentStartedRef.current &&
+        !isSynPayingRef.current
+      ) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    const onPageShow = () => {
+      // Handles Safari/iOS back-forward cache when returning from external page
+      if (paymentStartedRef.current && !isSynPayingRef.current) {
+        setIsPaying(false);
+        setIsLoading(false);
+        paymentStartedRef.current = false;
+      }
+    };
+
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
 
   useListenPaymentCompleted((data: IResponsePayment) => {
     if (Number(data.userId) === Number(profile?.id)) {

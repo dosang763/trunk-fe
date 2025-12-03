@@ -156,6 +156,10 @@ const EpisodeInfo = ({ id }: { id: string }) => {
 
   // Show favorite toast when user logs in and content is already liked
   useEffect(() => {
+    if (pendingLikeAction) {
+      return;
+    }
+
     if (
       justLoggedInRef.current &&
       isAuth &&
@@ -166,7 +170,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       setFavoriteToastKey((prev) => prev + 1);
       justLoggedInRef.current = false;
     }
-  }, [isAuth, contentDetail?.likeInfo.isLiked]);
+  }, [isAuth, contentDetail?.likeInfo.isLiked, pendingLikeAction]);
 
   useEffect(() => {
     if (isAuth && pendingUrl) {
@@ -194,35 +198,36 @@ const EpisodeInfo = ({ id }: { id: string }) => {
 
   useEffect(() => {
     if (isAuth && pendingLikeAction && content?.id) {
+      justLoggedInRef.current = false;
       const executePendingAction = async () => {
         try {
-          // Reset justLoggedInRef to prevent duplicate toast from the other useEffect
-          justLoggedInRef.current = false;
-
           if (pendingLikeAction === "like") {
-            const res = await LikeService.likeContent(content.id);
             setIsLiked(true);
-            if (res) {
-              dispatch(
-                contentAsyncActions.getContentDetail({ id: content.id })
-              );
-              setFavoriteToast("added");
-              setFavoriteToastKey((prev) => prev + 1);
-            }
+
+            const res = await LikeService.likeContent(content.id);
+
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+            setFavoriteToastKey((prev) => prev + 1);
+            setPendingLikeAction(null);
           } else if (pendingLikeAction === "unlike") {
+            setIsLiked(false);
+
             const res = await LikeService.unlikeContent(content.id);
-            if (res) {
-              dispatch(
-                contentAsyncActions.getContentDetail({ id: content.id })
-              );
-              setFavoriteToast("removed");
-              setFavoriteToastKey((prev) => prev + 1);
-            }
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+            setFavoriteToast("removed");
+            setFavoriteToastKey((prev) => prev + 1);
+            setPendingLikeAction(null);
           }
-          setPendingLikeAction(null);
         } catch (error: any) {
           const err = error as AxiosError;
           console.log("err", err);
+          if (pendingLikeAction === "like") {
+            setFavoriteToast("added");
+            setFavoriteToastKey((prev) => prev + 1);
+          } else if (pendingLikeAction === "unlike") {
+            setFavoriteToast("removed");
+            setFavoriteToastKey((prev) => prev + 1);
+          }
           // if (err.response?.data) {
           //   toastError((err.response.data as any).message);
           // } else {

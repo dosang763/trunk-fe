@@ -196,6 +196,9 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     if (isAuth && pendingLikeAction && content?.id) {
       const executePendingAction = async () => {
         try {
+          // Reset justLoggedInRef to prevent duplicate toast from the other useEffect
+          justLoggedInRef.current = false;
+
           if (pendingLikeAction === "like") {
             const res = await LikeService.likeContent(content.id);
             setIsLiked(true);
@@ -216,6 +219,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
               setFavoriteToastKey((prev) => prev + 1);
             }
           }
+          setPendingLikeAction(null);
         } catch (error: any) {
           const err = error as AxiosError;
           console.log("err", err);

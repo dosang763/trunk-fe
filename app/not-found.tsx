@@ -53,8 +53,8 @@ export default async function NotFound() {
   const messages = await getMessages();
   const t = await getTranslations("common");
   return (
-    <body
-      className={`${montserrat.className} ${Metropolitano.variable}  bg-white dark:bg-primary2`}
+    <div
+      className={`${montserrat.className} ${Metropolitano.variable} bg-white dark:bg-primary2`}
     >
       <NextIntlClientProvider messages={messages}>
         <StoreProvider>
@@ -97,6 +97,6 @@ export default async function NotFound() {
           </AppProvider>
         </StoreProvider>
       </NextIntlClientProvider>
-    </body>
+    </div>
   );
 }

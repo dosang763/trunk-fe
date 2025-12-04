@@ -81,12 +81,12 @@ export default async function NotFound() {
                   <div className="text-[20px] md:text-[24px] font-bold mt-[30px] text-primary2 dark:text-white leading-[28px]">
                     {t("not-found.title")}
                   </div>
-                  <p className="mt-[10px] text-sm md:text-base text-secondary/60 dark:text-neutral-gray8/60 max-w-2xl leading-[20px] md:leading-[21px]">
+                  <p className="mt-[5px] md:mt-[10px] text-sm md:text-base text-secondary/60 dark:text-neutral-gray8/60 max-w-2xl leading-[20px] md:leading-[21px]">
                     {t("not-found.message")}
                   </p>
                   <AppLink
                     to="/"
-                    className="w-full text-[18px] md:max-w-[210px] h-[52px] inline-flex pb-1.5 items-center justify-center rounded-[5px] bg-primary text-white font-bold hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary/50 mt-[50px] md:mt-[60px]"
+                    className="w-full text-[18px] md:max-w-[210px] h-[52px] inline-flex leading-[24px] items-center justify-center rounded-[5px] bg-primary text-white font-semibold hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary/50 mt-[50px] md:mt-[60px]"
                     aria-label={t("not-found.go-home")}
                   >
                     {t("not-found.go-home")}

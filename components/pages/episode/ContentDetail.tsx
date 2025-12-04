@@ -1,17 +1,16 @@
 "use client";
 
 import useContent from "@/hooks/useContent";
+import { useRouter } from "@/i18n/routing";
+import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
 import {
   contentActions,
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { SAFE_MODE_VALUE } from "@/stores/auth/authSlice";
-import { useRouter } from "@/i18n/routing";
-import { useLayoutEffect, useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
-import PopularSameGenre from "./PopularSameGenre";
 
 interface ComicDetailProps {
   id: string;
@@ -52,16 +51,29 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   }, [shouldBlock, id, contentDetail, dispatch, resetEpisodeList, router]);
 
   useLayoutEffect(() => {
+    let isMounted = true;
     if (id) {
-      dispatch(contentAsyncActions.getContentDetail({ id: Number(id) }));
+      dispatch(contentAsyncActions.getContentDetail({ id: Number(id) }))
+        .unwrap()
+        .catch((err: any) => {
+          if (!isMounted) return;
+          const statusCode = err?.statusCode ?? err?.status;
+          if (statusCode === 400) {
+            const pathname =
+              typeof window !== "undefined" ? window.location.pathname : "";
+            const locale = pathname.split("/")[1] || "en";
+            router.replace(`/${locale}/not-found`);
+          }
+        });
     }
 
     return () => {
+      isMounted = false;
       dispatch(contentActions.resetContentDetail());
       dispatch(contentActions.resetPopularSameGenre());
       resetEpisodeList();
     };
-  }, [dispatch, id, resetEpisodeList]);
+  }, [dispatch, id, resetEpisodeList, router]);
 
   useEffect(() => {
     if (!contentDetail) return;

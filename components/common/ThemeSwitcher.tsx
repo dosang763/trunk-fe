@@ -49,6 +49,14 @@ export const ThemeSwitcher = ({
   const isProcessingRef = useRef(false);
   const isInitializedRef = useRef(false);
   const isManualChangeRef = useRef(false);
+  const [safeToast, setSafeToast] = useState<"on" | "off" | null>(null);
+  const [safeToastKey, setSafeToastKey] = useState(0);
+  const safeToastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const showSafeToast = useCallback((mode: "on" | "off") => {
+    setSafeToast(mode);
+    setSafeToastKey((prev) => prev + 1);
+  }, []);
 
   const onHandleChange = useCallback(
     async (checked: boolean) => {
@@ -70,6 +78,7 @@ export const ThemeSwitcher = ({
               setIsAdultVerified(true);
               localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
               dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
+              showSafeToast("off");
               return;
             }
 
@@ -87,6 +96,7 @@ export const ThemeSwitcher = ({
                     newInactiveCount.toString()
                   );
 
+                  showSafeToast("off");
                   shift();
                 },
               },
@@ -96,6 +106,7 @@ export const ThemeSwitcher = ({
             setIsAdultVerified(false);
             localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
             dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+            showSafeToast("on");
             await new Promise((resolve) => setTimeout(resolve, 10));
 
             if (pathname && pathname.includes("/episode")) {
@@ -110,6 +121,7 @@ export const ThemeSwitcher = ({
           // Turn off adult mode
           setIsAdultVerified(false);
           localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+          showSafeToast("on");
 
           // inactiveCount
           const newInactiveCount = inactiveCount + 1;
@@ -139,6 +151,7 @@ export const ThemeSwitcher = ({
             setIsAdultVerified(true);
             localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
             dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
+            showSafeToast("off");
             try {
               await onHandleSubmit({
                 isAdultVerified: true,
@@ -163,6 +176,7 @@ export const ThemeSwitcher = ({
                 setIsAdultVerified(true);
                 localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
                 dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
+                showSafeToast("off");
                 try {
                   await onHandleSubmit({
                     isAdultVerified: true,
@@ -346,37 +360,65 @@ export const ThemeSwitcher = ({
     onHandleChange(!isAdultVerified);
   };
 
-  console.log("isAdultVerified", isAdultVerified);
+  const isSafeOn = safeToast === "on";
 
   return (
-    <button
-      type="button"
-      className={classNames(
-        "flex  gap-[4px] justify-center items-center px-[9px] py-[8px]  rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer text-center h-[36px]",
-        isAdultVerified === false
-          ? " border-text-safe text-text-safe "
-          : " border-[#EBEBF5]/60 text-white/85 ",
-        (isLoading || isProcessingRef.current) && "cursor-not-allowed",
-
-        className
-      )}
-      onClick={handleChange}
-      disabled={isLoading || isProcessingRef.current}
-    >
-      <div
+    <div className={classNames("relative inline-block", className)}>
+      <button
+        type="button"
         className={classNames(
-          "w-[6px] h-[6px] rounded-full ",
-          isAdultVerified === false ? "bg-text-safe" : "bg-white"
+          "flex gap-[4px] justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer text-center h-[36px]",
+          isAdultVerified === false
+            ? " border-text-safe text-text-safe "
+            : " border-[#EBEBF5]/60 text-white/85 ",
+          (isLoading || isProcessingRef.current) && "cursor-not-allowed"
         )}
-      ></div>
-      <span
-        className={classNames(
-          "font-bold ",
-          isAdultVerified === false ? " text-text-safe " : "  text-white/85 "
-        )}
+        onClick={handleChange}
+        disabled={isLoading || isProcessingRef.current}
       >
-        {t("theme-switcher.family-safe")}
-      </span>
-    </button>
+        <div
+          className={classNames(
+            "w-[6px] h-[6px] rounded-full ",
+            isAdultVerified === false ? "bg-text-safe" : "bg-white"
+          )}
+        ></div>
+        <span
+          className={classNames(
+            "font-bold ",
+            isAdultVerified === false ? " text-text-safe " : "  text-white/85 "
+          )}
+        >
+          {t("theme-switcher.family-safe")}
+        </span>
+      </button>
+
+      {safeToast && (
+        <div
+          key={safeToastKey}
+          className=" favorite-toast absolute left-1/2 -translate-x-1/2 mt-[6px] px-[16px] py-[10px] rounded-[10px] text-center text-[12px] leading-[130%] bg-[#3C3C43] shadow-sm z-20 whitespace-nowrap "
+        >
+          <div
+            className={classNames(
+              "font-semibold",
+              isSafeOn ? "text-text-safe" : "text-white"
+            )}
+          >
+            {safeToast === "on"
+              ? t("favorite-toast.family-safe-on")
+              : t("favorite-toast.family-safe-off")}
+          </div>
+          <div
+            className={classNames(
+              "leading-[20px]",
+              isSafeOn ? "text-note-on" : "text-neutral-gray8/60  "
+            )}
+          >
+            {safeToast === "on"
+              ? t("favorite-toast.family-safe-on-description")
+              : t("favorite-toast.family-safe-off-description")}
+          </div>
+        </div>
+      )}
+    </div>
   );
 };

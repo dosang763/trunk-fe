@@ -481,6 +481,12 @@
 
     "social-login": {
       "account-deleted-message": "This Social Account is a deleted account\nso it can't be used.\nPlease use a different Social Account"
+    },
+    "favorite-toast": {
+      "family-safe-on": "Family Safe ON",
+      "family-safe-off": "Family Safe OFF",
+      "family-safe-on-description": "Restricted content excluded.",
+      "family-safe-off-description": "Restricted content displayed."
     }
   }
 }

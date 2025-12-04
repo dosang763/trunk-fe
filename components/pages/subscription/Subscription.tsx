@@ -233,7 +233,11 @@ const Subscription = () => {
     };
 
     const onVisibilityChange = () => {
-      if (!document.hidden && paymentStartedRef.current && !isSynPayingRef.current) {
+      if (
+        !document.hidden &&
+        paymentStartedRef.current &&
+        !isSynPayingRef.current
+      ) {
         setIsPaying(false);
         setIsLoading(false);
         paymentStartedRef.current = false;

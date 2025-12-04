@@ -7,9 +7,11 @@ import Main from "./Main";
 const UserLayout = ({
   children,
   hideFooter,
+  className,
 }: {
   children: React.ReactNode;
   hideFooter?: boolean;
+  className?: string;
 }) => {
   //   const location = useLocation();
   //   useEffect(() => {
@@ -20,7 +22,9 @@ const UserLayout = ({
     <>
       <Header bAlwaysOnTop />
       {/* <DrawerMenu /> */}
-      <Main id="app-main">{children}</Main>
+      <Main id="app-main" className={className}>
+        {children}
+      </Main>
       {hideFooter ? null : <Footer />}
     </>
   );

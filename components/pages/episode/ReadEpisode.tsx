@@ -44,13 +44,28 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const loadEpisodeData = useCallback(async () => {
     if (!id || !idContent) return;
     dispatch(accessibilityActions.setLoading(true));
-    await Promise.all([
-      dispatch(contentAsyncActions.getEpisodeDetail({ id: Number(id) })),
-      dispatch(contentAsyncActions.getContentDetail({ id: Number(idContent) })),
-    ]);
-    dispatch(contentActions.setIsReadEpisode(Number(id)));
-    dispatch(accessibilityActions.setLoading(false));
-  }, [dispatch, id, idContent]);
+    try {
+      await Promise.all([
+        dispatch(
+          contentAsyncActions.getEpisodeDetail({ id: Number(id) })
+        ).unwrap(),
+        dispatch(
+          contentAsyncActions.getContentDetail({ id: Number(idContent) })
+        ).unwrap(),
+      ]);
+      dispatch(contentActions.setIsReadEpisode(Number(id)));
+    } catch (err: any) {
+      const statusCode = err?.statusCode ?? err?.status;
+      if (statusCode === 404 || statusCode === 400) {
+        const pathname =
+          typeof window !== "undefined" ? window.location.pathname : "";
+        const locale = pathname.split("/")[1] || "en";
+        router.replace(`/${locale}/not-found`);
+      }
+    } finally {
+      dispatch(accessibilityActions.setLoading(false));
+    }
+  }, [dispatch, id, idContent, router]);
 
   useLayoutEffect(() => {
     loadEpisodeData();

@@ -92,16 +92,14 @@ export const ThemeSwitcher = ({
               },
             });
           } else {
-            // inactive -> active
-            if (inactiveCount >= 1) {
-              setIsAdultVerified(false);
-              localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-              dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
-              await new Promise((resolve) => setTimeout(resolve, 10));
+            // inactive -> active (always allowed, no verification needed)
+            setIsAdultVerified(false);
+            localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+            dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+            await new Promise((resolve) => setTimeout(resolve, 10));
 
-              if (pathname && pathname.includes("/episode")) {
-                router.push("/");
-              }
+            if (pathname && pathname.includes("/episode")) {
+              router.push("/");
             }
           }
           return;
@@ -350,6 +348,7 @@ export const ThemeSwitcher = ({
 
   return (
     <button
+      type="button"
       className={classNames(
         "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
         isAdultVerified === false

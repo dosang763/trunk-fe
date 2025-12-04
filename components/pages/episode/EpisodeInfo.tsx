@@ -23,9 +23,9 @@ import { AxiosError } from "axios";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-const EpisodeInfo = () => {
+const EpisodeInfo = ({ id }: { id: string }) => {
   const t = useTranslations("common");
   const [isMobile] = useWindowResizeMobile(1280);
   const { contentDetail } = useAppSelector((state) => state.content);
@@ -45,6 +45,11 @@ const EpisodeInfo = () => {
     "added" | "removed" | null
   >(null);
   const [favoriteToastKey, setFavoriteToastKey] = useState(0);
+  const [pendingLikeAction, setPendingLikeAction] = useState<
+    "like" | "unlike" | null
+  >(null);
+  const prevIsAuthRef = useRef(isAuth);
+  const justLoggedInRef = useRef(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { contentWatchedView } = useAppSelector(
@@ -135,6 +140,38 @@ const EpisodeInfo = () => {
     }
   }, [contentDetail, contentWatchedLastByContentId]);
 
+  // Fetch content detail when user logs in to update like status
+  useEffect(() => {
+    if (isAuth && !prevIsAuthRef.current) {
+      justLoggedInRef.current = true;
+      if (content?.id) {
+        dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+      }
+    } else if (!isAuth && prevIsAuthRef.current) {
+      // Reset ref when user logs out
+      justLoggedInRef.current = false;
+    }
+    prevIsAuthRef.current = isAuth;
+  }, [isAuth, content?.id, dispatch]);
+
+  // Show favorite toast when user logs in and content is already liked
+  useEffect(() => {
+    if (pendingLikeAction) {
+      return;
+    }
+
+    if (
+      justLoggedInRef.current &&
+      isAuth &&
+      contentDetail?.likeInfo.isLiked === true
+    ) {
+      setIsLiked(true);
+      setFavoriteToast("added");
+      setFavoriteToastKey((prev) => prev + 1);
+      justLoggedInRef.current = false;
+    }
+  }, [isAuth, contentDetail?.likeInfo.isLiked, pendingLikeAction]);
+
   useEffect(() => {
     if (isAuth && pendingUrl) {
       if (isShowChaperPaid && (isActiveMyPlan || activeVip)) {
@@ -158,6 +195,51 @@ const EpisodeInfo = () => {
     profile,
     dispatch,
   ]);
+
+  useEffect(() => {
+    if (isAuth && pendingLikeAction && content?.id) {
+      justLoggedInRef.current = false;
+      const executePendingAction = async () => {
+        try {
+          if (pendingLikeAction === "like") {
+            const res = await LikeService.likeContent(content.id);
+            setIsLiked(true);
+
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+            setFavoriteToast("added");
+            setFavoriteToastKey((prev) => prev + 1);
+            setPendingLikeAction(null);
+          } else if (pendingLikeAction === "unlike") {
+            setIsLiked(false);
+
+            const res = await LikeService.unlikeContent(content.id);
+            dispatch(contentAsyncActions.getContentDetail({ id: content.id }));
+            setFavoriteToast("removed");
+            setFavoriteToastKey((prev) => prev + 1);
+            setPendingLikeAction(null);
+          }
+        } catch (error: any) {
+          const err = error as AxiosError;
+          console.log("err", err);
+          if (pendingLikeAction === "like") {
+            setFavoriteToast("added");
+            setFavoriteToastKey((prev) => prev + 1);
+          } else if (pendingLikeAction === "unlike") {
+            setFavoriteToast("removed");
+            setFavoriteToastKey((prev) => prev + 1);
+          }
+          // if (err.response?.data) {
+          //   toastError((err.response.data as any).message);
+          // } else {
+          //   toastError(err.message);
+          // }
+          setPendingLikeAction(null);
+        }
+      };
+
+      executePendingAction();
+    }
+  }, [isAuth, pendingLikeAction, content?.id, dispatch]);
 
   const handleOpenSubscriptionModal = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
@@ -277,6 +359,7 @@ const EpisodeInfo = () => {
 
   const handleLike = async () => {
     if (!isAuth) {
+      setPendingLikeAction("like");
       openModal({
         type: "popup/login",
       });
@@ -284,6 +367,7 @@ const EpisodeInfo = () => {
     }
     try {
       const res = await LikeService.likeContent(content?.id!);
+      setIsLiked(true);
       if (res) {
         dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
         setFavoriteToast("added");
@@ -291,16 +375,18 @@ const EpisodeInfo = () => {
       }
     } catch (error: any) {
       const err = error as AxiosError;
-      if (err.response?.data) {
-        toastError((err.response.data as any).message);
-      } else {
-        toastError(err.message);
-      }
+      console.log("err", err);
+      // if (err.response?.data) {
+      //   toastError((err.response.data as any).message);
+      // } else {
+      //   toastError(err.message);
+      // }
     }
   };
 
   const handleUnlike = async () => {
     if (!isAuth) {
+      setPendingLikeAction("unlike");
       openModal({
         type: "popup/login",
       });
@@ -308,6 +394,7 @@ const EpisodeInfo = () => {
     }
     try {
       const res = await LikeService.unlikeContent(content?.id!);
+      setIsLiked(false);
       if (res) {
         dispatch(contentAsyncActions.getContentDetail({ id: content?.id! }));
         setFavoriteToast("removed");
@@ -315,11 +402,12 @@ const EpisodeInfo = () => {
       }
     } catch (error: any) {
       const err = error as AxiosError;
-      if (err.response?.data) {
-        toastError((err.response.data as any).message);
-      } else {
-        toastError(err.message);
-      }
+      console.log("err", err);
+      // if (err.response?.data) {
+      //   toastError((err.response.data as any).message);
+      // } else {
+      //   toastError(err.message);
+      // }
     }
   };
   useEffect(() => {

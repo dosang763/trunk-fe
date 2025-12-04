@@ -346,11 +346,13 @@ export const ThemeSwitcher = ({
     onHandleChange(!isAdultVerified);
   };
 
+  console.log("isAdultVerified", isAdultVerified);
+
   return (
     <button
       type="button"
       className={classNames(
-        "flex justify-center items-center px-[9px] py-[8px] rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer min-w-[110px] text-center h-[36px]",
+        "flex  gap-[4px] justify-center items-center px-[9px] py-[8px]  rounded-lg border transition-all duration-200 text-[12px] leading-[18px] bg-primary2 cursor-pointer text-center h-[36px]",
         isAdultVerified === false
           ? " border-text-safe text-text-safe "
           : " border-[#EBEBF5]/60 text-white/85 ",
@@ -361,8 +363,20 @@ export const ThemeSwitcher = ({
       onClick={handleChange}
       disabled={isLoading || isProcessingRef.current}
     >
-      {isAdultVerified === false && <IconCheckAdult />}
-      <span className="font-medium">{t("theme-switcher.family-safe")}</span>
+      <div
+        className={classNames(
+          "w-[6px] h-[6px] rounded-full ",
+          isAdultVerified === false ? "bg-text-safe" : "bg-white"
+        )}
+      ></div>
+      <span
+        className={classNames(
+          "font-bold ",
+          isAdultVerified === false ? " text-text-safe " : "  text-white/85 "
+        )}
+      >
+        {t("theme-switcher.family-safe")}
+      </span>
     </button>
   );
 };

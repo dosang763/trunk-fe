@@ -396,7 +396,7 @@ export const ThemeSwitcher = ({
         <div
           key={safeToastKey}
           className={classNames(
-            "absolute left-1/2 -translate-x-1/2 mt-[6px] px-[16px] py-[12px] rounded-[10px] text-center text-[12px] leading-[130%] bg-[#3C3C43] shadow-sm z-20 whitespace-nowrap max-h-[58px]",
+            "favorite-toast absolute left-1/2 -translate-x-1/2 mt-[6px] px-[16px] py-[12px] rounded-[10px] text-center text-[12px] leading-[130%] bg-[#3C3C43] shadow-sm z-20 whitespace-nowrap max-h-[58px]",
             isSafeOn ? "max-w-[202px]" : "max-w-[205px]"
           )}
         >

@@ -38,7 +38,9 @@ const ChangePassword = () => {
         toastSuccess(t("manage-account.toast-change-password-success"));
       })
       .catch((error) => {
-        const message = error?.response?.data?.message[0] || t("manage-account.toast-change-password-error");
+        const message =
+          error?.response?.data?.message ||
+          t("manage-account.toast-change-password-error");
         toastError(message);
       });
   };

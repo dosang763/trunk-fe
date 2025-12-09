@@ -38,12 +38,12 @@ const CookiePolicy = () => {
             }
           )}
         >
-          <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right dark:text-primary2">
+          <div className="text-secondary/60 text-tiny leading-[130%] font-medium ml-auto text-right dark:text-primary2">
             {cookie.createdAt && getTimeAgo(cookie.createdAt)}
             {isUpdated && `, ${t("notifications.updated-at")}`}
           </div>
           <div
-            className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-secondary/60 mt-[30px] whitespace-pre-line dark:text-secondary/60"
+            className="ck-content min-h-[50vh] text-left text-base leading-[22px] mt-[30px] whitespace-pre-line dark:text-primary2"
             dangerouslySetInnerHTML={{ __html: cookie.content }}
           ></div>
         </div>

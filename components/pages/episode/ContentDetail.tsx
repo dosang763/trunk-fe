@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
 import LoadingLogo from "@/components/base/LoadingLogo";
+import InlineNotFound from "./InlineNotFound";
 
 interface ComicDetailProps {
   id: string;
@@ -26,6 +27,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   const router = useRouter();
   const hasRedirectedRef = useRef(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isNotFound, setIsNotFound] = useState(false);
 
   // Check if content should be blocked
   const shouldBlock =
@@ -70,10 +72,8 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
             !hasRedirectedRef.current
           ) {
             hasRedirectedRef.current = true;
-            const pathname =
-              typeof window !== "undefined" ? window.location.pathname : "";
-            const locale = pathname.split("/")[1] || "en";
-            router.replace(`/${locale}/not-found`);
+            setIsNotFound(true);
+            setIsLoading(false);
             return;
           }
           setIsLoading(false);
@@ -100,6 +100,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   }, [contentDetail, safeMode, router]);
 
   if (isLoading) return <LoadingLogo />;
+  if (isNotFound) return <InlineNotFound />;
 
   return (
     <>

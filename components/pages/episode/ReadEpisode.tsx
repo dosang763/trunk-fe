@@ -16,7 +16,7 @@ import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch } from "@/stores/hook";
 
 import useAuth from "@/hooks/useAuth";
-import { useRouter } from "@/i18n/routing";
+import InlineNotFound from "./InlineNotFound";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
 import EpisodeDetailImages from "./EpisodeDetailImages";
@@ -28,7 +28,6 @@ interface ReadEpisodeProps {
 }
 
 const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const { openModal } = useModal();
@@ -39,6 +38,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const [isLastEpisode, setIsLastEpisode] = useState(false);
   const [isNoAccess, setIsNoAccess] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isNotFound, setIsNotFound] = useState(false);
 
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
 
@@ -47,7 +47,6 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
     if (!id || !idContent) return;
     dispatch(accessibilityActions.setLoading(true));
     setIsLoading(true);
-    let didRedirect = false; // English: track if we redirected to not-found
     try {
       await Promise.all([
         dispatch(
@@ -58,27 +57,19 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
         ).unwrap(),
       ]);
       dispatch(contentActions.setIsReadEpisode(Number(id)));
-      // English: data fetched successfully, stop loading
       setIsLoading(false);
     } catch (err: any) {
       const statusCode = err?.statusCode ?? err?.status;
       if (statusCode === 404 || statusCode === 400) {
-        // English: keep loading and redirect immediately
-        didRedirect = true;
-        setIsLoading(true);
-        const pathname =
-          typeof window !== "undefined" ? window.location.pathname : "";
-        const locale = pathname.split("/")[1] || "en";
-        router.replace(`/${locale}/not-found`);
+        setIsNotFound(true);
+        setIsLoading(false);
       } else {
-        // English: stop loading on other errors
         setIsLoading(false);
       }
     } finally {
-      // English: keep loading if redirected; otherwise ensure accessibility loading cleared
       dispatch(accessibilityActions.setLoading(false));
     }
-  }, [dispatch, id, idContent, router]);
+  }, [dispatch, id, idContent]);
 
   useLayoutEffect(() => {
     loadEpisodeData();
@@ -166,6 +157,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const isLastEpInList = currentEpisodeIndex === totalEpisodes - 1;
 
   if (isLoading) return <LoadingLogo />;
+  if (isNotFound) return <InlineNotFound withLayout={true} />;
   return (
     <div
       className={classNames(

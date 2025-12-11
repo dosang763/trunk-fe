@@ -490,16 +490,19 @@ const EpisodeInfo = ({ id }: { id: string }) => {
                 )}
                 {days && (
                   <div
-                    className={classNames("inline text-sm font-bold  ", {
-                      "text-white": isMobile,
-                      "text-primary2 dark:text-white": !isMobile,
-                    })}
+                    className={classNames(
+                      "inline text-sm font-bold break-all",
+                      {
+                        "text-white": isMobile,
+                        "text-primary2 dark:text-white": !isMobile,
+                      }
+                    )}
                   >
                     {t("episode.every")} {days}
                   </div>
                 )}
                 <h2
-                  className={classNames("font-bold  mt-2 ", {
+                  className={classNames("font-bold break-all mt-2 ", {
                     "text-white": isMobile,
                     "text-primary2 dark:text-white": !isMobile,
                   })}
@@ -509,17 +512,20 @@ const EpisodeInfo = ({ id }: { id: string }) => {
                 {content?.contentGenres &&
                   content?.contentGenres.length > 0 && (
                     <div
-                      className={classNames("mt-1.5 text-sm font-semibold  ", {
-                        "text-white": isMobile,
-                        "text-primary dark:text-white": !isMobile,
-                      })}
+                      className={classNames(
+                        "mt-1.5 break-all text-sm font-semibold",
+                        {
+                          "text-white": isMobile,
+                          "text-primary dark:text-white": !isMobile,
+                        }
+                      )}
                     >
                       {renderGenres()}
                     </div>
                   )}
                 <div
                   className={classNames(
-                    "mt-1.5 font-medium text-tiny leading-[130%] ",
+                    "mt-1.5 font-medium text-tiny leading-[130%] break-all",
                     {
                       "text-neutral-gray8/60": isMobile,
                       "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
@@ -529,10 +535,13 @@ const EpisodeInfo = ({ id }: { id: string }) => {
                   {content?.author.name}
                 </div>
                 <div
-                  className={classNames("mt-4 text-sm leading-5  pb-[10px]", {
-                    "text-neutral-gray8/60": isMobile,
-                    "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
-                  })}
+                  className={classNames(
+                    "mt-4 text-sm leading-5 pb-[10px] break-all",
+                    {
+                      "text-neutral-gray8/60": isMobile,
+                      "text-secondary/60 dark:text-neutral-gray8/60": !isMobile,
+                    }
+                  )}
                 >
                   {content?.description}
                 </div>

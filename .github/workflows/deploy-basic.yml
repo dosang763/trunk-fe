@@ -27,7 +27,7 @@ permissions: {}
 jobs:
   notify-start:
     name: Notify Deployment Start FE
-    runs-on: [self-hosted, trunk-fe-web-1]
+    runs-on: [self-hosted, fe-prod-1]
 
     steps:
       - name: Send start notification
@@ -45,7 +45,7 @@ jobs:
   deploy_web1:
     name: Deploy on trunk-fe-web-1
     needs: [notify-start]
-    runs-on: [trunk-fe-web-1]
+    runs-on: [fe-prod-1]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}
@@ -63,7 +63,7 @@ jobs:
 
   deploy_web2:
     name: Deploy on trunk-fe-web2
-    runs-on: [trunk-fe-web2]
+    runs-on: [fe-prod-2]
     needs: [notify-start]
     timeout-minutes: 30
     env:
@@ -82,7 +82,7 @@ jobs:
 
   deploy_web3:
     name: Deploy on trunk-fe-web3
-    runs-on: [trunk-fe-web3]
+    runs-on: [fe-prod-3]
     needs: [notify-start]
     timeout-minutes: 30
     env:
@@ -105,7 +105,7 @@ jobs:
     name: Notify Deployment Success
     needs: [deploy_web1, deploy_web2, deploy_web3]
     if: success()
-    runs-on: [self-hosted, trunk-fe-web-1]
+    runs-on: [self-hosted, fe-prod-1]
 
     steps:
       - name: Send success notification
@@ -128,7 +128,7 @@ jobs:
     name: Notify Deployment Failure
     needs: [deploy_web1, deploy_web2, deploy_web3]
     if: failure()
-    runs-on: [self-hosted, trunk-fe-web-1]
+    runs-on: [self-hosted, fe-prod-1]
 
     steps:
       - name: Send failure notification

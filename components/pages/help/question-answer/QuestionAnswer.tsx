@@ -67,7 +67,8 @@ const QuestionAnswer = ({ id }: { id?: string }) => {
     if (!isAuth) {
       dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     }
-  }, [isAuth, dispatch]);
+  // }, [isAuth, dispatch]);
+    }, []);
 
   const hasUnread = useMemo(
     () =>

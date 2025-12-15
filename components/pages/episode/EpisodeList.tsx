@@ -127,14 +127,15 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
     (id: number, fallback: string = "FREE") => {
       const episode = list.find((ep) => ep.id === id);
       if (
-        isRecentlyReadEpisode(id) &&
-        episode?.paymentType === PAYMENT_TYPE.FREE
+        isRecentlyReadEpisode(id) 
       ) {
         return t("episode.recently-read");
       }
-      if (isReadEpisode(id) && episode?.paymentType === PAYMENT_TYPE.FREE) {
+      if (isReadEpisode(id)) {
         return t("episode.read");
       }
+
+
 
       if (
         episode &&

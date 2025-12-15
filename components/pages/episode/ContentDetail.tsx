@@ -8,9 +8,11 @@ import {
   contentAsyncActions,
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import EpisodeInfo from "./EpisodeInfo";
 import EpisodeList from "./EpisodeList";
+import LoadingLogo from "@/components/base/LoadingLogo";
+import InlineNotFound from "./InlineNotFound";
 
 interface ComicDetailProps {
   id: string;
@@ -24,6 +26,8 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
   }));
   const router = useRouter();
   const hasRedirectedRef = useRef(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isNotFound, setIsNotFound] = useState(false);
 
   // Check if content should be blocked
   const shouldBlock =
@@ -31,7 +35,7 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
     contentDetail.content.isAdult &&
     safeMode === SAFE_MODE_VALUE.ACTIVE;
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (
       shouldBlock &&
       !hasRedirectedRef.current &&
@@ -50,20 +54,29 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
     }
   }, [shouldBlock, id, contentDetail, dispatch, resetEpisodeList, router]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     let isMounted = true;
     if (id) {
+      setIsLoading(true);
       dispatch(contentAsyncActions.getContentDetail({ id: Number(id) }))
         .unwrap()
+        .then(() => {
+          if (!isMounted) return;
+          setIsLoading(false);
+        })
         .catch((err: any) => {
           if (!isMounted) return;
           const statusCode = err?.statusCode ?? err?.status;
-          if (statusCode === 400) {
-            const pathname =
-              typeof window !== "undefined" ? window.location.pathname : "";
-            const locale = pathname.split("/")[1] || "en";
-            router.replace(`/${locale}/not-found`);
+          if (
+            (statusCode === 400 || statusCode === 404) &&
+            !hasRedirectedRef.current
+          ) {
+            hasRedirectedRef.current = true;
+            setIsNotFound(true);
+            setIsLoading(false);
+            return;
           }
+          setIsLoading(false);
         });
     }
 
@@ -85,6 +98,9 @@ const ComicDetail = ({ id }: ComicDetailProps) => {
       router.push("/");
     }
   }, [contentDetail, safeMode, router]);
+
+  if (isLoading) return <LoadingLogo />;
+  if (isNotFound) return <InlineNotFound />;
 
   return (
     <>

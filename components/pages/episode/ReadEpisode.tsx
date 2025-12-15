@@ -16,10 +16,11 @@ import { contentWatchedActions } from "@/stores/content/contentWatchedSlice";
 import { useAppDispatch } from "@/stores/hook";
 
 import useAuth from "@/hooks/useAuth";
-import { useRouter } from "@/i18n/routing";
+import InlineNotFound from "./InlineNotFound";
 import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
 import EpisodeDetailImages from "./EpisodeDetailImages";
+import LoadingLogo from "@/components/base/LoadingLogo";
 
 interface ReadEpisodeProps {
   id: string;
@@ -27,7 +28,6 @@ interface ReadEpisodeProps {
 }
 
 const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const { openModal } = useModal();
@@ -37,6 +37,8 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
   const [isLastEpisode, setIsLastEpisode] = useState(false);
   const [isNoAccess, setIsNoAccess] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isNotFound, setIsNotFound] = useState(false);
 
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
 
@@ -44,6 +46,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const loadEpisodeData = useCallback(async () => {
     if (!id || !idContent) return;
     dispatch(accessibilityActions.setLoading(true));
+    setIsLoading(true);
     try {
       await Promise.all([
         dispatch(
@@ -54,18 +57,19 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
         ).unwrap(),
       ]);
       dispatch(contentActions.setIsReadEpisode(Number(id)));
+      setIsLoading(false);
     } catch (err: any) {
       const statusCode = err?.statusCode ?? err?.status;
       if (statusCode === 404 || statusCode === 400) {
-        const pathname =
-          typeof window !== "undefined" ? window.location.pathname : "";
-        const locale = pathname.split("/")[1] || "en";
-        router.replace(`/${locale}/not-found`);
+        setIsNotFound(true);
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
       }
     } finally {
       dispatch(accessibilityActions.setLoading(false));
     }
-  }, [dispatch, id, idContent, router]);
+  }, [dispatch, id, idContent]);
 
   useLayoutEffect(() => {
     loadEpisodeData();
@@ -152,6 +156,8 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const isFirstEpisode = currentEpisodeIndex === 0;
   const isLastEpInList = currentEpisodeIndex === totalEpisodes - 1;
 
+  if (isLoading) return <LoadingLogo />;
+  if (isNotFound) return <InlineNotFound withLayout={true} />;
   return (
     <div
       className={classNames(

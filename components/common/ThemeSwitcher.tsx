@@ -52,6 +52,7 @@ export const ThemeSwitcher = ({
   const [safeToast, setSafeToast] = useState<"on" | "off" | null>(null);
   const [safeToastKey, setSafeToastKey] = useState(0);
   const safeToastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const previousVerifiedRef = useRef<boolean | null>(null);
 
   const showSafeToast = useCallback((mode: "on" | "off") => {
     setSafeToast(mode);
@@ -361,6 +362,19 @@ export const ThemeSwitcher = ({
   };
 
   const isSafeOn = safeToast === "on";
+
+  // Show toast when verification status changes externally (e.g., via Manage Account)
+  useEffect(() => {
+    if (!isInitializedRef.current) return;
+
+    const previous = previousVerifiedRef.current;
+    previousVerifiedRef.current = isAdultVerified;
+
+    // Skip initial render and manual changes handled inside this component
+    if (previous === null || isManualChangeRef.current) return;
+
+    showSafeToast(isAdultVerified ? "off" : "on");
+  }, [isAdultVerified, showSafeToast]);
 
   return (
     <div className={classNames("relative inline-block", className)}>

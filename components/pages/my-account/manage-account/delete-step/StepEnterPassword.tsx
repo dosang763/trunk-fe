@@ -27,7 +27,7 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      toastError(error.response?.data?.data?.message);
+      toastError(error.response?.data?.message[0]);
     } finally {
       setIsLoading(false);
     }

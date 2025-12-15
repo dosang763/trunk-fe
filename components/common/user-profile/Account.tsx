@@ -34,13 +34,14 @@ const Account = () => {
   const { isDarkMode } = useTheme();
   const [isMobile] = useWindowResizeMobile(400);
   const handleOpenLoginModal = () => {
-    if (loginInfo?.email) {
-      openModal({
-        type: "popup/welcome-back-login",
-      });
-    } else {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
-    }
+    // if (loginInfo?.email) {
+    //   openModal({
+    //     type: "popup/welcome-back-login",
+    //   });
+    // } else {
+    //   dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
+    // }
+    dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
     setIsExpandQuickPanel();
   };
 

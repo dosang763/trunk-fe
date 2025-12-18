@@ -161,7 +161,7 @@ const ForYouSection = () => {
           >
             <DisplayEmptyItems
               lengthItem={8}
-              className="h-[230px] md:h-[455px]"
+              className="aspect-[162/227] md:aspect-[300/420]"
             />
           </div>
         }
@@ -201,7 +201,7 @@ const ForYouSection = () => {
                   genres={e.genre}
                   isFifteen={e.isFifteen}
                   isAdult={e.isAdult}
-                  classNameCard="sm:h-[427px]"
+                  classNameCard="aspect-[162/227] md:aspect-[300/420]"
                 />
               </Link>
             );
@@ -212,7 +212,7 @@ const ForYouSection = () => {
             content.length % 4 !== 0 && (
               <DisplayEmptyItems
                 lengthItem={4 - (content.length % 4)}
-                className="h-[230px] md:h-[455px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             )}
         </div>
@@ -223,7 +223,7 @@ const ForYouSection = () => {
         <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
           <DisplayEmptyItems
             lengthItem={4}
-            className="h-[230px] md:h-[455px]"
+            className="aspect-[162/227] md:aspect-[300/420]"
           />
         </div>
       )}

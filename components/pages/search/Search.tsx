@@ -114,7 +114,10 @@ const Search = () => {
         loading={isLoading}
         items={
           <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            <DisplayEmptyItems lengthItem={10} className="h-[455px]" />
+            <DisplayEmptyItems
+              lengthItem={10}
+              className="!aspect-[162/227] !md:aspect-[238/333]"
+            />
           </div>
         }
       >
@@ -145,7 +148,9 @@ const Search = () => {
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
                     classNameCard={
-                      !isMobile ? "sm:h-[340px] sm:w-[240px]" : "sm:w-full"
+                      !isMobile
+                        ? "!aspect-[162/227] !md:aspect-[238/333] sm:w-[240px]"
+                        : "sm:w-full !aspect-[162/227] !md:aspect-[238/333]"
                     }
                     cssTitle={"!text-[14px] !leading-[18.2px]"}
                     cssAuthor={"!text-[12px] !leading-[15.6px]"}

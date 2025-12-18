@@ -428,7 +428,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
             "relative w-full h-full xl:rounded-[15px] xl:border border-black/6 dark:border-neutral-gray8/16"
           }
         >
-          <div className="relative w-full h-[339px] overflow-hidden rounded-t-[inherit] z-0">
+          <div className="relative w-full h-auto aspect-[375/300] overflow-hidden rounded-t-[inherit] z-0">
             <Skeleton
               loading={
                 !content?.imageMobile &&

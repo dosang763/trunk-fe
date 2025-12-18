@@ -70,7 +70,7 @@ const ComicsListHome = ({
         {iterationsLength > 0 && (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className="h-[163px]"
+            className="h-auto aspect-[162/130] md:aspect-[170/136]"
           />
         )}
       </div>

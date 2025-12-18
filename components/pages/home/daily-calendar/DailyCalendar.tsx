@@ -83,12 +83,12 @@ const DailyCalendar = () => {
             <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={4}
-                className="h-[230px] sm:h-[427px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             </div>
           }
         >
-          <DisplayCardList data={contents} customClassNameCard="sm:h-[427px]" />
+          <DisplayCardList data={contents} />
         </Skeleton>
       </DisplayCardListWrapper>
     </div>

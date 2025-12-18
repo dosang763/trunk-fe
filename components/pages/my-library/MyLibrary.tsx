@@ -124,7 +124,10 @@ const MyLibrary = () => {
         loading={isLoading}
         items={
           <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            <DisplayEmptyItems lengthItem={8} className="h-[455px]" />
+            <DisplayEmptyItems
+              lengthItem={8}
+              className="aspect-[162/227] md:aspect-[300/420]"
+            />
           </div>
         }
       >

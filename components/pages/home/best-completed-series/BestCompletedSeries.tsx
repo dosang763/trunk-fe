@@ -51,7 +51,10 @@ const BestCompletedSeries = () => {
           loading={false}
           items={
             <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
-              <DisplayEmptyItems lengthItem={4} className="h-[427px]" />
+              <DisplayEmptyItems
+                lengthItem={4}
+                className="aspect-[162/227] md:aspect-[300/420]"
+              />
             </div>
           }
         >

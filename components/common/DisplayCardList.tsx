@@ -77,12 +77,16 @@ const DisplayCardList = ({
         (isTopSeries ? (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className={isMobile ? "h-[230px] w-full" : "h-[230px] md:h-[338px]"}
+            className={
+              isMobile
+                ? "w-full !aspect-[162/227] !md:aspect-[238/333]"
+                : "h-[230px] !aspect-[162/227] !md:aspect-[238/333]"
+            }
           />
         ) : (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className="h-[230px] sm:h-[427px]"
+            className="!aspect-[162/227] !md:aspect-[238/333]"
           />
         ))}
     </div>

@@ -168,7 +168,6 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
     [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode, isActiveMyPlan]
   );
 
-  console.log(contentDetail?.content?.isAdult);
   return (
     <div className={classNames("h-full w-full xl:pt-0 ", className)}>
       <div className="flex justify-between px-5 xl:px-0 py-[12px] lg:py-[18px] border-t-[1px] border-[#38383A] lg:border-t-[1.5px] lg:border-white">

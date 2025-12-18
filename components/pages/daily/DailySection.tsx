@@ -16,6 +16,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -27,6 +28,7 @@ const DailySection = () => {
   };
   const { getReadTime } = UseRecentlyContentRead();
   const { isAuth } = useAuth();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -211,7 +213,7 @@ const DailySection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew(e)}

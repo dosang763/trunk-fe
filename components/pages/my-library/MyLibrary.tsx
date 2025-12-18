@@ -19,6 +19,7 @@ import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import { useTranslations } from "next-intl";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const MyLibrary = () => {
   const dispatch = useAppDispatch();
@@ -28,6 +29,7 @@ const MyLibrary = () => {
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const [isEditLibrary, setIsEditLibrary] = useState(false);
   const [selected, setSelected] = useState<IParamsRecentlyRead[]>([]);
@@ -135,7 +137,7 @@ const MyLibrary = () => {
                 key={e.content.id}
                 id={e.content.id}
                 title={e.content.title}
-                imageUrl={e.content.imagePc}
+                imageUrl={selectOnlyPcImage(e.content)}
                 totalEpisode={e.content.countEpisode}
                 readPageEpisode={e.content.countUserContent}
                 isLike={e.content.isLiked ?? false}

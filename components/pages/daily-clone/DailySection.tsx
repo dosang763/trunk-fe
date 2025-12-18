@@ -16,6 +16,7 @@ import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
@@ -27,6 +28,7 @@ const DailySection = () => {
     dayFilter: EDAYS | string;
   };
   const { getReadTime } = UseRecentlyContentRead();
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const [isLoading, setIsLoading] = useState(false);
   const list = useMemo(() => {
@@ -92,7 +94,7 @@ const DailySection = () => {
                     <ItemCard
                       id={i}
                       title={e.title}
-                      imageUrl={e.imagePc}
+                      imageUrl={selectOnlyPcImage(e)}
                       totalEpisode={e.episodeCount}
                       readPageEpisode={getReadTime(e.id)}
                       isNew={isNewRelease(e)}

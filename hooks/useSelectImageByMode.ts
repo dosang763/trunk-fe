@@ -1,7 +1,6 @@
 "use client";
 
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
-import { IContentContent } from "@/services/content/ContentService.type";
 import { useCallback } from "react";
 
 export function useSelectImageByMode() {
@@ -16,7 +15,7 @@ export function useSelectImageByMode() {
       const { imageMobile, imageMobileNonAdult, isAdult } = sources;
 
       if (isAdult) {
-        return imageMobile || imageMobileNonAdult || "";
+        return imageMobile || "";
       }
 
       return imageMobileNonAdult || imageMobile || "";
@@ -33,7 +32,7 @@ export function useSelectImageByMode() {
       const { imagePc, imagePcNonAdult, isAdult } = sources;
 
       if (isAdult) {
-        return imagePc || imagePcNonAdult || "";
+        return imagePc || "";
       }
 
       return imagePcNonAdult || imagePc || "";
@@ -57,5 +56,95 @@ export function useSelectImageByMode() {
     [isMdDown, selectOnlyMobileImage, selectOnlyPcImage]
   );
 
-  return { selectOnlyMobileImage, selectOnlyPcImage, selectResponsiveImage };
+  const selectImageInfo = useCallback(
+    (sources: {
+      imagePc: string;
+      imagePcNonAdult: string;
+      imageMobile: string;
+      imageMobileNonAdult: string;
+      isAdult: boolean;
+    }): string | "" => {
+      const {
+        imagePc,
+        imagePcNonAdult,
+        imageMobile,
+        imageMobileNonAdult,
+        isAdult,
+      } = sources;
+
+      if (isAdult) {
+        return imageMobile || imagePc || "";
+      }
+
+      return (
+        imageMobileNonAdult || imagePcNonAdult || imageMobile || imagePc || ""
+      );
+    },
+    []
+  );
+
+  const selectThumbnailImage = useCallback(
+    (
+      sources: {
+        thumbnail: string;
+        thumbnailNonAdult: string;
+      },
+      isAdult: boolean
+    ): string | "" => {
+      const { thumbnail, thumbnailNonAdult } = sources;
+
+      if (isAdult) {
+        return thumbnail || "";
+      }
+
+      return thumbnailNonAdult || thumbnail || "";
+    },
+    []
+  );
+
+  const selectBannerImage = useCallback(
+    (sources: {
+      mainBanner: string;
+      imagePc: string;
+      imageMobile: string;
+      mainBannerNonAdult: string;
+      imagePcNonAdult: string;
+      imageMobileNonAdult: string;
+      isAdult: boolean;
+    }): string | "" => {
+      const {
+        mainBanner,
+        imagePc,
+        imageMobile,
+        mainBannerNonAdult,
+        imageMobileNonAdult,
+        imagePcNonAdult,
+        isAdult,
+      } = sources;
+
+      if (isAdult) {
+        return mainBanner || imagePc || imageMobile || "";
+      }
+
+      return (
+        mainBannerNonAdult ||
+        imagePcNonAdult ||
+        imageMobileNonAdult ||
+        mainBanner ||
+        imagePc ||
+        imageMobile ||
+        ""
+      );
+    },
+    []
+  );
+
+  return {
+    selectOnlyMobileImage,
+    selectOnlyPcImage,
+    selectResponsiveImage,
+    selectImageInfo,
+    selectThumbnailImage,
+    selectBannerImage,
+  };
 }

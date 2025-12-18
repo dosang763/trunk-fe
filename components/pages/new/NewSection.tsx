@@ -14,6 +14,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const NewSection = () => {
   const dispatch = useAppDispatch();
@@ -21,6 +22,7 @@ const NewSection = () => {
   const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const { getReadTime } = UseRecentlyContentRead();
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const content = useMemo(() => {
     // Generate unique key using settingKey
@@ -74,7 +76,7 @@ const NewSection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew > -1}

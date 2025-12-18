@@ -17,6 +17,7 @@ import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
 import { SETTING_KEY } from "@/constants/enum";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const DailyCalendar = () => {
   const dispatch = useAppDispatch();
@@ -26,13 +27,14 @@ const DailyCalendar = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const t = useTranslations("common");
 
   const contents = useMemo<IDataCardItem[]>(
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
         ? dailyCalendarPreview.contents?.map((item) => ({
-            imageUrl: item.imagePc,
+            imageUrl: selectOnlyPcImage(item),
             title: item.title,
             id: item.id,
             totalEpisode: item.countEpisode,

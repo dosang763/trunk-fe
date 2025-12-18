@@ -160,11 +160,15 @@ export interface IContentBanner {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   status: string;
   viewCount: number;
   mainBanner: string;
+  mainBannerNonAdult: string;
+  isAdult: boolean;
 }
 
 export type TResContentBanner = IResponseData<{

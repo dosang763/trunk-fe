@@ -10,11 +10,13 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { IContentContent } from "@/services/content/ContentService.type";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const BestCompletedSeries = () => {
   const dispatch = useAppDispatch();
   const t = useTranslations("common");
   const { contentCompletedPreview } = useAppSelector((state) => state.content);
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   useEffect(() => {
     dispatch(
@@ -55,7 +57,7 @@ const BestCompletedSeries = () => {
         >
           <DisplayCardList
             data={contentCompletedPreview.map((i) => ({
-              imageUrl: i.imagePc,
+              imageUrl: selectOnlyPcImage(i),
               title: i.title,
               id: i.id,
               isFifteen: i.isFifteen,

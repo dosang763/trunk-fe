@@ -17,6 +17,7 @@ import { SETTING_KEY } from "@/constants/enum";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import useAuth from "@/hooks/useAuth";
 import { useAppSelector } from "@/stores/hook";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -29,6 +30,7 @@ const Search = () => {
     total: 0,
     totalPages: 0,
   });
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile] = useWindowResizeMobile(1100);
   const { isAuth } = useAuth();
@@ -132,7 +134,7 @@ const Search = () => {
                 <Link href={`/episode/${content.id}`} passHref key={content.id}>
                   <ItemCard
                     id={content.id}
-                    imageUrl={content.imagePc}
+                    imageUrl={selectOnlyPcImage(content)}
                     title={content.title}
                     totalEpisode={content.episodeCount}
                     readPageEpisode={content.countUserContent}

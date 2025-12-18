@@ -7,6 +7,7 @@ import { main } from "@popperjs/core";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const Banner = () => {
   const [banner, setBanner] = useState<{ mainBanner: string; id: number }[]>(
@@ -15,12 +16,12 @@ const Banner = () => {
   const dispatch = useAppDispatch();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
+  const { selectBannerImage } = useSelectImageByMode();
   useEffect(() => {
     ContentService.getContentBanner({ type: DISPLAY_TYPE.MAIN_BANNER }).then(
       (res) => {
         const data = res.data.data.displays.map((i) => ({
-          mainBanner:
-            i.content.mainBanner || i.content.imagePc || i.content.imageMobile,
+          mainBanner: selectBannerImage(i.content),
           id: i.content.id,
         }));
         if (data.length > 0) {
@@ -34,8 +35,7 @@ const Banner = () => {
     ContentService.getContentBanner({ type: DISPLAY_TYPE.MAIN_BANNER }).then(
       (res) => {
         const data = res.data.data.displays.map((i) => ({
-          mainBanner:
-            i.content.mainBanner || i.content.imagePc || i.content.imageMobile,
+          mainBanner: selectBannerImage(i.content),
           id: i.content.id,
         }));
         if (data.length > 0) {

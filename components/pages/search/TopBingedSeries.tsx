@@ -15,6 +15,7 @@ import {
 } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useMemo, useState } from "react";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 interface TopBingedSeriesProps {
   className?: string;
@@ -22,6 +23,7 @@ interface TopBingedSeriesProps {
 const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
@@ -93,7 +95,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     const contents = popularContent?.contents || [];
     return contents.map((item) => ({
       id: item.id,
-      imageUrl: item.imagePc || "",
+      imageUrl: selectOnlyPcImage(item),
       title: item.title || "",
       totalEpisode: item.episodeCount,
       readPageEpisode: getReadTime(item.id),

@@ -97,7 +97,7 @@ const RecentlyRead = () => {
             title={t("home.recent_read")}
             iconUrl=""
             itemLength={isUnderSm ? 2 : 7}
-            onHandleClick={() => router.push("/my-library")}
+            // onHandleClick={() => router.push("/my-library")}
           />
         </div>
       )}

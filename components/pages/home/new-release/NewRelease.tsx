@@ -12,6 +12,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { IContentContent } from "@/services/content/ContentService.type";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const NewRelease = () => {
   const dispatch = useAppDispatch();
@@ -19,6 +20,7 @@ const NewRelease = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const t = useTranslations("common");
   const { isAuth } = useAuth();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const content = useMemo(() => {
     // Generate unique key using settingKey
     const classificationKey = SETTING_KEY.NEW;
@@ -79,7 +81,7 @@ const NewRelease = () => {
         >
           <DisplayCardList
             data={content.map((i) => ({
-              imageUrl: i.imagePc,
+              imageUrl: selectOnlyPcImage(i),
               title: i.title,
               id: i.id,
               totalEpisode: i.episodeCount,

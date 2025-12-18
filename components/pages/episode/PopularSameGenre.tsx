@@ -10,6 +10,7 @@ import { useEffect, useMemo } from "react";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import classNames from "classnames";
 import Image from "next/image";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const PopularSameGenre = () => {
   const t = useTranslations("common");
@@ -18,6 +19,7 @@ const PopularSameGenre = () => {
     (state) => state.content
   );
   const { safeMode } = useAppSelector((state) => state.auth);
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const [isMobile] = useWindowResizeMobile(1280);
 
   const genreId = useMemo(() => {
@@ -103,7 +105,7 @@ const PopularSameGenre = () => {
             {/* Image with badges */}
             <div className="relative w-[90px] h-[128px] lg:w-[110px] lg:h-[156px] shrink-0 rounded overflow-hidden">
               <Image
-                src={content.imagePc || content.imageMobile || ""}
+                src={selectOnlyPcImage(content)}
                 alt={content.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

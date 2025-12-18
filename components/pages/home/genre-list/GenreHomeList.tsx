@@ -11,10 +11,12 @@ import { contentAsyncActions } from "@/stores/content/contentSlice";
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useEffect, useState } from "react";
 import GenreHomeListSkeleton from "./GenreHomeListSkeleton";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const GenreHomeList = () => {
   const dispatch = useAppDispatch();
   const { contentGenreList } = useContent();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,7 +48,7 @@ const GenreHomeList = () => {
             <DisplayCardListWrapper title={genre.name}>
               <DisplayCardList
                 data={genre?.contents?.map((item) => ({
-                  imageUrl: item.imagePc,
+                  imageUrl: selectOnlyPcImage(item),
                   title: item.title,
                   id: item.id,
                   totalEpisode: item.countEpisode,

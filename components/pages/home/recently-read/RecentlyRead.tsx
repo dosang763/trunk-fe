@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { IDataRecentlyItem } from "./DisplayItem";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 import { useCallback, useMemo, useState } from "react";
 import { useLayoutEffect } from "react";
 import { contentAsyncActions } from "@/stores/content/contentSlice";
@@ -15,6 +16,7 @@ const RecentlyRead = () => {
   const { contentWatchedView } = useAppSelector(
     (state) => state.contentWatched
   );
+  const { selectOnlyMobileImage } = useSelectImageByMode();
 
   const [isUnderSm] = useWindowResizeMobile(640);
   const t = useTranslations("common");
@@ -81,7 +83,7 @@ const RecentlyRead = () => {
     () =>
       contentRecentlyReads.map((item) => ({
         ...item.content,
-        imageUrl: item.content.imageMobile,
+        imageUrl: selectOnlyMobileImage(item.content),
         watchedEpisodes: item.content.countUserContent,
         totalEpisodes: item.content.countEpisode,
       })),

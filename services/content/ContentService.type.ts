@@ -44,7 +44,9 @@ export interface IContentContent {
   id: number;
   title: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   episodeCount: number;
   author: Author;
@@ -54,6 +56,7 @@ export interface IContentContent {
   isFifteen: boolean;
   isAdult: boolean;
   mainBanner: null | string;
+  mainBannerNonAdult: null | string;
   isLiked: boolean;
   contentSettings: ContentSettingInfo[];
   userContents: ContentSettingInfo[];

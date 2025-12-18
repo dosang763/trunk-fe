@@ -17,7 +17,9 @@ export interface Content {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   author: Author;
   isAdult: boolean;
   viewCount: number;

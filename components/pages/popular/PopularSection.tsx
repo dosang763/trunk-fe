@@ -19,6 +19,7 @@ import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import classNames from "classnames";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -29,6 +30,7 @@ const PopularSection = () => {
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const [isMobile] = useWindowResizeMobile(640);
   // Pagination states
   const [content, setContent] = useState<IContentContent[]>([]);
@@ -161,7 +163,7 @@ const PopularSection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={e.countUserContent}
                   isNew={isNew > -1}

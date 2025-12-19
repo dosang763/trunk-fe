@@ -423,7 +423,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
           "bg-[#0C0C0D] pb-[20px]": isMobile,
         })}
       >
-        <div className={"relative w-full h-full xl:rounded-[15px]"}>
+        <div className={"relative w-full h-full xl:rounded-[10px]"}>
           <div className="relative w-full h-auto aspect-[375/300] overflow-hidden rounded-t-[inherit] z-0">
             <Skeleton
               loading={
@@ -460,7 +460,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
         ></div> */}
           <div
             className={classNames(
-              "xl:border border-black/6 dark:border-neutral-gray8/16",
+              "xl:border border-black/6 dark:border-neutral-gray8/16 xl:rounded-b-[10px]",
               {
                 "mt-[-150px] relative z-1": isMobile,
               }

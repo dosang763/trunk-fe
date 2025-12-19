@@ -423,11 +423,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
           "bg-[#0C0C0D] pb-[20px]": isMobile,
         })}
       >
-        <div
-          className={
-            "relative w-full h-full xl:rounded-[15px] xl:border border-black/6 dark:border-neutral-gray8/16"
-          }
-        >
+        <div className={"relative w-full h-full xl:rounded-[15px]"}>
           <div className="relative w-full h-auto aspect-[375/300] overflow-hidden rounded-t-[inherit] z-0">
             <Skeleton
               loading={
@@ -444,7 +440,7 @@ const EpisodeInfo = ({ id }: { id: string }) => {
                   src={selectImageInfo(content)}
                   alt=""
                   sizes="(max-width: 375px) 100vw, (max-width: 375px) 50vw, 33vw"
-                  className="w-full object-cover z-0"
+                  className="w-full h-full object-cover z-0"
                   fill
                   priority
                 />
@@ -463,9 +459,12 @@ const EpisodeInfo = ({ id }: { id: string }) => {
           )}
         ></div> */}
           <div
-            className={classNames("", {
-              "mt-[-150px] relative z-1": isMobile,
-            })}
+            className={classNames(
+              "xl:border border-black/6 dark:border-neutral-gray8/16",
+              {
+                "mt-[-150px] relative z-1": isMobile,
+              }
+            )}
           >
             <div
               className={classNames("w-full xl:bg-none xl:static", {

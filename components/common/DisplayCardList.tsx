@@ -55,7 +55,7 @@ const DisplayCardList = ({
     itemLength - list.length > 0 ? itemLength - list.length : 0;
   return (
     <div
-      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[13.33px] mt-[15px] ${
+      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px] ${
         className ?? ""
       }`}
     >

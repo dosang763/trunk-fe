@@ -113,7 +113,7 @@ const Search = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
             <DisplayEmptyItems
               lengthItem={10}
               className="!aspect-[162/227] !md:aspect-[238/333]"
@@ -132,7 +132,7 @@ const Search = () => {
                 key: (chunks) => <span className="text-red-500">{chunks}</span>,
               })}
             </div>
-            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12.5px] gap-y-[20px]">
+            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]">
               {listResult.map((content) => (
                 <Link href={`/episode/${content.id}`} passHref key={content.id}>
                   <ItemCard
@@ -147,11 +147,7 @@ const Search = () => {
                     isEnd={isEnd(content)}
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
-                    classNameCard={
-                      !isMobile
-                        ? "!aspect-[162/227] !md:aspect-[238/333] sm:w-[240px]"
-                        : "sm:w-full !aspect-[162/227] !md:aspect-[238/333]"
-                    }
+                    classNameCard={"!aspect-[162/227] !md:aspect-[238/333]"}
                     cssTitle={"!text-[14px] !leading-[18.2px]"}
                     cssAuthor={"!text-[12px] !leading-[15.6px]"}
                   />

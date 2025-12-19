@@ -113,7 +113,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={5}
               className="!aspect-[162/227] !md:aspect-[238/333]"
@@ -126,11 +126,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          customClassNameCard={
-            !isMobile
-              ? "w-[238px] !aspect-[162/227] !md:aspect-[238/333]"
-              : "sm:w-full !aspect-[162/227] !md:aspect-[238/333]"
-          }
+          customClassNameCard={"!aspect-[162/227] !md:aspect-[238/333]"}
           cssTitle={"!text-[14px] !leading-[18.2px]"}
           cssAuthor={"!text-[12px] !leading-[15.6px]"}
           isTopSeries

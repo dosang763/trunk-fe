@@ -54,7 +54,7 @@ const NewSection = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={8}
               className="h-[230px] md:h-[455px]"
@@ -62,7 +62,7 @@ const NewSection = () => {
           </div>
         }
       >
-        <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+        <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
           {content.map((e, i) => {
             const isNew = e.contentSettings.findIndex(
               (i) => i.setting?.key === SETTING_KEY.NEW

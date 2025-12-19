@@ -123,7 +123,7 @@ const MyLibrary = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
             <DisplayEmptyItems
               lengthItem={8}
               className="aspect-[162/227] md:aspect-[300/420]"
@@ -134,7 +134,7 @@ const MyLibrary = () => {
         {contentRecentlyReads?.length === 0 ? (
           <LibraryEmpty className="mt-[30px]" />
         ) : (
-          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
             {contentRecentlyReads.map((e) => (
               <ItemCardSelect
                 key={e.content.id}

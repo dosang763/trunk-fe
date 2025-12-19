@@ -126,7 +126,7 @@ const PopularSection = () => {
         items={
           <div
             className={classNames(
-              "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+              "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]",
               {
                 "mt-[0px]": isMobile,
                 "mt-[30px]": !isMobile,
@@ -142,7 +142,7 @@ const PopularSection = () => {
       >
         <div
           className={classNames(
-            "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+            "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]",
             {
               "mt-[0px]": isMobile,
               "mt-[30px]": !isMobile,
@@ -195,7 +195,7 @@ const PopularSection = () => {
 
       {/* Loading more indicator */}
       {!isLoading && isLoadingMore && (
-        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
           <DisplayEmptyItems
             lengthItem={4}
             className="aspect-[162/227] md:aspect-[300/420]"

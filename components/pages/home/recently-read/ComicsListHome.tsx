@@ -58,7 +58,7 @@ const ComicsListHome = ({
           </div>
         )}
       </div>
-      <div className="grid grid-cols-2 min-sm:grid-cols-4 min-xl:grid-cols-7 gap-[10px] mt-[15px]">
+      <div className="grid grid-cols-2 min-sm:grid-cols-4 min-xl:grid-cols-7 gap-[11px] md:gap-[8.33px] mt-[15px]">
         {comicsData.map((data, index) => (
           <Link href={`/episode/${data.id}`} passHref key={data.id || index}>
             <DisplayItem

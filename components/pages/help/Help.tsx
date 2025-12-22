@@ -54,7 +54,7 @@ const Help = ({ tab, id }: HelpProps) => {
       [tabList[2].value]: "1:1 Q&A",
       [tabList[3].value]: "Term of Service",
       [tabList[4].value]: "Privacy Policy",
-      [tabList[5].value]: "Cookie Policy",
+      // [tabList[5].value]: "Cookie Policy",
     };
     document.title = `SmileToon - ${tabLabels[tabSelected]}`;
   }, [tabSelected]);

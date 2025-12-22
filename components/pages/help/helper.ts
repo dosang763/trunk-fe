@@ -21,8 +21,8 @@ export const tabList: ITab[] = [
     label: "Privacy Policy",
     value: "privacy",
   },
-  {
-    label: "Cookie Policy",
-    value: "cookie",
-  },
+  // {
+  //   label: "Cookie Policy",
+  //   value: "cookie",
+  // },
 ];

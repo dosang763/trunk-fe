@@ -3,7 +3,10 @@ import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "SmileToon - Recents",
+    title: `Recently Read Comics and Webtoons – Smiletoon`,
+    keywords: ["Smiletoon", "recent reads"],
+    description:
+      "Continue where you left off and keep reading your recent comics and webtoons on Smiletoon.",
   };
 }
 

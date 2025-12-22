@@ -27,7 +27,14 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      toastError(error.response?.data?.message[0]);
+      const messageData = error.response?.data?.message;
+      const message = Array.isArray(messageData) ? messageData[0] : messageData;
+
+      if (message === "password must be longer than or equal to 6 characters") {
+        toastError(t("manage-account.password-length-error"));
+      } else {
+        toastError(message);
+      }
     } finally {
       setIsLoading(false);
     }

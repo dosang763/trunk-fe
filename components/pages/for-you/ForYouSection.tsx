@@ -19,6 +19,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import classNames from "classnames";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { toSlug } from "@/utils";
 const ITEMS_PER_PAGE = 10;
 
 const ForYouSection = () => {
@@ -179,7 +180,7 @@ const ForYouSection = () => {
             );
             return (
               <Link
-                href={`/episode/${e.id}`}
+                href={`/${e.id}/${toSlug(e.title)}`}
                 passHref
                 key={`${e.id}-${i}`}
                 className=""

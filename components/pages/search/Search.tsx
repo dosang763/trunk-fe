@@ -11,6 +11,7 @@ import { IMetaPage } from "@/services/type";
 import ItemCard from "@/components/common/ItemCard";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { Link } from "@/i18n/routing";
+import { toSlug } from "@/utils";
 import { useTranslations } from "next-intl";
 import TopBingedSeries from "./TopBingedSeries";
 import { SETTING_KEY } from "@/constants/enum";
@@ -129,7 +130,11 @@ const Search = () => {
             </div>
             <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12.5px] gap-y-[20px]">
               {listResult.map((content) => (
-                <Link href={`/episode/${content.id}`} passHref key={content.id}>
+                <Link
+                  href={`/${content.id}/${toSlug(content.title)}`}
+                  passHref
+                  key={content.id}
+                >
                   <ItemCard
                     id={content.id}
                     imageUrl={content.imagePc}

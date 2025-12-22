@@ -7,6 +7,7 @@ import { EDAYS, SETTING_KEY } from "@/constants/enum";
 import useAuth from "@/hooks/useAuth";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
+import { toSlug } from "@/utils";
 import { Link } from "@/i18n/routing";
 import { IContentContent } from "@/services/content/ContentService.type";
 import {
@@ -203,7 +204,7 @@ const DailySection = () => {
           <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[0px]">
             {content.map((e, i) => (
               <Link
-                href={`/episode/${e.id}`}
+                href={`/${e.id}/${toSlug(e.title)}`}
                 passHref
                 key={`${e.id}-${i}`}
                 className=""

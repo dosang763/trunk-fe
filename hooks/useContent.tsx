@@ -7,6 +7,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useCallback, useEffect, useState } from "react";
 import useAuth from "./useAuth";
 import { useWindowResizeMobile } from "./useWindowResizeMobile";
+import { toSlug } from "@/utils";
 
 const useContent = () => {
   const dispatch = useAppDispatch();
@@ -112,7 +113,11 @@ const useContent = () => {
     ]
   );
   const onHandleBackList = () => {
-    router.push(`/episode/${contentDetail?.content.id}`);
+    router.push(
+      `/${contentDetail?.content?.id}/${toSlug(
+        contentDetail?.content?.title || ""
+      )}`
+    );
   };
   const onHandleBackHome = () => {
     router.push("/");

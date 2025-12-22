@@ -27,7 +27,7 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
           response.data.data.message ===
           "password must be longer than or equal to 6 characters"
         ) {
-          toastError(t("manage-account.pass-error"));
+          toastError(t("manage-account.password-length-error"));
         } else {
           toastError(response.data.data.message);
         }
@@ -38,7 +38,7 @@ const StepEnterPassword = ({ onHandleSubmit }: StepEnterPasswordProps) => {
       const message = Array.isArray(messageData) ? messageData[0] : messageData;
 
       if (message === "password must be longer than or equal to 6 characters") {
-        toastError(t("manage-account.pass-error"));
+        toastError(t("manage-account.password-length-error"));
       } else {
         toastError(message);
       }

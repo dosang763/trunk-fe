@@ -81,20 +81,6 @@ export default async function RootLayout({
             })(window,document,'script','dataLayer','GTM-TKCDKJ2M');
           `}
         </Script>
-        {/* Google tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4GEYH8ZP62"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);} 
-            gtag('js', new Date());
-
-            gtag('config', 'G-4GEYH8ZP62');
-          `}
-        </Script>
         {/* Meta Pixel (Facebook) - load early in head */}
         <Script id="meta-pixel" strategy="beforeInteractive">
           {`

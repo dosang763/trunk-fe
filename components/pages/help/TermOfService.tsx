@@ -38,8 +38,8 @@ const TermOfService = () => {
           )}
         >
           <div className="text-secondary/60 dark:text-neutral-gray8/60 text-tiny leading-[130%] font-medium ml-auto text-right dark:text-primary2">
-            {term.createdAt && getTimeAgo(term.createdAt)}
-            {isUpdated && ` ${t("notifications.ago")}`}
+            {term.createdAt && getTimeAgo(term.createdAt)}{" "}
+            {t("notifications.ago")}
           </div>
           <div
             className="ck-content min-h-[50vh] text-left text-base leading-[22px] text-primary2 mt-[30px] whitespace-pre-line dark:text-primary2"

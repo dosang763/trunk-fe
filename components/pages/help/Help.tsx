@@ -32,10 +32,7 @@ const Help = ({ tab, id }: HelpProps) => {
   }, [tab]);
 
   const onHandleChange = (value: string | number) => {
-    if (
-      value === tabList[2].value &&
-      (!isAuth || !token)
-    ) {
+    if (value === tabList[2].value && (!isAuth || !token)) {
       openModal({
         type: "popup/login",
         propsState: {
@@ -75,10 +72,7 @@ const Help = ({ tab, id }: HelpProps) => {
           customTextHelp="text-primary2"
           customBorderHelp="border-primary2!"
           allowChangeTab={(tab) => {
-            if (
-              tab === tabList[2].value &&
-              (!isAuth || !token)
-            ) {
+            if (tab === tabList[2].value && (!isAuth || !token)) {
               openModal({
                 type: "popup/login",
                 propsState: {
@@ -107,7 +101,7 @@ const Help = ({ tab, id }: HelpProps) => {
       {tabSelected === tabList[2].value && <QuestionAnswer id={id} />}
       {tabSelected === tabList[3].value && <TermOfService />}
       {tabSelected === tabList[4].value && <PrivacyPolicy />}
-      {tabSelected === tabList[5].value && <CookiePolicy />}
+      {/* {tabSelected === tabList[5].value && <CookiePolicy />} */}
     </div>
   );
 };

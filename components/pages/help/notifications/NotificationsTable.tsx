@@ -35,20 +35,19 @@ const NotificationsTable = ({
           >
             <div className="flex-1 font-medium text-base">{i.title}</div>
             <div className="text-tiny leading-[130%] text-secondary/60 font-medium dark:text-secondary60">
-              {getTimeAgo(i.updatedAt)}, {t("notifications.updated-at")}
+              {getTimeAgo(i.updatedAt)} {t("notifications.ago")}
             </div>
           </div>
         ))}
       </div>
-      {!!notificationSystemMeta?.total &&
-        notificationSystemMeta?.total > 5 && (
-          <AppPagination
-            count={notificationSystemMeta?.totalPages}
-            defaultPage={notificationSystemFilter.page}
-            onPageChange={(page) => updateFilters({ page })}
-            className="justify-center"
-          />
-        )}
+      {!!notificationSystemMeta?.total && notificationSystemMeta?.total > 5 && (
+        <AppPagination
+          count={notificationSystemMeta?.totalPages}
+          defaultPage={notificationSystemFilter.page}
+          onPageChange={(page) => updateFilters({ page })}
+          className="justify-center"
+        />
+      )}
     </>
   );
 };

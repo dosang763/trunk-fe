@@ -14,7 +14,7 @@ export async function generateMetadata({
     });
     const content = res.data.data.content;
     return {
-      title: `SmileToon - ${content?.title}`,
+      title: `${content?.title} – Smiletoon`,
     };
   } catch {
     return {

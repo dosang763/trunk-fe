@@ -50,8 +50,9 @@ const AppTab = ({
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
-                  tab == t.value,
+                [`font-bold! ${
+                  customBorderHelp || "border-primary2! dark:border-white!"
+                }`]: tab == t.value,
               }
             )}
           >
@@ -66,8 +67,9 @@ const AppTab = ({
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-black/6 dark:border-neutral-gray8/16",
               {
-                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
-                  tab == t.value,
+                [`font-bold! ${
+                  customBorderHelp || "border-primary2! dark:border-white!"
+                }`]: tab == t.value,
               }
             )}
             onClick={() => setTab?.(t.value)}

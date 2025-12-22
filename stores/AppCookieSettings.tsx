@@ -73,19 +73,11 @@ const AppCookieSettings = () => {
         </div>
         <div className="font-medium text-[11px] leading-[130%] text-neutral-gray8/60 mt-[5px]">
           {t("modal-cookie-settings.note")}
-          <Link
-            passHref
-            href="/help?tab=privacy"
-            className="underline text-blue"
-          >
+          <Link passHref href="/help/privacy" className="underline text-blue">
             {t("log-in.privacy")}
           </Link>{" "}
           or{" "}
-          <Link
-            passHref
-            href="/help?tab=cookie"
-            className="underline text-blue"
-          >
+          <Link passHref href="/help/cookie" className="underline text-blue">
             {t("modal-cookie-settings.note-cookie")}
           </Link>{" "}
           {t("modal-cookie-settings.note-us")}

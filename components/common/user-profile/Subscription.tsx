@@ -47,7 +47,7 @@ const Subscription = () => {
       return;
     }
 
-    router.push("/my-account?tab=subscription");
+    router.push("/my/manage-account?tab=subscription");
   };
 
   return (

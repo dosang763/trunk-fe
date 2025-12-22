@@ -2,6 +2,7 @@ import useModal from "@/hooks/useModal";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
+import { tabList } from "../help/helper";
 
 export const TermsAgreement = () => {
   const t = useTranslations("common");
@@ -14,7 +15,7 @@ export const TermsAgreement = () => {
     <div className="text-tiny leading-[130%] text-secondary/30 text-center dark:text-neutral-gray8/30">
       {t("log-in.log-in-note")}
       <Link
-        href="/help?tab=terms"
+        href={`/help/${tabList[3].value}`}
         className="underline"
         onClick={handleLinkClick}
       >
@@ -22,7 +23,7 @@ export const TermsAgreement = () => {
       </Link>{" "}
       {t("log-in.and")}{" "}
       <Link
-        href="/help?tab=privacy"
+        href={`/help/${tabList[5].value}`}
         className="underline"
         onClick={handleLinkClick}
       >

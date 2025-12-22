@@ -77,7 +77,7 @@ const AccessibilityMore = () => {
   const onHandleClickQuestionAnswer = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsExpandQuickPanel();
-    
+
     if (!isAuth || !token) {
       openModal({
         type: "popup/login",
@@ -104,7 +104,10 @@ const AccessibilityMore = () => {
           icon={<Faq24Icon className="dark:text-white" />}
         />
       </Link>
-      <div className="relative cursor-pointer" onClick={onHandleClickQuestionAnswer}>
+      <div
+        className="relative cursor-pointer"
+        onClick={onHandleClickQuestionAnswer}
+      >
         <MenuItem
           title={t("help.question-answer")}
           icon={<NotificationSquare01Icon className="dark:text-white" />}
@@ -118,7 +121,7 @@ const AccessibilityMore = () => {
       </div>
       <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
         <MenuItem
-          title={t("my-profile.notification")}
+          title={t("notifications.title")}
           icon={<Bell24Icon className="dark:text-white" />}
         >
           {isNewNotification && (

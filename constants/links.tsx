@@ -57,7 +57,7 @@ export const HEADER_NAV_LINKS: NavLink[] = [
 
 export const FOOTER_LINKS: IFooterLink[] = [
   {
-    title: "Help",
+    title: "Notifications",
     href: "/help",
     type: "link",
   },

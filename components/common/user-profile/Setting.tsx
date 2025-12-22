@@ -16,7 +16,7 @@ const Setting = () => {
 
   return (
     <MenuItem
-      title={t("my-profile.setting")}
+      title={t("manage-account.account")}
       icon={<SettingIcon className="dark:text-white" />}
       onHandleClick={handleAccountSettingsClick}
     />

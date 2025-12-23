@@ -23,7 +23,13 @@ const UserLayout = ({
   //   }, [location]);
   if (isEpisodeReader) {
     // Do not use common layout for episode reader routes
-    return <>{children}</>;
+    return (
+      <>
+        <Main id="app-main" className={className}>
+          {children}
+        </Main>
+      </>
+    );
   }
 
   return (

@@ -5,11 +5,15 @@ import AppModal from "@/components/base/AppModal";
 import useManageAccount from "@/components/pages/my-account/hooks/useManageAccount";
 import useAuth from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
+import { useAppDispatch } from "@/stores/hook";
+import { modalSliceActions } from "@/stores/modal/modalSlice";
+import classNames from "classnames";
 
 export interface IAdultVerificationModalProps {
   container: HTMLElement;
   propsState?: {
     onConfirmHandler?: () => void;
+    onCloseHandler?: () => void;
   };
 }
 
@@ -17,10 +21,17 @@ const AdultVerificationModal = ({
   container,
   propsState,
 }: IAdultVerificationModalProps) => {
-  const { onConfirmHandler } = propsState || {};
+  const { onConfirmHandler, onCloseHandler } = propsState || {};
   const { onHandleSubmit } = useManageAccount();
   const { isAuth } = useAuth();
   const t = useTranslations("common");
+
+  const dispatch = useAppDispatch();
+
+  const handleClose = () => {
+    onCloseHandler?.();
+    dispatch(modalSliceActions.shiftFromQueue());
+  };
 
   const handleConfirm = async () => {
     try {
@@ -29,6 +40,7 @@ const AdultVerificationModal = ({
         await onHandleSubmit({ isAdultVerified: true });
       }
       onConfirmHandler?.();
+      dispatch(modalSliceActions.shiftFromQueue());
     } catch (error) {
       console.error("Failed to update adult verification status:", error);
     }
@@ -37,34 +49,39 @@ const AdultVerificationModal = ({
   return (
     <AppModal
       container={container}
-      className="w-[405px] md:h-[393px] px-5 xs:px-[30px] py-[30px] xs:py-10"
+      cssWelcome={classNames("w-[480px] md:h-[292px]", "!px-[30px]")}
+      onCloseHandler={handleClose}
     >
-      <div className="flex flex-col text-center w-full">
-        <Logotype className="mx-auto dark:hidden" />
-        <LogotypeDark className="mx-auto hidden dark:block" />
-        <div className="w-full mt-[30px]">
-          <h2 className="leading-[130%] font-bold dark:text-white">
+      <div className="flex text-center w-full px-5">
+        <div className="w-full">
+          <h2 className="leading-[28px] font-bold dark:text-white mt-[23px] text-[30px]">
             {t("adult-verification-modal.title")}
           </h2>
-          <div className="mt-[5px] text-base font-medium text-secondary/60 dark:text-neutral-gray8/60">
+          <div className="mt-[36px] leading-[130%] flex flex-col gap-4 mb-[45px] dark:text-neutral-gray8/60 whitespace-pre-line">
             {t("adult-verification-modal.note")}
           </div>
-          <div className="mt-5 flex justify-center">
-            <div className="text-xl font-bold text-primary">
-              {t("adult-verification-modal.checkbox-label")}
-            </div>
+          <div className="flex flex-row mt-[30px] text-base leading-[22px] font-[600] gap-2.5 ">
+            <AppButton
+              onClick={handleClose}
+              variant="outlined"
+              color="tertiary"
+              size="m"
+              className="text-[18px] leading-[24px] min-w-[100px] font-semibold"
+            >
+              {t("button.no")}
+            </AppButton>
+            <AppButton
+              onClick={handleConfirm}
+              variant="contained"
+              color="primary"
+              size="m"
+              className="flex-1 text-[18px] leading-[24px] font-semibold min-w-[270px]"
+            >
+              {t("button.yes")}
+            </AppButton>
           </div>
         </div>
       </div>
-      <AppButton
-        variant="contained"
-        color="primary"
-        size="m"
-        className="mx-auto w-full mt-14 text-[18px] leading-[24px]"
-        onClick={handleConfirm}
-      >
-        {t("adult-verification-modal.button")}
-      </AppButton>
     </AppModal>
   );
 };

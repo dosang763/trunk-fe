@@ -79,7 +79,9 @@
       "confirm": "Confirm",
       "submit": "Submit",
       "ok": "OK",
-      "close": "Close"
+      "close": "Close",
+      "yes": "Yes",
+      "no": "No"
     },
     "log-in": {
       "log-in": "Log In",
@@ -345,8 +347,8 @@
     },
 
     "adult-verification-modal": {
-      "title": "Ready to unlock the full experience?",
-      "note": "To explore everything from top to bottom, just confirm you're 18 or older.",
+      "title": "Are you 18 or older?",
+      "note": "This content is age-restricted.\nPlease confirm that you are 18 or older.",
       "checkbox-label": "I'm over the age of 18",
       "button": "Get In"
     },

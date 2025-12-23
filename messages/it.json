@@ -244,6 +244,7 @@
       "keep-account": "Keep My Account",
       "button-delete-account": "Delete My Account",
       "delete-account-note-6": "This action is irreversible",
+      "password-length-error": "Password must be longer than or equal to 6 characters.",
 
       "goodbye-modal": {
         "title": "Goodbye for Now",

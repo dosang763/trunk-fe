@@ -1,5 +1,6 @@
-import classNames from "classnames";
 import { Link } from "@/i18n/routing";
+import classNames from "classnames";
+import { useRouter } from "next/navigation";
 
 export interface ITab {
   label: string;
@@ -25,6 +26,7 @@ const AppTab = ({
   customTextHelp,
   customBorderHelp,
 }: AppTabProps) => {
+  const router = useRouter();
   return (
     <div
       className={classNames(
@@ -36,12 +38,12 @@ const AppTab = ({
         withLink ? (
           <Link
             key={t.value}
-            href={`?tab=${t.value}`}
+            href={`/help/${t.value}`}
             onClick={(e) => {
               if (allowChangeTab && !allowChangeTab(t.value)) {
                 e.preventDefault();
               } else {
-                setTab?.(t.value);
+                router.push(`/help/${t.value}`);
               }
             }}
             className={classNames(

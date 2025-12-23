@@ -1,19 +1,18 @@
 "use client";
 
-import AppTab from "@/components/base/AppTab";
-import { tabList } from "./helper";
-import Notifications from "./notifications/Notifications";
-import { usePathname, useRouter } from "next/navigation";
-import FAQ from "./FAQ";
-import QuestionAnswer from "./question-answer/QuestionAnswer";
 import AppSelectBox from "@/components/base/AppSelectBox";
-import { useEffect, useLayoutEffect, useMemo } from "react";
-import TermOfService from "./TermOfService";
-import PrivacyPolicy from "./PrivacyPolicy";
-import CookiePolicy from "./CookiePolicy";
+import AppTab from "@/components/base/AppTab";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
 import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import { useMemo } from "react";
+import FAQ from "./FAQ";
+import { tabList } from "./helper";
+import Notifications from "./notifications/Notifications";
+import PrivacyPolicy from "./PrivacyPolicy";
+import QuestionAnswer from "./question-answer/QuestionAnswer";
+import TermOfService from "./TermOfService";
 
 interface HelpProps {
   tab: string;
@@ -46,18 +45,6 @@ const Help = ({ tab, id }: HelpProps) => {
       router.push(`${pathname}?tab=${value}`);
     }
   };
-
-  useLayoutEffect(() => {
-    const tabLabels: { [key: string]: string } = {
-      [tabList[0].value]: "Notifications",
-      [tabList[1].value]: "FAQ",
-      [tabList[2].value]: "1:1 Q&A",
-      [tabList[3].value]: "Term of Service",
-      [tabList[4].value]: "Privacy Policy",
-      // [tabList[5].value]: "Cookie Policy",
-    };
-    document.title = `SmileToon - ${tabLabels[tabSelected]}`;
-  }, [tabSelected]);
 
   return (
     <div className="min-h-[calc(100vh-64px-276px)] bg-white dark:bg-white">

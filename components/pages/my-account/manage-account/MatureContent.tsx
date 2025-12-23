@@ -3,16 +3,25 @@
 import AppToggle from "@/components/base/AppToggle";
 import useAuth from "@/hooks/useAuth";
 import useModal from "@/hooks/useModal";
-import { useAppSelector } from "@/stores/hook";
+import {
+  authActions,
+  SAFE_MODE_KEY,
+  SAFE_MODE_VALUE,
+} from "@/stores/auth/authSlice";
+import { useAppSelector, useAppDispatch } from "@/stores/hook";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import SectionGrid from "../components/SectionGrid";
 import useManageAccount from "../hooks/useManageAccount";
 
+const INACTIVE_COUNT_KEY = "inactiveCount";
+
 const MatureContent = () => {
+  const dispatch = useAppDispatch();
   const { onHandleSubmit } = useManageAccount();
   const { profile } = useAuth();
   const t = useTranslations("common");
+  const { isAuth } = useAuth();
   const { openModal, shift } = useModal();
   const { disableSafeMode } = useAppSelector((state) => state.country);
 
@@ -27,8 +36,23 @@ const MatureContent = () => {
         return;
       }
 
+
+      const currentInactiveCount = parseInt(
+        localStorage.getItem(INACTIVE_COUNT_KEY) || "0",
+        10
+      );
+
       if (!checked) {
         setIsMatureContent(false);
+        // Sync with ThemeSwitcher: Update storage and redux
+        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        sessionStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+        dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
+
+        // Update inactiveCount
+        const newInactiveCount = currentInactiveCount + 1;
+        localStorage.setItem(INACTIVE_COUNT_KEY, newInactiveCount.toString());
+
         try {
           await onHandleSubmit({
             isAdultVerified: false,
@@ -38,8 +62,12 @@ const MatureContent = () => {
           console.error("Failed to update adult verification status:", error);
         }
       } else {
-        if (profile?.countAdultVerified && profile.countAdultVerified >= 1) {
+        const enableMatureContent = async () => {
           setIsMatureContent(true);
+          localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
+          sessionStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.INACTIVE);
+          dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.INACTIVE));
+
           try {
             await onHandleSubmit({
               isAdultVerified: true,
@@ -48,6 +76,12 @@ const MatureContent = () => {
           } catch (error) {
             console.error("Failed to update adult verification status:", error);
           }
+        };
+
+        if (
+          currentInactiveCount >= 1
+        ) {
+          await enableMatureContent();
           return;
         }
 
@@ -55,18 +89,7 @@ const MatureContent = () => {
           type: "popup/adult-verification",
           propsState: {
             onConfirmHandler: async () => {
-              setIsMatureContent(true);
-              try {
-                await onHandleSubmit({
-                  isAdultVerified: true,
-                  isMatureContent: true,
-                });
-              } catch (error) {
-                console.error(
-                  "Failed to update adult verification status:",
-                  error
-                );
-              }
+              await enableMatureContent();
               shift();
             },
           },
@@ -80,10 +103,34 @@ const MatureContent = () => {
       profile?.countAdultVerified,
       disableSafeMode,
       profile?.safeModeAvailable,
+      dispatch,
     ]
   );
+    useEffect(() => {
+      if (typeof window === "undefined") return;
+  
+      const hasSession = sessionStorage.getItem("__HAS_SESSION__");
+  
+      if (!hasSession) {
+        localStorage.removeItem(INACTIVE_COUNT_KEY);
+        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+      }
+  
+      sessionStorage.setItem("__HAS_SESSION__", "1");
+    }, []);
+
+ 
+  
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
+      // If the browser has just been restarted, prioritize the storage state (which was reset to active in beforeunload).
+      if (savedSafeMode === SAFE_MODE_VALUE.ACTIVE) {
+        setIsMatureContent(false);
+        return;
+      }
+    }
     setIsMatureContent(profile?.isMatureContent);
   }, [profile?.isMatureContent]);
 
@@ -103,7 +150,7 @@ const MatureContent = () => {
           checked={
             disableSafeMode && profile?.safeModeAvailable === false
               ? false
-              : profile?.isMatureContent
+              : isMatureContent
           }
           onHandleChange={onHandleChange}
           disabled={disableSafeMode && profile?.safeModeAvailable === false}

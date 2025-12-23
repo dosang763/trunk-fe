@@ -15,7 +15,7 @@ export const TermsAgreement = () => {
     <div className="text-tiny leading-[130%] text-secondary/30 text-center dark:text-neutral-gray8/30">
       {t("log-in.log-in-note")}
       <Link
-        href={`/help/${tabList[3].value}`}
+        href={`/help/terms`}
         className="underline"
         onClick={handleLinkClick}
       >
@@ -23,7 +23,7 @@ export const TermsAgreement = () => {
       </Link>{" "}
       {t("log-in.and")}{" "}
       <Link
-        href={`/help/${tabList[5].value}`}
+        href={`/help/privacy`}
         className="underline"
         onClick={handleLinkClick}
       >

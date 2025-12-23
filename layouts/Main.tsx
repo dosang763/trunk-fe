@@ -8,7 +8,7 @@ export default function Main(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
 ) {
   const pathname = usePathname();
-  const isHelpPage = pathname?.includes("/help");
+  const isHelpPage = pathname?.includes("/help/");
   const isRestrictPage = pathname?.includes("/restrict");
   const isSubscriptionPage = pathname?.includes("/subscription");
   return (
@@ -16,7 +16,7 @@ export default function Main(
       {...props}
       className={classNames(
         "min-h-[calc(100vh-323px)] lg:min-h-[calc(100vh-350px)]",
-        isHelpPage ? "dark:bg-white" : "dark:bg-primary2",
+        isHelpPage ? "dark:bg-primary2" : "dark:bg-primary2",
         isRestrictPage && "bg-primary2  lg:min-h-auto",
         isHelpPage && "lg:min-h-auto ",
         !isRestrictPage && "bg-white",

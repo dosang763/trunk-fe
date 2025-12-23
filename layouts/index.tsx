@@ -25,9 +25,7 @@ const UserLayout = ({
     // Do not use common layout for episode reader routes
     return (
       <>
-        <Main id="app-main" className={className}>
-          {children}
-        </Main>
+        <Main id="app-main">{children}</Main>
       </>
     );
   }

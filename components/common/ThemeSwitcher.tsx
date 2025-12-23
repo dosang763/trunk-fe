@@ -344,6 +344,10 @@ export const ThemeSwitcher = ({
       if (profileStatus !== isAdultVerified) {
         setIsAdultVerified(profileStatus);
         // Don't set to sessionStorage here, this is profile sync
+        localStorage.setItem(
+          SAFE_MODE_KEY,
+          profileStatus === false ? "active" : SAFE_MODE_VALUE.INACTIVE
+        );
         dispatch(
           authActions.setSafeMode(
             profileStatus === false

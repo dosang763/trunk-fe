@@ -55,7 +55,7 @@ const CompactSubscription = () => {
           ...i,
           periodType: "M" as const,
           period: i.duration,
-          descriptionList: i.description.split("\n"),
+          descriptionList: i.description?.split("\n"),
           isPopular: i.duration === 3 || i.isPopular,
           isThreeMonths: i.duration === 3,
           isSaleOff: i.duration === 3,

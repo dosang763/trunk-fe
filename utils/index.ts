@@ -49,3 +49,24 @@ export function truncateText(input: string, max = 160) {
   const safe = lastSpace > 80 ? cut.slice(0, lastSpace) : cut;
   return safe.replace(/[\s.,;:!?'"-]+$/g, "") + "...";
 }
+
+// Get display episode number/string consistently
+export function getEpisodeDisplayNo(
+  episode:
+    | {
+        episodeNumber?: number | null;
+        episodeString?: string | null;
+        enableEpisodeString?: boolean;
+      }
+    | null
+) {
+  if (!episode) return "";
+  const { enableEpisodeString, episodeNumber, episodeString } = episode;
+  if (!enableEpisodeString) {
+    if (episodeNumber !== null && episodeNumber !== undefined) {
+      return String(episodeNumber);
+    }
+    return String(episodeString ?? "");
+  }
+  return String(episodeString ?? episodeNumber ?? "");
+}

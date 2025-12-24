@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 export interface ITab {
   label: string;
   value: string;
+  keyI18n?: string;
 }
 interface AppTabProps {
   tab?: string;
@@ -15,6 +16,7 @@ interface AppTabProps {
   allowChangeTab?: (tab: string) => boolean;
   customTextHelp?: string;
   customBorderHelp?: string;
+  partCurrent?: string;
 }
 const AppTab = ({
   tab,
@@ -25,6 +27,7 @@ const AppTab = ({
   allowChangeTab,
   customTextHelp,
   customBorderHelp,
+  partCurrent,
 }: AppTabProps) => {
   const router = useRouter();
   return (
@@ -38,12 +41,12 @@ const AppTab = ({
         withLink ? (
           <Link
             key={t.value}
-            href={`/help/${t.value}`}
+            href={`${partCurrent && `/${partCurrent}/`}/${t.value}`}
             onClick={(e) => {
               if (allowChangeTab && !allowChangeTab(t.value)) {
                 e.preventDefault();
               } else {
-                router.push(`/help/${t.value}`);
+                router.push(`${partCurrent && `/${partCurrent}/`}${t.value}`);
               }
             }}
             className={classNames(

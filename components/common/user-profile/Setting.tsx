@@ -11,7 +11,7 @@ const Setting = () => {
 
   const handleAccountSettingsClick = () => {
     setIsExpandQuickPanel();
-    router.push("/my/manage-account");
+    router.push("/my/manage-account?tab=account");
   };
 
   return (

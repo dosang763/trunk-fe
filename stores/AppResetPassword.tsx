@@ -11,17 +11,7 @@ const AppResetPassword = () => {
   const { openModal } = useModal();
   useEffect(() => {
     const validateToken = async () => {
-      if (!token) {
-        // 默认打开 modal
-        openModal({
-          type: "popup/reset-password",
-          propsState: {
-            token: "",
-            email: "",
-          },
-        });
-        return;
-      }
+      if (!token) return;
       try {
         const response = await AuthService.checkTokenResetPassword(token);
         const email = response.data?.data?.email || "";

@@ -11,6 +11,7 @@ import { schema } from "./helper";
 import useModal from "@/hooks/useModal";
 import { AuthService } from "@/stores/auth/AuthService";
 import { useTranslations } from "next-intl";
+import { AxiosError } from "axios";
 
 type FormData = {
   newPassword: string;
@@ -65,7 +66,16 @@ const ResetPasswordForm = ({
       //   window.location.reload();
     } catch (error) {
       console.log(error);
-      setErrorSignIn((error as IErrorResponse).message);
+      const err = error as AxiosError<IErrorResponse>;
+      const message =
+        err.response?.data?.message ||
+        err.message ||
+        (error as IErrorResponse).message;
+      if (message === "Password must contain at least 6 characters.") {
+        setErrorSignIn(t("validation.password-length"));
+      } else {
+        setErrorSignIn(message);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -108,11 +118,11 @@ const ResetPasswordForm = ({
                 register("newPassword").onChange(e);
               }}
               error={errors.newPassword?.message}
-            // hintMessage={
-            //   <span className="text-tiny text-blue mt-2">
-            //     {t("validation.min-8-characters")}
-            //   </span>
-            // }
+              // hintMessage={
+              //   <span className="text-tiny text-blue mt-2">
+              //     {t("validation.min-8-characters")}
+              //   </span>
+              // }
             />
             <AppInput
               label={t("log-in.password-label")}

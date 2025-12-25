@@ -169,7 +169,9 @@ const AccordionItem = ({
         );
       case QAA_STATUS.WAITING:
         return (
-          <span className="text-blue text-sm font-bold">{t("qa.waiting")}</span>
+          <span className="text-blue text-sm font-bold">
+            {t("qa.waiting-reply")}
+          </span>
         );
       default:
         return null;

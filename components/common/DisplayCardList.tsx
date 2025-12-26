@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/routing";
+import { toSlug } from "@/utils";
 import DisplayEmptyItems from "./DisplayEmptyItems";
 import ItemCard from "./ItemCard";
 
@@ -61,7 +62,11 @@ const DisplayCardList = ({
     >
       {list.map((item, index) => {
         return (
-          <Link href={`/episode/${item.id}`} passHref key={item.id}>
+          <Link
+            href={`/${item.id}/${toSlug(item.title ?? "")}`}
+            passHref
+            key={item.id}
+          >
             <ItemCard
               {...item}
               topRank={withTopRank ? index + 1 : undefined}

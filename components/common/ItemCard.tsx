@@ -110,7 +110,7 @@ const ItemCard = ({
     return (
       <div className="flex flex-wrap gap-1 text-[12px] md:text-[16px] font-normal md:font-medium">
         {genres.map((genre, index) => (
-          <div key={genre?.id} className="flex items-center gap-1">
+          <div key={genre?.id + index} className="flex items-center gap-1">
             <span
               style={{
                 color: isDarkMode ? genre?.darkColor : genre?.lightColor,

@@ -1,9 +1,11 @@
-import classNames from "classnames";
 import { Link } from "@/i18n/routing";
+import classNames from "classnames";
+import { useRouter } from "next/navigation";
 
 export interface ITab {
   label: string;
   value: string;
+  keyI18n?: string;
 }
 interface AppTabProps {
   tab?: string;
@@ -14,6 +16,7 @@ interface AppTabProps {
   allowChangeTab?: (tab: string) => boolean;
   customTextHelp?: string;
   customBorderHelp?: string;
+  partCurrent?: string;
 }
 const AppTab = ({
   tab,
@@ -24,7 +27,9 @@ const AppTab = ({
   allowChangeTab,
   customTextHelp,
   customBorderHelp,
+  partCurrent,
 }: AppTabProps) => {
+  const router = useRouter();
   return (
     <div
       className={classNames(
@@ -36,12 +41,12 @@ const AppTab = ({
         withLink ? (
           <Link
             key={t.value}
-            href={`?tab=${t.value}`}
+            href={`${partCurrent && `/${partCurrent}/`}/${t.value}`}
             onClick={(e) => {
               if (allowChangeTab && !allowChangeTab(t.value)) {
                 e.preventDefault();
               } else {
-                setTab?.(t.value);
+                router.push(`${partCurrent && `/${partCurrent}/`}${t.value}`);
               }
             }}
             className={classNames(
@@ -50,8 +55,9 @@ const AppTab = ({
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-transparent",
               {
-                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
-                  tab == t.value,
+                [`font-bold! ${
+                  customBorderHelp || "border-primary2! dark:border-white!"
+                }`]: tab == t.value,
               }
             )}
           >
@@ -66,8 +72,9 @@ const AppTab = ({
               "transition-all duration-75 ease-in-out",
               "border-b-[3px] border-black/6 dark:border-neutral-gray8/16",
               {
-                [`font-bold! ${customBorderHelp || "border-primary2! dark:border-white!"}`]:
-                  tab == t.value,
+                [`font-bold! ${
+                  customBorderHelp || "border-primary2! dark:border-white!"
+                }`]: tab == t.value,
               }
             )}
             onClick={() => setTab?.(t.value)}

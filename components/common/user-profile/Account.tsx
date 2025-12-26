@@ -62,7 +62,7 @@ const Account = () => {
         {isAuth ? (
           <div className="flex flex-col">
             <Link
-              href="/my-account"
+              href="/my/manage-account?tab=account"
               passHref
               onClick={() => setIsExpandQuickPanel()}
             >

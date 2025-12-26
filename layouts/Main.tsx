@@ -3,12 +3,15 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import classNames from "classnames";
 import { usePathname } from "next/navigation";
+import { tabList } from "@/components/pages/help/helper";
 
 export default function Main(
   props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
 ) {
   const pathname = usePathname();
-  const isHelpPage = pathname?.includes("/help");
+  const isHelpPage = !!(
+    pathname && tabList.some((t) => pathname.includes(`/help/${t.value}`))
+  );
   const isRestrictPage = pathname?.includes("/restrict");
   const isSubscriptionPage = pathname?.includes("/subscription");
   return (

@@ -9,9 +9,9 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import useAuth from "@/hooks/useAuth";
 
 const Banner = () => {
-  const [banner, setBanner] = useState<{ mainBanner: string; id: number }[]>(
-    []
-  );
+  const [banner, setBanner] = useState<
+    { mainBanner: string; id: number; title: string }[]
+  >([]);
   const dispatch = useAppDispatch();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
@@ -22,6 +22,7 @@ const Banner = () => {
           mainBanner:
             i.content.mainBanner || i.content.imagePc || i.content.imageMobile,
           id: i.content.id,
+          title: i.content.title || "",
         }));
         if (data.length > 0) {
           setBanner(data);
@@ -37,6 +38,7 @@ const Banner = () => {
           mainBanner:
             i.content.mainBanner || i.content.imagePc || i.content.imageMobile,
           id: i.content.id,
+          title: i.content.title || "",
         }));
         if (data.length > 0) {
           setBanner(data);

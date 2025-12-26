@@ -16,6 +16,7 @@ import useNotifications from "@/stores/notifications/useNotifications";
 import useModal from "@/hooks/useModal";
 import useAuth from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
+import { tabList } from "@/components/pages/help/helper";
 
 const themeList: IFilterOption[] = [
   {
@@ -83,19 +84,19 @@ const AccessibilityMore = () => {
         type: "popup/login",
         propsState: {
           onConfirmHandler: () => {
-            router.push("/help?tab=question-answer&id=question-answer");
+            router.push(`/help/${tabList[2].value}?id=question-answer`);
           },
         },
       });
     } else {
-      router.push("/help?tab=question-answer&id=question-answer");
+      router.push(`/help/${tabList[2].value}?id=question-answer`);
     }
   };
 
   return (
     <div className="flex flex-col gap-2.5 ">
       <Link
-        href="/help?tab=faq"
+        href={`/help/${tabList[1].value}`}
         passHref
         onClick={() => setIsExpandQuickPanel()}
       >
@@ -119,7 +120,11 @@ const AccessibilityMore = () => {
           )}
         </MenuItem>
       </div>
-      <Link href="/help" passHref onClick={() => setIsExpandQuickPanel()}>
+      <Link
+        href={`/help/${tabList[0].value}`}
+        passHref
+        onClick={() => setIsExpandQuickPanel()}
+      >
         <MenuItem
           title={t("notifications.title")}
           icon={<Bell24Icon className="dark:text-white" />}

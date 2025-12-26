@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
+import { toSlug } from "@/utils";
 import Slider from "react-slick";
 import { useRef, useState, useCallback } from "react";
 import ChevronRight18Icon from "@/public/icons/chevron-right18.svg";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 
 interface SlideBannerProps {
-  images: { mainBanner: string; id: number }[];
+  images: { mainBanner: string; id: number; title: string }[];
 }
 const SlideBanner = ({ images }: SlideBannerProps) => {
   const sliderRef = useRef<Slider>(null);
@@ -103,7 +104,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
               <div key={image.id}>
                 <Link
                   passHref
-                  href={`/episode/${image.id}`}
+                  href={`/${image.id}/${toSlug(image.title)}`}
                   className="block w-[800px] h-full max-w-[100vw]"
                   onClick={(e) => handleLinkClick(e, image.id)}
                 >
@@ -251,7 +252,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
         <div className="sm:pt-[30px] flex justify-center items-center">
           <Link
             passHref
-            href={`/episode/${images[0].id}`}
+            href={`/${images[0].id}/${toSlug(images[0].title)}`}
             className="block w-[800px] h-full"
           >
             <div className="relative w-full h-[200px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">

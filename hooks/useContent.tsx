@@ -7,6 +7,7 @@ import { modalSliceActions } from "@/stores/modal/modalSlice";
 import { useCallback, useEffect, useState } from "react";
 import useAuth from "./useAuth";
 import { useWindowResizeMobile } from "./useWindowResizeMobile";
+import { toSlug, getEpisodeDisplayNo } from "@/utils";
 
 const useContent = () => {
   const dispatch = useAppDispatch();
@@ -65,7 +66,9 @@ const useContent = () => {
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
       const isUnauthenticated = !isAuth && !user;
       const contentId = contentDetail?.content?.id;
-      const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
+      const episodeDetailUrl = `/${contentId}/${toSlug(
+        contentDetail?.content?.title || ""
+      )}/episodes/${getEpisodeDisplayNo(episode)}`;
 
       if (isPaid) {
         setPendingUrl(episodeDetailUrl);
@@ -112,7 +115,11 @@ const useContent = () => {
     ]
   );
   const onHandleBackList = () => {
-    router.push(`/episode/${contentDetail?.content.id}`);
+    router.push(
+      `/${contentDetail?.content?.id}/${toSlug(
+        contentDetail?.content?.title || ""
+      )}`
+    );
   };
   const onHandleBackHome = () => {
     router.push("/");

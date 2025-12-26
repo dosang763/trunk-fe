@@ -10,6 +10,7 @@ import { useEffect, useMemo } from "react";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import classNames from "classnames";
 import Image from "next/image";
+import { toSlug } from "@/utils";
 
 const PopularSameGenre = () => {
   const t = useTranslations("common");
@@ -95,7 +96,7 @@ const PopularSameGenre = () => {
       >
         {popularWorks.map((content, index) => (
           <Link
-            href={`/episode/${content.id}`}
+            href={`/${content.id}/${toSlug(content.title)}`}
             passHref
             key={`${content.id}-${index}`}
             className="flex gap-3 hover:opacity-80 transition-opacity"

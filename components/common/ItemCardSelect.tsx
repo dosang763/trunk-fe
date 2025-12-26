@@ -5,6 +5,7 @@ import ItemCard, { ItemCardProps } from "./ItemCard";
 import AppCheckbox from "../base/AppCheckbox";
 import { Link } from "@/i18n/routing";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { toSlug } from "@/utils";
 
 type ItemCardSelectProps = ItemCardProps & {
   isEdit?: boolean;
@@ -32,7 +33,7 @@ const ItemCardSelect = ({
           }}
         />
       )}
-      <Link href={`/episode/${rest.id}`} passHref>
+      <Link href={`/${rest.id}/${toSlug(rest?.title || "")}`} passHref>
         <ItemCard
           {...rest}
           className={classNames(

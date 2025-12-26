@@ -24,6 +24,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toSlug, getEpisodeDisplayNo } from "@/utils";
 
 const EpisodeInfo = ({ id }: { id: string }) => {
   const t = useTranslations("common");
@@ -274,7 +275,11 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       if (firstEpisode) {
         // Check noneUserViewing for first episode
         if (firstEpisode.noneUserViewing === false && !isAuth) {
-          setPendingUrl(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
+          const epNo = getEpisodeDisplayNo(firstEpisode);
+          const pending = `/${contentId}/${toSlug(
+            contentDetail?.content?.title || ""
+          )}/episodes/${epNo}`;
+          setPendingUrl(pending);
           if (loginInfo?.email && !isAuth) {
             dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
           } else {
@@ -283,12 +288,21 @@ const EpisodeInfo = ({ id }: { id: string }) => {
           return;
         } else {
           if (contentId && firstEpisode.id) {
-            router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`);
+            const epNo = getEpisodeDisplayNo(firstEpisode);
+            router.push(
+              `/${contentId}/${toSlug(
+                contentDetail?.content?.title || ""
+              )}/episodes/${epNo}`
+            );
           }
         }
 
         return firstEpisode.paymentType === PAYMENT_TYPE.FREE
-          ? router.push(`/episode-detail/${firstEpisode.id}?id=${contentId}`)
+          ? router.push(
+              `/${contentId}/${toSlug(
+                contentDetail?.content?.title || ""
+              )}/episodes/${getEpisodeDisplayNo(firstEpisode)}`
+            )
           : handleOpenSubscriptionModal();
       } else {
         return showNoEpisodeToast();
@@ -306,25 +320,42 @@ const EpisodeInfo = ({ id }: { id: string }) => {
     const isPaid = getNextEpisode.paymentType === PAYMENT_TYPE.PAID;
 
     if (isPaid) {
-      setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+      const nextNo = getEpisodeDisplayNo(getNextEpisode);
+      setPendingUrl(
+        `/${contentId}/${toSlug(
+          contentDetail?.content?.title || ""
+        )}/episodes/${nextNo}`
+      );
       setIsShowChaperPaid(true);
       if (isUnauthenticated) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
         return;
       }
       if (activeVip) {
-        setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+        setPendingUrl(
+          `/${contentId}/${toSlug(
+            contentDetail?.content?.title || ""
+          )}/episodes/${nextNo}`
+        );
         return;
       } else if (!isActiveMyPlan) {
         handleOpenSubscriptionModal();
       } else {
-        setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+        setPendingUrl(
+          `/${contentId}/${toSlug(
+            contentDetail?.content?.title || ""
+          )}/episodes/${nextNo}`
+        );
       }
       return;
     }
     // Check noneUserViewing for next episode
     if (getNextEpisode.noneUserViewing === false && !isAuth) {
-      setPendingUrl(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+      setPendingUrl(
+        `/${contentId}/${toSlug(
+          contentDetail?.content?.title || ""
+        )}/episodes/${getEpisodeDisplayNo(getNextEpisode)}`
+      );
       if (loginInfo?.email && !isAuth) {
         dispatch(modalSliceActions.addToQueue({ type: "popup/login" }));
       } else {
@@ -333,14 +364,20 @@ const EpisodeInfo = ({ id }: { id: string }) => {
       return;
     } else {
       if (contentId && getNextEpisode.id) {
-        router.push(`/episode-detail/${getNextEpisode.id}?id=${contentId}`);
+        router.push(
+          `/${contentId}/${toSlug(
+            contentDetail?.content?.title || ""
+          )}/episodes/${getEpisodeDisplayNo(getNextEpisode)}`
+        );
       }
     }
 
     switch (getNextEpisode.paymentType) {
       case PAYMENT_TYPE.FREE:
         return router.push(
-          `/episode-detail/${getNextEpisode.id}?id=${contentId}`
+          `/${contentId}/${toSlug(
+            contentDetail?.content?.title || ""
+          )}/episodes/${getEpisodeDisplayNo(getNextEpisode)}`
         );
       case PAYMENT_TYPE.PAID:
         return handleOpenSubscriptionModal();

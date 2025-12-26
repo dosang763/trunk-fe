@@ -16,6 +16,7 @@ import Skeleton from "@/components/common/Skeleton";
 import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
+import { toSlug } from "@/utils";
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
@@ -88,7 +89,12 @@ const DailySection = () => {
           <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
             {list?.length
               ? list.map((e, i) => (
-                  <Link href={`/episode/${e.id}`} passHref key={i} className="">
+                  <Link
+                    href={`/${e.id}/${toSlug(e.title)}`}
+                    passHref
+                    key={i}
+                    className=""
+                  >
                     <ItemCard
                       id={i}
                       title={e.title}

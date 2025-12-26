@@ -3,6 +3,7 @@ import ChevronRight18 from "@/public/icons/chevron-right18.svg";
 import DisplayEmptyItems from "../../../common/DisplayEmptyItems";
 import DisplayItem, { IDataRecentlyItem } from "./DisplayItem";
 import { Link } from "@/i18n/routing";
+import { toSlug } from "@/utils";
 
 interface IComicsListHome {
   title: string;
@@ -44,7 +45,11 @@ const ComicsListHome = ({ title, list, itemLength = 5 }: IComicsListHome) => {
       </div>
       <div className="grid grid-cols-2 min-sm:grid-cols-4 min-xl:grid-cols-7 gap-[10px] mt-[15px]">
         {comicsData.map((data, index) => (
-          <Link href={`/episode/${data.id}`} passHref key={data.id || index}>
+          <Link
+            href={`/${data.id}/${toSlug(String(data.title ?? ""))}`}
+            passHref
+            key={data.id || index}
+          >
             <DisplayItem
               data={data}
               onHandleClick={() => onHandleItemClick?.(data)}

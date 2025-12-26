@@ -19,6 +19,7 @@ export interface IWelcomeBackLoginModalProps {
   container: HTMLElement;
 }
 import { clearSocialLoginError } from "@/stores/auth/socialService";
+import { tabList } from "@/components/pages/help/helper";
 
 const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
   const t = useTranslations("common");
@@ -190,7 +191,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
           <div className="mt-[30px] text-tiny leading-[130%] font-medium text-secondary/60 dark:text-neutral-gray8/30">
             {t("log-in.log-in-note")}{" "}
             <Link
-              href="/help?tab=terms"
+              href={`/help/${tabList[3].value}`}
               className="underline"
               onClick={handleLinkClick}
             >
@@ -198,7 +199,7 @@ const WelcomeBackLoginModal = ({ container }: IWelcomeBackLoginModalProps) => {
             </Link>{" "}
             {t("log-in.and")}{" "}
             <Link
-              href="/help?tab=privacy"
+              href={`/help/${tabList[5].value}`}
               className="underline"
               onClick={handleLinkClick}
             >

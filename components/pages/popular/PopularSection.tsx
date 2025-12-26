@@ -19,6 +19,7 @@ import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import classNames from "classnames";
+import { toSlug } from "@/utils";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -153,7 +154,7 @@ const PopularSection = () => {
             );
             return (
               <Link
-                href={`/episode/${e.id}`}
+                href={`/${e.id}/${toSlug(e.title)}`}
                 passHref
                 key={`${e.id}-${i}`}
                 className=""

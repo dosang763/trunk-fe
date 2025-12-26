@@ -14,6 +14,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import Skeleton from "@/components/common/Skeleton";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
+import { toSlug } from "@/utils";
 
 const NewSection = () => {
   const dispatch = useAppDispatch();
@@ -70,7 +71,12 @@ const NewSection = () => {
             );
 
             return (
-              <Link href={`/episode/${e.id}`} passHref key={i} className="">
+              <Link
+                href={`/${e.id}/${toSlug(e.title)}`}
+                passHref
+                key={i}
+                className=""
+              >
                 <ItemCard
                   id={i}
                   title={e.title}

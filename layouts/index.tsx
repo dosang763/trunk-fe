@@ -1,4 +1,6 @@
+"use client";
 import React from "react";
+import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 import Main from "./Main";
@@ -13,10 +15,20 @@ const UserLayout = ({
   hideFooter?: boolean;
   className?: string;
 }) => {
+  const pathname = usePathname();
+  const isEpisodeReader = pathname?.includes("/episodes/") ?? false;
   //   const location = useLocation();
   //   useEffect(() => {
   //     window.scrollTo(0, 0);
   //   }, [location]);
+  if (isEpisodeReader) {
+    // Do not use common layout for episode reader routes
+    return (
+      <>
+        <Main id="app-main">{children}</Main>
+      </>
+    );
+  }
 
   return (
     <>

@@ -58,22 +58,22 @@ export const HEADER_NAV_LINKS: NavLink[] = [
 export const FOOTER_LINKS: IFooterLink[] = [
   {
     title: "Notifications",
-    href: "/help",
+    href: "/help/notifications",
     type: "link",
   },
   {
     title: "Terms",
-    href: "/help?tab=terms",
+    href: "/help/terms",
     type: "link",
   },
   {
     title: "Privacy",
-    href: "/help?tab=privacy",
+    href: "/help/privacy",
     type: "link",
   },
   // {
   //   title: "Cookie Policy",
-  //   href: "/help?tab=cookie",
+  //   href: "/help/cookie",
   //   type: "link",
   // },
   // {

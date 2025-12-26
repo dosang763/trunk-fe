@@ -22,6 +22,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { toSlug, getEpisodeDisplayNo } from "@/utils";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -151,7 +152,9 @@ const EpisodeDetailImages = ({
       const isPaid = episode.paymentType === PAYMENT_TYPE.PAID;
       const isUnauthenticated = !isAuth && !user;
       const contentId = contentDetail?.content?.id;
-      const episodeDetailUrl = `/episode-detail/${episode.id}?id=${contentId}`;
+      const episodeDetailUrl = `/${contentId}/${toSlug(
+        contentDetail?.content?.title || ""
+      )}/episodes/${getEpisodeDisplayNo(episode)}`;
 
       if (isPaid) {
         setPendingUrl(episodeDetailUrl);

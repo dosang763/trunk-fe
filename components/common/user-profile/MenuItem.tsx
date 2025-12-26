@@ -34,7 +34,7 @@ const MenuItem = ({
           </div>
         )}
         <ChevronRight24Icon
-          className="cursor-pointer dark:text-white"
+          className="cursor-pointer dark:text-[#F5F5F5]"
           onClick={onHandleClick}
         />
       </div>

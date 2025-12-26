@@ -56,9 +56,13 @@ export const AuthService = {
     body: Partial<IReqResetPasswordToken>,
     config?: AxiosRequestConfig
   ) => {
-    return axiosInstance.put<boolean>("/auth/reset-password", body, {
-      ...config,
-    });
+    return axiosInstance.put<IResponseData<IResResetPassword>>(
+      "/auth/reset-password",
+      body,
+      {
+        ...config,
+      }
+    );
   },
   refreshToken(refreshToken: string, config?: AxiosRequestConfig) {
     return axiosInstance.post<IResRefreshToken>(

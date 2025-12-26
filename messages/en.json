@@ -343,6 +343,7 @@
       "hint-message": "In order to best help, please enter as many details as you can. This should include troubleshooting steps you've already taken, as well as screenshots of any error messages.",
       "completion": "Completion",
       "waiting": "Waiting",
+      "waiting-reply": "Awaiting Reply",
       "no-queries-title": "No 1:1 Q&As Here Yet",
       "no-queries-description": "Let's get the conversation<br />started"
     },

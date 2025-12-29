@@ -24,6 +24,7 @@ const MatureContent = () => {
   const { isAuth } = useAuth();
   const { openModal, shift } = useModal();
   const { disableSafeMode } = useAppSelector((state) => state.country);
+  const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
 
   const [isMatureContent, setIsMatureContent] = useState(
     profile?.isMatureContent
@@ -35,7 +36,6 @@ const MatureContent = () => {
       if (disableSafeMode && profile?.safeModeAvailable === false) {
         return;
       }
-
 
       const currentInactiveCount = parseInt(
         localStorage.getItem(INACTIVE_COUNT_KEY) || "0",
@@ -78,9 +78,7 @@ const MatureContent = () => {
           }
         };
 
-        if (
-          currentInactiveCount >= 1
-        ) {
+        if (currentInactiveCount >= 1) {
           await enableMatureContent();
           return;
         }
@@ -106,33 +104,33 @@ const MatureContent = () => {
       dispatch,
     ]
   );
-    useEffect(() => {
-      if (typeof window === "undefined") return;
-  
-      const hasSession = sessionStorage.getItem("__HAS_SESSION__");
-  
-      if (!hasSession) {
-        localStorage.removeItem(INACTIVE_COUNT_KEY);
-        localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
-      }
-  
-      sessionStorage.setItem("__HAS_SESSION__", "1");
-    }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
- 
-  
+    const hasSession = sessionStorage.getItem("__HAS_SESSION__");
 
+    if (!hasSession) {
+      localStorage.removeItem(INACTIVE_COUNT_KEY);
+      localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+    }
+
+    sessionStorage.setItem("__HAS_SESSION__", "1");
+  }, []);
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const savedSafeMode = localStorage.getItem(SAFE_MODE_KEY);
-      // If the browser has just been restarted, prioritize the storage state (which was reset to active in beforeunload).
+      // Prioritize localStorage value as it reflects the latest user action
       if (savedSafeMode === SAFE_MODE_VALUE.ACTIVE) {
         setIsMatureContent(false);
         return;
       }
+      if (savedSafeMode === SAFE_MODE_VALUE.INACTIVE) {
+        setIsMatureContent(true);
+        return;
+      }
     }
-    setIsMatureContent(profile?.isMatureContent);
-  }, [profile?.isMatureContent]);
+    // Fallback to profile value if localStorage is not set
+    setIsMatureContent(profile?.isMatureContent ?? false);
+  }, [profile?.isMatureContent, savedSafeMode]);
 
   return (
     <SectionGrid title={t("manage-account.mature-content")}>
@@ -147,13 +145,9 @@ const MatureContent = () => {
         </div>
         <AppToggle
           className="ml-auto"
-          checked={
-            disableSafeMode && profile?.safeModeAvailable === false
-              ? false
-              : isMatureContent
-          }
+          checked={isMatureContent}
           onHandleChange={onHandleChange}
-          disabled={disableSafeMode && profile?.safeModeAvailable === false}
+          disabled={disableSafeMode && profile?.safeModeAvailable === true}
         />
       </div>
       {disableSafeMode && profile?.safeModeAvailable === false && (

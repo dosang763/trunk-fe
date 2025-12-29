@@ -93,6 +93,7 @@ const LoginLogout = () => {
             // Explicit logout from user action: reset safe mode về ACTIVE
             if (typeof window !== "undefined") {
               localStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
+              sessionStorage.setItem(SAFE_MODE_KEY, SAFE_MODE_VALUE.ACTIVE);
             }
             dispatch(authActions.setSafeMode(SAFE_MODE_VALUE.ACTIVE));
 

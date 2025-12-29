@@ -56,7 +56,7 @@ const DisplayCardList = ({
     itemLength - list.length > 0 ? itemLength - list.length : 0;
   return (
     <div
-      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-[13.33px] mt-[15px] ${
+      className={`grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px] ${
         className ?? ""
       }`}
     >
@@ -82,12 +82,16 @@ const DisplayCardList = ({
         (isTopSeries ? (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className={isMobile ? "h-[230px] w-full" : "h-[230px] md:h-[338px]"}
+            className={
+              isMobile
+                ? "w-full !aspect-[162/227] !md:aspect-[238/333]"
+                : "h-[230px] !aspect-[162/227] !md:aspect-[238/333]"
+            }
           />
         ) : (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className="h-[230px] sm:h-[427px]"
+            className="!aspect-[162/227] !md:aspect-[238/333]"
           />
         ))}
     </div>

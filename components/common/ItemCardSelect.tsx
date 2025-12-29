@@ -46,7 +46,7 @@ const ItemCardSelect = ({
           cssReadPageEpisode={
             isMobile ? "!text-[12px] !mt-[5px]" : "!text-[14px] !mt-[8px]"
           }
-          classNameCard="w-full h-[230px] sm:h-[338px] border-none"
+          classNameCard="w-full h-auto !aspect-[162/227] !md:aspect-[238/333] border-none"
         />
       </Link>
     </div>

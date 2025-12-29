@@ -15,6 +15,7 @@ import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import { IContentContent } from "@/services/content/ContentService.type";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 interface TopBingedSeriesProps {
   className?: string;
@@ -23,6 +24,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
   const dispatch = useAppDispatch();
   const { contentClassification } = useAppSelector((state) => state.content);
   const { isAuth } = useAuth();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(true);
   const { getReadTime } = UseRecentlyContentRead();
@@ -71,7 +73,7 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
     const contents = popularContent?.contents || [];
     return contents.map((item) => ({
       id: item.id,
-      imageUrl: item.imagePc || "",
+      imageUrl: selectOnlyPcImage(item),
       title: item.title || "",
       totalEpisode: item.episodeCount,
       readPageEpisode: getReadTime(item.id),
@@ -89,10 +91,10 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={5}
-              className="h-[230px] sm:h-[338px]"
+              className="!aspect-[162/227] !md:aspect-[238/333]"
             />
           </div>
         }
@@ -102,10 +104,9 @@ const TopBingedSeries = ({ className }: TopBingedSeriesProps) => {
           itemLength={5}
           withTopRank
           className="min-lg:grid-cols-5"
-          customClassNameCard={!isMobile ? "h-[338px] w-[238px]" : "sm:w-full"}
+          customClassNameCard={"!aspect-[162/227] !md:aspect-[238/333]"}
           cssTitle={"!text-[14px] !leading-[18.2px]"}
           cssAuthor={"!text-[12px] !leading-[15.6px]"}
-          // classNameEmptyItems="h-[230px] sm:h-[340px] sm:w-[238px]"
           isTopSeries
           isMobile={isMobile}
         />

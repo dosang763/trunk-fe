@@ -12,6 +12,7 @@ import React from "react";
 import useAuth from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 interface EpisodeListProps {
   className?: string;
@@ -32,6 +33,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   const [direction, setDirection] = useState<"ASC" | "DESC">("ASC");
   const episodeListRef = useRef<HTMLDivElement>(null);
   const hasAutoScrolledRef = useRef(false);
+  const { selectThumbnailImage } = useSelectImageByMode();
 
   const indexFirstEpisodeHasPaid = useMemo(() => {
     if (isActiveMyPlan) return -1;
@@ -126,16 +128,12 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
   const getPaidType = useCallback(
     (id: number, fallback: string = "FREE") => {
       const episode = list.find((ep) => ep.id === id);
-      if (
-        isRecentlyReadEpisode(id) 
-      ) {
+      if (isRecentlyReadEpisode(id)) {
         return t("episode.recently-read");
       }
       if (isReadEpisode(id)) {
         return t("episode.read");
       }
-
-
 
       if (
         episode &&
@@ -169,6 +167,7 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
     },
     [isAuth, list, t, isRecentlyReadEpisode, isReadEpisode, isActiveMyPlan]
   );
+
   return (
     <div className={classNames("h-full w-full xl:pt-0 ", className)}>
       <div className="flex justify-between px-5 xl:px-0 py-[12px] lg:py-[18px] border-t-[1px] border-[#38383A] lg:border-t-[1.5px] lg:border-white">
@@ -210,7 +209,10 @@ const EpisodeList = ({ className }: EpisodeListProps) => {
             <div data-episode-item>
               <EpisodeItem
                 id={episode.id}
-                imageUrl={episode.thumbnail}
+                imageUrl={selectThumbnailImage(
+                  episode,
+                  contentDetail?.content?.isAdult || false
+                )}
                 episodeNumber={`${
                   !episode?.enableEpisodeString
                     ? Number(episode?.episodeNumber)

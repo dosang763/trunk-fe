@@ -21,6 +21,7 @@ import EpisodeDetailFooter from "./EpisodeDetailFooter";
 import EpisodeDetailHeader from "./EpisodeDetailHeader";
 import EpisodeDetailImages from "./EpisodeDetailImages";
 import LoadingLogo from "@/components/base/LoadingLogo";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 interface ReadEpisodeProps {
   id: string;
@@ -32,6 +33,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
   const t = useTranslations("common");
   const { openModal } = useModal();
   const { episodeDetail, contentDetail, onHandleBackList } = useContent();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const { isAuth, isActiveMyPlan, activeVip } = useAuth();
 
   const [isHiddenHeaderFooter, setIsHiddenHeaderFooter] = useState(false);
@@ -99,7 +101,7 @@ const ReadEpisode = ({ id, idContent }: ReadEpisodeProps) => {
         contentInfo: {
           id: contentDetail.content.id,
           title: contentDetail.content.title,
-          imagePc: contentDetail.content.imagePc,
+          imagePc: selectOnlyPcImage(contentDetail.content),
         },
         language: contentDetail.content.language.key,
         isAdult: contentDetail.content.isAdult,

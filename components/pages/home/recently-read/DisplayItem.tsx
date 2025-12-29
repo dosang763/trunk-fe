@@ -37,10 +37,10 @@ const DisplayItem = ({ data, className, onHandleClick }: DisplayItemProps) => {
           width={163}
           height={240}
           unoptimized
-          className="w-full h-[163px] rounded-[10px] object-cover border border-black/6"
+          className="w-full h-auto aspect-[170/136] rounded-[10px] object-cover border border-black/6"
         />
       ) : (
-        <div className="w-[163px] h-[240px] rounded-[5px] bg-neutral-gray8/16"></div>
+        <div className="w-[163px] h-auto aspect-[162/206] md:aspect-[170/189] rounded-[5px] bg-neutral-gray8/16"></div>
       )}
 
       <div

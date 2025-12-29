@@ -17,6 +17,7 @@ import DisplayEmptyItems from "@/components/common/DisplayEmptyItems";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
 import { toSlug } from "@/utils";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const DailySection = () => {
   const dispatch = useAppDispatch();
@@ -28,6 +29,7 @@ const DailySection = () => {
     dayFilter: EDAYS | string;
   };
   const { getReadTime } = UseRecentlyContentRead();
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const [isLoading, setIsLoading] = useState(false);
   const list = useMemo(() => {
@@ -78,15 +80,15 @@ const DailySection = () => {
         <Skeleton
           loading={isLoading}
           items={
-            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={8}
-                className="h-[230px] md:h-[455px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             </div>
           }
         >
-          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
             {list?.length
               ? list.map((e, i) => (
                   <Link
@@ -98,7 +100,7 @@ const DailySection = () => {
                     <ItemCard
                       id={i}
                       title={e.title}
-                      imageUrl={e.imagePc}
+                      imageUrl={selectOnlyPcImage(e)}
                       totalEpisode={e.episodeCount}
                       readPageEpisode={getReadTime(e.id)}
                       isNew={isNewRelease(e)}

@@ -18,6 +18,7 @@ import { SETTING_KEY } from "@/constants/enum";
 import { useWindowResizeMobile } from "@/hooks/useWindowResizeMobile";
 import useAuth from "@/hooks/useAuth";
 import { useAppSelector } from "@/stores/hook";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const Search = () => {
   const t = useTranslations("common");
@@ -30,6 +31,7 @@ const Search = () => {
     total: 0,
     totalPages: 0,
   });
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile] = useWindowResizeMobile(1100);
   const { isAuth } = useAuth();
@@ -112,8 +114,11 @@ const Search = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            <DisplayEmptyItems lengthItem={10} className="h-[455px]" />
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
+            <DisplayEmptyItems
+              lengthItem={10}
+              className="!aspect-[162/227] !md:aspect-[238/333]"
+            />
           </div>
         }
       >
@@ -128,7 +133,7 @@ const Search = () => {
                 key: (chunks) => <span className="text-red-500">{chunks}</span>,
               })}
             </div>
-            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12.5px] gap-y-[20px]">
+            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]">
               {listResult.map((content) => (
                 <Link
                   href={`/${content.id}/${toSlug(content.title)}`}
@@ -137,7 +142,7 @@ const Search = () => {
                 >
                   <ItemCard
                     id={content.id}
-                    imageUrl={content.imagePc}
+                    imageUrl={selectOnlyPcImage(content)}
                     title={content.title}
                     totalEpisode={content.episodeCount}
                     readPageEpisode={content.countUserContent}
@@ -147,9 +152,7 @@ const Search = () => {
                     isEnd={isEnd(content)}
                     isLike={content.isLiked}
                     haveNewEpisode={content.haveNewEpisode}
-                    classNameCard={
-                      !isMobile ? "sm:h-[340px] sm:w-[240px]" : "sm:w-full"
-                    }
+                    classNameCard={"!aspect-[162/227] !md:aspect-[238/333]"}
                     cssTitle={"!text-[14px] !leading-[18.2px]"}
                     cssAuthor={"!text-[12px] !leading-[15.6px]"}
                   />

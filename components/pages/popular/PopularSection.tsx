@@ -20,6 +20,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useState } from "react";
 import classNames from "classnames";
 import { toSlug } from "@/utils";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -30,6 +31,7 @@ const PopularSection = () => {
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
   const [genreFilter, setGenreFilter] = useState<number>(-1);
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const [isMobile] = useWindowResizeMobile(640);
   // Pagination states
   const [content, setContent] = useState<IContentContent[]>([]);
@@ -125,7 +127,7 @@ const PopularSection = () => {
         items={
           <div
             className={classNames(
-              "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+              "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]",
               {
                 "mt-[0px]": isMobile,
                 "mt-[30px]": !isMobile,
@@ -134,14 +136,14 @@ const PopularSection = () => {
           >
             <DisplayEmptyItems
               lengthItem={8}
-              className="h-[230px] md:h-[455px]"
+              className="aspect-[162/227] md:aspect-[300/420]"
             />
           </div>
         }
       >
         <div
           className={classNames(
-            "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px]",
+            "grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px]",
             {
               "mt-[0px]": isMobile,
               "mt-[30px]": !isMobile,
@@ -162,7 +164,7 @@ const PopularSection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={e.countUserContent}
                   isNew={isNew > -1}
@@ -174,7 +176,7 @@ const PopularSection = () => {
                   genres={e.genre}
                   isFifteen={e.isFifteen}
                   isAdult={e.isAdult}
-                  classNameCard="sm:h-[427px]"
+                  classNameCard="aspect-[162/227] md:aspect-[300/420]"
                 />
               </Link>
             );
@@ -186,7 +188,7 @@ const PopularSection = () => {
             content.length % 4 !== 0 && (
               <DisplayEmptyItems
                 lengthItem={4 - (content.length % 4)}
-                className="h-[230px] md:h-[455px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             )}
         </div>
@@ -194,10 +196,10 @@ const PopularSection = () => {
 
       {/* Loading more indicator */}
       {!isLoading && isLoadingMore && (
-        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+        <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
           <DisplayEmptyItems
             lengthItem={4}
-            className="h-[230px] md:h-[455px]"
+            className="aspect-[162/227] md:aspect-[300/420]"
           />
         </div>
       )}

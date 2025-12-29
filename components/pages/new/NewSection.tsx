@@ -15,6 +15,7 @@ import Skeleton from "@/components/common/Skeleton";
 import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
 import { toSlug } from "@/utils";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const NewSection = () => {
   const dispatch = useAppDispatch();
@@ -22,6 +23,7 @@ const NewSection = () => {
   const { contentClassification } = useAppSelector((state) => state.content);
   const [isLoading, setIsLoading] = useState(false);
   const { getReadTime } = UseRecentlyContentRead();
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const content = useMemo(() => {
     // Generate unique key using settingKey
@@ -53,7 +55,7 @@ const NewSection = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+          <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
             <DisplayEmptyItems
               lengthItem={8}
               className="h-[230px] md:h-[455px]"
@@ -61,7 +63,7 @@ const NewSection = () => {
           </div>
         }
       >
-        <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+        <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
           {content.map((e, i) => {
             const isNew = e.contentSettings.findIndex(
               (i) => i.setting?.key === SETTING_KEY.NEW
@@ -80,7 +82,7 @@ const NewSection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew > -1}

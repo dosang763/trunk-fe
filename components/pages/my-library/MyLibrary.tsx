@@ -19,6 +19,7 @@ import AppTab from "@/components/base/AppTab";
 import { tabList } from "./helper";
 import { useTranslations } from "next-intl";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const MyLibrary = () => {
   const dispatch = useAppDispatch();
@@ -28,6 +29,7 @@ const MyLibrary = () => {
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
   const t = useTranslations("common");
+  const { selectOnlyPcImage } = useSelectImageByMode();
 
   const [isEditLibrary, setIsEditLibrary] = useState(false);
   const [selected, setSelected] = useState<IParamsRecentlyRead[]>([]);
@@ -121,21 +123,24 @@ const MyLibrary = () => {
       <Skeleton
         loading={isLoading}
         items={
-          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
-            <DisplayEmptyItems lengthItem={8} className="h-[455px]" />
+          <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
+            <DisplayEmptyItems
+              lengthItem={8}
+              className="aspect-[162/227] md:aspect-[300/420]"
+            />
           </div>
         }
       >
         {contentRecentlyReads?.length === 0 ? (
           <LibraryEmpty className="mt-[30px]" />
         ) : (
-          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[12px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-5 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
             {contentRecentlyReads.map((e) => (
               <ItemCardSelect
                 key={e.content.id}
                 id={e.content.id}
                 title={e.content.title}
-                imageUrl={e.content.imagePc}
+                imageUrl={selectOnlyPcImage(e.content)}
                 totalEpisode={e.content.countEpisode}
                 readPageEpisode={e.content.countUserContent}
                 isLike={e.content.isLiked ?? false}

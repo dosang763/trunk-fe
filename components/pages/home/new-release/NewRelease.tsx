@@ -12,6 +12,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { IContentContent } from "@/services/content/ContentService.type";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const NewRelease = () => {
   const dispatch = useAppDispatch();
@@ -19,6 +20,7 @@ const NewRelease = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const t = useTranslations("common");
   const { isAuth } = useAuth();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const content = useMemo(() => {
     // Generate unique key using settingKey
     const classificationKey = SETTING_KEY.NEW;
@@ -69,14 +71,17 @@ const NewRelease = () => {
         <Skeleton
           loading={false}
           items={
-            <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
-              <DisplayEmptyItems lengthItem={4} className="h-[427px]" />
+            <div className="grid grid-cols-1 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
+              <DisplayEmptyItems
+                lengthItem={4}
+                className="aspect-[162/227] md:aspect-[300/420]"
+              />
             </div>
           }
         >
           <DisplayCardList
             data={content.map((i) => ({
-              imageUrl: i.imagePc,
+              imageUrl: selectOnlyPcImage(i),
               title: i.title,
               id: i.id,
               totalEpisode: i.episodeCount,

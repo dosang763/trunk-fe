@@ -17,6 +17,7 @@ import UseRecentlyContentRead from "@/hooks/useRecentlyContentRead";
 import { useTranslations } from "next-intl";
 import { SETTING_KEY } from "@/constants/enum";
 import useAuth from "@/hooks/useAuth";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const DailyCalendar = () => {
   const dispatch = useAppDispatch();
@@ -26,13 +27,14 @@ const DailyCalendar = () => {
   const { getReadTime } = UseRecentlyContentRead();
   const { isAuth } = useAuth();
   const { safeMode } = useAppSelector((state) => state.auth);
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const t = useTranslations("common");
 
   const contents = useMemo<IDataCardItem[]>(
     () =>
       dailyCalendarPreview && dailyCalendarPreview.contents
         ? dailyCalendarPreview.contents?.map((item) => ({
-            imageUrl: item.imagePc,
+            imageUrl: selectOnlyPcImage(item),
             title: item.title,
             id: item.id,
             totalEpisode: item.countEpisode,
@@ -78,15 +80,15 @@ const DailyCalendar = () => {
         <Skeleton
           loading={false}
           items={
-            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={4}
-                className="h-[230px] sm:h-[427px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             </div>
           }
         >
-          <DisplayCardList data={contents} customClassNameCard="sm:h-[427px]" />
+          <DisplayCardList data={contents} />
         </Skeleton>
       </DisplayCardListWrapper>
     </div>

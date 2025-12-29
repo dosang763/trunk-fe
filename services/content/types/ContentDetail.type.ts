@@ -17,7 +17,9 @@ export interface DataContent {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   author: Author;
   genre: Genre;
@@ -121,6 +123,7 @@ export interface Episode {
   title: string;
   expectedReleaseDate: string;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean;
   viewCount: number;
   paymentType: string;
@@ -304,6 +307,7 @@ export interface EpisodeInfo {
   title: string;
   expectedReleaseDate: string;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean;
   viewCount: number;
   paymentType: string;

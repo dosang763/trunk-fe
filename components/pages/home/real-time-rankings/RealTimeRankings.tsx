@@ -31,7 +31,7 @@ const RealTimeRankings = () => {
         <Skeleton
           loading={true}
           items={
-            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[15px]">
+            <div className="grid grid-cols-2 min-sm:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={4}
                 className="h-[230px] sm:h-[455px]"

@@ -108,7 +108,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
                   className="block w-[800px] h-full max-w-[100vw]"
                   onClick={(e) => handleLinkClick(e, image.id)}
                 >
-                  <div className="relative w-full h-[200px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center slider-item">
+                  <div className="relative w-full h-auto aspect-[800/400] mx-auto flex justify-center items-center slider-item">
                     <Image
                       src={image.mainBanner}
                       alt={`Slide ${index + 1}`}
@@ -255,7 +255,7 @@ const SlideBanner = ({ images }: SlideBannerProps) => {
             href={`/${images[0].id}/${toSlug(images[0].title)}`}
             className="block w-[800px] h-full"
           >
-            <div className="relative w-full h-[200px] sm:h-[230px] min-md:h-[400px] mx-auto flex justify-center items-center">
+            <div className="relative w-full h-auto aspect-[800/400] mx-auto flex justify-center items-center">
               <Image
                 src={images[0].mainBanner}
                 alt={`Slide ${1}`}

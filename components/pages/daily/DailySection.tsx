@@ -17,6 +17,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/stores/hook";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useState } from "react";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -28,6 +29,7 @@ const DailySection = () => {
   };
   const { getReadTime } = UseRecentlyContentRead();
   const { isAuth } = useAuth();
+  const { selectOnlyPcImage } = useSelectImageByMode();
   const { safeMode } = useAppSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -193,15 +195,15 @@ const DailySection = () => {
         <Skeleton
           loading={isLoading}
           items={
-            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[15px]">
+            <div className="grid grid-cols-1 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[8px] sm:mt-[15px]">
               <DisplayEmptyItems
                 lengthItem={8}
-                className="h-[230px] md:h-[455px]"
+                className="aspect-[162/227] md:aspect-[300/420]"
               />
             </div>
           }
         >
-          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[8px] sm:mt-[0px]">
+          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[8px] sm:mt-[0px]">
             {content.map((e, i) => (
               <Link
                 href={`/${e.id}/${toSlug(e.title)}`}
@@ -212,7 +214,7 @@ const DailySection = () => {
                 <ItemCard
                   id={i}
                   title={e.title}
-                  imageUrl={e.imagePc}
+                  imageUrl={selectOnlyPcImage(e)}
                   totalEpisode={e.episodeCount}
                   readPageEpisode={getReadTime(e.id)}
                   isNew={isNew(e)}
@@ -224,7 +226,7 @@ const DailySection = () => {
                   isLike={e.isLiked}
                   author={e.author.name}
                   haveNewEpisode={e.haveNewEpisode}
-                  classNameCard="sm:h-[427px]"
+                  classNameCard="aspect-[162/227] md:aspect-[300/420]"
                 />
               </Link>
             ))}
@@ -235,7 +237,7 @@ const DailySection = () => {
               content.length % 4 !== 0 && (
                 <DisplayEmptyItems
                   lengthItem={4 - (content.length % 4)}
-                  className="h-[230px] md:h-[455px]"
+                  className="aspect-[162/227] md:aspect-[300/420]"
                 />
               )}
           </div>
@@ -243,10 +245,10 @@ const DailySection = () => {
 
         {/* Loading more indicator */}
         {!isLoading && isLoadingMore && (
-          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[15px] gap-y-[50px] mt-[30px]">
+          <div className="grid grid-cols-2 min-same-xs:grid-cols-2 min-lg:grid-cols-4 gap-x-[11px] md:gap-x-[13.33px] gap-y-[20px] md:gap-y-[50px] mt-[30px]">
             <DisplayEmptyItems
               lengthItem={4}
-              className="h-[230px] md:h-[455px]"
+              className="aspect-[162/227] md:aspect-[300/420]"
             />
           </div>
         )}

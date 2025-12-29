@@ -23,6 +23,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { toSlug, getEpisodeDisplayNo } from "@/utils";
+import { useSelectImageByMode } from "@/hooks/useSelectImageByMode";
 
 interface EpisodeDetailImagesProps {
   contentDetail?: IContentDetail;
@@ -36,6 +37,7 @@ const EpisodeDetailImages = ({
   setIsHiddenHeaderFooter,
 }: EpisodeDetailImagesProps) => {
   const router = useRouter();
+  const { selectThumbnailImage } = useSelectImageByMode();
   const t = useTranslations("common");
   const isBGWhite = episodeDetail?.bgColor === BACKGROUND_COLOR.WHITE;
   const [isMobile] = useWindowResizeMobile(768);
@@ -267,13 +269,19 @@ const EpisodeDetailImages = ({
                       )}
                     >
                       <Skeleton
-                        loading={!episodeNext?.thumbnail}
+                        loading={
+                          !episodeNext?.thumbnail &&
+                          !episodeNext?.thumbnailNonAdult
+                        }
                         className="h-full"
                         items={<div className="h-full bg-skeleton"></div>}
                         time={0}
                       >
                         <Image
-                          src={episodeNext?.thumbnail}
+                          src={selectThumbnailImage(
+                            episodeNext,
+                            contentDetail?.content?.isAdult || false
+                          )}
                           alt=""
                           priority
                           width={isMobile ? 90 : 130}

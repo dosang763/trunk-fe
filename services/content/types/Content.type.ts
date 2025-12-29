@@ -10,13 +10,15 @@ export interface IContent {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   author: IAuthor;
   genre: IGenre;
   status: string;
   viewCount: number;
-
+  isAdult: boolean;
   countEpisode: number;
   countUserContent: number;
   paymentType?: string;
@@ -31,7 +33,9 @@ export type TComic = {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   author: AuthorInfo;
   genre: GenreInfo;
@@ -48,6 +52,8 @@ export type TContentSearchData = {
   description: string;
   imagePc: string;
   imageMobile: string;
+  imagePcNonAdult: string;
+  imageMobileNonAdult: string;
   isAdult: boolean;
   viewCount: number;
   expectedReleaseDate: string;

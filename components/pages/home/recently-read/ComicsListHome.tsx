@@ -43,7 +43,7 @@ const ComicsListHome = ({ title, list, itemLength = 5 }: IComicsListHome) => {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 min-sm:grid-cols-4 min-xl:grid-cols-7 gap-[10px] mt-[15px]">
+      <div className="grid grid-cols-2 min-sm:grid-cols-4 min-xl:grid-cols-7 gap-[11px] md:gap-[8.33px] mt-[15px]">
         {comicsData.map((data, index) => (
           <Link
             href={`/${data.id}/${toSlug(String(data.title ?? ""))}`}
@@ -59,7 +59,7 @@ const ComicsListHome = ({ title, list, itemLength = 5 }: IComicsListHome) => {
         {iterationsLength > 0 && (
           <DisplayEmptyItems
             lengthItem={iterationsLength}
-            className="h-[163px]"
+            className="h-auto aspect-[162/130] md:aspect-[170/136]"
           />
         )}
       </div>
